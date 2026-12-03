@@ -1,6 +1,6 @@
 import { FakeChain } from "../chain/fake";
 import { engineConfig, type EngineConfig } from "../engine/config";
-import { foundEconomy, trainJob, type EconomyState, type JobRecord, type SeedMind } from "../engine/economy";
+import { foundEconomy, testJob, trainJob, type EconomyState, type JobRecord, type SeedMind } from "../engine/economy";
 import type { EngineLog, Ports } from "../engine/ports";
 import { seededRng } from "../engine/rng";
 import { standinGenome, StandinModel } from "../model/standin";
@@ -19,6 +19,8 @@ export interface SimSetup {
   readonly analystSkills: readonly number[];
   readonly reporterSkills: readonly number[];
   readonly config: Partial<EngineConfig>;
+  /** Held-out jobs played frozen before and after training. Default 0. */
+  readonly testJobs?: number;
 }
 
 export interface SimResult {
@@ -27,6 +29,9 @@ export interface SimResult {
   readonly chain: FakeChain;
   readonly registry: FakeRegistry;
   readonly config: EngineConfig;
+  /** Frozen held-out records for the starting population, and for the trained one. */
+  readonly testsBefore: readonly JobRecord[];
+  readonly testsAfter: readonly JobRecord[];
 }
 
 export function simSeeds(setup: SimSetup): SeedMind[] {
@@ -59,12 +64,21 @@ export async function simulate(setup: SimSetup, log: EngineLog = quietLog): Prom
   const births = seededRng(setup.seed + 3);
   const jobs = simJobs(setup.jobs, setup.analystRoles, seededRng(setup.seed + 4));
 
+  const heldOut = simJobs(setup.testJobs ?? 0, setup.analystRoles, seededRng(setup.seed + 5), "held-out");
+  const playTests = async (at: EconomyState): Promise<JobRecord[]> => {
+    const played: JobRecord[] = [];
+    for (const job of heldOut) played.push(await testJob(at, job, ports, config));
+    return played;
+  };
+
   let state = await foundEconomy(simSeeds(setup), setup.houseFloat, config, ports);
+  const testsBefore = await playTests(state);
   const records: JobRecord[] = [];
   for (const job of jobs) {
     const played = await trainJob(state, job, ports, config, births);
     state = played.state;
     records.push(played.record);
   }
-  return { state, records, chain, registry, config };
+  const testsAfter = await playTests(state);
+  return { state, records, chain, registry, config, testsBefore, testsAfter };
 }

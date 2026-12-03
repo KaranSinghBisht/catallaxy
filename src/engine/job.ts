@@ -93,7 +93,7 @@ async function playStep(
   const eligible = isTerminalStep(step, config)
     ? at.minds.filter((mind) => mind.terminal)
     : await awakeMinds(at.minds, view, ports);
-  const auction = runAuction({ jobId: job.id, step, eligible, config });
+  const auction = runAuction({ jobId: job.id, step, eligible, config, frozen });
   if (auction === null) return null;
   const winner = eligible.find((mind) => mind.id === auction.winner);
   const amount = auction.bids[auction.winner];

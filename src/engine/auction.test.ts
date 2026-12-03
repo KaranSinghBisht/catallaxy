@@ -69,6 +69,16 @@ describe("auction (paper's rule: highest veteran bid + epsilon, fixed for life)"
   });
 });
 
+describe("auction in test mode", () => {
+  it("uses existing bids, and zero for a mind that never earned one", () => {
+    const eligible = [testMind(1, "depth", { bid: hbar(0.1) }), testMind(2, "powers")];
+    const outcome = runAuction({ jobId: "held-out-1", step: 1, eligible, config, frozen: true });
+    expect(outcome?.bids).toEqual({ m01: hbar(0.1), m02: 0 });
+    expect(outcome?.newBids).toEqual({});
+    expect(outcome?.winner).toBe("m01");
+  });
+});
+
 describe("auction (alternative 'fixed' scheme)", () => {
   const fixed = engineConfig({ bidScheme: "fixed" });
 

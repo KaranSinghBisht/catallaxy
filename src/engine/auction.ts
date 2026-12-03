@@ -23,6 +23,8 @@ export interface AuctionInput {
   readonly step: number;
   readonly eligible: readonly Mind[];
   readonly config: EngineConfig;
+  /** Test mode: nobody gets a bid. A mind that never earned one bids zero, as in the released code. */
+  readonly frozen?: boolean;
 }
 
 function highestVeteranBid(eligible: readonly Mind[], config: EngineConfig): number {
@@ -67,10 +69,17 @@ export function pickWinner(jobId: string, step: number, bids: Readonly<Record<Mi
   return winner;
 }
 
+/** Test mode: existing bids only; a mind without one bids zero, so it acts only if no veteran wants to. */
+export function frozenBids(eligible: readonly Mind[]): Pick<AuctionOutcome, "bids" | "newBids"> {
+  const bids: Record<MindId, number> = {};
+  for (const mind of eligible) bids[mind.id] = mind.bid ?? 0;
+  return { bids, newBids: {} };
+}
+
 /** Returns `null` when nobody is eligible. */
 export function runAuction(input: AuctionInput): AuctionOutcome | null {
   if (input.eligible.length === 0) return null;
-  const { bids, newBids } = bidsFor(input.eligible, input.config);
+  const { bids, newBids } = input.frozen === true ? frozenBids(input.eligible) : bidsFor(input.eligible, input.config);
   return { bids, newBids, winner: pickWinner(input.jobId, input.step, bids) };
 }
 
