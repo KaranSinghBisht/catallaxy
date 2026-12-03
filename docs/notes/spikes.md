@@ -62,6 +62,30 @@ call is the one whose HBAR is spent, so the desk, not the house, is the payer he
   for that not to swamp the result, and the checker should judge execution against the quote, not against the
   account balance.
 
+## 04 — The engine's worked job, on Hedera ✅
+
+`npx tsx spikes/04-engine-on-chain.ts` · Fri Dec 4, 2026, 2:44 AM IST · run `spike04-1796332406777`
+
+The real engine (`src/engine/`) ran against the real network through `src/chain/hedera.ts`. Three scripted minds
+(no model) with bids 0.11, 0.12 and 0.10 played three jobs. Topics:
+[jobs `0.0.11719129`](https://hashscan.io/testnet/topic/0.0.11719129) ·
+[steps `0.0.11719130`](https://hashscan.io/testnet/topic/0.0.11719130) ·
+[lineage `0.0.11719131`](https://hashscan.io/testnet/topic/0.0.11719131).
+
+| Job | What the paper's rules say | On the network |
+|---|---|---|
+| 1, score 0.98 | The minds gain 0.33, 0.30 and 0.70; the house pays 1.33 | ✅ [one transfer](https://hashscan.io/testnet/transaction/0.0.11719025@1796332418.572114604) |
+| 2, score 0 | Everyone on the path loses and can pay | ✅ [one transfer](https://hashscan.io/testnet/transaction/0.0.11719025@1796332422.823422039), signed by all three minds |
+| 3, score 0 | The mind that closed the job cannot pay: it is bankrupt and the job is void | ✅ nothing settled; its account was deleted and swept; a replacement, `m04`, was born as [`0.0.11719144`](https://hashscan.io/testnet/account/0.0.11719144) |
+
+Afterwards each living mind's balance on the network equalled the engine's ledger **to the tinybar**
+(0.50666667, 0.44666667 and 0.5 HBAR). The house's balance was 4.26 HBAR below the ledger's figure. The ledger
+does not track network fees and the house pays all of them, so that gap is the cost of the run's 27 transactions
+(four account creations at about 1 HBAR each make up most of it; the fees were not summed one by one). The spike
+then deleted its accounts.
+
+This is the plan's check for the chain adapter: birth → settlement → deletion, read back from the mirror node.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
@@ -90,6 +114,8 @@ conserved. All three hold, so the build goes ahead as designed, with real swaps.
 
 ## Still open ❓
 
-- 04: ENS subnames and records on Sepolia (ENSv2). Needs a Sepolia key with test ETH and a parent name.
-- 05: a scheduled transaction, and cancelling it.
-- 06: adding and removing liquidity.
+- 05: ENS subnames and records on Sepolia (ENSv2). Needs a Sepolia key with test ETH and a parent name.
+- 06: a scheduled transaction, and cancelling it.
+- 07: adding and removing liquidity.
+- Whether a deleted account's alias (its EVM address) can be used again. We avoid the question: each run derives
+  its minds' keys under its own name, so no key is ever reused.

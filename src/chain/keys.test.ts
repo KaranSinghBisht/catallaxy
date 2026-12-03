@@ -13,6 +13,12 @@ describe("key derivation", () => {
     expect(new Set(addresses).size).toBe(addresses.length);
   });
 
+  it("gives each run its own minds", () => {
+    expect(evmAddressOf(mindKey(SEED, 1, "pilot"))).not.toBe(evmAddressOf(mindKey(SEED, 1, "train-1")));
+    expect(evmAddressOf(mindKey(SEED, 1))).toBe(evmAddressOf(mindKey(SEED, 1, "main")));
+    expect(() => mindKey(SEED, 1, "Bad Run")).toThrow("a run name");
+  });
+
   it("depends on the seed", () => {
     expect(evmAddressOf(houseKey(SEED))).not.toBe(evmAddressOf(houseKey("22".repeat(32))));
   });

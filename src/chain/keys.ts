@@ -23,10 +23,15 @@ export const houseKey = (seedHex: string): PrivateKey => deriveKey(seedHex, "hou
 /** The account whose funds the minds manage on jobs. Kept apart from the minds' own wealth. */
 export const deskKey = (seedHex: string): PrivateKey => deriveKey(seedHex, "desk");
 
-/** A mind's own account. Serials are never reused, so neither are keys. */
-export function mindKey(seedHex: string, serial: number): PrivateKey {
+/**
+ * A mind's own account. Serials are never reused within a run, so neither are keys. `run` names
+ * the population (a spike, the pilot, the training run), so two runs that both start at serial 1
+ * never share an account.
+ */
+export function mindKey(seedHex: string, serial: number, run = "main"): PrivateKey {
   if (!Number.isInteger(serial) || serial <= 0) throw new Error(`not a mind serial: ${serial}`);
-  return deriveKey(seedHex, `mind/${serial}`);
+  if (!/^[a-z0-9-]{1,40}$/.test(run)) throw new Error("a run name is lowercase letters, digits and hyphens");
+  return deriveKey(seedHex, `mind/${run}/${serial}`);
 }
 
 /** The account's EVM address, "0x" + 40 hex characters, which is also its alias on Hedera. */

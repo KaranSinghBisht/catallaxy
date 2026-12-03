@@ -48,5 +48,5 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/engine/` (and its tests) | Claude | Written fresh in TypeScript from the paper and from reading the authors' released Python (`hayekmas/base/mas.py`); no code was copied. Worked numbers in the tests come from the spec |
 | `src/chain/fake.ts`, `src/registry/fake.ts` | Claude | In-memory stand-ins for Hedera and ENS, used by tests and the simulation |
 | `src/model/standin.ts`, `src/sim/`, `src/run/simulate.ts` | Claude | Scripted minds and a simulated world; no model is called |
-| `src/chain/` (keys, client, mirror node, accounts, topics, EVM calls), `src/desk/saucerswap.ts`, `spikes/` | Claude | Written against the Hedera SDK's type definitions and SaucerSwap's developer docs; each spike was run on testnet and its output is in `docs/notes/spikes.md` |
+| `src/chain/` (keys, client, mirror node, accounts, topics, EVM calls, the engine's chain port, setup), `src/desk/saucerswap.ts`, `spikes/` | Claude | Written against the Hedera SDK's type definitions and SaucerSwap's developer docs; each spike was run on testnet and its output is in `docs/notes/spikes.md` |
 | `docs/notes/simulation.md` | Claude | Tables are the command's output; the conclusions changed one spec parameter (logged in the spec's §1) |
