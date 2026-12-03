@@ -21,12 +21,15 @@ export async function createAccount(
   key: PrivateKey,
   initialTinybars: number,
   memo: string,
+  options: { readonly acceptAnyToken?: boolean } = {},
 ): Promise<Receipt & { accountId: AccountId }> {
-  const transaction = await new AccountCreateTransaction()
+  const create = new AccountCreateTransaction()
     .setECDSAKeyWithAlias(key.publicKey)
     .setInitialBalance(Hbar.fromTinybars(initialTinybars))
-    .setAccountMemo(memo)
-    .freezeWith(client);
+    .setAccountMemo(memo);
+  // -1 = no limit: the account can receive any token without associating it first.
+  if (options.acceptAnyToken === true) create.setMaxAutomaticTokenAssociations(-1);
+  const transaction = await create.freezeWith(client);
   const response = await (await transaction.sign(key)).execute(client);
   const receipt = await response.getReceipt(client);
   if (receipt.accountId === null) throw new ChainError("account creation returned no account ID");

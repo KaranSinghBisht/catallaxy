@@ -17,13 +17,13 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 
 ## Status
 
-**The economy's core runs; nothing is on-chain yet.** This section is updated as parts land.
+**The economy's core runs, and each on-chain step it needs is proven on testnet. They are not joined up yet.** This section is updated as parts land.
 
 | Part | State |
 |---|---|
 | Engine: auction, payments, rewards, credit check, rollback, rent, births, settlement (`src/engine/`) | Built, with unit tests |
 | Simulation on stand-in minds (`npm run simulate`, [`docs/notes/simulation.md`](docs/notes/simulation.md)) | Done: the paper's parameters hold |
-| Hedera accounts, settlement and topics | Not started |
+| Hedera: accounts, multi-signer transfers, deletion, topics, a SaucerSwap swap | Proven on testnet by spikes ([`docs/notes/spikes.md`](docs/notes/spikes.md)); not yet wired to the engine |
 | The desk: tools, jobs, checker | Not started |
 | Model-backed minds | Not started |
 | ENS registry | Not started |

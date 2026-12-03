@@ -30,6 +30,24 @@ export async function mirrorGet(network: Network, path: string, attempts = 4): P
   throw new ChainError(`mirror node request failed for ${path} (status ${lastStatus})`);
 }
 
+/** POST to a mirror-node path (used for free contract calls). Throws with the node's own reason on a revert. */
+export async function mirrorPost(network: Network, path: string, body: unknown): Promise<unknown> {
+  const response = await fetch(`${BASE[network]}${path}`, {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  const parsed = (await response.json().catch(() => null)) as unknown;
+  if (response.ok) return parsed;
+  const detail = errorSchema.safeParse(parsed);
+  const reason = detail.success ? detail.data._status.messages.map((m) => m.detail ?? m.message).join("; ") : "";
+  throw new ChainError(`mirror node call failed for ${path} (status ${response.status}) ${reason}`.trim());
+}
+
+const errorSchema = z.object({
+  _status: z.object({ messages: z.array(z.object({ message: z.string(), detail: z.string().optional() })) }),
+});
+
 const accountSchema = z.object({
   account: z.string(),
   deleted: z.boolean(),
@@ -53,6 +71,15 @@ export async function mirrorAccount(network: Network, idOrAddress: string): Prom
 export async function mirrorBalance(network: Network, idOrAddress: string): Promise<number | null> {
   const account = await mirrorAccount(network, idOrAddress);
   return account === null ? null : account.balance.balance;
+}
+
+const tokenBalanceSchema = z.object({ tokens: z.array(z.object({ token_id: z.string(), balance: z.number() })) });
+
+/** How much of a token an account holds, in the token's smallest unit; 0 if it holds none. */
+export async function mirrorTokenBalance(network: Network, accountId: string, tokenId: string): Promise<number> {
+  const body = await mirrorGet(network, `/api/v1/accounts/${accountId}/tokens?token.id=${tokenId}`);
+  if (body === null) return 0;
+  return tokenBalanceSchema.parse(body).tokens.find((token) => token.token_id === tokenId)?.balance ?? 0;
 }
 
 const messagesSchema = z.object({
