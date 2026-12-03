@@ -10,8 +10,8 @@ tests and in a simulation before any key or model is involved.
 **Stack:** Node 22, TypeScript (strict), vitest, `@hiero-ledger/sdk`, viem (JSON-RPC reads, ENS), `@ensdomains/ensjs`,
 `@anthropic-ai/sdk`, zod. The dashboard is a static Vite + React site.
 
-**Status:** draft, waiting for the builder's confirmation together with the spec's §16. No code is written before
-that.
+**Status:** confirmed by the builder on Fri Dec 4, ~2 AM IST, together with the spec's §16. Work starts with
+Phase 0.
 
 **About this plan.** It gives exact files, interfaces, test cases and commands. To save hackathon hours it does not
 repeat every function body here; the code is written test-first during each task. Phases after the gate are

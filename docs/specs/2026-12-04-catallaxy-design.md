@@ -6,8 +6,8 @@ on Hedera, with ENS as its registry.
 - **Written:** Fri Dec 4, 2026, ~1:45 AM IST, after hacking began (Thu Dec 3, 10:30 PM IST). ETHGlobal Agentic Markets,
   solo, "Building from Scratch" track.
 - **Status:** written by Claude from the design discussion with the builder. Sections 2–3 follow the direction the
-  builder approved, and §4 is the paper's mechanism. Sections 5–13 are proposals the builder has not confirmed yet;
-  the open choices are listed in §16. No code exists at the time of this commit.
+  builder approved, and §4 is the paper's mechanism. Sections 5–13 were Claude's proposals; the builder accepted
+  them and the choices in §16 on Fri Dec 4, ~2 AM IST. The first commit of this file predates any code.
 - **Name:** "Catallaxy" is a working name (Hayek's word for the order a market produces). The builder may rename it.
 - **Markers:** ✅ checked against an official source or a live endpoint · ⚠️ secondhand or estimated · ❓ unknown,
   to be tested by a spike.
@@ -22,6 +22,7 @@ on Hedera, with ENS as its registry.
 | Thu Dec 3, ~6:35 PM | Builder | Approved the broader desk in §3, built in layers |
 | Fri Dec 4, ~1:35 AM | Builder | Start building |
 | Fri Dec 4, ~1:45 AM | Claude (proposed) | Engine and on-chain layer (§5–§7), models and budget (§8), tests (§9), dashboard and demo (§10–§13). Defaults are in §16 for the builder to confirm or change |
+| Fri Dec 4, ~2 AM | Builder | Accepted Claude's recommended defaults in §16 and the plan |
 
 **Before the start.** The idea was chosen and discussed before hacking began: reading the paper and its released
 code, reading Hedera and ENS documentation, checking earlier hackathon projects, and read-only calls to public
@@ -282,6 +283,9 @@ Full traces (prompts, tool responses, memos) are files, checked against the hash
 `.env` and the mind's serial number, so there is no key file to lose and a restart recovers every mind. The README
 will say plainly that the engine holds the keys. The alternative (a process and key per mind) is in §16.
 
+The house and the desk account are derived from the same seed and created fresh, so their history on HashScan is
+only this project's. The builder's portal testnet account does one thing: it funds the house.
+
 **Money rules.** Mainnet funds are the builder's action. The desk never holds other people's funds. Secrets live
 only in `.env`; nothing is logged or committed.
 
@@ -434,9 +438,9 @@ Rules re-read Fri Dec 4, ~1:40 AM IST ✅: both prize pages are unchanged from D
 6. **Custody.** → Testnet for training; small mainnet amounts chosen by the builder; never other people's funds.
 7. **The paper's code has no licence file** (its README says MIT). → Implement from the paper and credit it.
 
-## 16. For the builder to confirm or change
+## 16. Choices (accepted by the builder, Fri Dec 4, ~2 AM IST)
 
-| # | Choice | Default taken here |
+| # | Choice | Chosen: Claude's recommendation, accepted by the builder |
 |---|---|---|
 | 1 | Who holds the minds' keys | One engine process, keys derived from one seed in `.env`, disclosed. The alternative, a process and key per mind, costs about 5 more hours |
 | 2 | The minds' model | Claude Haiku 5.5, with the $5 per run and $10 per day caps. A stronger model costs 20–40 times more per run |

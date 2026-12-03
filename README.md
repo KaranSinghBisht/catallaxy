@@ -20,7 +20,7 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 **Design only.** Nothing is built yet. This section is updated as parts land.
 
 - Design spec: [`docs/specs/2026-12-04-catallaxy-design.md`](docs/specs/2026-12-04-catallaxy-design.md)
-- Implementation plan (draft): [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md)
+- Implementation plan: [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md)
 - How AI is used in this project: [`AI_USAGE.md`](AI_USAGE.md)
 
 Setup, architecture, how the desk decides, and the departures from the paper will be documented here as they are
