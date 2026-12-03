@@ -40,4 +40,5 @@ made before the start. The spec in this repo was written after the start, from t
 | Path | Written by | Notes |
 |---|---|---|
 | `docs/specs/2026-12-04-catallaxy-design.md` | Claude, from the design discussion | The builder reviews it; §16 lists what is still theirs to confirm |
+| `docs/plans/2026-12-04-catallaxy-plan.md` | Claude | Draft until the builder confirms it |
 | `README.md`, `AI_USAGE.md`, `.gitignore` | Claude | |

@@ -3,7 +3,7 @@
 An investment desk with no manager: the "Economy of Minds" paper (NeurIPS 2026, arXiv 2606.02859) running for real
 on Hedera, with ENS as its registry.
 
-- **Written:** Fri Dec 4, 2026, ~2 AM IST, after hacking began (Thu Dec 3, 10:30 PM IST). ETHGlobal Agentic Markets,
+- **Written:** Fri Dec 4, 2026, ~1:45 AM IST, after hacking began (Thu Dec 3, 10:30 PM IST). ETHGlobal Agentic Markets,
   solo, "Building from Scratch" track.
 - **Status:** written by Claude from the design discussion with the builder. Sections 2–3 follow the direction the
   builder approved, and §4 is the paper's mechanism. Sections 5–13 are proposals the builder has not confirmed yet;
@@ -21,7 +21,7 @@ on Hedera, with ENS as its registry.
 | Thu Dec 3, ~6:20 PM | Builder | Rejected a cut-down version (four minds, swap only) as too primitive: the auction decides nothing when the tools always run in the same order. Asked for analysts and more market actions |
 | Thu Dec 3, ~6:35 PM | Builder | Approved the broader desk in §3, built in layers |
 | Fri Dec 4, ~1:35 AM | Builder | Start building |
-| Fri Dec 4, ~2 AM | Claude (proposed) | Engine and on-chain layer (§5–§7), models and budget (§8), tests (§9), dashboard and demo (§10–§13). Defaults are in §16 for the builder to confirm or change |
+| Fri Dec 4, ~1:45 AM | Claude (proposed) | Engine and on-chain layer (§5–§7), models and budget (§8), tests (§9), dashboard and demo (§10–§13). Defaults are in §16 for the builder to confirm or change |
 
 **Before the start.** The idea was chosen and discussed before hacking began: reading the paper and its released
 code, reading Hedera and ENS documentation, checking earlier hackathon projects, and read-only calls to public
@@ -420,7 +420,7 @@ never cut.
 | ENS, AI agents with ENSv2 | ENS clearly improves identity or discoverability; names on Sepolia or mainnet that resolve; nothing hard-coded; a working live demo link | §7, §10 |
 | Hedera, Most Profitable Agent | An agent account that earns from others and pays for an input; a ledger on HashScan | §12.2, only if time allows |
 
-Rules re-read Fri Dec 4, ~1:45 AM IST ✅: both prize pages are unchanged from Dec 3.
+Rules re-read Fri Dec 4, ~1:40 AM IST ✅: both prize pages are unchanged from Dec 3.
 
 ## 15. Risks
 
