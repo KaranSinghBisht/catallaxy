@@ -119,7 +119,7 @@ stays with the house, so every job's balance changes sum to exactly zero.
   - a novice with no eligible veteran gets the base bid plus ε;
   - a bid, once set, never changes;
   - a tie is broken by the hash of (job ID, step, mind ID), and the same inputs give the same winner;
-  - nobody eligible → no winner, and the step is skipped;
+  - nobody eligible → no winner, and the job ends (as in the authors' code; this first read "the step is skipped");
   - on the last step only minds tagged `terminal` are eligible.
 - Before coding: re-read the novice rule in the paper's Appendix A and the authors' `mas.py` for the case of two
   novices in one step, and write the answer into the test.
@@ -169,6 +169,9 @@ stays with the house, so every job's balance changes sum to exactly zero.
 - `npm run simulate` sweeps W0, rent, the bid rule and rollback on or off over stand-in minds with known skill, and
   writes a table: jobs until each bad mind dies, the wealth rank of good minds after 30 jobs, population over time.
 - Done when: the table exists and one setting is chosen, with the reason written down.
+- **Done Fri Dec 4.** As built: the stand-in minds are in `src/model/standin.ts`, the simulated jobs, tool and
+  checker in `src/sim/`, and the table reports held-out scores before and after training instead of wealth ranks.
+  Outcome: keep the paper's parameters, and protect every starting role (`docs/notes/simulation.md`).
 
 ## Phase 2 — Spikes (need a funded testnet account in `.env`)
 

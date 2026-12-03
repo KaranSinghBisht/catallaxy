@@ -17,7 +17,19 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 
 ## Status
 
-**Design only.** Nothing is built yet. This section is updated as parts land.
+**The economy's core runs; nothing is on-chain yet.** This section is updated as parts land.
+
+| Part | State |
+|---|---|
+| Engine: auction, payments, rewards, credit check, rollback, rent, births, settlement (`src/engine/`) | Built, with unit tests |
+| Simulation on stand-in minds (`npm run simulate`, [`docs/notes/simulation.md`](docs/notes/simulation.md)) | Done: the paper's parameters hold |
+| Hedera accounts, settlement and topics | Not started |
+| The desk: tools, jobs, checker | Not started |
+| Model-backed minds | Not started |
+| ENS registry | Not started |
+| Dashboard | Not started |
+
+Run the checks with `npm install && npm run check`.
 
 - Design spec: [`docs/specs/2026-12-04-catallaxy-design.md`](docs/specs/2026-12-04-catallaxy-design.md)
 - Implementation plan: [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md)

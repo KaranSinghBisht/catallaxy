@@ -23,6 +23,7 @@ on Hedera, with ENS as its registry.
 | Fri Dec 4, ~1:35 AM | Builder | Start building |
 | Fri Dec 4, ~1:45 AM | Claude (proposed) | Engine and on-chain layer (§5–§7), models and budget (§8), tests (§9), dashboard and demo (§10–§13). Defaults are in §16 for the builder to confirm or change |
 | Fri Dec 4, ~2 AM | Builder | Accepted Claude's recommended defaults in §16 and the plan |
+| Fri Dec 4, ~2:30 AM | Claude, from the simulation | Every starting role is kept alive, as in the paper's code (§4). The first draft protected only the Reporter and `swap`; in simulation that let needed roles die out and results fell below the start. Other parameters stay as in §4. Evidence: `docs/notes/simulation.md` |
 
 **Before the start.** The idea was chosen and discussed before hacking began: reading the paper and its released
 code, reading Hedera and ENS documentation, checking earlier hackathon projects, and read-only calls to public
@@ -168,7 +169,8 @@ survivor is restored to its state before the job, and the job is void for them.
 skill to a rich mind's prompt. **Amend** rewrites a failed mind's prompt from the job, the right answer and its own
 trace. Both must contain nothing specific to one job. Newborns start with W0 and no bid.
 
-**Tests:** everything frozen, minds act on their existing bids, no money moves.
+**Tests:** everything frozen, minds act on their existing bids, no money moves. A mind that never earned a bid bids
+zero, as in the released code.
 
 **Starting parameters** (the paper's research configuration; 1 unit = 1 HBAR):
 
@@ -180,7 +182,7 @@ trace. Both must contain nothing specific to one job. Newborns start with W0 and
 | Reward | centred, scale 1, final-actor bonus 0.5 |
 | Births | 2 every 3 jobs; after a bankruptcy: mutate 1/3, amend 1/3, none 1/3 |
 | Population | start with one mind per role plus a second Reporter; at most 24 |
-| Always refilled | Reporter and `swap`. Other roles may die out and be hired again |
+| Always refilled | Every starting role, as in the released code: if a role's last mind goes bankrupt, an amended child of it is born at once |
 
 **Where we differ from the paper, to be labelled in the README:**
 
@@ -192,6 +194,9 @@ trace. Both must contain nothing specific to one job. Newborns start with W0 and
 | Replays (`trials`) | 2 in the research config | 1 by default: a replayed trading job would trade twice. A void job's desk trade stays on-chain and is logged as void |
 | Tie-break | Random | A hash of the job ID, the step and the mind's ID, so a replay gets the same winner |
 | Early rent | The code has a rent-free warm-up | First 6 jobs rent-free, behind config |
+
+**Result of the simulation (Fri Dec 4, `docs/notes/simulation.md`):** the table above stands. The one change is
+the "Always refilled" row, which first read "Reporter and `swap` only".
 
 **Set by simulation before any model is called:** W0, rent, replays 1 against 2, and the bid rule. The engine runs
 with scripted stand-in minds of known skill. We pick the setting where bad minds die and good ones get rich within

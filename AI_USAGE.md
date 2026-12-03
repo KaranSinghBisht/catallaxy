@@ -44,3 +44,8 @@ made before the start. The spec in this repo was written after the start, from t
 | `docs/specs/2026-12-04-catallaxy-design.md` | Claude, from the design discussion | §1 logs who decided what |
 | `docs/plans/2026-12-04-catallaxy-plan.md` | Claude | Confirmed by the builder Fri Dec 4, ~2 AM IST |
 | `README.md`, `AI_USAGE.md`, `.gitignore` | Claude | |
+| `package.json`, `tsconfig.json`, `vitest.config.ts`, `.env.example`, `src/run/env.ts`, `src/run/log.ts` | Claude | Project skeleton |
+| `src/engine/` (and its tests) | Claude | Written fresh in TypeScript from the paper and from reading the authors' released Python (`hayekmas/base/mas.py`); no code was copied. Worked numbers in the tests come from the spec |
+| `src/chain/fake.ts`, `src/registry/fake.ts` | Claude | In-memory stand-ins for Hedera and ENS, used by tests and the simulation |
+| `src/model/standin.ts`, `src/sim/`, `src/run/simulate.ts` | Claude | Scripted minds and a simulated world; no model is called |
+| `docs/notes/simulation.md` | Claude | Tables are the command's output; the conclusions changed one spec parameter (logged in the spec's §1) |
