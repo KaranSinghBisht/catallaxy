@@ -1,7 +1,7 @@
 import { Amount, MindTag } from "../../components/common";
 import { formatHbar } from "../../lib/format";
 import type { StepView } from "../../data/stepView";
-import type { Evidence, JobRecord } from "../../data/schemas";
+import type { Evidence, JobRecord, Network } from "../../data/schemas";
 import { EvidenceItem } from "./EvidenceItem";
 
 /**
@@ -16,6 +16,8 @@ interface Props {
   readonly scale: number;
   readonly evidence: Evidence | null;
   readonly roleOf: (id: string) => string | null;
+  /** The run's network, for links to the transactions a step made. */
+  readonly network?: Network | null;
 }
 
 function StepPayment({ view, roleOf, mode }: Pick<Props, "view" | "roleOf" | "mode">) {
@@ -31,7 +33,7 @@ function StepPayment({ view, roleOf, mode }: Pick<Props, "view" | "roleOf" | "mo
   );
 }
 
-export function StepCard({ view, mode, scale, evidence, roleOf }: Props) {
+export function StepCard({ view, mode, scale, evidence, roleOf, network = null }: Props) {
   return (
     <li className="step rise" aria-label={`Step ${view.step}`}>
       <div className="step__head">
@@ -66,7 +68,7 @@ export function StepCard({ view, mode, scale, evidence, roleOf }: Props) {
           The action is recorded as hash <span className="mono">{view.actionHash.slice(0, 16)}&hellip;</span>. Its input and output are in the published trace file.
         </p>
       ) : (
-        <EvidenceItem evidence={evidence} />
+        <EvidenceItem evidence={evidence} network={network} />
       )}
     </li>
   );
