@@ -69,3 +69,21 @@ refused as "must be above zero" rather than "is required".
 
 **What it did not change:** filing early (t02, t06, t08), refusing an order to buy (t07) and a date beyond the
 history tool's 60 days (t07) are the minds' own mistakes.
+
+## Trials of families C and F: Sat Dec 5, ~2:15–3:05 AM IST
+
+Before families C and F joined the jobs, each was played by the one-agent baseline (`npm run baseline`: one Haiku 5.5
+agent holding every tool, the same checker) on trial jobs drafted into scratch folders, one pass each. These are not
+runs of the economy, and their jobs are not in `jobs/`. The scripted expert scored 1.00 on every trial job through the
+real tools, so the checkers and tools agree with the drafted answers.
+
+| Trial | Jobs | Mean | Spend | What it changed |
+|---|---|---:|---:|---|
+| C, first | 15 placements | 0.293 | $0.072 | 31 steps were lost to replies holding several tool calls: OpenRouter does not pass `disable_parallel_tool_use`. The baseline now plays the first call, as a mind's reply is read (commit `9a3c12f`) |
+| C, second | the same 15 | 0.382 | $0.086 | 15 replies were cut off by the output cap while writing a later call. The baseline now plays the first whole call of a cut-off reply (commit `ae68a83`). Both fixes touch the baseline only and were made on main before run-1's baseline step |
+| F, first | 13 guarded moves | 0.215 | $0.045 | In four jobs Haiku made the right move and then filed `reject` where the separate decisions `keep` or `cancel` were expected, and in one it filed `reject` with every condition met. F now uses family A's decisions (approve, reject), and the reporter's description says what they mean for a move |
+| F, second | the same 13 | 0.438 | $0.041 | Nothing. Five jobs rejected tokens that met the brief, as family A's pilots did; two filed "should be cancelled" without cancelling (0.8 each: the follow-through needs the cancel); one cancelled a move on a sound token (0) |
+
+What is left in both families is the minds' own judgement (too many freeze-key checks before running out of steps,
+placing cash in a pool whose token can be frozen, refusing a sound token), which is what the economy is meant to
+improve on.

@@ -88,6 +88,10 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/desk/draft-place.ts`, `src/run/scout-yields.ts`, `src/run/yields-file.ts` | Claude | Read every pool's figures and its tokens' freeze keys at recorded moments, and draft placements whose conditions change the answer |
 | `jobs/yields-mainnet.json` | Output of `npm run scout:yields` | DeFiLlama's figures for Hedera's pools, and which of their tokens could be frozen, at five mainnet moments |
 | `web/src/pages/floor/AllocationView.tsx` | Claude | A placement memo's plan on the dashboard |
+| `src/chain/schedules.ts`, `spikes/07-schedule.ts` | Claude | Hedera scheduled payments: created with an admin key, deleted by it, or signed by the client; spike 07 ran each on testnet |
+| `src/desk/mover.ts`, `src/desk/live-mover.ts`, `src/desk/tools/schedule.ts`, `src/desk/checker/guarded.ts`, `prompts/roles/schedule.md` | Claude | Family F, a guarded move: the `schedule` role, live and dry schedules, and the checker |
+| `src/desk/draft-guarded.ts`, `src/desk/draft-vet.ts` | Claude | Guarded moves drafted on family A's vetting rules, which moved out of `src/desk/draft.ts` unchanged (the same seed drafts the same jobs) |
+| `web/src/pages/floor/EvidenceItem.tsx` | Claude | Each step's transaction (a swap, a move scheduled or cancelled) linked to HashScan |
 | `jobs/pilot/train/` | A frozen copy of `jobs/train` as drafted at ~12:45 AM on Sat Dec 5 | The jobs the first pilot played, kept so it can be replayed ([`docs/notes/pilots.md`](docs/notes/pilots.md)) |
 | `jobs/scout-*.json` | Output of `npm run scout` | Facts about real tokens, read from the mirror node at one block |
 | `jobs/train/`, `jobs/heldout/` | Drafted by `npm run jobs:draft` (Claude's code), then edited and approved by the builder | Each file is a brief and its hidden rule. The drafter picks the token and the thresholds and writes the brief from sentence patterns |
