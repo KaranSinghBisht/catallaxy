@@ -4,7 +4,7 @@ import type { MindRecord, RegistryPort } from "../engine/ports";
 
 /**
  * The registry kept as a file in the run's folder: the latest public record of every mind, living
- * and dead. It stands in for the ENS registry until that is connected, and the dashboard reads it.
+ * and dead. The dashboard reads this file whether or not the run also writes to ENS.
  */
 export class FileRegistry implements RegistryPort {
   private readonly records = new Map<string, MindRecord>();

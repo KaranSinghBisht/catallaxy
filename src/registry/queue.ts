@@ -95,6 +95,7 @@ export class DurableQueue<T> {
   private failed: FailedEntry[] = [];
   private nextSeq = 0;
   private running: boolean;
+  private generation = 0;
   private worker: Promise<void> | null = null;
   private wake: (() => void) | null = null;
 
@@ -140,6 +141,20 @@ export class DurableQueue<T> {
     this.running = false;
     this.wake?.();
     await this.idle();
+  }
+
+  /** At the deadline the persisted head belongs to the next worker, even if its receipt arrives later. */
+  async drainAndStop(timeoutMs: number): Promise<void> {
+    let timer: NodeJS.Timeout | undefined;
+    const deadline = new Promise<void>((resolve) => { timer = setTimeout(resolve, timeoutMs); });
+    try {
+      await Promise.race([this.idle(), deadline]);
+    } finally {
+      clearTimeout(timer);
+      this.running = false;
+      this.generation += 1;
+      this.wake?.();
+    }
   }
 
   /** Resolves when the worker has nothing left to do (or has stopped). */
@@ -197,13 +212,16 @@ export class DurableQueue<T> {
   }
 
   private async drain(): Promise<void> {
-    for (let head = this.pending[0]; this.running && head !== undefined; head = this.pending[0]) {
+    const generation = this.generation;
+    for (let head = this.pending[0]; this.running && generation === this.generation && head !== undefined; head = this.pending[0]) {
       try {
         await this.options.send(head.item);
+        if (generation !== this.generation) return;
         this.pending.shift();
         this.save();
         if (head.attempts > 0) this.options.log.info("write queue: sent after retrying", { ...this.fields(head), attempts: head.attempts + 1 });
       } catch (error) {
+        if (generation !== this.generation) return;
         await this.failedAttempt(head, describeError(error));
       }
     }
