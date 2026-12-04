@@ -7,6 +7,8 @@ import { deskJobSchema, KEY_POWERS, type VetRule } from "./types";
 const SNAPSHOT = { block: 100, timestamp: "1796347156.183295012" };
 /** Layer 1's mix, which the tests of vetting and execution jobs were written for. */
 const AAB: readonly DraftFamily[] = ["A", "A", "B"];
+/** Layer 2's first mix, before position reviews, which need pool histories (draft-review.test.ts). */
+const AABE: readonly DraftFamily[] = ["A", "A", "B", "E"];
 
 function profile(index: number, overrides: Partial<TokenProfile> = {}): TokenProfile {
   return {
@@ -179,15 +181,16 @@ describe("a drafted job set", () => {
   });
 
   it("makes testnet jobs live and mainnet jobs recorded, or everything recorded; a depth question is always recorded", () => {
-    const live = draftJobs(candidates, { prefix: "t", count: 12, live: true }, seededRng(2));
+    const live = draftJobs(candidates, { prefix: "t", count: 12, live: true, pattern: AABE }, seededRng(2));
     expect(live.some((job) => job.family === "E" && job.network === "testnet")).toBe(true);
     for (const job of live) expect(job.snapshot === null).toBe(job.network === "testnet" && job.family !== "E");
-    const recorded = draftJobs(candidates, { prefix: "h", count: 12, live: false }, seededRng(2));
+    const recorded = draftJobs(candidates, { prefix: "h", count: 12, live: false, pattern: AABE }, seededRng(2));
     expect(recorded.every((job) => job.snapshot !== null)).toBe(true);
   });
 
   it("drafts the same set for the same seed, and only from usable tokens", () => {
-    expect(draftJobs(candidates, { prefix: "t", count: 9, live: true }, seededRng(4))).toEqual(draftJobs(candidates, { prefix: "t", count: 9, live: true }, seededRng(4)));
+    const plan = { prefix: "t", count: 9, live: true, pattern: AABE };
+    expect(draftJobs(candidates, plan, seededRng(4))).toEqual(draftJobs(candidates, plan, seededRng(4)));
     expect(usable(profile(1, { poolHbar: 10 }))).toBe(false);
     expect(usable(profile(1, { quoteV1: "85" }))).toBe(false);
     expect(usable(profile(1, { pool: null, poolHbar: 0 }))).toBe(false);
@@ -196,7 +199,7 @@ describe("a drafted job set", () => {
   });
 
   it("asks depth questions in every block of four, of sellable tokens, never the same question twice", () => {
-    const jobs = draftJobs(candidates, { prefix: "t", count: 40, live: true }, seededRng(3));
+    const jobs = draftJobs(candidates, { prefix: "t", count: 40, live: true, pattern: AABE }, seededRng(3));
     for (const job of jobs) expect(() => deskJobSchema.parse(job)).not.toThrow();
     for (let block = 0; block < 10; block += 1) {
       expect(jobs.slice(block * 4, block * 4 + 4).map((job) => job.family).sort()).toEqual(["A", "A", "B", "E"]);

@@ -1,5 +1,7 @@
 import type { Network } from "../chain/client";
-import { pick, type Rng } from "../engine/rng";
+import { pick, shuffled, type Rng } from "../engine/rng";
+import { reviewJob, type HistoryBook } from "./draft-review";
+import type { ReviewDecision } from "./review";
 import type { TokenProfile } from "./scout";
 import { KEY_POWERS, type DeskJob, type FindingCode, type KeyPower, type Snapshot, type VetRule } from "./types";
 
@@ -56,14 +58,7 @@ const SLIPPAGE_STEPS = [10, 25, 50, 100, 200];
 /** Where both venues quote, the gap between them must be this many times the slippage limit. */
 const GAP_MARGIN = 1.25;
 
-export function shuffled<T>(items: readonly T[], rng: Rng): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rng.next() * (i + 1));
-    [out[i], out[j]] = [out[j] as T, out[i] as T];
-  }
-  return out;
-}
+export { shuffled };
 
 const bestQuote = (profile: TokenProfile): bigint => [profile.quoteV1, profile.quoteV2].reduce((best, quote) => (quote !== null && BigInt(quote) > best ? BigInt(quote) : best), 0n);
 
@@ -210,9 +205,11 @@ export function executionBrief(profile: TokenProfile, tradeHbar: number, maxSlip
   );
 }
 
-export type DraftFamily = "A" | "B" | "E";
-/** Two vetting jobs, one execution job and one depth question in every block of four. */
-export const DEFAULT_PATTERN: readonly DraftFamily[] = ["A", "A", "B", "E"];
+export type DraftFamily = "A" | "B" | "D" | "E";
+/** Two vetting jobs, one execution job, one position review and one depth question in every block of five. */
+export const DEFAULT_PATTERN: readonly DraftFamily[] = ["A", "A", "B", "D", "E"];
+/** Review verdicts take turns, so each is a third of the reviews. */
+const REVIEW_TURNS: readonly ReviewDecision[] = ["keep", "reduce", "exit"];
 
 export interface DraftPlan {
   /** Prefix of the job ids: "t" gives t01, t02, … */
@@ -222,6 +219,10 @@ export interface DraftPlan {
   readonly live: boolean;
   /** The families in every block of jobs, in a random order within the block. Default: DEFAULT_PATTERN. */
   readonly pattern?: readonly DraftFamily[];
+  /** Pool histories, which position reviews (family D) are drafted from. */
+  readonly histories?: HistoryBook;
+  /** More candidates for position reviews only (recorded jobs), after the plan's own. */
+  readonly reviewExtra?: readonly Candidate[];
 }
 
 interface Slot {
@@ -229,6 +230,8 @@ interface Slot {
   readonly target: "approve" | "reject";
   /** The finding a rejection is built around. */
   readonly lead: FindingCode | null;
+  /** The verdict a position review is built around. */
+  readonly review: ReviewDecision | null;
 }
 
 /** The pattern's families in every block, in a random order within it; vetting decisions alternate. */
@@ -236,13 +239,16 @@ function slots(count: number, pattern: readonly DraftFamily[], rng: Rng): Slot[]
   if (pattern.length === 0) throw new Error("the pattern of job families is empty");
   const out: Slot[] = [];
   let vets = 0;
+  let reviews = 0;
   while (out.length < count) {
     for (const family of shuffled(pattern, rng)) {
       if (out.length === count) break;
       const reject = family === "A" && vets % 2 === 1;
       const lead = reject ? (LEADS[Math.floor(vets / 2) % LEADS.length] ?? null) : null;
-      out.push({ family, target: reject ? "reject" : "approve", lead });
+      const review = family === "D" ? (REVIEW_TURNS[reviews % REVIEW_TURNS.length] ?? null) : null;
+      out.push({ family, target: reject ? "reject" : "approve", lead, review });
       if (family === "A") vets += 1;
+      if (family === "D") reviews += 1;
     }
   }
   return out;
@@ -336,13 +342,15 @@ function firstJob(choices: readonly Candidate[], make: (candidate: Candidate) =>
  * a token the desk could not trade fairly; every other job needs a `usable` one. Execution jobs
  * alternate between a token that V2 quotes, where the venue is a real choice (these take turns,
  * each time with another size), and a fresh token that only V1 trades. A depth question takes a
- * fresh token if one can answer it, or else asks again about a used one with another limit.
+ * fresh token if one can answer it, or else asks again about a used one with another limit. A
+ * position review does the same, about another moment, and may also use `reviewExtra`.
  */
 export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng: Rng): DeskJob[] {
   const all = shuffled(candidates, rng);
   const pool = all.filter((candidate) => usable(candidate.profile));
   const untradeable = all.filter((candidate) => !usable(candidate.profile));
   const onV2 = pool.filter(({ profile }) => profile.quoteV2 !== null && buyable(profile) && slippageLimits(profile).length > 0);
+  const extra = shuffled(plan.reviewExtra ?? [], rng);
   const used = new Set<string>();
   const taken = new Set<string>();
   const jobs: DeskJob[] = [];
@@ -358,15 +366,20 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
       executions += 1;
     }
     if (slot.family === "E") choices = [...fresh, ...pool.filter((candidate) => used.has(candidate.profile.token))];
+    if (slot.family === "D") {
+      const reviewable = [...pool, ...extra];
+      choices = [...reviewable.filter((candidate) => !used.has(candidate.profile.token)), ...reviewable.filter((candidate) => used.has(candidate.profile.token))];
+    }
     const make = (asked: Slot) => (candidate: Candidate): DeskJob | null => {
       const live = plan.live && candidate.network === "testnet";
       const base = { id, token: candidate.profile.token, network: candidate.network, snapshot: live ? null : candidate.snapshot };
       if (asked.family === "A") return vetJob(candidate, asked, base, rng);
+      if (asked.family === "D") return reviewJob(candidate, base, taken, asked.review ?? "keep", plan.histories ?? new Map(), rng);
       return asked.family === "B" ? executionJob(candidate, base, taken, rng) : capacityJob(candidate, base, taken, rng);
     };
     // If no token left can break the lead condition, the rejection is built around whatever one can.
     const job = firstJob(choices, make(slot)) ?? (slot.lead === null ? null : firstJob(choices, make({ ...slot, lead: null })));
-    if (job === null) throw new Error(`no scouted token fits job ${id} (${slot.family}, ${slot.target}); scout more tokens`);
+    if (job === null) throw new Error(`no scouted token fits job ${id} (${slot.family}, ${slot.review ?? slot.target}); scout more tokens`);
     used.add(job.token);
     jobs.push(job);
   }
