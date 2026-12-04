@@ -54,7 +54,7 @@ export function checkSwap(order: SwapOrder, job: DeskJob, limits: DeskLimits, sp
   if (order.tinybars > BigInt(hbar(limits.maxHbarPerAction))) return no(`one action may spend at most ${limits.maxHbarPerAction} HBAR`);
   if (spent + order.tinybars > BigInt(hbar(job.tradeHbar))) return no("that would spend more than this job's budget");
   if (quote === null) return no(`there is no pool for ${order.token} on ${order.venue}`);
-  if (order.minOut <= 0n) return no("min_tokens_out is required");
+  if (order.minOut <= 0n) return no("min_tokens_out must be above zero");
   if (order.minOut > quote) return no("min_tokens_out is above the current quote, so the swap would fail");
   const floor = (quote * BigInt(10_000 - limits.maxSlippageBp)) / 10_000n;
   if (order.minOut < floor) return no(`min_tokens_out allows more than ${limits.maxSlippageBp / 100}% slippage`);

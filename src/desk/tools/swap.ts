@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { hbar } from "../../engine/money";
-import { checkSwap, spentTinybars } from "../guardrails";
+import { checkSwap, DEFAULT_LIMITS, spentTinybars } from "../guardrails";
 import { TradeFailed } from "../trader";
 import { tokenId, VENUES, type SwapReceipt } from "../types";
 import { answer, defineTool, refuse } from "./tool";
@@ -11,8 +11,11 @@ export const swap = defineTool({
   role: "swap",
   description:
     "Buys a token with HBAR from the desk account on SaucerSwap venue v1 or v2. min_tokens_out (smallest units) " +
-    "is required: the swap fails rather than deliver less. The desk refuses a swap that breaks its limits and " +
-    "says why. Returns a receipt with the amount received.",
+    "is required: the swap fails rather than deliver less. The desk's limits, enforced in code: one swap spends at " +
+    `most ${DEFAULT_LIMITS.maxHbarPerAction} HBAR and never more than the job's budget, and min_tokens_out must be ` +
+    `no more than the current quote for this amount on this venue and no less than ${100 - DEFAULT_LIMITS.maxSlippageBp / 100}% ` +
+    "of it, so take it from a quote for the same amount and venue. A swap that breaks a limit is refused with the " +
+    "reason. Returns a receipt with the amount received.",
   input: z.object({
     token: tokenId,
     hbar: z.number().positive().describe("How much HBAR to spend, in HBAR (not tinybars)"),
