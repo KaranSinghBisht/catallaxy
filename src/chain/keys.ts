@@ -24,6 +24,13 @@ export const houseKey = (seedHex: string): PrivateKey => deriveKey(seedHex, "hou
 export const deskKey = (seedHex: string): PrivateKey => deriveKey(seedHex, "desk");
 
 /**
+ * The client whose money the desk manages. A move above the desk's limit is a payment from this
+ * account, scheduled until the client signs it. The engine derives this key like every other, but
+ * never signs as the client: a guarded move waits for the builder, acting as the client.
+ */
+export const clientKey = (seedHex: string): PrivateKey => deriveKey(seedHex, "client");
+
+/**
  * A mind's own account. Serials are never reused within a run, so neither are keys. `run` names
  * the population (a spike, the pilot, the training run), so two runs that both start at serial 1
  * never share an account.

@@ -14,6 +14,8 @@ const deploymentSchema = z.object({
   network: z.enum(["testnet", "mainnet"]),
   house: id.optional(),
   desk: id.optional(),
+  /** The client in guarded moves (family F): its signature runs a scheduled payment. */
+  client: id.optional(),
   topics: z.object({ jobs: id.optional(), steps: id.optional(), lineage: id.optional() }).default({}),
   spikes: z.record(z.string(), z.string()).default({}),
 });

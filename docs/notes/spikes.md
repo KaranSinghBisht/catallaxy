@@ -164,6 +164,28 @@ about 0.000002 Sepolia ETH in gas).
    address read correctly: the same kind of stale read. Read again a few minutes later, five times on each
    endpoint: "bankrupt" every time. A reader that needs the latest state should wait for the write's block first.
 
+## 07 — A guarded move: a scheduled payment that waits for the client, deleted by the desk's key ✅
+
+Sat Dec 5, 2:45–2:46 AM IST, `npx tsx spikes/07-schedule.ts`. The funding account paid for everything and received
+the payments, so the house and the desk, which run-1 was using, were not touched; only the desk's key took part, as
+the schedules' admin key.
+
+- **The client** `0.0.11734921`, created with 30 test HBAR from a key derived as `client` from the seed
+  (transaction `0.0.10455530@1796418950.563728158`). Recorded in `deployments/testnet.json`. The engine never signs
+  as the client: a move waits for whoever holds that key.
+- **A move cancelled:** schedule `0.0.11734925`, a payment of 20 HBAR from the client, created with the desk's key
+  as admin, a memo and a one-hour expiry (`setExpirationTime` with `setWaitForExpiry(false)`). The mirror node showed
+  it waiting, not executed. The admin key deleted it (`…@1796418960.968104182`) and the mirror node then showed
+  `deleted: true`. Nothing moved.
+- **A move approved:** schedule `0.0.11734929`, a payment of 1 HBAR from the client. The client signed it
+  (`ScheduleSign`, `…@1796418964.002673292`) and the network ran the payment at once (executed
+  `1796418971.363171774`). The client's balance went from 30 to 29 HBAR.
+
+**What it settled for family F.** A signature on the ScheduleCreate counts toward the inner transaction, so a move
+that needed only the desk's signature would run the moment the desk scheduled it. The move is therefore a payment
+from the client's account, never a swap by the desk. The desk pays for the schedule and holds the admin key, so it can cancel a move but cannot approve it.
+A live run reads the client's account from `deployments/testnet.json`; recorded jobs and dry runs schedule nothing.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
@@ -180,6 +202,9 @@ Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR 
 | Swap on SaucerSwap V1, SAUCE → HBAR (871k gas used) | 1.4976 | $0.074 |
 | Token allowance for the router | 1.0124 | $0.050 |
 | A swap that reverts on its minimum output | 0.0537 | $0.0027 |
+| Create a schedule (a payment from the client, admin key and memo) | 0.2157 | $0.011 |
+| Delete a schedule | 0.0235 | $0.0012 |
+| Sign a schedule (the payment then runs) | 0.0235 | $0.0012 |
 
 **What this means for a run.** A birth costs the house about 1.5 HBAR on testnet: 1.01 in fees plus the 0.5
 starting wealth. The simulation expects about 47 births and 33 deaths in 30 jobs, so a 30-job training run needs
@@ -192,7 +217,6 @@ conserved. All three hold, so the build goes ahead as designed, with real swaps.
 
 ## Still open ❓
 
-- 07: a scheduled transaction, and cancelling it.
 - 08: adding and removing liquidity.
 - Whether a deleted account's alias (its EVM address) can be used again. We avoid the question: each run derives
   its minds' keys under its own name, so no key is ever reused.
