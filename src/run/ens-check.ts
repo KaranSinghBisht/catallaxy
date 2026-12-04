@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createPublicClient } from "viem";
@@ -10,7 +9,7 @@ import type { MindRecord } from "../engine/ports";
 import { readEnsDeployment } from "../registry/ens/deployment";
 import { readPopulation, type Population } from "../registry/ens/restore";
 import { ViemEnsClient } from "../registry/ens/viem-client";
-import { mindRecordSchema } from "../registry/mind-record";
+import { readRegistryFile } from "../registry/mind-record";
 import { runLayout } from "./ens";
 import { ensReadEnvSchema, loadEnv } from "./env";
 import { repairEns, topicCheck } from "./ens-topic";
@@ -47,17 +46,6 @@ export function comparePopulation(file: readonly MindRecord[], population: Popul
   return { agrees, lines };
 }
 
-function filePopulation(path: string): MindRecord[] {
-  let records: MindRecord[];
-  try {
-    records = z.array(mindRecordSchema).parse(JSON.parse(readFileSync(path, "utf8")));
-  } catch {
-    throw new Error(`Cannot read a valid population from ${path}`);
-  }
-  if (new Set(records.map((r) => r.id)).size !== records.length) throw new Error(`Duplicate mind ID in ${path}`);
-  return records;
-}
-
 export async function ensCheck(args: string[]): Promise<number> {
   const { values } = parseArgs({
     args,
@@ -70,7 +58,7 @@ export async function ensCheck(args: string[]): Promise<number> {
   const parent = `${run.data}.${env.ENS_PARENT_NAME}`;
   const deployment = readEnsDeployment(parent);
   if (deployment === null) throw new Error(`No saved ENS deployment for ${parent}`);
-  const file = filePopulation(`runs/${run.data}/registry.json`);
+  const file = readRegistryFile(`runs/${run.data}/registry.json`);
   // Both commands that create these populations run on Hedera testnet.
   const layout = runLayout(parent, readDeployment("testnet"));
   let population: Population;

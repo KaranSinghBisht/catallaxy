@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { MindRecord } from "../engine/ports";
 
@@ -14,3 +15,15 @@ export const mindRecordSchema = z.object({
   method: z.enum(["seed", "mutate", "amend"]),
   genomeHash: z.string().regex(/^[0-9a-f]{64}$/, "must be a SHA-256 hex digest"),
 }) satisfies z.ZodType<MindRecord>;
+
+/** Every mind in a run's registry file (`runs/<run>/registry.json`), checked. */
+export function readRegistryFile(path: string): MindRecord[] {
+  let records: MindRecord[];
+  try {
+    records = z.array(mindRecordSchema).parse(JSON.parse(readFileSync(path, "utf8")));
+  } catch {
+    throw new Error(`Cannot read a valid population from ${path}`);
+  }
+  if (new Set(records.map((r) => r.id)).size !== records.length) throw new Error(`Duplicate mind ID in ${path}`);
+  return records;
+}
