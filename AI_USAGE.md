@@ -93,6 +93,9 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/desk/draft-guarded.ts`, `src/desk/draft-vet.ts` | Claude | Guarded moves drafted on family A's vetting rules, which moved out of `src/desk/draft.ts` unchanged (the same seed drafts the same jobs) |
 | `web/src/pages/floor/EvidenceItem.tsx` | Claude | Each step's transaction (a swap, a move scheduled or cancelled) linked to HashScan |
 | `src/run/results.ts`, `src/run/results-stats.ts` | Claude | `npm run results`: a run's held-out evaluations per family, job-by-job differences with a bootstrap interval, and training in blocks |
+| `src/desk/liquidity.ts`, `spikes/08-liquidity.ts`, `spikes/08b-liquidity-tool.ts` | Claude | SaucerSwap V1 liquidity from code (the calls follow Hedera's own `hak-saucerswap-plugin`); spikes 08 and 08b ran on testnet |
+| `src/desk/provider.ts`, `src/desk/live-provider.ts`, `src/desk/tools/liquidity.ts`, `src/desk/checker/provide.ts`, `src/desk/draft-provide.ts`, `prompts/roles/liquidity.md` | Claude | Family G, provide liquidity: the `liquidity` role, its limits, its score and its drafted briefs |
+| `src/chain/evm.ts` (retry) | Claude | Contract calls tried again when the mirror node's simulation fails by chance with a "Safe … failed" reason |
 | `jobs/pilot/train/` | A frozen copy of `jobs/train` as drafted at ~12:45 AM on Sat Dec 5 | The jobs the first pilot played, kept so it can be replayed ([`docs/notes/pilots.md`](docs/notes/pilots.md)) |
 | `jobs/scout-*.json` | Output of `npm run scout` | Facts about real tokens, read from the mirror node at one block |
 | `jobs/train/`, `jobs/heldout/` | Drafted by `npm run jobs:draft` (Claude's code), then edited and approved by the builder | Each file is a brief and its hidden rule. The drafter picks the token and the thresholds and writes the brief from sentence patterns |
