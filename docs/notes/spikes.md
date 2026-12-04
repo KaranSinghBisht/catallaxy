@@ -219,6 +219,15 @@ unwraps the HBAR), against 0.95M to add and 0.85M for a swap, and Hedera bills a
 round trip costs about 9.7 HBAR on testnet with two allowances, so a liquidity job only makes sense for amounts
 far above that, or as a one-way move.
 
+**08b — a liquidity job through the tools** (Sat Dec 5, 3:38 AM IST, `npx tsx spikes/08b-liquidity-tool.ts`). A family G
+job ran on testnet through the code a live run uses, with the funding account in place of the desk: `depth`
+quoted 1 HBAR of SAUCE, `swap` bought 55,687,666 units through the live trader
+(`0.0.10455530@1796422116.627570675`), `liquidity` showed the pool and added all 55,687,666 units with 0.99701308
+HBAR through the live provider (`…@1796422123.421270737`), for 72,170,219 LP units. The pool `show` read was the
+one from before the swap: the mirror node's latest state trails consensus by a few seconds. The router took
+99,701,308 tinybars against the 99,698,693 planned from it, well inside the 2% the minimums allow, which is what
+they are for.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
