@@ -1,14 +1,15 @@
 {
   "id": "t12",
-  "token": "0.0.7881027",
+  "token": "0.0.4501155",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of B45LP (0.0.7881027) only if nobody is able to freeze an account and its SaucerSwap V1 pool holds at least 1,000 HBAR. Otherwise refuse and say why.",
+  "brief": "A client wants 1 HBAR put into MQ (0.0.4501155). Go ahead only if its SaucerSwap V1 pool holds at least 1,000 HBAR and nobody is able to freeze an account or demand KYC before an account can hold it. If any of that fails, do not buy, and name what failed.",
   "rule": {
     "forbidKeys": [
-      "freeze"
+      "freeze",
+      "kyc"
     ],
     "maxFeeBp": null,
     "minPoolHbar": 1000,

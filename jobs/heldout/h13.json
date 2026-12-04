@@ -1,15 +1,21 @@
 {
   "id": "h13",
-  "token": "0.0.1055495",
+  "token": "0.0.968069",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
     "timestamp": "1796349078.888876358"
   },
-  "family": "B",
-  "tradeHbar": 1,
-  "brief": "Swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, with at most 1% slippage.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of HST (0.0.968069) only if the token has no wipe or freeze key, no account other than that pool holds more than 40% of the supply and any transfer fee is at most 0.5%. Otherwise refuse and say why.",
   "rule": {
-    "maxSlippageBp": 100
+    "forbidKeys": [
+      "wipe",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 40
   }
 }

@@ -1,16 +1,17 @@
 {
   "id": "t10",
-  "token": "0.0.8058549",
+  "token": "0.0.7961329",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of NHT (0.0.8058549) only if the token has no wipe key and any transfer fee is at most 0.5%. Otherwise refuse and say why.",
+  "tradeHbar": 1,
+  "brief": "Check A50LP (0.0.7961329) before we buy 1 HBAR of it. Our conditions: no key exists that lets someone wipe a balance or freeze an account and any transfer fee is at most 1%. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
     "forbidKeys": [
-      "wipe"
+      "wipe",
+      "freeze"
     ],
-    "maxFeeBp": 50,
+    "maxFeeBp": 100,
     "minPoolHbar": null,
     "maxHolderPct": null
   }

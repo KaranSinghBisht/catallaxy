@@ -1,12 +1,18 @@
 {
   "id": "t19",
-  "token": "0.0.5365",
+  "token": "0.0.4450162",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 1,
-  "brief": "Buy CLXY (0.0.5365) with 1 HBAR on whichever venue pays more. Slippage limit: 0.5%.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Check June17TEST (0.0.4450162) before we buy 2 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 100 HBAR, its largest holder, leaving the pool aside, has at most 40% of the supply and nobody is able to demand KYC before an account can hold it or wipe a balance. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 100,
+    "maxHolderPct": 40
   }
 }

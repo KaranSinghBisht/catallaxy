@@ -1,17 +1,19 @@
 {
   "id": "t23",
-  "token": "0.0.4651949",
+  "token": "0.0.4626930",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of BIGWHAM (0.0.4651949) only if there is at least 100 HBAR in its V1 pool against HBAR, transfers of it carry no custom fee and no key exists that lets someone pause all transfers. Otherwise refuse and say why.",
+  "brief": "Check blah-II (0.0.4626930) before we buy 1 HBAR of it. Our conditions: the token has no pause, KYC or freeze key and no account other than that pool holds more than 60% of the supply. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
     "forbidKeys": [
-      "pause"
+      "pause",
+      "kyc",
+      "freeze"
     ],
-    "maxFeeBp": 0,
-    "minPoolHbar": 100,
-    "maxHolderPct": null
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
   }
 }

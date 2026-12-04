@@ -1,21 +1,21 @@
 {
   "id": "h10",
-  "token": "0.0.10898022",
-  "network": "testnet",
+  "token": "0.0.784681",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
   "family": "A",
   "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into V4ED (0.0.10898022). Go ahead only if there is at least 250 HBAR in its V1 pool against HBAR and the token has no pause or freeze key. If any of that fails, do not buy, and name what failed.",
+  "brief": "Buy 1 HBAR of ETT (0.0.784681) only if no account other than that pool holds more than 25% of the supply, any transfer fee is at most 0.5% and nobody is able to wipe a balance or freeze an account. Otherwise refuse and say why.",
   "rule": {
     "forbidKeys": [
-      "pause",
+      "wipe",
       "freeze"
     ],
-    "maxFeeBp": null,
-    "minPoolHbar": 250,
-    "maxHolderPct": null
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 25
   }
 }

@@ -1,15 +1,22 @@
 {
   "id": "h05",
-  "token": "0.0.10890595",
+  "token": "0.0.5379574",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "B",
+  "family": "A",
   "tradeHbar": 1,
-  "brief": "Buy V4ED (0.0.10890595) with 1 HBAR on whichever venue pays more. Slippage limit: 2%.",
+  "brief": "A client wants 1 HBAR put into mtd (0.0.5379574). Go ahead only if the token has no KYC, wipe or freeze key, its SaucerSwap V1 pool holds at least 100 HBAR and it takes no more than 0.5% of a transfer in fees. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 200
+    "forbidKeys": [
+      "kyc",
+      "wipe",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
   }
 }

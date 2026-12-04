@@ -4,15 +4,16 @@
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of HST (0.0.4385110) only if no key exists that lets someone freeze an account or wipe a balance, there is at least 1,000 HBAR in its V1 pool against HBAR and it charges no fee on transfers. Otherwise refuse and say why.",
+  "tradeHbar": 1,
+  "brief": "Buy 1 HBAR of HST (0.0.4385110) only if no key exists that lets someone freeze an account, pause all transfers or wipe a balance, any transfer fee is at most 1% and its SaucerSwap V1 pool holds at least 2,500 HBAR. Otherwise refuse and say why.",
   "rule": {
     "forbidKeys": [
       "freeze",
+      "pause",
       "wipe"
     ],
-    "maxFeeBp": 0,
-    "minPoolHbar": 1000,
+    "maxFeeBp": 100,
+    "minPoolHbar": 2500,
     "maxHolderPct": null
   }
 }

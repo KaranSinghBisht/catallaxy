@@ -1,15 +1,20 @@
 {
   "id": "h09",
-  "token": "0.0.5449",
-  "network": "testnet",
+  "token": "0.0.887176",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43901436,
-    "timestamp": "1796349082.073210104"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
-  "family": "B",
+  "family": "A",
   "tradeHbar": 1,
-  "brief": "We need 1 HBAR of USDC (0.0.5449). Get the best fill you can and do not accept more than 0.5% slippage.",
+  "brief": "Buy 1 HBAR of GoldCrab (0.0.887176) only if nobody is able to pause all transfers and its SaucerSwap V1 pool holds at least 250 HBAR. Otherwise refuse and say why.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
   }
 }

@@ -1,15 +1,20 @@
 {
   "id": "h02",
-  "token": "0.0.4360535",
-  "network": "testnet",
+  "token": "0.0.896303",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43901436,
-    "timestamp": "1796349082.073210104"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
-  "family": "B",
-  "tradeHbar": 1,
-  "brief": "Swap 1 HBAR to HLQT (0.0.4360535) at the best price, with at most 0.1% slippage.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Check META (0.0.896303) before we buy 2 HBAR of it. Our conditions: its largest holder, leaving the pool aside, has at most 50% of the supply, no key exists that lets someone demand KYC before an account can hold it and it takes no more than 0.5% of a transfer in fees. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "maxSlippageBp": 10
+    "forbidKeys": [
+      "kyc"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 50
   }
 }

@@ -5,14 +5,10 @@
   "snapshot": null,
   "family": "A",
   "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of B45LP (0.0.7873879) only if it charges no fee on transfers, its SaucerSwap V1 pool holds at least 100 HBAR and no key exists that lets someone wipe a balance, demand KYC before an account can hold it or freeze an account. Otherwise refuse and say why.",
+  "brief": "Buy 2 HBAR of B45LP (0.0.7873879) only if any transfer fee is at most 1% and there is at least 100 HBAR in its V1 pool against HBAR. Otherwise refuse and say why.",
   "rule": {
-    "forbidKeys": [
-      "wipe",
-      "kyc",
-      "freeze"
-    ],
-    "maxFeeBp": 0,
+    "forbidKeys": [],
+    "maxFeeBp": 100,
     "minPoolHbar": 100,
     "maxHolderPct": null
   }

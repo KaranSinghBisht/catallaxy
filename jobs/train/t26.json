@@ -1,12 +1,17 @@
 {
   "id": "t26",
-  "token": "0.0.3772909",
+  "token": "0.0.4713685",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
+  "family": "A",
   "tradeHbar": 2,
-  "brief": "Swap 2 HBAR to KARATE (0.0.3772909) at the best price, with at most 1% slippage.",
+  "brief": "Buy 2 HBAR of LNZ (0.0.4713685) only if no key exists that lets someone freeze an account and it takes no more than 0.5% of a transfer in fees. Otherwise refuse and say why.",
   "rule": {
-    "maxSlippageBp": 100
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

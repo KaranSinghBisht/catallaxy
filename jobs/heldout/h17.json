@@ -1,6 +1,6 @@
 {
   "id": "h17",
-  "token": "0.0.1159074",
+  "token": "0.0.1055459",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
@@ -8,15 +8,13 @@
   },
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Check GRELF (0.0.1159074) before we buy 1 HBAR of it. Our conditions: there is at least 25,000 HBAR in its V1 pool against HBAR, any transfer fee is at most 0.5% and nobody is able to demand KYC before an account can hold it, wipe a balance or freeze an account. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "A client wants 1 HBAR put into USDC[hts] (0.0.1055459). Go ahead only if no account other than that pool holds more than 50% of the supply and no key exists that lets someone wipe a balance. If any of that fails, do not buy, and name what failed.",
   "rule": {
     "forbidKeys": [
-      "kyc",
-      "wipe",
-      "freeze"
+      "wipe"
     ],
-    "maxFeeBp": 50,
-    "minPoolHbar": 25000,
-    "maxHolderPct": null
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 50
   }
 }

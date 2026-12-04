@@ -1,18 +1,15 @@
 {
   "id": "t03",
-  "token": "0.0.7959674",
+  "token": "0.0.4384813",
   "network": "testnet",
-  "snapshot": null,
-  "family": "A",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "E",
   "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into A50LP (0.0.7959674). Go ahead only if any transfer fee is at most 1%, its SaucerSwap V1 pool holds at least 250 HBAR and nobody is able to wipe a balance or pause all transfers. If any of that fails, do not buy, and name what failed.",
+  "brief": "Size a sale for us without making it: the largest amount of wrt5 (0.0.4384813) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 0.5% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
   "rule": {
-    "forbidKeys": [
-      "wipe",
-      "pause"
-    ],
-    "maxFeeBp": 100,
-    "minPoolHbar": 250,
-    "maxHolderPct": null
+    "maxImpactBp": 50
   }
 }

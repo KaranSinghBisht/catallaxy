@@ -1,17 +1,18 @@
 {
   "id": "t21",
-  "token": "0.0.10672089",
+  "token": "0.0.4651949",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of ATTM (0.0.10672089) only if any transfer fee is at most 1% and no key exists that lets someone demand KYC before an account can hold it. Otherwise refuse and say why.",
+  "brief": "Check BIGWHAM (0.0.4651949) before we buy 2 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 100 HBAR and the token has no wipe or pause key. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
     "forbidKeys": [
-      "kyc"
+      "wipe",
+      "pause"
     ],
-    "maxFeeBp": 100,
-    "minPoolHbar": null,
+    "maxFeeBp": null,
+    "minPoolHbar": 100,
     "maxHolderPct": null
   }
 }

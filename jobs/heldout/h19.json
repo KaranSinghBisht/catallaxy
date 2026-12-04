@@ -1,15 +1,22 @@
 {
   "id": "h19",
-  "token": "0.0.127877",
+  "token": "0.0.786931",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
     "timestamp": "1796349078.888876358"
   },
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Buy JAM (0.0.127877) with 3 HBAR on whichever venue pays more. Slippage limit: 0.5%.",
+  "family": "A",
+  "tradeHbar": 1,
+  "brief": "A client wants 1 HBAR put into HSUITE (0.0.786931). Go ahead only if its SaucerSwap V1 pool holds at least 500,000 HBAR and the token has no freeze, wipe or KYC key. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [
+      "freeze",
+      "wipe",
+      "kyc"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 500000,
+    "maxHolderPct": null
   }
 }

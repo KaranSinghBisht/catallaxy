@@ -1,15 +1,18 @@
 {
   "id": "t05",
-  "token": "0.0.3683120",
+  "token": "0.0.2256383",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into MOUTH (0.0.3683120). Go ahead only if any transfer fee is at most 1% and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of HBARX (0.0.2256383) only if no account other than that pool holds more than 30% of the supply and nobody is able to pause all transfers or demand KYC before an account can hold it. Otherwise refuse and say why.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 100,
+    "forbidKeys": [
+      "pause",
+      "kyc"
+    ],
+    "maxFeeBp": null,
     "minPoolHbar": null,
-    "maxHolderPct": 60
+    "maxHolderPct": 30
   }
 }
