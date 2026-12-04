@@ -59,6 +59,30 @@ Job files must not change once a run has started: the replay compares them with 
 fails; each command can then be run again on its own. `--ens` writes every mind's name to ENSv2 on Sepolia; `--jobs`
 names a folder holding `train/` and `heldout/` (default `jobs`).
 
+### The mainnet final run (the builder funds and starts it)
+
+The spec's last step (§12.1): the population a testnet run trained plays a few small jobs on mainnet, with real
+money. Its founders copy every living mind of that run (role, strategy and bid), plus a new mind for each role the
+run lacks. The founding message names the run they come from, and each founder's genome hash, in its birth
+message, equals the hash of the mind it copies.
+
+1. Make `.env.mainnet` next to `.env`, with these four lines and nothing else (everything else is read from
+   `.env`, and an empty line here would hide `.env`'s value):
+   `HEDERA_NETWORK=mainnet`, `HEDERA_OPERATOR_ID=` a mainnet ECDSA account you fund, `HEDERA_OPERATOR_KEY=` its
+   key, and `MIND_SEED=` a new seed (`openssl rand -hex 32`). Git ignores the file.
+2. Draft and check the jobs: `npm run jobs:draft -- --final 10 --out jobs/final`, then
+   `npm run jobs:check -- --jobs jobs/final` (just before the run: live answers can change). Vetting, execution
+   and liquidity jobs (A, B, G) are live, with real swaps and real liquidity on mainnet; the others are recorded
+   and move no tokens.
+3. Rehearse on testnet with testnet jobs (no `CATALLAXY_ENV`, no `--real-money`):
+   `npm run final -- --run final-rehearsal --from run-2 --jobs jobs/run-2/train --limit 7`.
+4. Start it: `CATALLAXY_ENV=.env.mainnet npm run final -- --run final-1 --from run-2 --jobs jobs/final --real-money --max-hbar 120`.
+   It prints the founders, the jobs and the budget before sending anything, and refuses a budget above
+   `--max-hbar`. The funding account creates the house with the budget, and the house creates the desk; nothing
+   else is taken. Stop and start it at will: it resumes, and a resumed run that is short of HBAR says what to send.
+5. Then `npm run replay -- --run final-1 --network mainnet` and `CATALLAXY_ENV=.env.mainnet npm run publish:traces -- --run final-1`.
+   The tokens and LP tokens the desk bought stay in the desk account, whose key derives from the mainnet seed.
+
 - Design spec: [`docs/specs/2026-12-04-catallaxy-design.md`](docs/specs/2026-12-04-catallaxy-design.md)
 - Implementation plan: [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md)
 - How AI is used in this project: [`AI_USAGE.md`](AI_USAGE.md)
