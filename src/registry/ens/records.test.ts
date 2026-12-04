@@ -70,8 +70,10 @@ describe("a mind's ENS records", () => {
       "eth.catallaxy.genome-hash": hash,
       [DESCRIPTION]: "Catallaxy mind m07: powers, generation 2, born by mutate from m03. Alive.",
     });
-    expect(values.texts[AGENT_CONTEXT]).toContain("# m07.train.catallaxy.eth");
+    expect(values.texts[AGENT_CONTEXT]).toContain("A Catallaxy mind (powers)");
+    expect(values.texts[AGENT_CONTEXT]).toContain("hedera:testnet:0.0.11719025");
     expect(values.texts[AGENT_CONTEXT]).toContain("Hedera testnet topic 0.0.11719131");
+    expect(values.texts[AGENT_CONTEXT]?.length).toBeLessThan(300);
     expect(values.texts[AGENT_WEB]).toBeUndefined();
     expect(values.coins).toEqual({ [coin]: "0x0000000000000000000000000000000000b2d171" });
     expect(keysOf(layout).texts).toEqual(Object.keys(values.texts));

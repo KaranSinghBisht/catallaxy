@@ -84,23 +84,17 @@ function describe(record: MindRecord): string {
   return `Catallaxy mind ${record.id}: ${record.role}, generation ${record.generation}, ${origin}. ${record.status === "alive" ? "Alive" : "Bankrupt"}.`;
 }
 
+/**
+ * Kept short on purpose: on Sepolia an ENSv2 text write cost about 150,000 gas plus several
+ * thousand per character (receipts read Dec 4), and this record is written once per mind.
+ */
 function agentContext(record: MindRecord, layout: RecordLayout): string {
-  const name = fullName(labelFor(record.id), layout.parent);
-  const parent = record.parent === null ? "none (a founding mind)" : fullName(labelFor(record.parent), layout.parent);
-  const lines = [
-    `# ${name}`,
-    "",
-    "A mind in Catallaxy: LLM agents with Hedera accounts that bid for each step of a job, pay one another, go bankrupt and reproduce (an implementation of the paper \"Economy of Minds\").",
-    "",
-    `- Role: ${record.role}`,
-    `- Generation ${record.generation}; birth method: ${record.method}; parent: ${parent}`,
-    `- Hedera account: ${caip10(layout.hederaNetwork, record.account)}`,
-    `- Prompt hash (SHA-256): ${record.genomeHash}`,
-    `- Status and bid: the ${layout.namespace}.status and ${layout.namespace}.bid text records on this name`,
-  ];
-  if (layout.lineageTopic !== undefined) lines.push(`- Births and deaths: Hedera ${layout.hederaNetwork} topic ${layout.lineageTopic}`);
-  lines.push("", "It acts only inside Catallaxy's auctions; it takes no requests from outside.");
-  return lines.join("\n");
+  const lineage = layout.lineageTopic === undefined ? "" : ` Births and deaths: Hedera ${layout.hederaNetwork} topic ${layout.lineageTopic}.`;
+  return [
+    `A Catallaxy mind (${record.role}): an LLM agent with its own Hedera account, ${caip10(layout.hederaNetwork, record.account)}, that bids for steps of jobs, pays and is paid, and can go bankrupt.`,
+    `Its records are under ${layout.namespace}.*.${lineage}`,
+    "It takes no requests from outside.",
+  ].join(" ");
 }
 
 /** Every record value a mind's name should hold. */
