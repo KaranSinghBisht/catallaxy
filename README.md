@@ -51,11 +51,13 @@ on testnet on Fri Dec 4.
 | 6 | `npm run reveal -- --run <name> --send` | Posts the held-out jobs' rules and salts, so their commitments can be checked. Only after the last held-out pass |
 | 7 | `npm run replay -- --run <name>` | Recomputes the run from public data and compares it with the chain |
 | 8 | `npm run publish:traces -- --run <name>` | Copies the run's traces into the dashboard's data. Do this before `npm run retire`, which is for test runs only |
+| 9 | `npm run results -- --run <name>` | Prints the results from the run's own files, read-only: the three held-out evaluations overall and per family, job-by-job differences with a 95% interval from resampling the jobs, and training in blocks |
 
 Job files must not change once a run has started: the replay compares them with what was posted.
 
-`scripts/run-all.sh <name> [--ens]` plays steps 2 to 8 in this order and stops at the first that fails; each
-command can then be run again on its own. `--ens` writes every mind's name to ENSv2 on Sepolia.
+`scripts/run-all.sh <name> [--ens] [--jobs <folder>]` plays steps 2 to 9 in this order and stops at the first that
+fails; each command can then be run again on its own. `--ens` writes every mind's name to ENSv2 on Sepolia; `--jobs`
+names a folder holding `train/` and `heldout/` (default `jobs`).
 
 - Design spec: [`docs/specs/2026-12-04-catallaxy-design.md`](docs/specs/2026-12-04-catallaxy-design.md)
 - Implementation plan: [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md)

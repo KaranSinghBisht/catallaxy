@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The order of a run (README, "The order of a run"), steps 2 to 8, start to finish:
-# held-out generation 0, training, held-out final, baseline, reveal, replay, publish.
+# The order of a run (README, "The order of a run"), steps 2 to 9, start to finish:
+# held-out generation 0, training, held-out final, baseline, reveal, replay, publish, results.
 #
 #   scripts/run-all.sh <run> [--ens] [--jobs <folder>]
 #
@@ -48,4 +48,6 @@ step "replay from public data"
 npm run -s replay -- --run "$run" --jobs "$jobs/train" --jobs "$jobs/heldout"
 step "publish the traces to the dashboard's data"
 npm run -s publish:traces -- --run "$run" --jobs "$jobs/train" --jobs "$jobs/heldout"
+step "results"
+npm run -s results -- --run "$run"
 step "done"
