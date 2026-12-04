@@ -11,6 +11,8 @@ import { HOUSE, type JobEnd, type Ledger, type Mind, type MindId, type StepRecor
  * Nothing here judges the work; scoring and rewards come afterwards (economy.ts).
  */
 
+export const FAILED_ACTION_OUTPUT = "error: the action failed";
+
 export type JobPorts = Pick<Ports, "model" | "tools" | "chain" | "log">;
 
 export interface JobInput {
@@ -67,7 +69,7 @@ async function takeAction(
   } catch (error) {
     if (error instanceof StopRun) throw error;
     ports.log.warn("action failed", { mind: mind.id, step: view.step, error: describe(error) });
-    return { input, result: { output: "error: the action failed", ok: false, final: false } };
+    return { input, result: { output: FAILED_ACTION_OUTPUT, ok: false, final: false } };
   }
 }
 

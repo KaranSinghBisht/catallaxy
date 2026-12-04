@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { ClaudeChooser, ScriptedChooser, type Chooser } from "../baseline/chooser";
 import { requireRecorded } from "../baseline/guard";
@@ -29,8 +30,9 @@ import { say } from "./report";
 
 const ROLES = LAYER_1.map((tool) => tool.role);
 
-function parseOptions() {
+function parseOptions(args: string[]) {
   const { values } = parseArgs({
+    args,
     options: {
       run: { type: "string" },
       jobs: { type: "string", default: "jobs/heldout" },
@@ -70,8 +72,8 @@ function jobLine(job: DeskJob, record: SoloRecord, meter: SpendMeter | null): st
   return `${job.id} [${job.family}] ${path} | ${record.end} | score ${(record.verdict.scoreBp / 10_000).toFixed(2)}${spend}`;
 }
 
-async function main(): Promise<void> {
-  const options = parseOptions();
+export async function baseline(args: string[]): Promise<void> {
+  const options = parseOptions(args);
   const jobs = loadJobs(options.jobsDir);
   requireRecorded(jobs);
   const files = new RunFiles(`runs/${options.run}`);
@@ -83,21 +85,24 @@ async function main(): Promise<void> {
   const ports: SoloPorts = { chooser, tools, checker: new DeskChecker(worlds, limits), log: createLogger("baseline"), roles: ROLES };
   const modelName = options.model === "claude" ? DEFAULT_MODEL_SETTINGS.model : "scripted";
   say(`Baseline (one agent, all ${ROLES.length} tools, ${modelName}) for run ${options.run}: ${jobs.length} jobs × ${options.repeat}.`);
+  const prefix = options.model === "scripted" ? "baseline-scripted" : "baseline";
   const passes = await runPasses(jobs, options.repeat, ports, config, {
     onJob: (repeat, job, record) => {
-      files.saveSummary(`baseline-r${repeat}/${job.id}`, { brief: job.brief, steps: record.steps, evidence: record.evidence, end: record.end, verdict: record.verdict });
+      files.saveSummary(`${prefix}-r${repeat}/${job.id}`, { brief: job.brief, steps: record.steps, evidence: record.evidence, end: record.end, verdict: record.verdict });
       say(jobLine(job, record, meter));
     },
     onStop: (job, reason) => say(`Stopped at ${job.id}: ${reason}`),
   });
   const summary = summarise(passes, jobs.length, { run: options.run, model: modelName, spend: meter === null ? null : meter.totals });
-  files.saveSummary("baseline", summary);
+  files.saveSummary(prefix, summary);
   const shown = (value: number | null): string => value?.toFixed(3) ?? "–";
   say(`\n${summary.completePasses} complete passes. Mean score ${summary.meanOfPasses.toFixed(3)} (lowest pass ${shown(summary.lowestPass)}, highest ${shown(summary.highestPass)}).`);
   if (meter !== null) say(`Model spend: ${formatUsd(meter.totals.nano)} over ${meter.totals.calls} calls.`);
 }
 
-main().catch((error: unknown) => {
-  process.stderr.write(`baseline failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
-  process.exitCode = 1;
-});
+if (fileURLToPath(import.meta.url) === process.argv[1]) {
+  baseline(process.argv.slice(2)).catch((error: unknown) => {
+    process.stderr.write(`baseline failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
+    process.exitCode = 1;
+  });
+}

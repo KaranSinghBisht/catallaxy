@@ -51,15 +51,18 @@ export async function runPasses(
 }
 
 /** The same fields as the held-out summary, so one reader handles both. */
-export function summarise(passes: readonly Pass[], jobs: number, fields: { run: string; model: string; spend: unknown }) {
+export function summarise(
+  passes: readonly Pass[],
+  jobs: number,
+  fields: { run: string; model: string; spend: unknown },
+  population: { label: string; agent: "economy" | "single"; afterTrainingJobs: number } = { label: "baseline", agent: "single", afterTrainingJobs: 0 },
+) {
   const complete = passes.filter((pass) => pass.scores.length === jobs);
   const means = complete.map((pass) => mean(pass.scores.map((score) => score.scoreBp)) / 10_000);
   return {
     run: fields.run,
-    label: "baseline",
-    agent: "single",
+    ...population,
     model: fields.model,
-    afterTrainingJobs: 0,
     jobs,
     completePasses: complete.length,
     meanOfPasses: mean(means),
