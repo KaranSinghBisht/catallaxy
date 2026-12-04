@@ -33,7 +33,7 @@ export const DEFAULT_MODEL_SETTINGS: ModelSettings = {
   effort: "low",
   think: false,
   birthThink: true,
-  wakeMaxTokens: 64,
+  wakeMaxTokens: 256,
   actMaxTokens: 800,
   birthMaxTokens: 2_000,
   maxStrategyChars: 1_500,
@@ -88,6 +88,16 @@ export interface AnthropicModelDeps {
   readonly settings?: Partial<ModelSettings>;
   /** Receives every answer, for the trace files. */
   readonly trace?: (entry: CallTrace) => void;
+}
+
+/** What a cut-off reply held, for the log: each block's type and the start of its content. */
+function glimpse(reply: ModelReply): string {
+  const parts = reply.content.map((block) => {
+    if (block.type === "text") return `text ${JSON.stringify(block.text.slice(0, 80))}`;
+    if (block.type === "tool_use") return `tool_use ${JSON.stringify(block.input).slice(0, 80)}`;
+    return block.type;
+  });
+  return parts.join("; ") || "no content";
 }
 
 const DECIDE = "decide";
@@ -162,7 +172,7 @@ export class AnthropicModel implements ModelPort {
       }
       this.deps.meter.charge(kind, reply.usage);
       if (reply.stop_reason === "refusal") throw new ModelError("the model declined to answer");
-      if (reply.stop_reason === "max_tokens") throw new ModelError("the answer was cut off");
+      if (reply.stop_reason === "max_tokens") throw new ModelError(`the answer was cut off (${glimpse(reply)})`);
       return reply;
     });
   }

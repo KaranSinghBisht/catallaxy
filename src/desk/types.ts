@@ -125,7 +125,7 @@ export const memoSchema = z.object({
     .regex(/^\d+$/)
     .nullable()
     .describe("For a brief that asks how many tokens: the answer in the token's smallest units, digits only; otherwise null"),
-  text: z.string().max(800).describe("The memo for the client, at most 800 characters"),
+  text: z.string().max(1_500).describe("The memo for the client, at most 1,500 characters"),
 });
 export type Memo = z.infer<typeof memoSchema>;
 

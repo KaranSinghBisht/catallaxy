@@ -77,9 +77,10 @@ describe("a wake-up", () => {
   });
 
   it("fails as a model error when the answer is missing, cut off or declined", async () => {
-    const { model } = setup([reply([{ type: "text", text: "yes" }], "end_turn"), reply([], "max_tokens"), reply([], "refusal")]);
+    const { model } = setup([reply([{ type: "text", text: "yes" }], "end_turn"), reply([{ type: "text", text: "Let me think" }], "max_tokens"), reply([], "refusal")]);
     await expect(model.wake(mind("depth"), view)).rejects.toThrow(ModelError);
-    await expect(model.wake(mind("depth"), view)).rejects.toThrow("cut off");
+    // The error says what came back, so a log can show why the reply ran long.
+    await expect(model.wake(mind("depth"), view)).rejects.toThrow('the answer was cut off (text "Let me think")');
     await expect(model.wake(mind("depth"), view)).rejects.toThrow("declined");
   });
 });

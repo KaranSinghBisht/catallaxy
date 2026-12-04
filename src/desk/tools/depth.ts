@@ -8,7 +8,8 @@ export const depth = defineTool({
   description:
     "Quotes a buy on SaucerSwap: how many of a token (in its smallest units) the given amount of HBAR buys right " +
     "now on venue v1 or v2. For v1 it also returns the pool's account and reserves (HBAR in tinybars; " +
-    "1 HBAR = 100,000,000 tinybars). tokens_out is null when the venue has no pool for the token.",
+    "1 HBAR = 100,000,000 tinybars). tokens_out is null when the venue has no pool for the token. A V1 pool is a " +
+    "constant-product pool (HBAR reserve × token reserve stays the same through a swap) that keeps 0.3% of the amount put in.",
   input: z.object({
     token: tokenId,
     hbar: z.number().positive().max(1_000_000).describe("How much HBAR to quote for, in HBAR (not tinybars)"),
