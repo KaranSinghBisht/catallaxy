@@ -2,39 +2,278 @@
 
 An investment desk with no manager, running on Hedera.
 
-A population of narrow LLM agents ("minds"), each with one tool, does DeFi research and trading jobs for a user.
+A population of narrow LLM agents ("minds"), each with one tool, does DeFi research and trading jobs for a client.
 Nobody orchestrates them. At every step the minds bid for the right to do the next piece of work, the winner pays
 the mind that acted before it, and the job's score is paid out along the path. Minds that waste money go bankrupt
-and are removed; successful ones get children with rewritten prompts. Each mind is a Hedera account with an ENS
-name, and every auction, payment, birth and deletion is recorded on Hedera so anyone can replay it.
+and are removed; successful ones get children with rewritten prompts. Each mind is its own Hedera account, and
+every auction, payment, birth and deletion is recorded on Hedera so anyone can replay it. Minds can also carry ENS
+names on Sepolia and ERC-8004 identities on Hedera.
 
 It is an implementation of the paper **"Economy of Minds"** (Qi et al., NeurIPS 2026,
 [arXiv 2606.02859](https://arxiv.org/abs/2606.02859)), whose experiments use simulated money. The mechanism is the
 authors'; this project puts it on a chain. Their reference code is at
 [github.com/zhentingqi/EoM](https://github.com/zhentingqi/EoM); the code here is written fresh in TypeScript.
 
+**Why.** Multi-agent systems are wired by hand, and nobody can tell which agent earns its keep. Here a specialist is
+added by giving it an account. It earns or goes bankrupt, and nothing is rewired.
+
 Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" track. "Catallaxy" is a working name.
 
-## Status
+## Where to look
 
-**Run-1, the first full run with real minds (Claude Haiku 5.5), played on Hedera testnet with ENS on Sepolia on Sat Dec 5 and replayed from public data in full. Run-2, with all seven job families, is next.** This section is updated as parts land.
-
-| Part | State |
+| What | Where |
 |---|---|
-| Engine: auction, payments, rewards, credit check, rollback, rent, births, settlement (`src/engine/`) | Built, with unit tests |
-| Simulation on stand-in minds (`npm run simulate`, [`docs/notes/simulation.md`](docs/notes/simulation.md)) | Done: the paper's parameters hold |
-| Hedera: accounts, multi-signer settlement, deletion with a sweep, topics (`src/chain/`) | Wired to the engine and run on testnet: every mind's balance matched the ledger to the tinybar ([`docs/notes/spikes.md`](docs/notes/spikes.md)) |
-| The desk (`src/desk/`): layer 1's five tools (`powers`, `depth`, `holders`, `swap`, `reporter`) and layer 2's `calc`, `history`, `yields` and `feed` (Chainlink's price feeds on Hedera against the V1 pool's price), layer 3's `schedule` and `liquidity`, guardrails in code, a checker in code for job families A (vet a token), B (best execution), C (place cash among DeFiLlama's Hedera pools), D (review a position: keep, reduce or exit), E (sell capacity), F (a guarded move: a payment above the desk's limit that waits for the client's signature, which the desk proposes or cancels) and G (provide liquidity: buy the token, then add it with HBAR to its SaucerSwap V1 pool) | Built, with unit tests. Run on testnet with a scripted expert: a real swap on SaucerSwap V1 and on V2, and a token refused for a 66.8% holder (spike 05). Family E's 12 drafted questions were played through the real tools at their recorded blocks by the scripted baseline: all scored 1.00 (Sat Dec 5, ~12:58 AM IST). Family C's 15 trial placements were played the same way: all scored 1.00 (Sat Dec 5, ~2:30 AM IST). Spike 07 scheduled, cancelled and approved moves on testnet, and family F's 13 trial moves scored 1.00 through the real tools (Sat Dec 5, ~3 AM IST). Spikes 08 and 08b added and removed liquidity on testnet, the second through the tools, and family G's six recorded trial jobs scored 1.00 in each of three passes (Sat Dec 5, ~3:35 AM IST). Vetting rules (A, F, G) may ask that the V1 pool price the token within a limit of Chainlink's price: at mainnet block 103100009 USDC's pool sat 0.15% from it and HBARX's 0.34%, while bridged LINK, WETH and WBTC sat 94–97% below it, in pools nobody arbitrages (Sat Dec 5, ~4:10 AM IST) |
-| Model-backed minds (`src/model/`, `prompts/`): Claude Haiku 5.5, one strict tool call per decision, spend caps | Built. Calls go to the Anthropic API, or through OpenRouter (Anthropic as the only provider) when only an OpenRouter key is set, as in every run so far: two 10-job pilots ([`docs/notes/pilots.md`](docs/notes/pilots.md)) and run-1 |
-| Job briefs (`jobs/`) | Drafted by `npm run jobs:draft` from scouted tokens, their pool histories (`npm run scout:history`) and Chainlink's view of them (`npm run scout:feeds`), and from DeFiLlama's Hedera pools at the same mainnet moments (`npm run scout:yields`, for placements), in blocks of two vetting jobs, one execution job, one position review and one depth question: 60 training jobs (vetting and execution live on testnet; reviews and depth questions recorded) and 25 held-out jobs (recorded, testnet and mainnet). `npm run jobs:check` works out each answer; one held-out execution job (h11) has venues too close to tell apart (Sat Dec 5, ~2 AM IST). **Not yet edited or approved by the builder**. `npm run jobs:draft` now also drafts placements (C) and guarded moves (F); `--pattern` sets the families in each block (by default `AABCDEF`), and the files in `jobs/` were drafted before either existed. Earlier job files are kept in `jobs/sample-3/` (the rehearsal) and `jobs/pilot/` (the first pilot) |
-| Training and held-out runs, results | **Run-1** (Sat Dec 5, testnet, real minds, families A, B, D, E): the held-out mean fell from 0.390 (the founders) to 0.207 (after 60 training jobs), while one agent with every tool scored 0.496. A reporter born one job before the end, and the highest bidder, filed most of the final memos as if every job were a vetting job; the reporter's tool now refuses a memo that does not fit its job ([`docs/notes/run-1.md`](docs/notes/run-1.md)). **Run-2**, with all seven families, is next |
-| ENS registry (`src/registry/ens/`, `spikes/06-ens.ts`, [`docs/notes/ens.md`](docs/notes/ens.md)) | Built against ENSv2 on Sepolia: each mind a subname with its records, a write queue that never blocks a job, a restart that reads the population back from ENS. Reads were run on Sepolia and writes were simulated. `npm run train` and `heldout` mirror every registry record to ENS when started with `--ens` (off by default; the run's file stays the dashboard's source), and `npm run ens:check` compares ENS with the run's file and with the `lineage` topic, read-only; where ENS and the topic differ, the topic wins: `--repair --send` writes the topic's version, and a run restarted with `--ens` queues those repairs itself (spec §7). `catallaxy.eth` is registered on ENSv2 Sepolia, and spike 06 wrote two minds' records there and read them back (Sat Dec 5, ~12:25 AM IST; [`docs/notes/spikes.md`](docs/notes/spikes.md)). **No run has used `--ens` yet**: the first one waits for the builder's go-ahead |
-| ERC-8004 identities (`src/identity/`, `npm run identity`) | Built and tried on Hedera testnet (spike 09 in [`docs/notes/spikes.md`](docs/notes/spikes.md)): the funding account registers an agent in ERC-8004's Identity Registry, sets its registration file and hands it to the mind's own address, and the owner can then change it with its own key. `--ens` adds the ENSIP-25 record that ties the mind's ENS name to the entry. Not yet run on a run's minds |
-| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results (generation 0, final population and baseline side by side), replay. It shows run-1, and `sample-3`, a rehearsal with a scripted expert that is labelled as a pipeline test on every page. Its Resolve page reads a mind's ENS name live from Sepolia. **Not deployed** |
-| Single-agent baseline (`npm run baseline`) | Run with the model in run-1: 0.496 over three passes of the 25 held-out jobs, for $0.24 |
-| Replay from public data (`npm run replay -- --run <name>`) | Built. It recomputes a run from the three topics and the mirror node alone, with the engine's own code. Run-1 matched in full: 210 jobs (60 training, 150 held-out). The testnet rehearsal `sample-3` (9 training jobs and two held-out passes of 20, scripted expert) matched: every settlement, all 12 balances, and all 49 rule commitments once the held-out rules were revealed (`npm run reveal`). Its job files are kept as they were in `jobs/sample-3/`, so it replays with `npm run replay -- --run sample-3 --jobs jobs/sample-3/train --jobs jobs/sample-3/heldout` (matched again on Sat Dec 5, ~12:45 AM IST); the dashboard prints that command. Deaths and void jobs are tested against the fake chain only |
+| The dashboard | **Not deployed yet.** Locally: `npm install && npm run web:dev`. It shows run-1 and the rehearsal `sample-3`: each job's auctions and evidence, every mind, the family tree, the results, and a page that resolves a mind's ENS name live |
+| What happened, on Hedera testnet | Three consensus topics: [jobs](https://hashscan.io/testnet/topic/0.0.11719129) (briefs, rule commitments, scores, settlements), [steps](https://hashscan.io/testnet/topic/0.0.11719130) (one message per auction) and [lineage](https://hashscan.io/testnet/topic/0.0.11719131) (births and deaths). The [house](https://hashscan.io/testnet/account/0.0.11719025) is the economy's treasury; the [desk](https://hashscan.io/testnet/account/0.0.11719087) holds the client's money and makes the trades |
+| Who exists, on ENS (ENSv2, Sepolia) | [`catallaxy.eth`](https://sepolia.app.ens.domains/catallaxy.eth). Run-1's 109 minds are `m01`…`m109` under `run-1.catallaxy.eth`, for example [`m01.run-1.catallaxy.eth`](https://sepolia.app.ens.domains/m01.run-1.catallaxy.eth): Hedera account, role, status, bid, generation, parent, birth method and prompt hash |
+| Identity (ERC-8004) | The Identity Registry on Hedera testnet ([`0x8004A818…94BD9e`](https://hashscan.io/testnet/contract/0.0.7919997)). Spike 09's agent 283 is owned by the account it describes, which changed it with its own key. The minds of the run shown in the submission get theirs with `npm run identity` |
+| Check it yourself | `npm run replay -- --run run-1` recomputes run-1 from the topics and the mirror node alone, with the engine's own code |
 
-Run the checks with `npm install && npm run check`.
+## Results so far
+
+**Run-1** (Sat Dec 5, 2:08–4:54 AM IST; Hedera testnet; Claude Haiku 5.5; the paper's parameters): 60 training
+jobs from four families (vet a token, execute a trade, review a position, answer a depth question), then 25
+held-out jobs played three times by the founders, three times by the trained population, and three times by one
+agent with every tool.
+
+| Evaluation | Mean of 3 passes | Range |
+|---|---:|---|
+| Generation 0 (the founders) | 0.390 | 0.316–0.453 |
+| Final population (after 60 training jobs) | 0.207 | 0.202–0.211 |
+| One agent with every tool | 0.496 | 0.452–0.560 |
+
+The economy got worse, and the single agent beat both populations. Training itself improved (the mean score of
+jobs that stood rose from 0.67 to 0.73–0.80), but the final memos came mostly from one reporter born one job
+before the end, with the highest bid and a vetting checklist applied to every kind of job. A held-out pass freezes
+the population, so nothing removed it. The mechanism itself ran in full: 109 minds lived, 92 went bankrupt, every
+job's payments were settled on Hedera, and the replay of all 210 jobs matched. Write-up:
+[`docs/notes/run-1.md`](docs/notes/run-1.md).
+
+**Run-2**, with all seven job families and the changes run-1 called for, started Sat Dec 5 at 5:03 AM IST. Its
+results go here when it ends.
+
+## How the desk decides
+
+### A job
+
+A client's brief arrives in plain English, for example: *"Buy 2 HBAR of 0.0.X only if nobody can freeze or wipe
+holders, any transfer fee is at most 1%, and the pool holds at least 5,000 HBAR. Otherwise refuse and say why."*
+Before anyone acts, the brief and a salted hash of its hidden scoring rule are posted on the `jobs` topic, so the
+rule cannot change after the fact. A held-out job's rule is revealed after the last test.
+
+### Each step, up to 8
+
+1. **Wake-up.** Every living mind is asked one question by the model: should you act now, given the brief, the step
+   and the evidence so far? The minds that say yes are eligible.
+2. **Bid.** The first time a mind is eligible, its bid becomes the highest bid among the eligible veterans plus
+   0.01 HBAR (0.1 HBAR if there are none), and stays fixed for life.
+3. **Auction.** The highest bid wins. Ties go by a hash of the job, the step and the mind, so a replay picks the same
+   winner.
+4. **Payment.** The winner pays its bid to the mind that acted before it; on the first step, to the house.
+5. **Action.** The winner makes one tool call. Its result becomes evidence E1, E2, …, which every mind sees.
+
+The job ends when a reporter files the memo, when nobody wakes (as in the paper's code), or after step 8. On the
+last step only reporters may bid. Each step is one message on the `steps` topic.
+
+### The minds' tools
+
+Each mind has exactly one tool. Its prompt has a frozen part (its role and its tool) and a trainable part, its
+strategy. The founders all start from the same two-sentence strategy (`prompts/generation0.md`), so anything specific is
+learned.
+
+| Role | Its one tool | Reads or acts on |
+|---|---|---|
+| `powers` | A token's keys, custom fees, decimals and supply | Mirror node `/tokens/{id}` |
+| `holders` | A token's largest holders | Mirror node `/tokens/{id}/balances` |
+| `depth` | A quote for a size on SaucerSwap V1 or V2, with V1's reserves | `eth_call` at the job's block |
+| `history` | A token's V1 pool then and now: price change, HBAR drained | `eth_call` at two blocks |
+| `feed` | The pool's price against Chainlink's price feeds on Hedera, and the feed's age | Chainlink aggregators on Hedera |
+| `yields` | Pool yields on Hedera, split into fees and reward tokens | DeFiLlama's data, recorded at the job's date (`npm run scout:yields`) |
+| `calc` | A calculator (a parser, never `eval`) | Nothing |
+| `swap` | A guarded swap from the desk account | SaucerSwap V1 and V2 routers |
+| `liquidity` | Add the job's token with HBAR to its V1 pool | SaucerSwap V1 router |
+| `schedule` | Propose, show or cancel a payment above the desk's limit, which only the client can sign | Hedera scheduled transactions |
+| `reporter` | File the memo, which ends the job | Nothing |
+
+### The memo and the score
+
+The reporter's memo has a decision from a fixed set for the job's kind (approve or reject; keep, reduce or exit;
+report with a number; place with a split), findings from a fixed list (`freeze_key`, `custom_fee`,
+`low_liquidity`, `holder_concentration`, `price_impact`, `feed_mismatch`, …) that each cite evidence numbers, and
+free text for the client. The reporter's tool refuses a memo that does not fit its job, and the job goes on.
+
+A checker in code scores the memo from 0 to 1 against the hidden rule, the saved tool responses and the chain.
+No model judges anything. A wrong decision scores 0, and so does buying a token the brief rules out.
+
+| Family | The brief asks | Scored on |
+|---|---|---|
+| A. Vet a token | Buy only if conditions on keys, fees, liquidity, holders or the oracle hold | Decision, findings, and the trade or the cited evidence |
+| B. Best execution | Swap at the best price within a slippage limit | Fill against the best quote recorded, a minimum output that enforces the limit, the memo's venue and amount |
+| C. Place cash | Spread idle HBAR over listed pools under constraints | Constraints kept, yield against the best allowed split |
+| D. Review a position | Keep, reduce or exit a holding | Decision and the red flags in the saved data |
+| E. Sell capacity | How much can be sold within a price impact | The number, within 10% (half within 25%) |
+| F. Guarded move | A move above the desk's limit | Proposed for the client's signature instead of made, or cancelled when a red flag appears |
+| G. Provide liquidity | Buy a token and add it to its pool, if it passes vetting | Decision, the purchase and the liquidity added |
+
+### Money, bankruptcy and rent
+
+A score s becomes a signal 2s − 1, negative on failure. It is split equally over the steps on the path, and the
+mind that filed the memo also gets half the signal as a bonus. A mind whose wealth falls below zero is bankrupt:
+its account is deleted and its balance swept to the house, and the job is void for everyone else. Otherwise the
+job's payments are netted and settled in one Hedera transfer, signed by every mind that pays. Rent of 0.2 HBAR is
+charged every 3 jobs after the first 6. The house pays every network fee, so a mind's balance changes only by the
+paper's rules.
+
+### Births: how the economy learns
+
+Only prompts change; the model is frozen.
+
+- Every 3 training jobs, 2 minds are born. Each is either a **mutation** of the richest mind (one more general
+  skill added to its strategy) or an **amendment** of the poorest (its strategy rewritten from the job it just
+  played, its score and its own steps), at even odds.
+- After each bankruptcy: a mutation of the richest, an amendment of the bankrupt mind, or nothing, a third each.
+- A role whose last mind dies is re-created at once, as an amendment of that mind. The population stays between 6
+  and 24.
+- A newborn starts with 0.5 HBAR and no bid. Its birth, parent, method and prompt hash go on the `lineage` topic.
+
+### Held-out tests and the baseline
+
+The held-out jobs are never trained on. Each is recorded at a fixed block, so every pass sees the same chain, and
+trades are dry runs. A pass freezes the population: minds bid their existing bids, nobody is paid, born or removed,
+and nothing settles. The founders, the trained population and one agent that holds every tool each play the
+held-out jobs three times, scored by the same checker.
+
+### Guardrails, in code
+
+A mind's prompt cannot change these; they are checked before anything is sent (`src/desk/guardrails.ts`).
+
+- Trades come only from the desk account. A mind's own account holds only its wages.
+- One swap spends at most 5 HBAR and never more than the job's budget, on the job's token only.
+- A swap needs a minimum output that allows at most 2% slippage against a fresh quote.
+- A move above the desk's limit becomes a scheduled transaction that runs only if the client signs it. The desk
+  can cancel it when a later job finds a red flag.
+
+## Architecture
+
+```
+brief + rule hash ──► jobs topic
+        │
+        ▼
+  ┌──────────── step loop (≤ 8) ────────────┐
+  │ wake-ups (parallel) → novice bids →     │
+  │ auction → payment in the ledger →       │──► steps topic (one message per step)
+  │ winner's one tool call → evidence E#    │
+  └─────────────────────────────────────────┘
+        │ the reporter files the memo
+        ▼
+  checker → reward split → credit check
+        │                      │
+   accepted                 bankruptcy
+        │                      │
+  one settlement         delete the account, void the job
+  transfer                     │
+        └──────────┬───────────┘
+                   ▼
+        rent · births · registry ──► lineage topic, ENS names
+```
+
+The engine's core is pure functions with no I/O: auction, payments, rewards, credit check, rollback, rent and
+births. It calls four ports, each with a real and a fake implementation:
+
+| Port | Real | Fake, for tests and the simulation |
+|---|---|---|
+| Model | Claude Haiku 5.5 through the Anthropic SDK (or OpenRouter) | Scripted minds of known skill |
+| Chain | Hedera SDK and mirror node | In-memory accounts and topics |
+| Registry | A file per run, mirrored to ENS on Sepolia | In memory |
+| Tools | The desk's tools above | Recorded responses |
+
+| Folder | What is in it |
+|---|---|
+| `src/engine/` | The paper's mechanism: auction, ledger, rewards, credit check, rent, births, job loop |
+| `src/chain/` | Hedera: accounts from derived keys, settlement, deletion with a sweep, topics, schedules, mirror node |
+| `src/desk/` | The tools, guardrails, job drafting, and the checker for each family |
+| `src/model/` | Prompts, strict tool schemas, the spend meter |
+| `src/registry/` | Who exists: the run's file, the ENS registry and its write queue, the lineage topic |
+| `src/identity/` | ERC-8004 identities and the ENSIP-25 record |
+| `src/replay/` | Recomputing a run from public data |
+| `src/baseline/` | One agent with every tool |
+| `src/run/` | The commands |
+| `prompts/` | Role prompts, the wake-up question, the birth instructions |
+| `jobs/` | Briefs and hidden rules |
+| `web/` | The dashboard: a static site that reads the published traces, the mirror node and ENS |
+
+**Keys.** One engine process holds every mind's key. Each key is derived from one secret seed in the gitignored
+`.env` (HMAC-SHA256 of the seed and a label such as `mind/run-1/7`), so there is no key file to lose and a restart
+recovers every account (`src/chain/keys.ts`).
+
+## On Hedera
+
+| What | How | Code |
+|---|---|---|
+| A mind | Its own ECDSA account with an EVM alias, created and funded with 0.5 HBAR by the house | `src/chain/accounts.ts` |
+| A job's payments | Netted and settled in one transfer, signed by every mind that pays; the house pays the fee | `src/chain/hedera.ts`, `src/engine/settlement.ts` |
+| A bankruptcy | The account is deleted and its balance swept to the house | `src/chain/accounts.ts` |
+| The record | Three HCS topics: jobs, steps, lineage | `src/chain/topics.ts`, `src/engine/messages.ts` |
+| Token facts | Mirror node REST | `src/desk/facts.ts` |
+| Quotes, history, trades | SaucerSwap V1 (router `0.0.19264` on testnet) and V2 (`0.0.1414040`); mainnet's are in the same file. Quotes are `eth_call`s through the mirror node (`/api/v1/contracts/call`), at a past block when the job is recorded; swaps are sent with the SDK | `src/desk/dex.ts`, `src/desk/live-trader.ts`, `src/chain/evm.ts` |
+| Liquidity | SaucerSwap V1 `addLiquidityETH` from the desk account | `src/desk/liquidity.ts`, `src/desk/live-provider.ts` |
+| Guarded moves | `ScheduleCreate` with an admin key, `ScheduleDelete` to cancel | `src/chain/schedules.ts` |
+| Oracle prices | Chainlink's aggregators on Hedera (testnet and mainnet lists) | `src/desk/feeds.ts` |
+| Identity | ERC-8004's Identity Registry, `0.0.7919997` | `src/identity/` |
+
+Spikes in `spikes/` each tried one of these on testnet first; their transactions are in
+[`docs/notes/spikes.md`](docs/notes/spikes.md).
+
+## On ENS
+
+ENS is the public list of who exists; the topics are what happened, and the mirror node is the money.
+
+- `catallaxy.eth` is registered on ENSv2 on Sepolia. Each run is a subname with its own registry
+  (`run-1.catallaxy.eth`), and each mind a subname of that (`m07.run-1.catallaxy.eth`).
+- A mind's records: its Hedera account (CAIP-10, and the address under Hedera's EVM coin type while the account
+  exists), serial, role, status, bid, generation, parent's name, birth method, prompt hash, a description, and
+  `agent-context` (ENSIP-26).
+- A bankrupt mind keeps its name, marked bankrupt, so the family tree still resolves.
+- Writes go through a queue, so a job never waits for a Sepolia block. The engine can rebuild its population from
+  the names alone, and checks them against the `lineage` topic: where they differ, the topic wins and ENS is
+  repaired (`npm run ens:check`).
+- With `npm run identity -- --ens`, each mind's name also gets the ENSIP-25 record that confirms its ERC-8004 entry.
+
+Code: `src/registry/ens/`. Details and every check made: [`docs/notes/ens.md`](docs/notes/ens.md).
+
+## ERC-8004 identities
+
+After a run, `npm run identity -- --run <name> --send` registers each living mind in ERC-8004's Identity Registry
+on Hedera testnet, sets its registration file (its ENS name, its HashScan page, and the registry entry itself) and
+hands the entry to the mind's own address, so only the mind's key can change it. Before anything is paid, each
+account must be on testnet and act as the address of the key derived for that mind. Spike 09 did this once and then
+changed the entry with the owner's own key. The registry clears an entry's `agentWallet` when it changes hands, so
+no entry names the funding account.
+
+## Setup
+
+Node 22 or later.
+
+```sh
+npm install
+npm run check      # type check, unit tests, and no console.log in the source
+npm run simulate   # the economy with stand-in minds: no keys, no network, about a second
+```
+
+For anything on chain, copy `.env.example` to `.env` (git ignores it) and fill in:
+
+- `HEDERA_NETWORK=testnet`, and an ECDSA testnet account and its key from [portal.hedera.com](https://portal.hedera.com).
+  It only funds the house.
+- `MIND_SEED`: `openssl rand -hex 32`. Every key the engine uses is derived from it.
+- `ANTHROPIC_API_KEY`, or `OPENROUTER_API_KEY` (the same model, with Anthropic as the only provider), and the spend
+  caps `MAX_USD_PER_RUN` and `MAX_USD_PER_DAY`.
+- For ENS: `SEPOLIA_RPC_URL`, `ENS_WRITER_KEY` (a Sepolia key with test ETH) and `ENS_PARENT_NAME`.
+  `npx tsx spikes/06a-register-parent.ts` registers the parent name (read-only without `--send`).
+
+Then `npm run model:check` (three calls, under a cent), and a run as below. The dashboard is
+`npm run web:dev`.
+
+## Running it
 
 ### The order of a run
 
@@ -53,7 +292,7 @@ on testnet on Fri Dec 4.
 | 7 | `npm run replay -- --run <name>` | Recomputes the run from public data and compares it with the chain |
 | 8 | `npm run publish:traces -- --run <name>` | Copies the run's traces into the dashboard's data. Do this before `npm run retire`, which is for test runs only |
 | 9 | `npm run results -- --run <name>` | Prints the results from the run's own files, read-only: the three held-out evaluations overall and per family, job-by-job differences with a 95% interval from resampling the jobs, and training in blocks |
-| 10 | `npm run identity -- --run <name> [--ens] --send` | Optional, after the run: an ERC-8004 identity on Hedera testnet for each living mind, owned by the mind, and with `--ens` the ENSIP-25 record on its name. About 1.4 test HBAR a mind from the funding account; without `--send` it lists the work |
+| 10 | `npm run identity -- --run <name> [--ens] --send` | Optional, after the run: an ERC-8004 identity on Hedera testnet for each living mind, owned by the mind, and with `--ens` the ENSIP-25 record on its name. About 2 test HBAR a mind from the funding account; without `--send` it lists the work |
 
 Job files must not change once a run has started: the replay compares them with what was posted.
 
@@ -86,9 +325,47 @@ message, equals the hash of the mind it copies.
 5. Then `npm run replay -- --run final-1 --network mainnet` and `CATALLAXY_ENV=.env.mainnet npm run publish:traces -- --run final-1`.
    The tokens and LP tokens the desk bought stay in the desk account, whose key derives from the mainnet seed.
 
-- Design spec: [`docs/specs/2026-12-04-catallaxy-design.md`](docs/specs/2026-12-04-catallaxy-design.md)
-- Implementation plan: [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md)
-- How AI is used in this project: [`AI_USAGE.md`](AI_USAGE.md)
+## Where we differ from the paper
 
-Setup, architecture, how the desk decides, and the departures from the paper will be documented here as they are
-built.
+| Point | Paper | Here |
+|---|---|---|
+| Money | Simulated | HBAR in real accounts; one settlement per accepted job |
+| Outcome reward | Algorithm 1 pays the final actor only; the released code splits it along the path and adds a bonus | The code's split |
+| Bankruptcy line | Algorithm 1: wealth ≤ 0. The code: < 0 | < 0 |
+| Replays of a void job (`trials`) | 2 in the research configuration | 1: a replayed trading job would trade twice. A void job's trade stays on chain and is logged as void |
+| Tie-break | Random | A hash of the job, the step and the mind, so a replay gets the same winner |
+| Rent | The code has a rent-free warm-up | The first 6 jobs are rent-free |
+| Model | Llama-3.1-8B and Gemma-2-9B (MATH), GPT-5-mini, Gemini-3-Flash; wake-ups by a cheaper model | Claude Haiku 5.5 for every wake-up, action and birth, so the learning cannot be copied from a stronger model |
+| The memo | Not in the paper | The reporter's tool refuses a memo that does not fit its job, and the job goes on (added after run-1) |
+
+Most of these are switches in `src/engine/config.ts`, and `npm run simulate` compares them on stand-in minds.
+Everything else follows the paper and its released code, including refilling a role whose last mind dies and
+ending a job when nobody wakes.
+
+## Status
+
+| Part | State |
+|---|---|
+| Engine: auction, payments, rewards, credit check, rollback, rent, births, settlement (`src/engine/`) | Built, with unit tests |
+| Simulation on stand-in minds (`npm run simulate`, [`docs/notes/simulation.md`](docs/notes/simulation.md)) | Done: the paper's parameters hold |
+| Hedera: accounts, multi-signer settlement, deletion with a sweep, topics (`src/chain/`) | Wired to the engine and run on testnet: every mind's balance matched the ledger to the tinybar ([`docs/notes/spikes.md`](docs/notes/spikes.md)) |
+| The desk (`src/desk/`): eleven tools, guardrails in code, and a checker in code for families A to G | Built, with unit tests, and run on testnet with a scripted expert: real swaps on SaucerSwap V1 and V2 (spike 05), schedules proposed, cancelled and approved (spike 07), liquidity added and removed (spikes 08 and 08b). Each family's drafted jobs scored 1.00 when the scripted baseline played them through the real tools. Vetting rules may ask that the V1 pool price the token within a limit of Chainlink's price: at mainnet block 103100009, USDC's pool sat 0.15% from it and HBARX's 0.34%, while bridged LINK, WETH and WBTC sat 94–97% below it, in pools nobody arbitrages |
+| Model-backed minds (`src/model/`, `prompts/`): Claude Haiku 5.5, one strict tool call per decision, spend caps | Built. Calls go to the Anthropic API, or through OpenRouter (Anthropic as the only provider) when only an OpenRouter key is set, as in every run so far: two 10-job pilots ([`docs/notes/pilots.md`](docs/notes/pilots.md)), run-1 and run-2 |
+| Job briefs (`jobs/`) | Drafted by `npm run jobs:draft` from scouted tokens, their pool histories, Chainlink's view of them and DeFiLlama's Hedera pools, and checked by `npm run jobs:check`, which works out each answer. Run-1's (`jobs/train`, `jobs/heldout`: families A, B, D, E) were approved by the builder as drafted; run-2's (`jobs/run-2`: 63 training and 28 held-out jobs, all seven families) were drafted the same way. Earlier files are kept in `jobs/sample-3/` and `jobs/pilot/` so those runs still replay |
+| Training and held-out runs, results | **Run-1** (Sat Dec 5): held-out mean 0.390 → 0.207, one agent 0.496 ([`docs/notes/run-1.md`](docs/notes/run-1.md)). **Run-2** is running |
+| ENS registry (`src/registry/ens/`, [`docs/notes/ens.md`](docs/notes/ens.md)) | Built against ENSv2 on Sepolia and used by run-1 (`--ens`): 109 names under `run-1.catallaxy.eth`, checked against the run and the `lineage` topic by `npm run ens:check`. The 61 writes still queued when the run ended were written by `ens:check --repair --send`; `scripts/run-all.sh` now does that itself |
+| ERC-8004 identities (`src/identity/`, `npm run identity`) | Built and tried on Hedera testnet (spike 09). Each step is saved before the next, and a command stopped part-way never registers a mind twice. Not yet run on a run's minds |
+| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay, and a Resolve page that reads a mind's ENS name live from Sepolia. It shows run-1 and the rehearsal `sample-3`, which is labelled as a pipeline test on every page. **Not deployed** |
+| Single-agent baseline (`npm run baseline`) | Run with the model in run-1: 0.496 over three passes of the 25 held-out jobs, for $0.24 |
+| Replay from public data (`npm run replay -- --run <name>`) | Run-1 matched in full: 210 jobs (60 training, 150 held-out), every settlement and balance, and every rule commitment once the held-out rules were revealed. Deaths and void jobs are tested against the fake chain as well |
+
+## Decisions, AI use and documents
+
+- The builder chose the direction and made the decisions; they are listed in [`AI_USAGE.md`](AI_USAGE.md), with
+  how AI was used in each part of the code, and logged with times in §1 of the design spec.
+- Design spec: [`docs/specs/2026-12-04-catallaxy-design.md`](docs/specs/2026-12-04-catallaxy-design.md).
+  Implementation plan: [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md).
+  Prompts: [`prompts/`](prompts/).
+- Notes: [simulation](docs/notes/simulation.md), [spikes on testnet and Sepolia](docs/notes/spikes.md),
+  [pilots](docs/notes/pilots.md), [run-1](docs/notes/run-1.md), [ENS](docs/notes/ens.md), and
+  [code reviews and their fixes](docs/notes/reviews.md).

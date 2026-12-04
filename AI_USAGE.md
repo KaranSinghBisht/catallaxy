@@ -47,6 +47,9 @@ made before the start. The spec in this repo was written after the start, from t
   actions. That produced the current design.
 - Accepting Claude's recommended defaults for the six open choices in the spec's §16 (keys, model, network, name,
   research notes, order of optional parts) and the implementation plan.
+- Running the minds on the builder's own OpenRouter key, with Anthropic as the only provider.
+- Registering `catallaxy.eth` on Sepolia.
+- Approving run-1's job briefs as drafted, and running run-1 with every mind named on ENS.
 
 ## Files
 
