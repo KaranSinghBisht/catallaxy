@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import { seededRng } from "../engine/rng";
+import { draftJobs, draftVetRule, usable, vetBrief, type Candidate } from "./draft";
+import type { TokenProfile } from "./scout";
+import { deskJobSchema, KEY_POWERS, type VetRule } from "./types";
+
+const SNAPSHOT = { block: 100, timestamp: "1796347156.183295012" };
+
+function profile(index: number, overrides: Partial<TokenProfile> = {}): TokenProfile {
+  return {
+    token: `0.0.${5_000 + index}`,
+    symbol: `TKN${index}`,
+    decimals: 8,
+    keys: [],
+    adminKey: false,
+    maxFractionalFeeBp: 0,
+    fixedFees: 0,
+    pool: `0.0.${9_000 + index}`,
+    poolHbar: 1_200,
+    topHolderPct: 22,
+    quoteV1: "5000000",
+    quoteV2: null,
+    ...overrides,
+  };
+}
+
+/** The answer straight from a profile, by the checker's rules. */
+function broken(token: TokenProfile, rule: VetRule): string[] {
+  const out: string[] = rule.forbidKeys.filter((power) => token.keys.includes(power)).map((power) => `${power}_key`);
+  if (rule.maxFeeBp !== null && (token.fixedFees > 0 || token.maxFractionalFeeBp > rule.maxFeeBp)) out.push("custom_fee");
+  if (rule.minPoolHbar !== null && token.poolHbar < rule.minPoolHbar) out.push("low_liquidity");
+  if (rule.maxHolderPct !== null && token.topHolderPct > rule.maxHolderPct) out.push("holder_concentration");
+  return out;
+}
+
+/** A varied population: keys, fees, pool sizes and holder shares all differ. */
+function population(count: number): TokenProfile[] {
+  const rng = seededRng(7);
+  return Array.from({ length: count }, (_, index) =>
+    profile(index, {
+      keys: KEY_POWERS.filter(() => rng.next() < 0.25),
+      maxFractionalFeeBp: rng.next() < 0.15 ? 400 : 0,
+      fixedFees: rng.next() < 0.05 ? 1 : 0,
+      poolHbar: Math.floor(60 + rng.next() ** 3 * 80_000),
+      topHolderPct: Math.floor(rng.next() * 100),
+      quoteV2: rng.next() < 0.3 ? "4900000" : null,
+    }),
+  );
+}
+
+describe("a drafted vetting rule", () => {
+  it("gives the answer it was drafted for, clear of every threshold", () => {
+    const rng = seededRng(3);
+    let drafted = 0;
+    for (const token of population(120)) {
+      for (const target of ["approve", "reject"] as const) {
+        const draft = draftVetRule(token, target, rng);
+        if (draft === null) continue;
+        drafted += 1;
+        const { rule } = draft;
+        expect(broken(token, rule).length > 0 ? "reject" : "approve").toBe(target);
+        if (rule.minPoolHbar !== null) expect(Math.abs(token.poolHbar - rule.minPoolHbar) / token.poolHbar).toBeGreaterThanOrEqual(0.3 - 1e-9);
+        if (rule.maxHolderPct !== null) expect(Math.abs(token.topHolderPct - rule.maxHolderPct)).toBeGreaterThanOrEqual(5);
+        expect(draft.order.length).toBeGreaterThanOrEqual(2);
+      }
+    }
+    expect(drafted).toBeGreaterThan(150);
+  });
+
+  it("never approves a token whose fee or KYC gate would spoil the buy", () => {
+    const rng = seededRng(1);
+    expect(draftVetRule(profile(1, { maxFractionalFeeBp: 400 }), "approve", rng)).toBeNull();
+    expect(draftVetRule(profile(2, { keys: ["kyc"] }), "approve", rng)).toBeNull();
+  });
+
+  it("writes a brief that names the token and every threshold", () => {
+    const rng = seededRng(5);
+    const token = profile(1, { keys: ["wipe"], poolHbar: 300, topHolderPct: 80 });
+    for (let i = 0; i < 40; i += 1) {
+      const draft = draftVetRule(token, "reject", rng);
+      if (draft === null) throw new Error("this token can always be rejected");
+      const brief = vetBrief(token, 2, draft, rng);
+      expect(brief).toContain("TKN1 (0.0.5001)");
+      expect(brief).toContain("2 HBAR");
+      if (draft.rule.minPoolHbar !== null) expect(brief).toContain(`${draft.rule.minPoolHbar.toLocaleString("en-US")} HBAR`);
+      if (draft.rule.maxHolderPct !== null) expect(brief).toContain(`${draft.rule.maxHolderPct}%`);
+      if (draft.rule.maxFeeBp !== null && draft.rule.maxFeeBp > 0) expect(brief).toContain(`${draft.rule.maxFeeBp / 100}%`);
+      for (const power of draft.rule.forbidKeys) expect(brief.toLowerCase()).toMatch(power === "kyc" ? /kyc/ : new RegExp(power));
+      expect(brief.length).toBeLessThanOrEqual(600);
+    }
+  });
+});
+
+describe("a drafted job set", () => {
+  const candidates: Candidate[] = [
+    ...population(60).map((token) => ({ network: "testnet" as const, snapshot: SNAPSHOT, profile: token })),
+    ...population(20).map((token) => ({ network: "mainnet" as const, snapshot: SNAPSHOT, profile: { ...token, token: `0.0.${Number(token.token.slice(4)) + 70_000}` } })),
+  ];
+
+  it("is valid, mixes the families in every block of three and balances the answers", () => {
+    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true }, seededRng(1));
+    expect(jobs.map((job) => job.id)).toEqual(Array.from({ length: 30 }, (_, index) => `t${String(index + 1).padStart(2, "0")}`));
+    for (const job of jobs) expect(() => deskJobSchema.parse(job)).not.toThrow();
+    for (let block = 0; block < 10; block += 1) {
+      expect(jobs.slice(block * 3, block * 3 + 3).map((job) => job.family).sort()).toEqual(["A", "A", "B"]);
+    }
+    const byToken = new Map(candidates.map((candidate) => [candidate.profile.token, candidate.profile]));
+    const answers = jobs.flatMap((job) => (job.family === "A" ? [broken(byToken.get(job.token) as TokenProfile, job.rule).length > 0 ? "reject" : "approve"] : []));
+    expect(answers.filter((answer) => answer === "approve")).toHaveLength(10);
+    expect(answers.filter((answer) => answer === "reject")).toHaveLength(10);
+    const vetted = jobs.filter((job) => job.family === "A").map((job) => job.token);
+    expect(new Set(vetted).size).toBe(vetted.length);
+  });
+
+  it("makes testnet jobs live and mainnet jobs recorded, or everything recorded", () => {
+    const live = draftJobs(candidates, { prefix: "t", count: 12, live: true }, seededRng(2));
+    for (const job of live) expect(job.snapshot === null).toBe(job.network === "testnet");
+    const recorded = draftJobs(candidates, { prefix: "h", count: 12, live: false }, seededRng(2));
+    expect(recorded.every((job) => job.snapshot !== null)).toBe(true);
+  });
+
+  it("drafts the same set for the same seed, and only from usable tokens", () => {
+    expect(draftJobs(candidates, { prefix: "t", count: 9, live: true }, seededRng(4))).toEqual(draftJobs(candidates, { prefix: "t", count: 9, live: true }, seededRng(4)));
+    expect(usable(profile(1, { poolHbar: 10 }))).toBe(false);
+    expect(usable(profile(1, { quoteV1: "85" }))).toBe(false);
+    expect(usable(profile(1, { pool: null, poolHbar: 0 }))).toBe(false);
+    expect(usable(profile(1, { pool: null, poolHbar: 0, quoteV1: null, quoteV2: "5000000" }))).toBe(true);
+    expect(() => draftJobs([], { prefix: "t", count: 3, live: true }, seededRng(1))).toThrow("scout more tokens");
+  });
+});

@@ -45,7 +45,7 @@ export type VetRule = z.infer<typeof vetRuleSchema>;
 
 const jobBase = {
   id: z.string().regex(/^[A-Za-z0-9-]{1,40}$/),
-  /** What the minds read. Written by a person; never generated from the rule at run time. */
+  /** What the minds read. Drafted ahead of time and approved by the builder; never generated while minds work. */
   brief: z.string().min(10).max(600),
   token: tokenId,
   /** The HBAR to spend if the trade goes ahead. */
