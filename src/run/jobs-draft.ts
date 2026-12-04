@@ -3,10 +3,13 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { draftJobs, shuffled, usable, type Candidate } from "../desk/draft";
+import { historyKey, type HistoryBook } from "../desk/draft-review";
+import { pctOf, priceDrop, reservesOf } from "../desk/review";
 import type { TokenProfile } from "../desk/scout";
-import { snapshotSchema, type DeskJob } from "../desk/types";
+import type { DeskJob } from "../desk/types";
 import { seededRng } from "../engine/rng";
 import { say } from "./report";
+import { readHistories, readScout } from "./scout-file";
 
 /**
  * Drafts the job files from scouted tokens, for the builder to read, edit and approve.
@@ -16,24 +19,45 @@ import { say } from "./report";
  * Training jobs are live on testnet (real swaps), except depth questions (family E), which are
  * always asked of the scout's block. Held-out jobs are recorded: facts as of the scout's block,
  * trades as dry runs, on testnet and mainnet tokens that no training job uses.
- * It refuses to write over job files that exist; pass --force to redraft. Then run jobs:check.
+ * Position reviews (family D) need the pool histories next to the scout files: run
+ * `npm run scout:history` first. It refuses to write over job files that exist; pass --force to
+ * redraft. Then run jobs:check.
  */
-
-const scoutSchema = z.object({
-  network: z.enum(["testnet", "mainnet"]),
-  snapshot: snapshotSchema,
-  profiles: z.array(z.custom<TokenProfile>((value) => typeof value === "object" && value !== null && "token" in value)),
-});
 
 function readCandidates(paths: readonly string[]): Candidate[] {
   const byToken = new Map<string, Candidate>();
   for (const path of paths) {
-    const parsed = scoutSchema.safeParse(JSON.parse(readFileSync(path, "utf8")));
-    if (!parsed.success) throw new Error(`${path} is not a scout file`);
-    const { network, snapshot, profiles } = parsed.data;
+    const { network, snapshot, profiles } = readScout(path);
     for (const profile of profiles) byToken.set(`${network}:${profile.token}`, { network, snapshot, profile });
   }
   return [...byToken.values()];
+}
+
+/** The largest fall in price the candidate's pool history shows, or null without a history. */
+function deepestDrop(candidate: Candidate, book: HistoryBook): number | null {
+  const source = book.get(historyKey(candidate.network, candidate.profile.token, candidate.snapshot.block));
+  const now = source === undefined ? null : reservesOf(source.pools.now);
+  if (source === undefined || now === null) return null;
+  const drops = source.pools.past.flatMap((pool) => {
+    const then = reservesOf(pool);
+    return then === null ? [] : [pctOf(priceDrop(then, now))];
+  });
+  return drops.length === 0 ? null : Math.max(...drops);
+}
+
+/**
+ * Testnet pools barely move, so the reviews that should end in an exit need mainnet's history. The
+ * mainnet tokens with one are ranked by their deepest fall and dealt out in turn, so training and
+ * held-out reviews both get falling tokens and never share one. Every other mainnet token stays held out.
+ */
+function splitMainnet(mainnet: readonly Candidate[], book: HistoryBook): { forTraining: Candidate[]; heldOut: Candidate[] } {
+  const ranked = mainnet
+    .map((candidate) => ({ candidate, drop: deepestDrop(candidate, book) }))
+    .filter((entry): entry is { candidate: Candidate; drop: number } => entry.drop !== null)
+    .sort((a, b) => b.drop - a.drop);
+  const forTraining = ranked.filter((_, index) => index % 2 === 1).map((entry) => entry.candidate);
+  const training = new Set(forTraining.map((candidate) => candidate.profile.token));
+  return { forTraining, heldOut: mainnet.filter((candidate) => !training.has(candidate.profile.token)) };
 }
 
 function writeJobs(dir: string, jobs: readonly DeskJob[], force: boolean): void {
@@ -65,16 +89,18 @@ function main(): void {
   });
   const rng = seededRng(Number(values.seed));
   const candidates = readCandidates(values.scout.split(","));
+  const histories = readHistories(values.scout.split(","));
   // Held-out tokens are set aside first, so no training job ever sees them.
   const testnet = shuffled(candidates.filter((candidate) => candidate.network === "testnet"), rng);
   const cut = Math.floor(testnet.length * Number(values["heldout-share"]));
-  const held = [...testnet.slice(0, cut), ...candidates.filter((candidate) => candidate.network === "mainnet")];
-  const train = draftJobs(testnet.slice(cut), { prefix: "t", count: Number(values.train), live: true }, rng);
-  const heldout = draftJobs(held, { prefix: "h", count: Number(values.heldout), live: false }, rng);
+  const { forTraining, heldOut } = splitMainnet(candidates.filter((candidate) => candidate.network === "mainnet"), histories);
+  const held = [...testnet.slice(0, cut), ...heldOut];
+  const train = draftJobs(testnet.slice(cut), { prefix: "t", count: Number(values.train), live: true, histories, reviewExtra: forTraining }, rng);
+  const heldout = draftJobs(held, { prefix: "h", count: Number(values.heldout), live: false, histories }, rng);
   writeJobs(join(values.out, "train"), train, values.force);
   writeJobs(join(values.out, "heldout"), heldout, values.force);
   const tradeable = candidates.filter((candidate) => usable(candidate.profile)).length;
-  say(`Drafted from ${candidates.length} scouted tokens, ${tradeable} of them tradeable (${testnet.length} on testnet, ${cut} of them set aside for held-out jobs; ${held.length - cut} on mainnet).`);
+  say(`Drafted from ${candidates.length} scouted tokens, ${tradeable} of them tradeable (${testnet.length} on testnet, ${cut} of them set aside for held-out jobs; ${heldOut.length} on mainnet held out, ${forTraining.length} lent to training's position reviews).`);
   say("A rejection makes no trade, so it may be about a token that is not tradeable; every other job uses a tradeable one.");
   table(`Training: ${train.length} jobs`, train);
   table(`Held-out: ${heldout.length} jobs`, heldout);
