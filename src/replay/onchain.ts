@@ -81,6 +81,7 @@ export async function checkBalances(replay: Replay, reader: ChainReader): Promis
     replay.findings.note(null, `balances are not compared: the replay stopped at ${replay.stoppedAt}`);
     return [];
   }
+  if (replay.open.length > 0) replay.findings.note(null, `${replay.open.join(", ")} is still open: if it is being played now, balances may be moving`);
   const rows: BalanceRow[] = [];
   for (const mind of replay.state.minds) rows.push(await balanceRow(mind.id, true, replay, reader));
   for (const mind of replay.state.dead) rows.push(await balanceRow(mind.id, false, replay, reader));

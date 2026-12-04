@@ -81,6 +81,9 @@ export function foundRun(messages: RunMessages, defaults: EngineConfig, findings
   if (births.length === 0) findings.mismatch(null, "no founders' births on the lineage topic");
   if (found !== null && found.seeds !== births.length) findings.mismatch(null, `the founding message names ${found.seeds} founders; the lineage topic announces ${births.length}`);
   const minds = births.map((birth, index) => founder(birth, index, found, findings));
+  const ids = new Set(minds.map((mind) => mind.id));
+  const strangers = [...(found?.term ?? []), ...Object.keys(found?.bids ?? {})].filter((id) => !ids.has(id));
+  if (strangers.length > 0) findings.mismatch(null, `the founding message names ${strangers.join(", ")}, who are not founders`);
   let ledger = newLedger(found?.house ?? 0);
   for (const mind of minds) ledger = openAccount(ledger, mind.id, config.initialWealth);
   const state: ReplayState = {
