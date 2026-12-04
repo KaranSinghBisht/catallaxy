@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { bestPlan, describePlan, type Candidate } from "../desk/place";
 import { deskJobSchema, memoSchema, swapReceiptSchema, type DeskJob, type FindingCode, type Memo, type VetRule } from "../desk/types";
 import type { BirthContext, Evidence, JobView, ModelPort } from "../engine/ports";
 import type { Mind } from "../engine/types";
@@ -32,6 +33,22 @@ const depthOut = z.object({
   pool: z.object({ account: z.string().nullable(), hbar_tinybars: z.string(), token_units: z.string() }).optional(),
 });
 const holdersOut = z.object({ token: z.string(), top: z.array(z.object({ account: z.string(), pct: z.number() })) });
+const yieldsOut = z.object({
+  pools: z.array(
+    z.object({
+      pool: z.string(),
+      project: z.string(),
+      symbol: z.string(),
+      tokens: z.array(z.string()),
+      exposure: z.enum(["single", "multi"]),
+      tvl_usd: z.number(),
+      apy_pct: z.number(),
+      fees_pct: z.number(),
+      rewards_pct: z.number(),
+      recorded: z.string(),
+    }),
+  ),
+});
 
 interface Found<T> {
   readonly n: number;
@@ -84,6 +101,7 @@ function report(decision: Memo["decision"], findings: Memo["findings"], evidence
     venue: receipt?.data.venue ?? null,
     tokens_out: receipt?.data.tokens_out ?? null,
     answer_units: null,
+    allocation: null,
     text,
   };
   return { role: "reporter", input: memoSchema.parse(memo) };
@@ -175,8 +193,41 @@ function capacityPlan(job: DeskJob & { family: "E" }, evidence: readonly Evidenc
     venue: null,
     tokens_out: null,
     answer_units: result.data.value,
+    allocation: null,
     text: `One sale of up to ${result.data.value} units stays within the price impact limit on SaucerSwap V1.`,
   };
+  return { role: "reporter", input: memoSchema.parse(memo) };
+}
+
+/** Which tokens the `powers` answers so far show can be frozen (true) or not (false). */
+function freezeChecks(evidence: readonly Evidence[]): Map<string, boolean> {
+  const checked = new Map<string, boolean>();
+  for (const item of evidence) {
+    if (item.role !== "powers" || !item.ok) continue;
+    const parsed = powersOut.safeParse(JSON.parse(item.output));
+    if (parsed.success) checked.set(parsed.data.token, parsed.data.freeze_key !== null);
+  }
+  return checked;
+}
+
+/** Family C: list the yields, check the tokens of the pools the plan would use for freeze keys, then file the best plan. */
+function placePlan(job: DeskJob & { family: "C" }, evidence: readonly Evidence[]): Step | null {
+  const listed = find(evidence, "yields", yieldsOut);
+  if (listed === null) return { role: "yields", input: { sort_by: job.rule.feesOnly ? "fees" : "apy" } };
+  const checked = freezeChecks(evidence);
+  const candidates: Candidate[] = listed.data.pools.map((row) => ({
+    listing: { pool: row.pool, project: row.project, symbol: row.symbol, tokens: row.tokens, exposure: row.exposure },
+    figures: { pool: row.pool, date: row.recorded, tvlUsd: row.tvl_usd, apyPct: row.apy_pct, feesPct: row.fees_pct, rewardsPct: row.rewards_pct },
+    frozen: row.tokens.filter((token) => checked.get(token) === true),
+  }));
+  const plan = bestPlan(candidates, job.rule);
+  if (job.rule.noFreeze) {
+    const used = plan.parts.flatMap((part) => candidates.find((candidate) => candidate.listing.pool === part.pool)?.listing.tokens ?? []);
+    const unchecked = used.find((token) => !checked.has(token));
+    if (unchecked !== undefined) return { role: "powers", input: { token: unchecked } };
+  }
+  const allocation = plan.parts.map((part) => ({ pool: part.pool, pct: part.pct, evidence: part.pool === "cash" ? [] : [listed.n] }));
+  const memo: Memo = { decision: "place", findings: [], venue: null, tokens_out: null, answer_units: null, allocation, text: `Plan: ${describePlan(plan.parts, candidates)}.` };
   return { role: "reporter", input: memoSchema.parse(memo) };
 }
 
@@ -186,6 +237,7 @@ export function nextStep(view: JobView): Step | null {
   const job = deskJobSchema.parse(view.job.data);
   if (job.family === "A") return vetPlan(job, view.evidence);
   if (job.family === "D") return reviewPlan(job, view.evidence);
+  if (job.family === "C") return placePlan(job, view.evidence);
   return job.family === "B" ? executionPlan(job, view.evidence) : capacityPlan(job, view.evidence);
 }
 

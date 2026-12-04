@@ -5,6 +5,7 @@ import { deskJobOf, type JobWorlds } from "../worlds";
 import { calc } from "./calc";
 import { depth } from "./depth";
 import { history } from "./history";
+import { yields } from "./yields";
 import { holders } from "./holders";
 import { powers } from "./powers";
 import { reporter } from "./reporter";
@@ -13,9 +14,10 @@ import type { DeskTool } from "./tool";
 
 /**
  * The desk's tools, one per role. Layer 1: three analysts (powers, depth, holders), one trader (swap)
- * and the role that closes the job (reporter). Layer 2 adds the calculator (calc) and price history (history).
+ * and the role that closes the job (reporter). Layer 2 adds the calculator (calc), price history (history) and
+ * yields (yields).
  */
-export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, calc, history, reporter];
+export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, calc, history, yields, reporter];
 
 /** The engine's tools port for the desk: a mind's role names its one tool. */
 export class DeskTools implements ToolsPort {
