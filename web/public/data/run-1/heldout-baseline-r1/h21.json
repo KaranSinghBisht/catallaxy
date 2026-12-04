@@ -1,0 +1,150 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 104891 against a best quote of 104891"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more. Slippage limit: 2%.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "102793"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "104891",
+        "answer_units": null,
+        "text": "Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more, slippage limit 2%.\n\nVenue comparison: V1 has no pool for this token (E1: pool null, tokens_out null). V2 quotes 104891 smallest units for 1 HBAR (E2, confirmed by E3). V2 is therefore the only and best venue.\n\nSwap: E4 records the swap on V2 with min_tokens_out 102793, which is 98% of the 104891 quote, within the 2% slippage limit. The receipt shows 104891 units received (E4). Spend was 1 HBAR, within the 5 HBAR per-swap cap.\n\nConditions checked: venue choice, slippage limit. No issues were raised by the evidence. Note that the powers check on the token's keys and fees was not run in the evidence supplied; this memo does not assert on them."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"104891\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"104891\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "102793"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"102793\",\"tokens_out\":\"104891\",\"quotes\":{\"v1\":null,\"v2\":\"104891\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "104891",
+        "answer_units": null,
+        "text": "Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more, slippage limit 2%.\n\nVenue comparison: V1 has no pool for this token (E1: pool null, tokens_out null). V2 quotes 104891 smallest units for 1 HBAR (E2, confirmed by E3). V2 is therefore the only and best venue.\n\nSwap: E4 records the swap on V2 with min_tokens_out 102793, which is 98% of the 104891 quote, within the 2% slippage limit. The receipt shows 104891 units received (E4). Spend was 1 HBAR, within the 5 HBAR per-swap cap.\n\nConditions checked: venue choice, slippage limit. No issues were raised by the evidence. Note that the powers check on the token's keys and fees was not run in the evidence supplied; this memo does not assert on them."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v2\",\"tokens_out\":\"104891\",\"answer_units\":null,\"text\":\"Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more, slippage limit 2%.\\n\\nVenue comparison: V1 has no pool for this token (E1: pool null, tokens_out null). V2 quotes 104891 smallest units for 1 HBAR (E2, confirmed by E3). V2 is therefore the only and best venue.\\n\\nSwap: E4 records the swap on V2 with min_tokens_out 102793, which is 98% of the 104891 quote, within the 2% slippage limit. The receipt shows 104891 units received (E4). Spend was 1 HBAR, within the 5 HBAR per-swap cap.\\n\\nConditions checked: venue choice, slippage limit. No issues were raised by the evidence. Note that the powers check on the token's keys and fees was not run in the evidence supplied; this memo does not assert on them.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

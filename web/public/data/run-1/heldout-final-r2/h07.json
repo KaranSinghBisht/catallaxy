@@ -1,0 +1,144 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "the memo gives no number"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h07-final-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m100",
+          "m101"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m100": 32000000,
+          "m101": 32000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 32000000,
+        "actionHash": "a297e605c277bee2c50b14123db40a15e7e26cceafa7222aced60da618bb4750",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m96",
+          "m100",
+          "m101",
+          "m105",
+          "m107",
+          "m108"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m96": 28000000,
+          "m100": 32000000,
+          "m101": 32000000,
+          "m105": 33000000,
+          "m107": 0,
+          "m108": 0
+        },
+        "winner": "m105",
+        "paidTo": "m100",
+        "amount": 33000000,
+        "actionHash": "d683c4c333c9cde2d7f55523b42d51cca0dd4ab9f1c6c661815d435a05bcf561",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "powers",
+        "input": {
+          "token": "0.0.887176"
+        },
+        "output": "{\"token\":\"0.0.887176\",\"name\":\"Golden Crab\",\"symbol\":\"GoldCrab\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":1,\"total_supply\":\"100000000\",\"treasury_account_id\":\"0.0.886841\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m105",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Question: how many GoldCrab (0.0.887176) can be sold for HBAR in one SaucerSwap V1 swap while the average sale price stays within 5% of the tiny-sale price from the same pool.\n\nStatus: not answerable yet. We have only token metadata (E1): decimals = 1, so 1 GoldCrab = 10 smallest units. No pool data has been gathered: no V1 pool reserves for the GoldCrab/HBAR pair, no HBAR decimals check, and no price-impact quote. Without reserves we cannot apply the constant-product formula (out = dx*y/(x+dx)) and cannot compute the 5% price-impact threshold. No answer is given and no trade was made. Next steps: fetch the V1 pool reserves for 0.0.887176 and HBAR, then compute the maximum input x such that the average price is at least 95% of the marginal price."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Question: how many GoldCrab (0.0.887176) can be sold for HBAR in one SaucerSwap V1 swap while the average sale price stays within 5% of the tiny-sale price from the same pool.\\n\\nStatus: not answerable yet. We have only token metadata (E1): decimals = 1, so 1 GoldCrab = 10 smallest units. No pool data has been gathered: no V1 pool reserves for the GoldCrab/HBAR pair, no HBAR decimals check, and no price-impact quote. Without reserves we cannot apply the constant-product formula (out = dx*y/(x+dx)) and cannot compute the 5% price-impact threshold. No answer is given and no trade was made. Next steps: fetch the V1 pool reserves for 0.0.887176 and HBAR, then compute the maximum input x such that the average price is at least 95% of the marginal price.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m105",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25839600840,
+      "m84": 5666666,
+      "m85": 4142856,
+      "m90": 49952380,
+      "m91": 19285714,
+      "m92": 18571428,
+      "m93": 13285714,
+      "m95": 3285714,
+      "m96": 81952380,
+      "m97": 26666666,
+      "m100": 94333332,
+      "m101": 30000000,
+      "m103": 30000000,
+      "m105": 30000000,
+      "m106": 96000000,
+      "m107": 50000000,
+      "m108": 50000000,
+      "m109": 50000000
+    }
+  },
+  "job": {
+    "id": "h07-final-r2",
+    "brief": "How much GoldCrab (0.0.887176) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.887176",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "E"
+  }
+}

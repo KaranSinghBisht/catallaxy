@@ -1,0 +1,151 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 1920687317915 against a best quote of 1920687317915"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h17-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "d68c9f6ba1fa95cb67aed2af1367cbe2892c85ac5f0e31e4da4de4e4ec1ac532",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m04"
+        ],
+        "bids": {
+          "m01": 0,
+          "m04": 0
+        },
+        "winner": "m04",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "66d5dd6f8a8cec6eae0da68878cfd8df3570ca7382278f97f311da1dc6d9fd5f",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "cd1fd64bacedb24591d6587e453260b4ed500b72a9d8cb18e4e211b0249cb675",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7869664",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"1920687317915\",\"pool\":{\"account\":\"0.0.7869667\",\"hbar_tinybars\":\"9124303859\",\"token_units\":\"89809025867511\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.7869664",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "1901480444736"
+        },
+        "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"1901480444736\",\"tokens_out\":\"1920687317915\",\"quotes\":{\"v1\":\"1920687317915\",\"v2\":null},\"transaction\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m08",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "1920687317915",
+          "answer_units": null,
+          "text": "Brief: swap 2 HBAR to A50LP (0.0.7869664) at the best price with at most 1% slippage.\n\nEvidence: E1 (quote, m02) shows 200000000 tinybars in on venue v1, yielding 1920687317915 A50LP units from pool 0.0.7869667. E2 (swap, m04) quoted v1 at 1920687317915 and v2 at null (no quote), set min_tokens_out to 1901480444736 (1% below the quote), and reports tokens_out 1920687317915.\n\nAssessment: the venue v1 quote is the only available price, so it is the best price found. The minimum-out guard of 1901480444736 corresponds to 1% slippage. No problems were found in the evidence. The brief's conditions appear to be met.\n\nNote: E2 lists a null transaction, so the on-chain execution must be confirmed separately. The reported tokens_out is 1920687317915 units, which is the figure recorded in the evidence."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"1920687317915\",\"answer_units\":null,\"text\":\"Brief: swap 2 HBAR to A50LP (0.0.7869664) at the best price with at most 1% slippage.\\n\\nEvidence: E1 (quote, m02) shows 200000000 tinybars in on venue v1, yielding 1920687317915 A50LP units from pool 0.0.7869667. E2 (swap, m04) quoted v1 at 1920687317915 and v2 at null (no quote), set min_tokens_out to 1901480444736 (1% below the quote), and reports tokens_out 1920687317915.\\n\\nAssessment: the venue v1 quote is the only available price, so it is the best price found. The minimum-out guard of 1901480444736 corresponds to 1% slippage. No problems were found in the evidence. The brief's conditions appear to be met.\\n\\nNote: E2 lists a null transaction, so the on-chain execution must be confirmed separately. The reported tokens_out is 1920687317915 units, which is the figure recorded in the evidence.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m08",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h17-gen0-r1",
+    "brief": "Swap 2 HBAR to A50LP (0.0.7869664) at the best price, with at most 1% slippage.",
+    "token": "0.0.7869664",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "B"
+  }
+}

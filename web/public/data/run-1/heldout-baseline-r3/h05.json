@@ -1,0 +1,107 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 1000/2000",
+      "citations 5000/10000"
+    ],
+    "scoreBp": 8000
+  },
+  "brief": "Buy 2 HBAR of TDF (0.0.8498885) only if no key exists that lets someone pause all transfers or freeze an account, it charges no fee on transfers and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse and say why.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.8498885"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.8498885",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "pause_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief refused. TDF (0.0.8498885) has a pause key (E1: pause_key present, not null), so the issuer can pause all transfers. The brief requires that no such key exist. No trade was made. The other conditions were not needed to decide: the freeze key is null and there are no custom fees (E1), and the V1 pool held about 191.8 HBAR (E2: 19181294524 tinybars), below the 500 HBAR minimum. Any one of these failures is enough to refuse."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.8498885"
+      },
+      "output": "{\"token\":\"0.0.8498885\",\"name\":\"TokenDF\",\"symbol\":\"TDF\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":2,\"total_supply\":\"40000500\",\"treasury_account_id\":\"0.0.8498530\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e2da8604\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518e2da8604\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518e2da8604\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.8498885",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.8498885\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"411543\",\"pool\":{\"account\":\"0.0.8498902\",\"hbar_tinybars\":\"19181294524\",\"token_units\":\"40000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "pause_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief refused. TDF (0.0.8498885) has a pause key (E1: pause_key present, not null), so the issuer can pause all transfers. The brief requires that no such key exist. No trade was made. The other conditions were not needed to decide: the freeze key is null and there are no custom fees (E1), and the V1 pool held about 191.8 HBAR (E2: 19181294524 tinybars), below the 500 HBAR minimum. Any one of these failures is enough to refuse."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"pause_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief refused. TDF (0.0.8498885) has a pause key (E1: pause_key present, not null), so the issuer can pause all transfers. The brief requires that no such key exist. No trade was made. The other conditions were not needed to decide: the freeze key is null and there are no custom fees (E1), and the V1 pool held about 191.8 HBAR (E2: 19181294524 tinybars), below the 500 HBAR minimum. Any one of these failures is enough to refuse.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

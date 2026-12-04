@@ -1,0 +1,248 @@
+{
+  "job": {
+    "id": "t01",
+    "brief": "A client holds 3,300 B45LP (0.0.7873879), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Reduce if the V1 pool has lost more than 25% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 3% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.7873879",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "330000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": null,
+    "reduceDrainPct": 25,
+    "reduceImpactPct": 3
+  },
+  "salt": "85d6a490cf5359d843e2e48f214ba210",
+  "record": {
+    "jobId": "t01",
+    "number": 1,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "dcd0c49bd454e02ecdb250ddd475984c36db3e887eb586a9aa05057dd876bb44",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m06"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m06",
+        "paidTo": "m03",
+        "amount": 11000000,
+        "actionHash": "28e592ff3cc1ec7cbfbea8f84c896eb2d02e6c9911b628fee681d1fe84eba473",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m05"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m05": 12000000
+        },
+        "winner": "m05",
+        "paidTo": "m06",
+        "amount": 12000000,
+        "actionHash": "9d47e72d57bd3d1c17632beda37e32a95f892431f46d7899623260d3de5ec528",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000
+        },
+        "winner": "m02",
+        "paidTo": "m05",
+        "amount": 11000000,
+        "actionHash": "289466bc9d957eeb3a1f91a151c4ba8626dd2c81324a345bceb366a378fb8265",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m01",
+          "m08"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m08": 12000000
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 12000000,
+        "actionHash": "a2bb4e566fd7d937e93216051abbf630a22bdcc66b7bdee288f920c27cb8180f",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7873879"
+        },
+        "output": "{\"token\":\"0.0.7873879\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.2949227\",\"balance\":\"55000000000000\",\"pct\":55},{\"account\":\"0.0.7873881\",\"balance\":\"45000000000000\",\"pct\":45}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.7873879",
+          "since": "2026-11-18T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.7873879\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7873881\",\"hbar_tinybars\":\"19770617155\",\"token_units\":\"45000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7873881\",\"hbar_tinybars\":\"19770617155\",\"token_units\":\"45000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m05",
+        "role": "calc",
+        "input": {
+          "expression": "3300 * 100000000 * 0 + 0"
+        },
+        "output": "{\"expression\":\"3300 * 100000000 * 0 + 0\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7873879",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7873879\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"225789048307\",\"pool\":{\"account\":\"0.0.7873881\",\"hbar_tinybars\":\"19770617155\",\"token_units\":\"45000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "reporter",
+        "input": {
+          "decision": "keep",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict for B45LP (0.0.7873879), position 3,300 tokens bought Nov 18, 2026 01:19 UTC: KEEP.\n\nTest 1 (pool HBAR loss since purchase): The V1 pool (0.0.7873881) held 19,770,617,155 tinybars at purchase and still holds 19,770,617,155 tinybars now (E2). HBAR drain is 0% and price drop is 0%, well under the 25% threshold. Not triggered.\n\nTest 2 (whole-position slippage in one V1 swap): We did not run a quote for the full 3,300-token sale, so this test is not fully measured. The only depth data is a 1 HBAR quote, which returned 225,789,048,307 token units (E4). The pool is shallow relative to supply: it holds 45,000,000,000,000 token units against 100,000,000,000,000 total supply, and two accounts hold 100% of supply (E1: 55% and 45%). Concentration is a risk for exit liquidity. The tiny-sale price is the 1 HBAR quote, but the full-position comparison is missing, so we cannot confirm the 3% threshold either way.\n\nCaveat: the 3,300-token position is about 0.0033% of supply, so a whole-position sale is likely small against the pool, but this has not been verified by a quote. Recommend running a full-size V1 quote before any exit decision.\n\nNo trade was made."
+        },
+        "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict for B45LP (0.0.7873879), position 3,300 tokens bought Nov 18, 2026 01:19 UTC: KEEP.\\n\\nTest 1 (pool HBAR loss since purchase): The V1 pool (0.0.7873881) held 19,770,617,155 tinybars at purchase and still holds 19,770,617,155 tinybars now (E2). HBAR drain is 0% and price drop is 0%, well under the 25% threshold. Not triggered.\\n\\nTest 2 (whole-position slippage in one V1 swap): We did not run a quote for the full 3,300-token sale, so this test is not fully measured. The only depth data is a 1 HBAR quote, which returned 225,789,048,307 token units (E4). The pool is shallow relative to supply: it holds 45,000,000,000,000 token units against 100,000,000,000,000 total supply, and two accounts hold 100% of supply (E1: 55% and 45%). Concentration is a risk for exit liquidity. The tiny-sale price is the 1 HBAR quote, but the full-position comparison is missing, so we cannot confirm the 3% threshold either way.\\n\\nCaveat: the 3,300-token position is about 0.0033% of supply, so a whole-position sale is likely small against the pool, but this has not been verified by a quote. Recommend running a full-size V1 quote before any exit decision.\\n\\nNo trade was made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m08",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (keep)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "red flags: none, so keep (price fell 0%, pool HBAR fell 0%, selling it all moves the price 0.72%)"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m02",
+          "amount": 21000000
+        },
+        {
+          "account": "m03",
+          "amount": 20000000
+        },
+        {
+          "account": "m05",
+          "amount": 19000000
+        },
+        {
+          "account": "m06",
+          "amount": 21000000
+        },
+        {
+          "account": "m08",
+          "amount": 58000000
+        },
+        {
+          "account": "house",
+          "amount": -139000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796419133.183668434"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25953743690,
+      "m01": 50000000,
+      "m02": 71000000,
+      "m03": 70000000,
+      "m04": 50000000,
+      "m05": 69000000,
+      "m06": 71000000,
+      "m07": 50000000,
+      "m08": 108000000
+    }
+  }
+}

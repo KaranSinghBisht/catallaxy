@@ -1,0 +1,210 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "wrong decision"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h23-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m06": 0
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "fadf6fc38eac2ba1f7deb930576e0f9edab33360b8d20e16afc96be97f3f4134",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m06": 0
+        },
+        "winner": "m02",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "06175054d0ac02391327f32e9ea58de13f395e7ec657bc3a686063656b0b9606",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m06"
+        ],
+        "bids": {
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "0a37ea7db22bf0e49be13993f8d5ceffa43d3d4624dac2a39c1965fa8642b523",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m05",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m02": 0,
+          "m05": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m05",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "ebd621c7fd59c92b63f4beaeaa250a42498e0a737442158a615a2b79a9e1a5e0",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m07",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "b003da62127dc4e253686e29104bed3522f3e92972a4ab894f50d7feaa58eb16",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5035267"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"total_supply\":\"9223372036854775807\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.5006623\",\"balance\":\"9123370836854776000\",\"pct\":98.91},{\"account\":\"0.0.5139851\",\"balance\":\"100000000000000000\",\"pct\":1.08}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5035267",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"986104174261675\",\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10010793658\",\"token_units\":\"100000000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.5035267",
+          "since": "2026-11-18T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"decimals\":11,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10010793658\",\"token_units\":\"100000000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10010793658\",\"token_units\":\"100000000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m05",
+        "role": "calc",
+        "input": {
+          "expression": "floor(1000 * 200 * 4290404420370 / (997 * (10000 - 200)))"
+        },
+        "output": "{\"expression\":\"floor(1000 * 200 * 4290404420370 / (997 * (10000 - 200)))\",\"value\":\"87822742111\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "keep",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict on HPTSD (0.0.5035267), position of 29,000 tokens bought Nov 18, 2026 01:19 UTC. No trade was made.\n\nExit test: Price in HBAR on SaucerSwap V1 has not fallen since purchase. E3 shows the V1 pool (0.0.5139851) with identical reserves at purchase and now (10,010,793,658 tinybars and 100,000,000,000,000,000 token units), giving a price drop of 0%. The exit condition is not met.\n\nReduce test: E4 is a calculation of a sale-size impact figure (87,822,742,111), but it is not a comparison of average price for the full position versus a tiny sale, so it cannot be used to confirm the 1% threshold. E2 shows a 1 HBAR swap on V1 returning 986,104,174,261,675 token units. Without a verified full-position quote, the reduce condition cannot be confirmed as met, so the default applies.\n\nConcentration note: E1 shows one holder with about 98.9% of supply and another with about 1.1%. This is a risk worth monitoring but is not one of the stated exit or reduce conditions.\n\nVerdict: KEEP."
+        },
+        "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict on HPTSD (0.0.5035267), position of 29,000 tokens bought Nov 18, 2026 01:19 UTC. No trade was made.\\n\\nExit test: Price in HBAR on SaucerSwap V1 has not fallen since purchase. E3 shows the V1 pool (0.0.5139851) with identical reserves at purchase and now (10,010,793,658 tinybars and 100,000,000,000,000,000 token units), giving a price drop of 0%. The exit condition is not met.\\n\\nReduce test: E4 is a calculation of a sale-size impact figure (87,822,742,111), but it is not a comparison of average price for the full position versus a tiny sale, so it cannot be used to confirm the 1% threshold. E2 shows a 1 HBAR swap on V1 returning 986,104,174,261,675 token units. Without a verified full-position quote, the reduce condition cannot be confirmed as met, so the default applies.\\n\\nConcentration note: E1 shows one holder with about 98.9% of supply and another with about 1.1%. This is a risk worth monitoring but is not one of the stated exit or reduce conditions.\\n\\nVerdict: KEEP.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h23-gen0-r1",
+    "brief": "We hold 29,000 HPTSD (0.0.5035267), bought on Nov 18, 2026 at 01:19 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 25% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.5035267",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "2900000000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  }
+}

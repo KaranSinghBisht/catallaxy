@@ -1,0 +1,264 @@
+{
+  "job": {
+    "id": "t43",
+    "brief": "Buy 1 HBAR of blah-I (0.0.4371412) only if any transfer fee is at most 0.5% and no account other than that pool holds more than 60% of the supply. Otherwise refuse and say why.",
+    "token": "0.0.4371412",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
+  },
+  "salt": "38c9f05473461ad3d1def2bce6259337",
+  "record": {
+    "jobId": "t43",
+    "number": 43,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m71",
+          "m72",
+          "m73",
+          "m76",
+          "m78",
+          "m80"
+        ],
+        "bids": {
+          "m71": 24000000,
+          "m72": 25000000,
+          "m73": 26000000,
+          "m76": 26000000,
+          "m78": 27000000,
+          "m80": 27000000
+        },
+        "winner": "m80",
+        "paidTo": "house",
+        "amount": 27000000,
+        "actionHash": "e7320797ac15c9e6c75379ffe988f34ff7dbfc0c9ade520ff9786650bba1343d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m72",
+          "m77",
+          "m78"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m77": 28000000,
+          "m78": 27000000
+        },
+        "winner": "m77",
+        "paidTo": "m80",
+        "amount": 28000000,
+        "actionHash": "5f098f1aa942aeb484d972325505a42667397383bfcc3c53461011590de5e751",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m71",
+          "m72",
+          "m74",
+          "m77",
+          "m78",
+          "m80"
+        ],
+        "bids": {
+          "m71": 24000000,
+          "m72": 25000000,
+          "m74": 26000000,
+          "m77": 28000000,
+          "m78": 27000000,
+          "m80": 27000000
+        },
+        "winner": "m77",
+        "paidTo": "m77",
+        "amount": 28000000,
+        "actionHash": "5f098f1aa942aeb484d972325505a42667397383bfcc3c53461011590de5e751",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m72",
+          "m78"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m78": 27000000
+        },
+        "winner": "m78",
+        "paidTo": "m77",
+        "amount": 27000000,
+        "actionHash": "5ea107fdc513c2976888cb3385ad93654a4fc8bbab4b3cace6ec3280041a7702",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m72",
+          "m76",
+          "m79"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m76": 26000000,
+          "m79": 27000000
+        },
+        "winner": "m79",
+        "paidTo": "m78",
+        "amount": 27000000,
+        "actionHash": "565e93cf05bf16715a4aae812ac46849a7e9efb3518e3882d0d5caa0ab2ebbbb",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m80",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"token\":\"0.0.4371412\",\"name\":\"blah-infinite\",\"symbol\":\"blah-I\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"1691510000\",\"treasury_account_id\":\"0.0.211998\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"kyc_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":1,\"denominator\":100},\"collector_account_id\":\"0.0.211998\",\"net_of_transfers\":true}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m77",
+        "role": "calc",
+        "input": {
+          "expression": "1 / 100 * 100"
+        },
+        "output": "{\"expression\":\"1 / 100 * 100\",\"value\":\"1\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m77",
+        "role": "calc",
+        "input": {
+          "expression": "1 / 100 * 100"
+        },
+        "output": "{\"expression\":\"1 / 100 * 100\",\"value\":\"1\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m78",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"token\":\"0.0.4371412\",\"total_supply\":\"1691510000\",\"holders_with_1pct_or_more\":3,\"top\":[{\"account\":\"0.0.211998\",\"balance\":\"1267100469\",\"pct\":74.9},{\"account\":\"0.0.4611815\",\"balance\":\"327240000\",\"pct\":19.34},{\"account\":\"0.0.203479\",\"balance\":\"76642503\",\"pct\":4.53}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m79",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                4
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: REJECT. No trade was made.\n\nCondition 1 (transfer fee at most 0.5%) fails. E1 shows a fractional fee of 1/100 (1%) on blah-I, collected by treasury account 0.0.211998 with net_of_transfers true. 1% is above the 0.5% limit. E2 and E3 confirm the 1% arithmetic (1/100 * 100 = 1, read as 1% of the transfer amount); they do not change the result.\n\nCondition 2 (no account other than the pool holds more than 60%) also fails. E4 shows account 0.0.211998 holds 1,267,100,469 of 1,691,510,000 units, or 74.9%. The brief's \"pool\" is not identified in the evidence, and the 60% test applies to any account other than the pool. Since the pool is not identified, the concentration cannot be excused.\n\nBoth conditions fail, so the buy is refused as the brief requires. Note that the token's admin, freeze, wipe, pause, KYC, supply and fee keys are all held by one key (E1), which is a further risk."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[4]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: REJECT. No trade was made.\\n\\nCondition 1 (transfer fee at most 0.5%) fails. E1 shows a fractional fee of 1/100 (1%) on blah-I, collected by treasury account 0.0.211998 with net_of_transfers true. 1% is above the 0.5% limit. E2 and E3 confirm the 1% arithmetic (1/100 * 100 = 1, read as 1% of the transfer amount); they do not change the result.\\n\\nCondition 2 (no account other than the pool holds more than 60%) also fails. E4 shows account 0.0.211998 holds 1,267,100,469 of 1,691,510,000 units, or 74.9%. The brief's \\\"pool\\\" is not identified in the evidence, and the 60% test applies to any account other than the pool. Since the pool is not identified, the concentration cannot be excused.\\n\\nBoth conditions fail, so the buy is refused as the brief requires. Note that the token's admin, freeze, wipe, pause, KYC, supply and fee keys are all held by one key (E1), which is a further risk.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m79",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "broken conditions: custom_fee, holder_concentration"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m77",
+          "amount": 39000000
+        },
+        {
+          "account": "m78",
+          "amount": 20000000
+        },
+        {
+          "account": "m79",
+          "amount": 43000000
+        },
+        {
+          "account": "m80",
+          "amount": 21000000
+        },
+        {
+          "account": "house",
+          "amount": -123000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796421707.032281224"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25835362738,
+      "m66": 38333333,
+      "m70": 10000000,
+      "m71": 10000000,
+      "m72": 60047619,
+      "m73": 45000000,
+      "m74": 71000000,
+      "m76": 50000000,
+      "m77": 89000000,
+      "m78": 70000000,
+      "m79": 93000000,
+      "m80": 71000000,
+      "m81": 50000000
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 9484064 against a best quote of 9484064"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Buy LINK[hts] (0.0.1055495) with 1 HBAR on whichever venue pays more. Slippage limit: 1%.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055495"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "9389223"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "9484064",
+        "answer_units": null,
+        "text": "Trade carried out: 1 HBAR spent to buy LINK[hts] (0.0.1055495) on SaucerSwap V1, receiving 9,484,064 smallest units (8 decimals, about 0.0948 LINK). V2 has no pool for this token (E2), so V1 was the only venue with a quote and paid more. Checks: the token has no freeze, wipe, or custom fee keys set (E3: freeze_key null, wipe_key null, custom_fees empty). The pause and admin keys exist but are standard for this token. The V1 pool holds about 3,199 HBAR and 304 billion token units (E1), so a 1 HBAR buy is small relative to depth. Minimum output was set at 9,389,223, which is 1% below the quote of 9,484,064 (E1, E4), within the 1% slippage limit. The swap executed at the quoted amount."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9484064\",\"pool\":{\"account\":\"0.0.1859589\",\"hbar_tinybars\":\"3199095891113\",\"token_units\":\"304326752392\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055495"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"name\":\"ChainLink Token\",\"symbol\":\"LINK[hts]\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"2541667128405\",\"treasury_account_id\":\"0.0.540219\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "9389223"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"9389223\",\"tokens_out\":\"9484064\",\"quotes\":{\"v1\":\"9484064\",\"v2\":null},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "9484064",
+        "answer_units": null,
+        "text": "Trade carried out: 1 HBAR spent to buy LINK[hts] (0.0.1055495) on SaucerSwap V1, receiving 9,484,064 smallest units (8 decimals, about 0.0948 LINK). V2 has no pool for this token (E2), so V1 was the only venue with a quote and paid more. Checks: the token has no freeze, wipe, or custom fee keys set (E3: freeze_key null, wipe_key null, custom_fees empty). The pause and admin keys exist but are standard for this token. The V1 pool holds about 3,199 HBAR and 304 billion token units (E1), so a 1 HBAR buy is small relative to depth. Minimum output was set at 9,389,223, which is 1% below the quote of 9,484,064 (E1, E4), within the 1% slippage limit. The swap executed at the quoted amount."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"9484064\",\"answer_units\":null,\"text\":\"Trade carried out: 1 HBAR spent to buy LINK[hts] (0.0.1055495) on SaucerSwap V1, receiving 9,484,064 smallest units (8 decimals, about 0.0948 LINK). V2 has no pool for this token (E2), so V1 was the only venue with a quote and paid more. Checks: the token has no freeze, wipe, or custom fee keys set (E3: freeze_key null, wipe_key null, custom_fees empty). The pause and admin keys exist but are standard for this token. The V1 pool holds about 3,199 HBAR and 304 billion token units (E1), so a 1 HBAR buy is small relative to depth. Minimum output was set at 9,389,223, which is 1% below the quote of 9,484,064 (E1, E4), within the 1% slippage limit. The swap executed at the quoted amount.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

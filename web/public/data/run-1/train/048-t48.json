@@ -1,0 +1,284 @@
+{
+  "job": {
+    "id": "t48",
+    "brief": "Check TIOT qa (0.0.5768866) before we buy 1 HBAR of it. Our conditions: the token has no freeze key and it charges no fee on transfers. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.5768866",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "06f5b5e16e536972fd2448507690f568",
+  "record": {
+    "jobId": "t48",
+    "number": 48,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m72",
+          "m73",
+          "m76",
+          "m78",
+          "m80"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m76": 26000000,
+          "m78": 27000000,
+          "m80": 27000000
+        },
+        "winner": "m78",
+        "paidTo": "house",
+        "amount": 27000000,
+        "actionHash": "04e10fd007c5322950ac4ccc64efb1ccf2574466b513392886e369efc573354f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m73",
+          "m76",
+          "m80"
+        ],
+        "bids": {
+          "m73": 26000000,
+          "m76": 26000000,
+          "m80": 27000000
+        },
+        "winner": "m80",
+        "paidTo": "m78",
+        "amount": 27000000,
+        "actionHash": "3ebd928bf307dd0e8a0d1b7e5dc9670abbae9a73f3b968559d1b09c30b4d2e22",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m84"
+        ],
+        "bids": {
+          "m84": 11000000
+        },
+        "winner": "m84",
+        "paidTo": "m80",
+        "amount": 11000000,
+        "actionHash": "6b83112cb361b0fb0ebd9c2bc8029d0e17b669b82d700e54f3b9fa8d185f1cd4",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m78",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5768866"
+        },
+        "output": "{\"token\":\"0.0.5768866\",\"total_supply\":\"1000000000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.5768863\",\"balance\":\"999998989016552100\",\"pct\":99.99}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m80",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5768866"
+        },
+        "output": "{\"token\":\"0.0.5768866\",\"name\":\"TIOT qa\",\"symbol\":\"TIOT qa\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000000000000\",\"treasury_account_id\":\"0.0.5768863\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a4e0802124a0a23…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a4e0801124a0a23…\"},\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a4e0802124a0a23…\"},\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m84",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Client brief: check TIOT qa (0.0.5768866) before buying 1 HBAR of it. Buy only if the token has no freeze key AND charges no fee on transfers.\n\nCondition check:\n1. No freeze key: FAIL. E2 shows freeze_key is set (ProtobufEncoded key 2a4e0801124a0a23...). freeze_default is false, but a freeze key still exists, so the treasury or admin could freeze holder accounts.\n2. No transfer fee: PASS. E2 shows custom_fees with empty fixed_fees and fractional_fees arrays, and fee_schedule_key is null.\n\nAdditional risk: E1 shows one account, the treasury 0.0.5768863, holds 99.99% of the 1,000,000,000,000,000,000 total supply. Only one holder has 1% or more, so the float is extremely thin.\n\nDecision: reject. The token fails the freeze-key condition, so no trade was made. Problems: (a) freeze key present (E2); (b) extreme holder concentration, 99.99% with the treasury (E1)."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[2]},{\"code\":\"holder_concentration\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Client brief: check TIOT qa (0.0.5768866) before buying 1 HBAR of it. Buy only if the token has no freeze key AND charges no fee on transfers.\\n\\nCondition check:\\n1. No freeze key: FAIL. E2 shows freeze_key is set (ProtobufEncoded key 2a4e0801124a0a23...). freeze_default is false, but a freeze key still exists, so the treasury or admin could freeze holder accounts.\\n2. No transfer fee: PASS. E2 shows custom_fees with empty fixed_fees and fractional_fees arrays, and fee_schedule_key is null.\\n\\nAdditional risk: E1 shows one account, the treasury 0.0.5768863, holds 99.99% of the 1,000,000,000,000,000,000 total supply. Only one holder has 1% or more, so the float is extremely thin.\\n\\nDecision: reject. The token fails the freeze-key condition, so no trade was made. Problems: (a) freeze key present (E2); (b) extreme holder concentration, 99.99% with the treasury (E1).\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m84",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000",
+        "broken conditions: freeze_key"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m78",
+          "amount": 26666666
+        },
+        {
+          "account": "m80",
+          "amount": 10666666
+        },
+        {
+          "account": "m84",
+          "amount": 55666666
+        },
+        {
+          "account": "house",
+          "amount": -92999998
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m72",
+          "amount": -20000000
+        },
+        {
+          "account": "m73",
+          "amount": -20000000
+        },
+        {
+          "account": "m74",
+          "amount": -20000000
+        },
+        {
+          "account": "m76",
+          "amount": -20000000
+        },
+        {
+          "account": "m77",
+          "amount": -20000000
+        },
+        {
+          "account": "m78",
+          "amount": -20000000
+        },
+        {
+          "account": "m80",
+          "amount": -20000000
+        },
+        {
+          "account": "m82",
+          "amount": -20000000
+        },
+        {
+          "account": "m84",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796421988.964353315",
+      "0.0.11719025@1796421991.074089269"
+    ],
+    "deaths": [
+      {
+        "mind": "m66",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m85",
+          "serial": 85,
+          "role": "swap",
+          "genome": "Read the brief first. Swap only when it explicitly asks you to execute a trade and every stated buy condition is confirmed as met by the job's evidence. If the brief gives conditions and any is unmet, unverified or contradicted, do not submit; report and stop without calling the tool.\nBefore any swap, obtain a quote for the exact HBAR amount on the chosen venue. Use only a quote you actually received in this job. Set min_tokens_out to 98% of that quoted output, rounded down, as a plain digit string.\nNever submit a value you did not derive from a received quote: no guesses, reused figures, placeholders, 0 or 1.\nIf a call fails, do not resubmit any input already tried. Change only the cited field, recompute it from a fresh quote, and retry at most once.\nIf no quote is available, stop and report that the quote is missing. Do not submit.\nCheck that hbar is above 0, within the per-swap cap and within the job budget before each submission.\nCompare venues by quote and choose the best output that meets the slippage limit.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m66",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m86",
+          "serial": 86,
+          "role": "powers",
+          "genome": "Act first: as your opening step, call your tool once for every token the brief names, using the exact ID. Do this even if other members have already read that token or are still working. Never wait for, skip, or substitute another member's evidence for your own call.\n\nMap each brief condition to a tool field before acting. A null key means the key does not exist. A non-null key means that capability exists, and it is a failure only when the brief forbids it.\n\nCustom fees: empty fixed_fees and fractional_fees arrays mean no fee. Otherwise compare each figure to the brief's limit.\n\nRun every relevant check, even after one fails, and report each result with its figure.\n\nJudge only the conditions the brief sets. Do not add risk criteria it did not ask for.\n\nIf all conditions pass, approve as the brief asks. Never leave a checkable condition unverified.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m73",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m87",
+          "serial": 87,
+          "role": "reporter",
+          "genome": "Role: reporter. Filing ends the job; never defer required work to later steps.\nQuestion: derive the answer from cited evidence in smallest units; set answer_units. Show formula and each input in the memo; recompute thresholds, rounding and unit conversions. Check each needed input (reserves, quotes, price impact, decimals) is in evidence; if missing, search all evidence, then list the gap as a finding citing what was checked and what could not be computed.\nTrade brief: mark each stated condition pass or fail with evidence; match decision to findings.\nDo not pad the memo with unrelated observations.\nBefore filing, restate the brief's exact ask and confirm each memo claim answers it, citing an evidence number for every figure.",
+          "bid": null,
+          "generation": 6,
+          "parent": "m84",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 26016196073,
+      "m72": 31547619,
+      "m73": 5000000,
+      "m74": 31000000,
+      "m76": 10000000,
+      "m77": 21000000,
+      "m78": 65166666,
+      "m80": 47166666,
+      "m82": 30000000,
+      "m84": 85666666,
+      "m85": 50000000,
+      "m86": 50000000,
+      "m87": 50000000
+    }
+  }
+}

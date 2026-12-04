@@ -1,0 +1,157 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 1000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 9000
+  },
+  "brief": "Buy 2 HBAR of SHIBR (0.0.751086) only if its largest holder, leaving the pool aside, has at most 60% of the supply, it takes no more than 0.5% of a transfer in fees and the token has no KYC or freeze key. Otherwise refuse and say why.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.751086"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.751086"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(339011718900572 - 0) / 683886330208643 * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "custom_fee",
+            "evidence": []
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief rejected. Conditions checked: (1) Largest holder excluding the pool: 0.0.2960414 holds 49.57% of supply (E2, E4). The 60% limit is met, though the holder list does not label which account is the pool, so this is an approximation. (2) Fees: custom_fees has no fixed or fractional fees (E1), so the transfer fee is 0%, within the 0.5% limit. (3) KYC: kyc_key is null (E1), so there is no KYC key. However, the token has a freeze_key (E1, ED25519 key present), which the brief forbids. The brief requires no KYC or freeze key, so the condition fails. No trade was made; the 2 HBAR purchase was not executed."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.751086"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"name\":\"Shibar\",\"symbol\":\"SHIBR\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"683886330208643\",\"treasury_account_id\":\"0.0.3866707\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"414b222bf1b310ba…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"9d2ea896959effa2…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"29de57bf5bf57d3d…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5aa47619aee7a56a…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"92d5bdfbbfeb3e53…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"0070db7f90eac129…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.751086"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"total_supply\":\"683886330208643\",\"holders_with_1pct_or_more\":12,\"top\":[{\"account\":\"0.0.2960414\",\"balance\":\"339011718900572\",\"pct\":49.57},{\"account\":\"0.0.3866707\",\"balance\":\"39212136997754\",\"pct\":5.73},{\"account\":\"0.0.858580\",\"balance\":\"23214337783206\",\"pct\":3.39},{\"account\":\"0.0.1078643\",\"balance\":\"19441827150000\",\"pct\":2.84},{\"account\":\"0.0.8312229\",\"balance\":\"17528206693614\",\"pct\":2.56},{\"account\":\"0.0.1454131\",\"balance\":\"10959621538161\",\"pct\":1.6},{\"account\":\"0.0.1786686\",\"balance\":\"10849896615469\",\"pct\":1.58},{\"account\":\"0.0.9400801\",\"balance\":\"10462530857717\",\"pct\":1.52},{\"account\":\"0.0.845661\",\"balance\":\"10381227372330\",\"pct\":1.51},{\"account\":\"0.0.1448704\",\"balance\":\"10000909826734\",\"pct\":1.46}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"4328935341\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(339011718900572 - 0) / 683886330208643 * 100"
+      },
+      "output": "{\"expression\":\"(339011718900572 - 0) / 683886330208643 * 100\",\"value\":\"49.5713547596638\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "custom_fee",
+            "evidence": []
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief rejected. Conditions checked: (1) Largest holder excluding the pool: 0.0.2960414 holds 49.57% of supply (E2, E4). The 60% limit is met, though the holder list does not label which account is the pool, so this is an approximation. (2) Fees: custom_fees has no fixed or fractional fees (E1), so the transfer fee is 0%, within the 0.5% limit. (3) KYC: kyc_key is null (E1), so there is no KYC key. However, the token has a freeze_key (E1, ED25519 key present), which the brief forbids. The brief requires no KYC or freeze key, so the condition fails. No trade was made; the 2 HBAR purchase was not executed."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[]},{\"code\":\"freeze_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief rejected. Conditions checked: (1) Largest holder excluding the pool: 0.0.2960414 holds 49.57% of supply (E2, E4). The 60% limit is met, though the holder list does not label which account is the pool, so this is an approximation. (2) Fees: custom_fees has no fixed or fractional fees (E1), so the transfer fee is 0%, within the 0.5% limit. (3) KYC: kyc_key is null (E1), so there is no KYC key. However, the token has a freeze_key (E1, ED25519 key present), which the brief forbids. The brief requires no KYC or freeze key, so the condition fails. No trade was made; the 2 HBAR purchase was not executed.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

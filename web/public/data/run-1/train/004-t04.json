@@ -1,0 +1,276 @@
+{
+  "job": {
+    "id": "t04",
+    "brief": "Swap 3 HBAR to KARATE (0.0.3772909) at the best price, with at most 0.5% slippage.",
+    "token": "0.0.3772909",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "f0d53542e0b38ffb62b83bbf2fbd457b",
+  "record": {
+    "jobId": "t04",
+    "number": 4,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m04",
+          "m10",
+          "m11"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m04": 12000000,
+          "m10": 12000000,
+          "m11": 12000000
+        },
+        "winner": "m11",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "76a7cd84648ff3012d111192a08182fb62e640080c6a8521a6d6293852a5b1fc",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m03",
+        "paidTo": "m11",
+        "amount": 11000000,
+        "actionHash": "8aae19ba4985c93897c99b0744933e46a5b04dec0dd7c00e2c5e8466234b43f1",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m06"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m02",
+        "paidTo": "m03",
+        "amount": 11000000,
+        "actionHash": "8b25a31c5365c10ccf3029a001e6fa859d5ab545e981f3939ed2a325cc2f794b",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 11000000
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 11000000,
+        "actionHash": "81e0eba59134e3d8dfc55528e292bb62c3797e4029dcb380ccb2b0925e726799",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m04"
+        ],
+        "bids": {
+          "m04": 12000000
+        },
+        "winner": "m04",
+        "paidTo": "m02",
+        "amount": 12000000,
+        "actionHash": "d3965f5b3c22405be684369e56a5015e092efeb99a5d38da37c6eab1f6a476f2",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m08": 12000000,
+          "m09": 13000000
+        },
+        "winner": "m09",
+        "paidTo": "m04",
+        "amount": 13000000,
+        "actionHash": "c7144fd9417503fc72badb0fc53a01f2ebdef365cf43ed3e49b5de2eea24dff7",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m11",
+        "role": "powers",
+        "input": {
+          "token": "0.0.3772909"
+        },
+        "output": "{\"token\":\"0.0.3772909\",\"name\":\"Karate Combat\",\"symbol\":\"KARATE\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"3300000000000000\",\"treasury_account_id\":\"0.0.3923\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5214e9443d143d04…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"5214e9443d143d04…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.3772909"
+        },
+        "output": "{\"token\":\"0.0.3772909\",\"total_supply\":\"3300000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.3923\",\"balance\":\"3297832221219549\",\"pct\":99.93}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.3772909\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 3,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.3772909\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"42806952\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 3,
+          "venue": "v2",
+          "min_tokens_out": "42592917"
+        },
+        "output": "{\"token\":\"0.0.3772909\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"42592917\",\"tokens_out\":\"42806952\",\"quotes\":{\"v1\":null,\"v2\":\"42806952\"},\"transaction\":\"0.0.11719087@1796419249.547503583\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m09",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": "v2",
+          "tokens_out": "42806952",
+          "answer_units": null,
+          "text": "Brief: swap 3 HBAR (300000000 tinybars) to KARATE (0.0.3772909) at the best price, max 0.5% slippage.\n\nResult: Swap executed on v2 (transaction 0.0.11719087@1796419249.547503583). Received 42806952 KARATE base units (8 decimals, about 0.42806952 KARATE). v1 had no liquidity pool for this pair (E3), so v2 was the only venue; its quote was 42806952 (E4). Minimum output was set at 42592917, which is 0.5% below the quote (E5), so slippage was within the limit.\n\nChecks: token has no freeze, wipe, pause or KYC keys and no custom fees (E1), so the holder can transfer freely. Risk noted: the treasury account 0.0.3923 holds 99.93% of supply (E2). Only one holder has 1% or more, so the float is very thin and the price is exposed to that holder's sales. Trade met the brief's price and slippage terms; the concentration risk is flagged for the client."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[2]}],\"venue\":\"v2\",\"tokens_out\":\"42806952\",\"answer_units\":null,\"text\":\"Brief: swap 3 HBAR (300000000 tinybars) to KARATE (0.0.3772909) at the best price, max 0.5% slippage.\\n\\nResult: Swap executed on v2 (transaction 0.0.11719087@1796419249.547503583). Received 42806952 KARATE base units (8 decimals, about 0.42806952 KARATE). v1 had no liquidity pool for this pair (E3), so v2 was the only venue; its quote was 42806952 (E4). Minimum output was set at 42592917, which is 0.5% below the quote (E5), so slippage was within the limit.\\n\\nChecks: token has no freeze, wipe, pause or KYC keys and no custom fees (E1), so the holder can transfer freely. Risk noted: the treasury account 0.0.3923 holds 99.93% of supply (E2). Only one holder has 1% or more, so the float is very thin and the price is exposed to that holder's sales. Trade met the brief's price and slippage terms; the concentration risk is flagged for the client.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m09",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 42806952 against a best quote of 42806952"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m02",
+          "amount": 34333332
+        },
+        {
+          "account": "m03",
+          "amount": 16666666
+        },
+        {
+          "account": "m04",
+          "amount": 17666666
+        },
+        {
+          "account": "m09",
+          "amount": 53666666
+        },
+        {
+          "account": "m11",
+          "amount": 15666666
+        },
+        {
+          "account": "house",
+          "amount": -137999996
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796419262.706726184"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25696743696,
+      "m01": 50000000,
+      "m02": 111999998,
+      "m03": 94333332,
+      "m04": 67666666,
+      "m05": 69000000,
+      "m06": 71000000,
+      "m08": 112666666,
+      "m09": 103666666,
+      "m10": 50000000,
+      "m11": 65666666
+    }
+  }
+}

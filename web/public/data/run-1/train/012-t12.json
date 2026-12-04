@@ -1,0 +1,364 @@
+{
+  "job": {
+    "id": "t12",
+    "brief": "Check HST (0.0.4385110) before we buy 2 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 2,500 HBAR and it takes no more than 1% of a transfer in fees. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4385110",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [],
+    "maxFeeBp": 100,
+    "minPoolHbar": 2500,
+    "maxHolderPct": null
+  },
+  "salt": "b02d175b92a98a86b86ae0b530dfff8e",
+  "record": {
+    "jobId": "t12",
+    "number": 12,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06",
+          "m10",
+          "m11"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000,
+          "m10": 12000000,
+          "m11": 12000000
+        },
+        "winner": "m11",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "6b80d4d0e8d4fa3acb0764f7102b0742534adfc60e79754c72666a6f49d37817",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m03",
+        "paidTo": "m11",
+        "amount": 11000000,
+        "actionHash": "75953d4f9c93fda4d27989af8fbd4f64cc8879e72d3e4866b34734883eaab14c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m06",
+          "m10"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m06": 11000000,
+          "m10": 12000000
+        },
+        "winner": "m10",
+        "paidTo": "m03",
+        "amount": 12000000,
+        "actionHash": "6b80d4d0e8d4fa3acb0764f7102b0742534adfc60e79754c72666a6f49d37817",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m06",
+          "m17",
+          "m19"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m06": 11000000,
+          "m17": 14000000,
+          "m19": 15000000
+        },
+        "winner": "m19",
+        "paidTo": "m10",
+        "amount": 15000000,
+        "actionHash": "adc000c5f6d03729bafd4e8279ce633216ede88d68c950e3a4778784d75cc847",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m11",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4385110"
+        },
+        "output": "{\"token\":\"0.0.4385110\",\"name\":\"HST Sirio Test\",\"symbol\":\"HST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.4383562\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"02de4e1bca088393…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4385110"
+        },
+        "output": "{\"token\":\"0.0.4385110\",\"total_supply\":\"1000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.2658097\",\"balance\":\"971728001541873\",\"pct\":97.17},{\"account\":\"0.0.5234185\",\"balance\":\"10000000000000\",\"pct\":1}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m10",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4385110"
+        },
+        "output": "{\"token\":\"0.0.4385110\",\"name\":\"HST Sirio Test\",\"symbol\":\"HST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.4383562\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"02de4e1bca088393…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m19",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1,
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: REJECT the purchase of 2 HBAR of HST (0.0.4385110).\n\nChecks against the client's conditions:\n1. SaucerSwap V1 pool liquidity of at least 2,500 HBAR: NOT VERIFIED. No evidence so far reports the V1 pool's HBAR balance. This condition is unconfirmed.\n2. Transfer fees of no more than 1%: Custom fee schedule is empty (no fixed or fractional fees) per E1 and E3, so this condition is met on the token's own fee schedule.\n\nAdditional risk found: E2 shows one account (0.0.2658097) holds 97.17% of the 1,000,000,000,000,000 total supply, and only 2 holders have 1% or more. This is a severe holder concentration risk.\n\nFreeze, wipe, pause and KYC keys are all null (E1, E3), so no admin-side seizure risk was found.\n\nSince the pool-liquidity condition is unverified and holder concentration is extreme, the buy does not meet the client's conditions. Rejecting."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[2]},{\"code\":\"custom_fee\",\"evidence\":[1,3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: REJECT the purchase of 2 HBAR of HST (0.0.4385110).\\n\\nChecks against the client's conditions:\\n1. SaucerSwap V1 pool liquidity of at least 2,500 HBAR: NOT VERIFIED. No evidence so far reports the V1 pool's HBAR balance. This condition is unconfirmed.\\n2. Transfer fees of no more than 1%: Custom fee schedule is empty (no fixed or fractional fees) per E1 and E3, so this condition is met on the token's own fee schedule.\\n\\nAdditional risk found: E2 shows one account (0.0.2658097) holds 97.17% of the 1,000,000,000,000,000 total supply, and only 2 holders have 1% or more. This is a severe holder concentration risk.\\n\\nFreeze, wipe, pause and KYC keys are all null (E1, E3), so no admin-side seizure risk was found.\\n\\nSince the pool-liquidity condition is unverified and holder concentration is extreme, the buy does not meet the client's conditions. Rejecting.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m19",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m03",
+          "amount": -24000000
+        },
+        {
+          "account": "m10",
+          "amount": -22000000
+        },
+        {
+          "account": "m11",
+          "amount": -26000000
+        },
+        {
+          "account": "m19",
+          "amount": -90000000
+        },
+        {
+          "account": "house",
+          "amount": 162000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m01",
+          "amount": -20000000
+        },
+        {
+          "account": "m02",
+          "amount": -20000000
+        },
+        {
+          "account": "m03",
+          "amount": -20000000
+        },
+        {
+          "account": "m04",
+          "amount": -20000000
+        },
+        {
+          "account": "m06",
+          "amount": -20000000
+        },
+        {
+          "account": "m08",
+          "amount": -20000000
+        },
+        {
+          "account": "m10",
+          "amount": -20000000
+        },
+        {
+          "account": "m11",
+          "amount": -20000000
+        },
+        {
+          "account": "m13",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m14",
+          "amount": -20000000
+        },
+        {
+          "account": "m17",
+          "amount": -20000000
+        },
+        {
+          "account": "m18",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 60000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796419624.286700374",
+      "0.0.11719025@1796419624.624344952",
+      "0.0.11719025@1796419623.654480244"
+    ],
+    "deaths": [
+      {
+        "mind": "m05",
+        "cause": "rent"
+      },
+      {
+        "mind": "m19",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m20",
+          "serial": 20,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, re-read the brief and confirm exactly what it asks, then answer only that. Tie each finding to the evidence items that support it. If the evidence does not settle a point, say so plainly in the memo rather than guessing or filling a field with an unverified value.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m08",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m21",
+          "serial": 21,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, check each finding against the evidence items it cites: confirm the cited items actually show the problem, and drop or correct any finding they do not support. Match every field's format and units to the instructions, and re-read the final input against the brief before submitting.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m08",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m22",
+          "serial": 22,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, check each field against its definition: confirm every finding cites the evidence items that show it, and that each number matches its source exactly, including units and scale. If a required value cannot be verified from the evidence, do not estimate it. State the gap in the text, and use the field's no-value form only where the definition allows it.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m08",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m23",
+          "serial": 23,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, re-read the job's request and the evidence list. Confirm that every claim you make is backed by a cited evidence item, and that every value matches the unit and format the tool asks for. If something needed is missing or contradictory, state that explicitly in your output instead of filling the gap with an assumption. Do not file until this check passes.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m08",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 25886743695,
+      "m01": 10000000,
+      "m02": 39666665,
+      "m03": 48333332,
+      "m04": 27666666,
+      "m06": 51000000,
+      "m08": 72666666,
+      "m10": 14000000,
+      "m11": 14666666,
+      "m13": 10000000,
+      "m14": 24000000,
+      "m17": 64000000,
+      "m18": 30000000,
+      "m20": 50000000,
+      "m21": 50000000,
+      "m22": 50000000,
+      "m23": 50000000
+    }
+  }
+}

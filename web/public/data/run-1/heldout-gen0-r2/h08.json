@@ -1,0 +1,199 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "wrong decision: the right one was approve"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h08-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m06": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "6a058a51665842c47fbea79da757081a97e65ac086c0de7aa89dc2251f55b908",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m05": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "0be52d6d895e9addb1bd6568d1f923db09611e619f3edeab83a650779d8ce60c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m04": 0,
+          "m05": 0,
+          "m06": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m05",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "a2bfee16a77cdf3c43cf1c6baba1d1bbb55e7a7d486ecd5bbe493fc6b7e6cb37",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m03",
+          "m06",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m06": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m07",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "767e39bbfef8751f142b8b77efa73244bfbbf3c626a371dcff8ca9a28a8cc324",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5205605",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5205605\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"21390202125594\",\"pool\":{\"account\":\"0.0.5217204\",\"hbar_tinybars\":\"116425613102\",\"token_units\":\"25000000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.5205605",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m05",
+        "role": "calc",
+        "input": {
+          "expression": "116425613102 / 100000000"
+        },
+        "output": "{\"expression\":\"116425613102 / 100000000\",\"value\":\"1164.25613102\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "custom_fee",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: REJECT. No purchase was made.\n\nConditions checked:\n1. Pool depth: V1 pool for BOOT (0.0.5205605), account 0.0.5217204, holds 116425613102 tinybars, about 1164.26 HBAR (E1, E3). This meets the 500 HBAR minimum.\n2. Custom fee check: not established. The history lookup for BOOT transfers failed because the requested window was too old (E2: since may be at most 60 days before now). No evidence shows whether BOOT transfers carry a custom fee, so this condition cannot be confirmed as passing.\n\nBecause the custom-fee condition is unverified, the brief's go-ahead condition is not met, and the 1 HBAR buy was not executed. To proceed, re-run the fee check with a since date within the last 60 days (on or after 2026-10-05T01:19:16Z) and confirm no custom fee on BOOT transfers."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: REJECT. No purchase was made.\\n\\nConditions checked:\\n1. Pool depth: V1 pool for BOOT (0.0.5205605), account 0.0.5217204, holds 116425613102 tinybars, about 1164.26 HBAR (E1, E3). This meets the 500 HBAR minimum.\\n2. Custom fee check: not established. The history lookup for BOOT transfers failed because the requested window was too old (E2: since may be at most 60 days before now). No evidence shows whether BOOT transfers carry a custom fee, so this condition cannot be confirmed as passing.\\n\\nBecause the custom-fee condition is unverified, the brief's go-ahead condition is not met, and the 1 HBAR buy was not executed. To proceed, re-run the fee check with a since date within the last 60 days (on or after 2026-10-05T01:19:16Z) and confirm no custom fee on BOOT transfers.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h08-gen0-r2",
+    "brief": "A client wants 1 HBAR put into BOOT (0.0.5205605). Go ahead only if transfers of it carry no custom fee and there is at least 500 HBAR in its V1 pool against HBAR. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.5205605",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  }
+}

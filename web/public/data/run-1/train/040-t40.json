@@ -1,0 +1,254 @@
+{
+  "job": {
+    "id": "t40",
+    "brief": "Buy 2 HBAR of VEST (0.0.7877209) only if there is at least 100 HBAR in its V1 pool against HBAR, the token has no pause key and its largest holder, leaving the pool aside, has at most 75% of the supply. Otherwise refuse and say why.",
+    "token": "0.0.7877209",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 100,
+    "maxHolderPct": 75
+  },
+  "salt": "5e47f592f1b9e881ec6fbacb51b2c0cf",
+  "record": {
+    "jobId": "t40",
+    "number": 40,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m63",
+          "m68",
+          "m70",
+          "m71",
+          "m72",
+          "m73",
+          "m74",
+          "m76"
+        ],
+        "bids": {
+          "m63": 22000000,
+          "m68": 24000000,
+          "m70": 26000000,
+          "m71": 24000000,
+          "m72": 25000000,
+          "m73": 26000000,
+          "m74": 26000000,
+          "m76": 26000000
+        },
+        "winner": "m76",
+        "paidTo": "house",
+        "amount": 26000000,
+        "actionHash": "7557c04681c8e50ae6f61e68db71e57431166e225c9438d1acd712ae109f5258",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m63",
+          "m68",
+          "m70",
+          "m71",
+          "m72",
+          "m73",
+          "m74",
+          "m76"
+        ],
+        "bids": {
+          "m63": 22000000,
+          "m68": 24000000,
+          "m70": 26000000,
+          "m71": 24000000,
+          "m72": 25000000,
+          "m73": 26000000,
+          "m74": 26000000,
+          "m76": 26000000
+        },
+        "winner": "m74",
+        "paidTo": "m76",
+        "amount": 26000000,
+        "actionHash": "8eaa28cfc7a7aa6d763dbfba678aab1fa87d9c006e9852be6becc9660ff7df20",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m63",
+          "m68",
+          "m70",
+          "m71",
+          "m72",
+          "m74",
+          "m76"
+        ],
+        "bids": {
+          "m63": 22000000,
+          "m68": 24000000,
+          "m70": 26000000,
+          "m71": 24000000,
+          "m72": 25000000,
+          "m74": 26000000,
+          "m76": 26000000
+        },
+        "winner": "m74",
+        "paidTo": "m74",
+        "amount": 26000000,
+        "actionHash": "604530aff5b09cc74fc3e104d03a5025675dd0e6b415147b7a9bafd87eeb6388",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m68",
+          "m72",
+          "m73",
+          "m75",
+          "m76"
+        ],
+        "bids": {
+          "m68": 24000000,
+          "m72": 25000000,
+          "m73": 26000000,
+          "m75": 27000000,
+          "m76": 26000000
+        },
+        "winner": "m75",
+        "paidTo": "m74",
+        "amount": 27000000,
+        "actionHash": "4bd5d387a9179d44c6510f7ad29e01f5a1d7cbd21f4281ea404b5b2e3f6db9e0",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m76",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7877209"
+        },
+        "output": "{\"token\":\"0.0.7877209\",\"name\":\"Vesting Test Token\",\"symbol\":\"VEST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7877160\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518a8e4e003\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518a8e4e003\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518a8e4e003\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m74",
+        "role": "history",
+        "input": {
+          "token": "0.0.7877209",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T21:57:44Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m74",
+        "role": "history",
+        "input": {
+          "token": "0.0.7877209",
+          "since": "2026-10-06T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.7877209\",\"decimals\":8,\"then\":{\"block\":41408779,\"timestamp\":\"1791244796.556383185\",\"pool\":{\"account\":\"0.0.7877277\",\"hbar_tinybars\":\"19356156495\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7877277\",\"hbar_tinybars\":\"19356156495\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m75",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "pause_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: REJECT the purchase of 2 HBAR of VEST (0.0.7877209).\n\nReason: the brief requires that the token have no pause key. E1 shows VEST has a pause_key set (protobuf key 0a0518a8e4e003), so the condition fails and no trade was made.\n\nChecks against the brief:\n- V1 pool at least 100 HBAR: E3 shows the pool 0.0.7877277 holds 19,356,156,495 tinybars (about 193.56 HBAR). This condition appears met, though E3 is a history read and was not checked against a live V1 pool quote.\n- No pause key: FAILED (E1).\n- Largest non-pool holder at most 75% of supply: NOT VERIFIED. E2 failed (the history window exceeded 60 days), and no holder data was collected. This condition cannot be confirmed.\n\nNotes: E3 shows no price drop and no HBAR drain over the window checked. Because one stated condition fails and another is unverified, the desk refuses the job."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"pause_key\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: REJECT the purchase of 2 HBAR of VEST (0.0.7877209).\\n\\nReason: the brief requires that the token have no pause key. E1 shows VEST has a pause_key set (protobuf key 0a0518a8e4e003), so the condition fails and no trade was made.\\n\\nChecks against the brief:\\n- V1 pool at least 100 HBAR: E3 shows the pool 0.0.7877277 holds 19,356,156,495 tinybars (about 193.56 HBAR). This condition appears met, though E3 is a history read and was not checked against a live V1 pool quote.\\n- No pause key: FAILED (E1).\\n- Largest non-pool holder at most 75% of supply: NOT VERIFIED. E2 failed (the history window exceeded 60 days), and no holder data was collected. This condition cannot be confirmed.\\n\\nNotes: E3 shows no price drop and no HBAR drain over the window checked. Because one stated condition fails and another is unverified, the desk refuses the job.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m75",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000",
+        "broken conditions: pause_key"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m74",
+          "amount": 41000000
+        },
+        {
+          "account": "m75",
+          "amount": 33000000
+        },
+        {
+          "account": "m76",
+          "amount": 20000000
+        },
+        {
+          "account": "house",
+          "amount": -94000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796421478.000193065"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26000116547,
+      "m54": 6597619,
+      "m63": 17934286,
+      "m65": 10000000,
+      "m66": 40333333,
+      "m68": 15714286,
+      "m70": 30000000,
+      "m71": 30000000,
+      "m72": 48047619,
+      "m73": 50000000,
+      "m74": 91000000,
+      "m75": 83000000,
+      "m76": 70000000
+    }
+  }
+}

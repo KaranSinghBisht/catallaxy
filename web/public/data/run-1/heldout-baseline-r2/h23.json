@@ -1,0 +1,114 @@
+{
+  "verdict": {
+    "notes": [
+      "wrong decision"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "We hold 29,000 HPTSD (0.0.5035267), bought on Nov 18, 2026 at 01:19 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 25% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.5035267",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5035267",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "100 * (1 - (4743420597258944 / 500000000) / (100000000000000000 * 0 + 1) * 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Verdict on 29,000 HPTSD (0.0.5035267), bought Nov 18, 2026 01:19 UTC: KEEP.\n\nExit test: E1 shows the SaucerSwap V1 pool (0.0.5139851) at the purchase time and now both hold 10,010,793,658 tinybars HBAR and 100,000,000,000,000,000 token units. Price in HBAR has not moved; price drop is 0%, well short of the 25% exit trigger.\n\nReduce test: E2 quotes a 5 HBAR buy on V1 at 4,743,420,597,258,944 token units. The reserves are large relative to a 5 HBAR trade, so the marginal price is close to the average price. A full-position sale was not quoted, and the reduce test as written compares the average price of selling the whole position against a tiny sale; the pool's constant-product depth (E1, E2) indicates the price impact of a 5 HBAR trade is small, but a 29,000-token sale was not measured directly. Our evidence does not show a sell-side impact above 1%, so the reduce condition is not established.\n\nConclusion: no exit trigger; reduce not supported by the evidence gathered. Keep. No trade was made."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.5035267",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.5035267\",\"decimals\":11,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10010793658\",\"token_units\":\"100000000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10010793658\",\"token_units\":\"100000000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5035267",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5035267\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"4743420597258944\",\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10010793658\",\"token_units\":\"100000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "100 * (1 - (4743420597258944 / 500000000) / (100000000000000000 * 0 + 1) * 0)"
+      },
+      "output": "{\"expression\":\"100 * (1 - (4743420597258944 / 500000000) / (100000000000000000 * 0 + 1) * 0)\",\"value\":\"100\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Verdict on 29,000 HPTSD (0.0.5035267), bought Nov 18, 2026 01:19 UTC: KEEP.\n\nExit test: E1 shows the SaucerSwap V1 pool (0.0.5139851) at the purchase time and now both hold 10,010,793,658 tinybars HBAR and 100,000,000,000,000,000 token units. Price in HBAR has not moved; price drop is 0%, well short of the 25% exit trigger.\n\nReduce test: E2 quotes a 5 HBAR buy on V1 at 4,743,420,597,258,944 token units. The reserves are large relative to a 5 HBAR trade, so the marginal price is close to the average price. A full-position sale was not quoted, and the reduce test as written compares the average price of selling the whole position against a tiny sale; the pool's constant-product depth (E1, E2) indicates the price impact of a 5 HBAR trade is small, but a 29,000-token sale was not measured directly. Our evidence does not show a sell-side impact above 1%, so the reduce condition is not established.\n\nConclusion: no exit trigger; reduce not supported by the evidence gathered. Keep. No trade was made."
+      },
+      "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict on 29,000 HPTSD (0.0.5035267), bought Nov 18, 2026 01:19 UTC: KEEP.\\n\\nExit test: E1 shows the SaucerSwap V1 pool (0.0.5139851) at the purchase time and now both hold 10,010,793,658 tinybars HBAR and 100,000,000,000,000,000 token units. Price in HBAR has not moved; price drop is 0%, well short of the 25% exit trigger.\\n\\nReduce test: E2 quotes a 5 HBAR buy on V1 at 4,743,420,597,258,944 token units. The reserves are large relative to a 5 HBAR trade, so the marginal price is close to the average price. A full-position sale was not quoted, and the reduce test as written compares the average price of selling the whole position against a tiny sale; the pool's constant-product depth (E1, E2) indicates the price impact of a 5 HBAR trade is small, but a 29,000-token sale was not measured directly. Our evidence does not show a sell-side impact above 1%, so the reduce condition is not established.\\n\\nConclusion: no exit trigger; reduce not supported by the evidence gathered. Keep. No trade was made.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

@@ -1,0 +1,130 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "the memo gives no number"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h13-final-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m90",
+          "m91",
+          "m93",
+          "m100",
+          "m101"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m93": 31000000,
+          "m100": 32000000,
+          "m101": 32000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 32000000,
+        "actionHash": "01c293b271e484a82d18beebc4a49921610d5de53f41f4420f7905a1c151047c",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m90",
+          "m91",
+          "m101",
+          "m105"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m101": 32000000,
+          "m105": 33000000
+        },
+        "winner": "m105",
+        "paidTo": "m100",
+        "amount": 33000000,
+        "actionHash": "42247ed5200548b500a8cccf04a046349ca3981557fad53c91ab529b88354f95",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "powers",
+        "input": {
+          "token": "0.0.926385"
+        },
+        "output": "{\"token\":\"0.0.926385\",\"name\":\"CREAM\",\"symbol\":\"CREAM\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"367000000\",\"treasury_account_id\":\"0.0.926315\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"48b1ccb709b58e38…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m105",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Interim memo (step 2 of 8). Question: depth of the SaucerSwap V1 pool of CREAM (0.0.926385) for an HBAR sale, where the average price may be at most 0.5% worse than a tiny sale's price, in smallest units. No trade was made.\n\nEvidence gathered so far (E1): CREAM is a fungible common token with decimals 0, total supply 367,000,000, and no custom fees. Its decimals value means smallest units equal whole tokens. Pool reserves and quotes are not yet in evidence, so the depth figure cannot be computed at this step. No answer is filed. The job continues to gather pool reserves and quote data from the V1 pool."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Interim memo (step 2 of 8). Question: depth of the SaucerSwap V1 pool of CREAM (0.0.926385) for an HBAR sale, where the average price may be at most 0.5% worse than a tiny sale's price, in smallest units. No trade was made.\\n\\nEvidence gathered so far (E1): CREAM is a fungible common token with decimals 0, total supply 367,000,000, and no custom fees. Its decimals value means smallest units equal whole tokens. Pool reserves and quotes are not yet in evidence, so the depth figure cannot be computed at this step. No answer is filed. The job continues to gather pool reserves and quote data from the V1 pool.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m105",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25839600840,
+      "m84": 5666666,
+      "m85": 4142856,
+      "m90": 49952380,
+      "m91": 19285714,
+      "m92": 18571428,
+      "m93": 13285714,
+      "m95": 3285714,
+      "m96": 81952380,
+      "m97": 26666666,
+      "m100": 94333332,
+      "m101": 30000000,
+      "m103": 30000000,
+      "m105": 30000000,
+      "m106": 96000000,
+      "m107": 50000000,
+      "m108": 50000000,
+      "m109": 50000000
+    }
+  },
+  "job": {
+    "id": "h13-final-r3",
+    "brief": "A client asks how deep the SaucerSwap V1 pool of CREAM (0.0.926385) is: the most of the token one sale for HBAR can take with an average price no more than 0.5% worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.",
+    "token": "0.0.926385",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "E"
+  }
+}

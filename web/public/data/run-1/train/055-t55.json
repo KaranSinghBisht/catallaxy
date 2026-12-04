@@ -1,0 +1,252 @@
+{
+  "job": {
+    "id": "t55",
+    "brief": "Buy 2 HBAR of $HERT (0.0.5217671) only if no account other than that pool holds more than 50% of the supply, there is at least 100,000 HBAR in its V1 pool against HBAR and any transfer fee is at most 1%. Otherwise refuse and say why.",
+    "token": "0.0.5217671",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [],
+    "maxFeeBp": 100,
+    "minPoolHbar": 100000,
+    "maxHolderPct": 50
+  },
+  "salt": "72ce811ccdcda6964ee542b064583de1",
+  "record": {
+    "jobId": "t55",
+    "number": 55,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m78",
+          "m80",
+          "m86",
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m96",
+          "m100"
+        ],
+        "bids": {
+          "m78": 27000000,
+          "m80": 27000000,
+          "m86": 30000000,
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m96": 28000000,
+          "m100": 32000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 32000000,
+        "actionHash": "ff95309858aec5025aab094d20c0fb6c3ecbb9710ae0f267aec35b4ac9e568a8",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m78",
+          "m80",
+          "m86",
+          "m90",
+          "m91",
+          "m93"
+        ],
+        "bids": {
+          "m78": 27000000,
+          "m80": 27000000,
+          "m86": 30000000,
+          "m90": 31000000,
+          "m91": 31000000,
+          "m93": 31000000
+        },
+        "winner": "m90",
+        "paidTo": "m100",
+        "amount": 31000000,
+        "actionHash": "f523faf51bd3ec762623ec6afdd847fc5475fc5d4b39ddf0c9a480d4309a030e",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m78",
+          "m84",
+          "m90",
+          "m91",
+          "m96"
+        ],
+        "bids": {
+          "m78": 27000000,
+          "m84": 11000000,
+          "m90": 31000000,
+          "m91": 31000000,
+          "m96": 28000000
+        },
+        "winner": "m90",
+        "paidTo": "m90",
+        "amount": 31000000,
+        "actionHash": "4833d75f43921320ccf971b13062a2d536f7645fccbeafa8c07b63cd34634218",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m78",
+          "m84",
+          "m86",
+          "m90",
+          "m93",
+          "m96",
+          "m99",
+          "m100"
+        ],
+        "bids": {
+          "m78": 27000000,
+          "m84": 11000000,
+          "m86": 30000000,
+          "m90": 31000000,
+          "m93": 31000000,
+          "m96": 28000000,
+          "m99": 33000000,
+          "m100": 32000000
+        },
+        "winner": "m99",
+        "paidTo": "m90",
+        "amount": 33000000,
+        "actionHash": "4c073843284a636ed7d180be0b3a22c97b392bf714bc0af5be25c3674de3d9a1",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5217671"
+        },
+        "output": "{\"token\":\"0.0.5217671\",\"name\":\"HERT\",\"symbol\":\"$HERT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000000\",\"treasury_account_id\":\"0.0.5187395\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c3cebc02\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m90",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5217671",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5217671\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"120901215148\",\"pool\":{\"account\":\"0.0.5220283\",\"hbar_tinybars\":\"2194339230743\",\"token_units\":\"1330603746975450\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m90",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5217671",
+          "hbar": 2,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.5217671\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m99",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: REJECT. The brief's conditions are not all verified, so no trade was made.\n\nCondition checks:\n1. Holder concentration (no account other than the pool holds more than 50%): NOT VERIFIED. The evidence shows total supply of 100000000000000000 base units (E1) and treasury 0.0.5187395, but no holder distribution has been gathered. The treasury alone is not checked against the 50% limit, and the pool account is 0.0.5220283 (E2).\n2. V1 pool liquidity of at least 100,000 HBAR: PASS. E2 shows the V1 pool 0.0.5220283 holds 2194339230743 tinybars, about 21,943.39 HBAR. That is below the 100,000 HBAR requirement, so this condition FAILS. (2194339230743 / 100000000 = 21943.39 HBAR; 100,000 HBAR = 10,000,000,000,000 tinybars.)\n3. Transfer fee at most 1%: PASS. E1 shows custom_fees with empty fixed_fees and fractional_fees, so there is no transfer fee.\n\nConclusion: the V1 pool holds roughly 21,943 HBAR, well short of the 100,000 HBAR minimum, so the brief's conditions fail. The desk also did not confirm the holder concentration condition. The trade is refused."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: REJECT. The brief's conditions are not all verified, so no trade was made.\\n\\nCondition checks:\\n1. Holder concentration (no account other than the pool holds more than 50%): NOT VERIFIED. The evidence shows total supply of 100000000000000000 base units (E1) and treasury 0.0.5187395, but no holder distribution has been gathered. The treasury alone is not checked against the 50% limit, and the pool account is 0.0.5220283 (E2).\\n2. V1 pool liquidity of at least 100,000 HBAR: PASS. E2 shows the V1 pool 0.0.5220283 holds 2194339230743 tinybars, about 21,943.39 HBAR. That is below the 100,000 HBAR requirement, so this condition FAILS. (2194339230743 / 100000000 = 21943.39 HBAR; 100,000 HBAR = 10,000,000,000,000 tinybars.)\\n3. Transfer fee at most 1%: PASS. E1 shows custom_fees with empty fixed_fees and fractional_fees, so there is no transfer fee.\\n\\nConclusion: the V1 pool holds roughly 21,943 HBAR, well short of the 100,000 HBAR minimum, so the brief's conditions fail. The desk also did not confirm the holder concentration condition. The trade is refused.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m99",
+    "verdict": {
+      "scoreBp": 6000,
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000",
+        "broken conditions: low_liquidity"
+      ]
+    },
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m90",
+          "amount": 12000000
+        },
+        {
+          "account": "m99",
+          "amount": -18000000
+        },
+        {
+          "account": "m100",
+          "amount": 4000000
+        },
+        {
+          "account": "house",
+          "amount": 2000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796422588.235080540"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25807315124,
+      "m78": 15666666,
+      "m80": 7166666,
+      "m84": 45666666,
+      "m85": 44142856,
+      "m86": 6785714,
+      "m89": 10000000,
+      "m90": 72285714,
+      "m91": 59285714,
+      "m92": 58571428,
+      "m93": 53285714,
+      "m95": 43285714,
+      "m96": 83285714,
+      "m97": 50000000,
+      "m98": 50000000,
+      "m99": 32000000,
+      "m100": 54000000
+    }
+  }
+}

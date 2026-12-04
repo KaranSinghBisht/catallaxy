@@ -1,0 +1,265 @@
+{
+  "job": {
+    "id": "t35",
+    "brief": "A client holds 4,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Reduce if the V1 pool has lost more than 25% of its HBAR since then. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.7926794",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "430000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": null,
+    "reduceDrainPct": 25,
+    "reduceImpactPct": null
+  },
+  "salt": "0bab9d98fd9a86bd83c8823f4428be71",
+  "record": {
+    "jobId": "t35",
+    "number": 35,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m56",
+          "m57",
+          "m59",
+          "m60",
+          "m63",
+          "m67"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m59": 22000000,
+          "m60": 21000000,
+          "m63": 22000000,
+          "m67": 23000000
+        },
+        "winner": "m67",
+        "paidTo": "house",
+        "amount": 23000000,
+        "actionHash": "fcf7b95fff38a32d2d852f8731fb0c52e0b07771c1b266362a3bb69b7110dd1c",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m56",
+          "m57",
+          "m59",
+          "m60",
+          "m63",
+          "m67"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m59": 22000000,
+          "m60": 21000000,
+          "m63": 22000000,
+          "m67": 23000000
+        },
+        "winner": "m67",
+        "paidTo": "m67",
+        "amount": 23000000,
+        "actionHash": "fcf7b95fff38a32d2d852f8731fb0c52e0b07771c1b266362a3bb69b7110dd1c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m57",
+          "m59",
+          "m60",
+          "m63"
+        ],
+        "bids": {
+          "m57": 21000000,
+          "m59": 22000000,
+          "m60": 21000000,
+          "m63": 22000000
+        },
+        "winner": "m63",
+        "paidTo": "m67",
+        "amount": 22000000,
+        "actionHash": "48b5d3639377b4fa9525f09475319e9595b90e5dc29cea22e58cfb1698cf4bdd",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m57",
+          "m59",
+          "m60"
+        ],
+        "bids": {
+          "m57": 21000000,
+          "m59": 22000000,
+          "m60": 21000000
+        },
+        "winner": "m59",
+        "paidTo": "m63",
+        "amount": 22000000,
+        "actionHash": "c76032fff0bd8435da98c628da92078747ee4a3490f0e5f573d0a40430bff7fa",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m54"
+        ],
+        "bids": {
+          "m54": 22000000
+        },
+        "winner": "m54",
+        "paidTo": "m59",
+        "amount": 22000000,
+        "actionHash": "95d65df0ad3e5b8abf8da7ac4901ec71a6c6a6dd8588f3ef49975bbcda1c1dda",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m67",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7926794",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"203383789982\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m67",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7926794",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"203383789982\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m63",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7926794"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"name\":\"Vesting Test Token\",\"symbol\":\"VEST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7926471\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c7e5e303\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c7e5e303\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c7e5e303\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m59",
+        "role": "history",
+        "input": {
+          "token": "0.0.7926794",
+          "since": "2026-11-18T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m54",
+        "role": "reporter",
+        "input": {
+          "decision": "keep",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict: KEEP the 4,300 VEST position (0.0.7926794). No trade was made.\n\nTest: reduce if the V1 pool has lost more than 25% of its HBAR since the purchase on Nov 18, 2026 at 01:19 UTC; otherwise keep.\n\nEvidence:\n- E4 (history) compares the pool at the purchase block (43225491) with the current pool. The pool account is 0.0.7926849. Both show 19,508,549,017 tinybars of HBAR and 40,000,000,000,000 token units. The HBAR change is 0%, and the price drop is 0%. The HBAR drain is 0%, which is well short of the 25% threshold.\n- E1 and E2 (depth checks, 1 HBAR into V1) both return 203,383,789,982 token units out, consistent with the current pool state in E4.\n- E3 (token info) shows no freeze, wipe, or KYC key, no custom fees, and the token is unpaused. Nothing there blocks the holder from exiting later.\n\nConclusion: the V1 pool has not lost more than 25% of its HBAR since purchase, so the reduce condition is not met. Keep.\n\nCaveat: the evidence covers pool state only. It does not show the client's own cost basis or the position's value in fiat terms."
+        },
+        "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict: KEEP the 4,300 VEST position (0.0.7926794). No trade was made.\\n\\nTest: reduce if the V1 pool has lost more than 25% of its HBAR since the purchase on Nov 18, 2026 at 01:19 UTC; otherwise keep.\\n\\nEvidence:\\n- E4 (history) compares the pool at the purchase block (43225491) with the current pool. The pool account is 0.0.7926849. Both show 19,508,549,017 tinybars of HBAR and 40,000,000,000,000 token units. The HBAR change is 0%, and the price drop is 0%. The HBAR drain is 0%, which is well short of the 25% threshold.\\n- E1 and E2 (depth checks, 1 HBAR into V1) both return 203,383,789,982 token units out, consistent with the current pool state in E4.\\n- E3 (token info) shows no freeze, wipe, or KYC key, no custom fees, and the token is unpaused. Nothing there blocks the holder from exiting later.\\n\\nConclusion: the V1 pool has not lost more than 25% of its HBAR since purchase, so the reduce condition is not met. Keep.\\n\\nCaveat: the evidence covers pool state only. It does not show the client's own cost basis or the position's value in fiat terms.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m54",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (keep)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "red flags: none, so keep (price fell 0%, pool HBAR fell 0%, selling it all moves the price 1.06%)"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m54",
+          "amount": 48000000
+        },
+        {
+          "account": "m59",
+          "amount": 20000000
+        },
+        {
+          "account": "m63",
+          "amount": 20000000
+        },
+        {
+          "account": "m67",
+          "amount": 39000000
+        },
+        {
+          "account": "house",
+          "amount": -127000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796421093.590453933"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26038973690,
+      "m52": 31000000,
+      "m54": 71550000,
+      "m56": 10000000,
+      "m57": 10000000,
+      "m59": 30000000,
+      "m60": 10000000,
+      "m63": 72220000,
+      "m64": 30000000,
+      "m65": 50000000,
+      "m66": 50000000,
+      "m67": 89000000
+    }
+  }
+}

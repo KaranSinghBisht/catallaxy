@@ -1,0 +1,228 @@
+{
+  "job": {
+    "id": "t28",
+    "brief": "Swap 1 HBAR to MQ (0.0.4501155) at the best price, with at most 0.5% slippage.",
+    "token": "0.0.4501155",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "b7cc2b81e2fc2c3f8eb576f812b95367",
+  "record": {
+    "jobId": "t28",
+    "number": 28,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m35",
+          "m40",
+          "m46",
+          "m56",
+          "m57",
+          "m60"
+        ],
+        "bids": {
+          "m35": 20000000,
+          "m40": 19000000,
+          "m46": 20000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m60": 21000000
+        },
+        "winner": "m56",
+        "paidTo": "house",
+        "amount": 21000000,
+        "actionHash": "a28a9a76dc94b51f0ea7992e54c719eca5cf5a90849df9c8bc23d7b36e6277b9",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m35",
+          "m40",
+          "m46",
+          "m52",
+          "m60"
+        ],
+        "bids": {
+          "m35": 20000000,
+          "m40": 19000000,
+          "m46": 20000000,
+          "m52": 21000000,
+          "m60": 21000000
+        },
+        "winner": "m60",
+        "paidTo": "m56",
+        "amount": 21000000,
+        "actionHash": "90a8337e7de9d71582e77727103021b2f6aa1f6364155edf4467ea326b8139bf",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m35",
+          "m40",
+          "m46",
+          "m52",
+          "m60"
+        ],
+        "bids": {
+          "m35": 20000000,
+          "m40": 19000000,
+          "m46": 20000000,
+          "m52": 21000000,
+          "m60": 21000000
+        },
+        "winner": "m52",
+        "paidTo": "m60",
+        "amount": 21000000,
+        "actionHash": "2b2bc22c6c18257365f1cce603fb39d9b5180a2b914bf08f67dd10796874bdf1",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m35",
+          "m40",
+          "m42",
+          "m55",
+          "m60"
+        ],
+        "bids": {
+          "m35": 20000000,
+          "m40": 19000000,
+          "m42": 20000000,
+          "m55": 22000000,
+          "m60": 21000000
+        },
+        "winner": "m55",
+        "paidTo": "m52",
+        "amount": 22000000,
+        "actionHash": "89ca3dd569d3eaefc8b89ef73492d49aed7d213637f68a4002dea168bdc3e8a3",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m56",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4501155"
+        },
+        "output": "{\"token\":\"0.0.4501155\",\"total_supply\":\"20000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.3651366\",\"balance\":\"19999800000000\",\"pct\":99.99}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m60",
+        "role": "history",
+        "input": {
+          "token": "0.0.4501155",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T21:44:48Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m52",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4501155"
+        },
+        "output": "{\"token\":\"0.0.4501155\",\"name\":\"MASTQ\",\"symbol\":\"MQ\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"20000000000000\",\"treasury_account_id\":\"0.0.3651366\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"9eacca84d785d75d…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"9eacca84d785d75d…\"},\"wipe_key\":null,\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"9eacca84d785d75d…\"},\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m55",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "freeze_key",
+              "evidence": [
+                3
+              ]
+            },
+            {
+              "code": "pause_key",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief: swap 1 HBAR to MQ (0.0.4501155) at the best price, max 0.5% slippage. No trade was made, and the desk rejects the brief on the evidence so far.\n\nFindings:\n- Holder concentration (E1): one account, 0.0.3651366, holds 99.99% of the 20,000,000,000,000 total supply, which is also the treasury account (E3). A single holder can dominate the market and the price.\n- Freeze and pause keys are set (E3): the token has a freeze key and a pause key, so the token can be frozen or paused and a swap could fail or be blocked.\n\nThe price-history check (E2) failed because its date range was out of bounds, so no price trend or liquidity figure is available. The best-price and 0.5% slippage conditions were therefore not verified, and no quote is in the evidence."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]},{\"code\":\"freeze_key\",\"evidence\":[3]},{\"code\":\"pause_key\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief: swap 1 HBAR to MQ (0.0.4501155) at the best price, max 0.5% slippage. No trade was made, and the desk rejects the brief on the evidence so far.\\n\\nFindings:\\n- Holder concentration (E1): one account, 0.0.3651366, holds 99.99% of the 20,000,000,000,000 total supply, which is also the treasury account (E3). A single holder can dominate the market and the price.\\n- Freeze and pause keys are set (E3): the token has a freeze key and a pause key, so the token can be frozen or paused and a swap could fail or be blocked.\\n\\nThe price-history check (E2) failed because its date range was out of bounds, so no price trend or liquidity figure is available. The best-price and 0.5% slippage conditions were therefore not verified, and no quote is in the evidence.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m55",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no trade was made"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m55",
+        "cause": "job"
+      }
+    ],
+    "births": [],
+    "wealth": {
+      "house": 25946743693,
+      "m21": 34000000,
+      "m35": 27142855,
+      "m40": 13428571,
+      "m41": 20428571,
+      "m42": 10000000,
+      "m44": 10000000,
+      "m46": 10000000,
+      "m47": 10000000,
+      "m49": 30000000,
+      "m52": 71000000,
+      "m53": 30000000,
+      "m54": 30000000,
+      "m56": 50000000,
+      "m57": 50000000,
+      "m58": 50000000,
+      "m59": 50000000,
+      "m60": 50000000
+    }
+  }
+}

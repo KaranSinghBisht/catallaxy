@@ -1,0 +1,214 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "no trade was made"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h11-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m04",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m04": 0,
+          "m06": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "db613d5055247aea0bb28bf5495f0dc9bf6322ca0a8fa66cd221caeeee651243",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01"
+        ],
+        "bids": {
+          "m01": 0
+        },
+        "winner": "m01",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "c8f11714c379828fd77c042fcc93714b2b45c1bf575e48cf8f553d1eb4f29dc4",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m04",
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m04": 0,
+          "m05": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "59d69004f9f2fd15ed05741611dd2ae3f26ff2f03a78f57cd3a2705659b395ca",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m04",
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m04": 0,
+          "m05": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "e9034dd2185b1e86ecf455ee8b1e9b7288048bcdacf2909da5d39cfd30fac5e5",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m04",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m04": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "5b4181e2cb2d5446e47a9fda43762968796bd802b428e213c88dc0636a8602f4",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4360535",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4360535\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"29921881325\",\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"26408530408\",\"token_units\":\"2671823963717\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4360535"
+        },
+        "output": "{\"token\":\"0.0.4360535\",\"name\":\"HLQT\",\"symbol\":\"HLQT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"10000000000000000\",\"treasury_account_id\":\"0.0.4360534\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518d6928a02\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.4360535",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:51:22Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.4360535",
+          "since": "2026-12-04T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.4360535\",\"decimals\":8,\"then\":{\"block\":43898161,\"timestamp\":\"1796342397.573287104\",\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"26408530408\",\"token_units\":\"2671823963717\"}},\"now\":{\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"26408530408\",\"token_units\":\"2671823963717\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief: buy 3 HBAR worth of HLQT (0.0.4360535) with at most 0.1% slippage.\n\nFindings:\n- No trade was made. The only quote (E1, venue v1) gives 29,921,881,325 token units for 300,000,000 tinybars. That quote is not checked against a 0.1% slippage bound, and no execution at that price has been confirmed. The pool is shallow: 26,408,530,408 tinybars and 2,671,823,963,717 token units. A 3 HBAR order is about 1.1% of the HBAR side, so price impact is likely well above 0.1%. No venue v2 quote was obtained to compare.\n- Token checks (E2): no freeze, wipe, pause or KYC keys are set, there are no custom fees, and the supply key is set. These do not block a trade.\n- Price history (E4) shows 0% price drop and 0% HBAR drain over the window it covers. The earlier history request failed because the window was too old (E3).\n\nDecision: reject, because the slippage condition cannot be verified from the evidence. A fill should be requested with a minimum-output limit set to within 0.1% of a fresh quote."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief: buy 3 HBAR worth of HLQT (0.0.4360535) with at most 0.1% slippage.\\n\\nFindings:\\n- No trade was made. The only quote (E1, venue v1) gives 29,921,881,325 token units for 300,000,000 tinybars. That quote is not checked against a 0.1% slippage bound, and no execution at that price has been confirmed. The pool is shallow: 26,408,530,408 tinybars and 2,671,823,963,717 token units. A 3 HBAR order is about 1.1% of the HBAR side, so price impact is likely well above 0.1%. No venue v2 quote was obtained to compare.\\n- Token checks (E2): no freeze, wipe, pause or KYC keys are set, there are no custom fees, and the supply key is set. These do not block a trade.\\n- Price history (E4) shows 0% price drop and 0% HBAR drain over the window it covers. The earlier history request failed because the window was too old (E3).\\n\\nDecision: reject, because the slippage condition cannot be verified from the evidence. A fill should be requested with a minimum-output limit set to within 0.1% of a fresh quote.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m08",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h11-gen0-r1",
+    "brief": "We need 3 HBAR of HLQT (0.0.4360535). Get the best fill you can and do not accept more than 0.1% slippage.",
+    "token": "0.0.4360535",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43901436,
+      "timestamp": "1796349082.073210104"
+    },
+    "family": "B"
+  }
+}

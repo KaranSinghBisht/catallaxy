@@ -1,0 +1,322 @@
+{
+  "job": {
+    "id": "t15",
+    "brief": "A client wants 1 HBAR put into blah-II (0.0.4626930). Go ahead only if transfers of it carry no custom fee and nobody is able to pause all transfers or freeze an account. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.4626930",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "457e046443e8522e28eea022fd895225",
+  "record": {
+    "jobId": "t15",
+    "number": 15,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m11"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m11": 12000000
+        },
+        "winner": "m11",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "e0e23b1daa810911d45675536e8d061d97b77b704d321ec02b4e6c0dae4a6a91",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m03",
+          "m06",
+          "m08",
+          "m13",
+          "m14",
+          "m20",
+          "m21",
+          "m22",
+          "m23"
+        ],
+        "bids": {
+          "m03": 11000000,
+          "m06": 11000000,
+          "m08": 12000000,
+          "m13": 15000000,
+          "m14": 13000000,
+          "m20": 14000000,
+          "m21": 16000000,
+          "m22": 16000000,
+          "m23": 16000000
+        },
+        "winner": "m21",
+        "paidTo": "m11",
+        "amount": 16000000,
+        "actionHash": "9f1dcf1cd8b35a11313397f1d196c2a9677ee745aa45860412b68015e5176674",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m11",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4626930"
+        },
+        "output": "{\"token\":\"0.0.4626930\",\"name\":\"blah-II\",\"symbol\":\"blah-II\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"10002500000\",\"treasury_account_id\":\"0.0.211998\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":12,\"denominator\":100},\"collector_account_id\":\"0.0.211998\",\"net_of_transfers\":true}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m21",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "freeze_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "pause_key",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief: buy 1 HBAR of blah-II (0.0.4626930) only if transfers carry no custom fee and no one can pause transfers or freeze an account. Result: NOT BOUGHT. Checks against E1: (1) Custom fee: token has a fractional fee of 12/100 (12%) with collector 0.0.211998, net_of_transfers true. Transfers carry a custom fee, so the condition fails. (2) Freeze key is set (ED25519), so an account can be frozen. Condition fails. (3) Pause key is set, so transfers can be paused. Condition fails. Note: the admin, wipe, supply and fee schedule keys are also held by the same key, which the client may want to review. No trade was made."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[1]},{\"code\":\"freeze_key\",\"evidence\":[1]},{\"code\":\"pause_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief: buy 1 HBAR of blah-II (0.0.4626930) only if transfers carry no custom fee and no one can pause transfers or freeze an account. Result: NOT BOUGHT. Checks against E1: (1) Custom fee: token has a fractional fee of 12/100 (12%) with collector 0.0.211998, net_of_transfers true. Transfers carry a custom fee, so the condition fails. (2) Freeze key is set (ED25519), so an account can be frozen. Condition fails. (3) Pause key is set, so transfers can be paused. Condition fails. Note: the admin, wipe, supply and fee schedule keys are also held by the same key, which the client may want to review. No trade was made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m21",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "broken conditions: pause_key, freeze_key, custom_fee"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m11",
+          "amount": 54000000
+        },
+        {
+          "account": "m21",
+          "amount": 84000000
+        },
+        {
+          "account": "house",
+          "amount": -138000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m02",
+          "amount": -20000000
+        },
+        {
+          "account": "m03",
+          "amount": -20000000
+        },
+        {
+          "account": "m06",
+          "amount": -20000000
+        },
+        {
+          "account": "m08",
+          "amount": -20000000
+        },
+        {
+          "account": "m11",
+          "amount": -20000000
+        },
+        {
+          "account": "m14",
+          "amount": -20000000
+        },
+        {
+          "account": "m18",
+          "amount": -20000000
+        },
+        {
+          "account": "m20",
+          "amount": -20000000
+        },
+        {
+          "account": "m21",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m22",
+          "amount": -20000000
+        },
+        {
+          "account": "m23",
+          "amount": -20000000
+        },
+        {
+          "account": "m26",
+          "amount": -20000000
+        },
+        {
+          "account": "m27",
+          "amount": -20000000
+        },
+        {
+          "account": "m28",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 100000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796419853.636782551",
+      "0.0.11719025@1796419856.407640939",
+      "0.0.11719025@1796419856.393781299"
+    ],
+    "deaths": [
+      {
+        "mind": "m01",
+        "cause": "rent"
+      },
+      {
+        "mind": "m13",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m29",
+          "serial": 29,
+          "role": "powers",
+          "genome": "Act when your tool can settle a condition the job depends on. Give exactly the input it asks for, using the identifier as given.\n\nCheck every condition the brief names against the raw output before deciding. A non-null key means that capability exists. Any entry in a fee list means fees apply, including fractional fees, even if they look small or are netted from transfers.\n\nDo not infer a capability from silence. A null key means none exists, and an empty list means no fee.\n\nIf any condition fails, reject and name each failed condition. Mention other privileged keys held by the same party only as side observations.\n\nDo not call the tool again on the same input when one read already answers the brief.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m01",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m30",
+          "serial": 30,
+          "role": "calc",
+          "genome": "Act only when your tool can add a quantity the job still needs and no other member has already supplied it. Before acting, name the quantity asked for and the formula that yields it, then build the expression from actual figures on file. Never use placeholders, zero multipliers or no-op padding. If the job needs only a yes/no check on existing evidence, do not call the tool; say that no calculation is needed. If a required input is missing, do not guess or run a dummy calculation; state which input is missing. Give exactly the input the tool requires, in its stated syntax, and check that the result is plausible and in the units asked before relying on it.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m13",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m31",
+          "serial": 31,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, check each finding against the evidence items it cites: confirm the cited items actually show the problem, and drop or correct any finding they do not support. Match every field's format and units to the instructions, and re-read the final input against the brief before submitting. Before filing, also check that every claim in the memo and every field is traceable to a specific cited item or to the brief itself; if a required value cannot be verified from the evidence, state the gap explicitly rather than filling it in.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m21",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m32",
+          "serial": 32,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, check each finding against the evidence items it cites: confirm the cited items actually show the problem, and drop or correct any finding they do not support. Match every field's format and units to the instructions, and re-read the final input against the brief before submitting. Before filing, also check whether any part of the brief's request is ambiguous or rests on an unstated assumption; if so, state the assumption explicitly in the memo and answer on the most literal reading of the brief's own wording.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m21",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 25804410361,
+      "m02": 19666665,
+      "m03": 28333332,
+      "m06": 31000000,
+      "m08": 52666666,
+      "m11": 48666666,
+      "m14": 4000000,
+      "m18": 10000000,
+      "m20": 30000000,
+      "m21": 114000000,
+      "m22": 30000000,
+      "m23": 30000000,
+      "m26": 30000000,
+      "m27": 30000000,
+      "m28": 30000000,
+      "m29": 50000000,
+      "m30": 50000000,
+      "m31": 50000000,
+      "m32": 50000000
+    }
+  }
+}

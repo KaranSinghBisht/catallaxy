@@ -1,0 +1,153 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "wrong decision: the right one was approve"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h08-final-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m97",
+          "m100",
+          "m101",
+          "m107"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m97": 33000000,
+          "m100": 32000000,
+          "m101": 32000000,
+          "m107": 0
+        },
+        "winner": "m97",
+        "paidTo": "house",
+        "amount": 33000000,
+        "actionHash": "9f83e3e800059c3ce89d737e361ae77bc322e83dcebd79519ae3c9ea70841f2d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m96",
+          "m100",
+          "m101",
+          "m103",
+          "m105",
+          "m106",
+          "m107",
+          "m108"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m96": 28000000,
+          "m100": 32000000,
+          "m101": 32000000,
+          "m103": 0,
+          "m105": 33000000,
+          "m106": 34000000,
+          "m107": 0,
+          "m108": 0
+        },
+        "winner": "m106",
+        "paidTo": "m97",
+        "amount": 34000000,
+        "actionHash": "77a6cc482377ec657e653316d0a74226e11084a469a7138a27677f8ee02c078d",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m97",
+        "role": "history",
+        "input": {
+          "token": "0.0.5205605",
+          "since": "2026-11-20T14:05:00Z"
+        },
+        "output": "{\"token\":\"0.0.5205605\",\"decimals\":8,\"then\":{\"block\":43332073,\"timestamp\":\"1795183496.393480838\",\"pool\":{\"account\":\"0.0.5217204\",\"hbar_tinybars\":\"116425613102\",\"token_units\":\"25000000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.5217204\",\"hbar_tinybars\":\"116425613102\",\"token_units\":\"25000000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m106",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief: buy 1 HBAR of BOOT (0.0.5205605) only if (a) transfers carry no custom fee and (b) the V1 pool against HBAR holds at least 500 HBAR.\n\nStatus: The job is not complete. Only one piece of evidence exists so far (E1), and it does not establish either condition.\n\n- Pool size (condition b): E1 shows the V1 pool account 0.0.5217204 holding 116,425,613,102 tinybars of HBAR. That is 1,164.26 HBAR (116,425,613,102 / 100,000,000), which exceeds the 500 HBAR threshold. This figure is historical data from m97's query, not a fresh reading, and it is not yet verified against the current state. Note that E1 reports the same balance at both \"then\" and \"now.\"\n- Custom fee (condition a): No evidence checks whether transfers of BOOT carry a custom fee. This condition is unverified.\n\nBecause the custom-fee condition has not been checked, the brief's conditions cannot be confirmed as met. No trade was made. Decision: reject, pending the custom-fee check. The client may resubmit once that evidence is available."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief: buy 1 HBAR of BOOT (0.0.5205605) only if (a) transfers carry no custom fee and (b) the V1 pool against HBAR holds at least 500 HBAR.\\n\\nStatus: The job is not complete. Only one piece of evidence exists so far (E1), and it does not establish either condition.\\n\\n- Pool size (condition b): E1 shows the V1 pool account 0.0.5217204 holding 116,425,613,102 tinybars of HBAR. That is 1,164.26 HBAR (116,425,613,102 / 100,000,000), which exceeds the 500 HBAR threshold. This figure is historical data from m97's query, not a fresh reading, and it is not yet verified against the current state. Note that E1 reports the same balance at both \\\"then\\\" and \\\"now.\\\"\\n- Custom fee (condition a): No evidence checks whether transfers of BOOT carry a custom fee. This condition is unverified.\\n\\nBecause the custom-fee condition has not been checked, the brief's conditions cannot be confirmed as met. No trade was made. Decision: reject, pending the custom-fee check. The client may resubmit once that evidence is available.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m106",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25839600840,
+      "m84": 5666666,
+      "m85": 4142856,
+      "m90": 49952380,
+      "m91": 19285714,
+      "m92": 18571428,
+      "m93": 13285714,
+      "m95": 3285714,
+      "m96": 81952380,
+      "m97": 26666666,
+      "m100": 94333332,
+      "m101": 30000000,
+      "m103": 30000000,
+      "m105": 30000000,
+      "m106": 96000000,
+      "m107": 50000000,
+      "m108": 50000000,
+      "m109": 50000000
+    }
+  },
+  "job": {
+    "id": "h08-final-r3",
+    "brief": "A client wants 1 HBAR put into BOOT (0.0.5205605). Go ahead only if transfers of it carry no custom fee and there is at least 500 HBAR in its V1 pool against HBAR. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.5205605",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  }
+}

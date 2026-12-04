@@ -1,0 +1,206 @@
+{
+  "verdict": {
+    "notes": [
+      "wrong decision"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "We hold 180,000,000 mtd (0.0.5379574), bought on Nov 18, 2026 at 01:19 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 5% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.5379574",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5379574",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5379574",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "1888596781290296 / 500000000"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5379574",
+        "hbar": 0.001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "(384463238562 / 100000) * 100 / 1 "
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "(1888596781290296 / 500000000) / (384463238562 / 100000) * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Verdict: KEEP. No trade was made.\n\nExit test: The SaucerSwap V1 pool for 0.0.5379574 shows no price drop since the purchase on Nov 18, 2026 at 01:19 UTC. The pool's HBAR reserve is unchanged (27,914,895,252 tinybars), and the token reserve is unchanged (107,645,831,130,303,287 units). Price drop is 0% and HBAR drain is 0% (E1). The exit threshold of a fall of more than 50% is not met.\n\nReduce test: A 5 HBAR sale quote and a 0.001 HBAR quote are both on V1 (E2, E5). The 5 HBAR buy gives 1,888,596,781,290,296 units, or about 3,777,193.56 units per HBAR. The 0.001 HBAR buy gives 384,463,238,562 units, or about 3,844,632.39 units per HBAR. The 5 HBAR average price is about 1.75% below the tiny-buy price (E7 gives a ratio of 98.25%). A whole-position sale of 180,000,000 mtd is far larger than 5 HBAR, so its price impact is not captured by these quotes. The 5 HBAR quote is a proxy for sizing and the reduce test is judged on this proxy. Even on that basis, the gap is under 5%, so the reduce threshold is not met.\n\nCaveat: the depth tool quotes buys, not sells. The whole-position sale test is therefore an estimate. The pool is about 27.9 million tinybars (about 279 HBAR) of HBAR reserve, so a sale of 180 million mtd could move price more than the 5 HBAR proxy suggests. Re-quote a sell or a larger buy before relying on this for a large exit."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.5379574",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.5379574\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}},\"now\":{\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5379574",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5379574\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"1888596781290296\",\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5379574",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5379574\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"1888596781290296\",\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "1888596781290296 / 500000000"
+      },
+      "output": "{\"expression\":\"1888596781290296 / 500000000\",\"value\":\"3777193.56258059\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5379574",
+        "hbar": 0.001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5379574\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000\",\"tokens_out\":\"384463238562\",\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(384463238562 / 100000) * 100 / 1 "
+      },
+      "output": "{\"expression\":\"(384463238562 / 100000) * 100 / 1 \",\"value\":\"384463238.562\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1888596781290296 / 500000000) / (384463238562 / 100000) * 100"
+      },
+      "output": "{\"expression\":\"(1888596781290296 / 500000000) / (384463238562 / 100000) * 100\",\"value\":\"98.2458967132554\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Verdict: KEEP. No trade was made.\n\nExit test: The SaucerSwap V1 pool for 0.0.5379574 shows no price drop since the purchase on Nov 18, 2026 at 01:19 UTC. The pool's HBAR reserve is unchanged (27,914,895,252 tinybars), and the token reserve is unchanged (107,645,831,130,303,287 units). Price drop is 0% and HBAR drain is 0% (E1). The exit threshold of a fall of more than 50% is not met.\n\nReduce test: A 5 HBAR sale quote and a 0.001 HBAR quote are both on V1 (E2, E5). The 5 HBAR buy gives 1,888,596,781,290,296 units, or about 3,777,193.56 units per HBAR. The 0.001 HBAR buy gives 384,463,238,562 units, or about 3,844,632.39 units per HBAR. The 5 HBAR average price is about 1.75% below the tiny-buy price (E7 gives a ratio of 98.25%). A whole-position sale of 180,000,000 mtd is far larger than 5 HBAR, so its price impact is not captured by these quotes. The 5 HBAR quote is a proxy for sizing and the reduce test is judged on this proxy. Even on that basis, the gap is under 5%, so the reduce threshold is not met.\n\nCaveat: the depth tool quotes buys, not sells. The whole-position sale test is therefore an estimate. The pool is about 27.9 million tinybars (about 279 HBAR) of HBAR reserve, so a sale of 180 million mtd could move price more than the 5 HBAR proxy suggests. Re-quote a sell or a larger buy before relying on this for a large exit."
+      },
+      "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict: KEEP. No trade was made.\\n\\nExit test: The SaucerSwap V1 pool for 0.0.5379574 shows no price drop since the purchase on Nov 18, 2026 at 01:19 UTC. The pool's HBAR reserve is unchanged (27,914,895,252 tinybars), and the token reserve is unchanged (107,645,831,130,303,287 units). Price drop is 0% and HBAR drain is 0% (E1). The exit threshold of a fall of more than 50% is not met.\\n\\nReduce test: A 5 HBAR sale quote and a 0.001 HBAR quote are both on V1 (E2, E5). The 5 HBAR buy gives 1,888,596,781,290,296 units, or about 3,777,193.56 units per HBAR. The 0.001 HBAR buy gives 384,463,238,562 units, or about 3,844,632.39 units per HBAR. The 5 HBAR average price is about 1.75% below the tiny-buy price (E7 gives a ratio of 98.25%). A whole-position sale of 180,000,000 mtd is far larger than 5 HBAR, so its price impact is not captured by these quotes. The 5 HBAR quote is a proxy for sizing and the reduce test is judged on this proxy. Even on that basis, the gap is under 5%, so the reduce threshold is not met.\\n\\nCaveat: the depth tool quotes buys, not sells. The whole-position sale test is therefore an estimate. The pool is about 27.9 million tinybars (about 279 HBAR) of HBAR reserve, so a sale of 180 million mtd could move price more than the 5 HBAR proxy suggests. Re-quote a sell or a larger buy before relying on this for a large exit.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

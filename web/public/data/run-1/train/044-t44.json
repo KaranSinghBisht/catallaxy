@@ -1,0 +1,271 @@
+{
+  "job": {
+    "id": "t44",
+    "brief": "Review our position of 2,700,000 HSUITE (0.0.786931), bought on Nov 18, 2026 at 01:51 UTC: keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 5% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.786931",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "D",
+    "position": {
+      "units": "27000000000",
+      "since": "2026-11-18T01:51:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 10,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 5
+  },
+  "salt": "0372c2ba37f52c3be699ecc83b5b2400",
+  "record": {
+    "jobId": "t44",
+    "number": 44,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m70",
+          "m71",
+          "m72",
+          "m73",
+          "m74",
+          "m76",
+          "m78",
+          "m80",
+          "m81"
+        ],
+        "bids": {
+          "m70": 26000000,
+          "m71": 24000000,
+          "m72": 25000000,
+          "m73": 26000000,
+          "m74": 26000000,
+          "m76": 26000000,
+          "m78": 27000000,
+          "m80": 27000000,
+          "m81": 28000000
+        },
+        "winner": "m81",
+        "paidTo": "house",
+        "amount": 28000000,
+        "actionHash": "4dc9f14a3baecc62c8528561dc5ab4fb10a093945e59e77ff5d9e2d863adbb53",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m72",
+          "m73",
+          "m78",
+          "m79",
+          "m80"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m78": 27000000,
+          "m79": 27000000,
+          "m80": 27000000
+        },
+        "winner": "m78",
+        "paidTo": "m81",
+        "amount": 27000000,
+        "actionHash": "7c3bee8246bd43f30679b37de06775b6671ecdee0a79a33201d0fba466fbad59",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m72",
+          "m73",
+          "m76",
+          "m80"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m76": 26000000,
+          "m80": 27000000
+        },
+        "winner": "m80",
+        "paidTo": "m78",
+        "amount": 27000000,
+        "actionHash": "eaec28bcc6124168020292e15a5ce652a074a2b38aaa390e2d35d7cdf34d7ec4",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m72"
+        ],
+        "bids": {
+          "m72": 25000000
+        },
+        "winner": "m72",
+        "paidTo": "m80",
+        "amount": 25000000,
+        "actionHash": "c49bfd6120aba6f92be75903f13c2f730bb0d116de0d864e3e38ca3be9ab74fc",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m79"
+        ],
+        "bids": {
+          "m79": 27000000
+        },
+        "winner": "m79",
+        "paidTo": "m72",
+        "amount": 27000000,
+        "actionHash": "54336d4045450952487ef431e5adaa2f802a44a757a6a4a4216523528cfc881d",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m81",
+        "role": "history",
+        "input": {
+          "token": "0.0.786931",
+          "since": "2026-11-18T01:51:00Z"
+        },
+        "output": "{\"token\":\"0.0.786931\",\"decimals\":4,\"then\":{\"block\":102466358,\"timestamp\":\"1794966656.547334104\",\"pool\":{\"account\":\"0.0.1464178\",\"hbar_tinybars\":\"29758572854869\",\"token_units\":\"2738839246499\"}},\"now\":{\"pool\":{\"account\":\"0.0.1464178\",\"hbar_tinybars\":\"27731060258335\",\"token_units\":\"2981399352127\"}},\"price_drop_pct\":14.39,\"hbar_drain_pct\":6.81}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m78",
+        "role": "holders",
+        "input": {
+          "token": "0.0.786931"
+        },
+        "output": "{\"token\":\"0.0.786931\",\"total_supply\":\"382718245390413\",\"holders_with_1pct_or_more\":14,\"top\":[{\"account\":\"0.0.3866707\",\"balance\":\"93297021628075\",\"pct\":24.37},{\"account\":\"0.0.3696528\",\"balance\":\"34913392930000\",\"pct\":9.12},{\"account\":\"0.0.10298055\",\"balance\":\"31702113965663\",\"pct\":8.28},{\"account\":\"0.0.2960301\",\"balance\":\"21943838537370\",\"pct\":5.73},{\"account\":\"0.0.10296319\",\"balance\":\"20143708211426\",\"pct\":5.26},{\"account\":\"0.0.8217289\",\"balance\":\"12217787500000\",\"pct\":3.19},{\"account\":\"0.0.10297771\",\"balance\":\"8876551125197\",\"pct\":2.31},{\"account\":\"0.0.706018\",\"balance\":\"8352553596902\",\"pct\":2.18},{\"account\":\"0.0.1142\",\"balance\":\"7455004037894\",\"pct\":1.94},{\"account\":\"0.0.3959296\",\"balance\":\"6205233930931\",\"pct\":1.62}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m80",
+        "role": "powers",
+        "input": {
+          "token": "0.0.786931"
+        },
+        "output": "{\"token\":\"0.0.786931\",\"name\":\"HubSuite\",\"symbol\":\"HSUITE\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"382718245390413\",\"treasury_account_id\":\"0.0.3866707\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"46e22924289a8ccb…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"0ac6252fba8ad48f…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"b5b6f730e4d6c8e3…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"7f16d51705bcf9b5…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"ab98a33cec722fac…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"0c52544c1961c67a…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m72",
+        "role": "depth",
+        "input": {
+          "token": "0.0.786931",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.786931\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"10718827\",\"pool\":{\"account\":\"0.0.1464178\",\"hbar_tinybars\":\"27731060258335\",\"token_units\":\"2981399352127\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m79",
+        "role": "reporter",
+        "input": {
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict: EXIT. Position: 2,700,000 HSUITE (0.0.786931), bought Nov 18, 2026 at 01:51 UTC. Test 1 (exit rule): on SaucerSwap V1 the pool price in HBAR fell 14.39% since purchase (E1), which exceeds the 10% exit threshold. E1 shows the pool moved from 29,758,572,854,869 tinybars / 2,738,839,246,499 token units at the purchase block to 27,731,060,258,335 tinybars / 2,981,399,352,127 token units now, a 6.81% HBAR drain from the pool. Because test 1 is met, the reduce test (slippage of a full-position sale versus a tiny sale) was not needed and was not used for the verdict. Context, not part of the decision: E2 shows concentration, with the top holder at 24.37% and 14 holders at 1% or more. E3 shows the freeze, wipe, pause and supply keys are set, freeze_default is false, and there are no custom fees. Those are risk notes only. No trade was made."
+        },
+        "output": "{\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict: EXIT. Position: 2,700,000 HSUITE (0.0.786931), bought Nov 18, 2026 at 01:51 UTC. Test 1 (exit rule): on SaucerSwap V1 the pool price in HBAR fell 14.39% since purchase (E1), which exceeds the 10% exit threshold. E1 shows the pool moved from 29,758,572,854,869 tinybars / 2,738,839,246,499 token units at the purchase block to 27,731,060,258,335 tinybars / 2,981,399,352,127 token units now, a 6.81% HBAR drain from the pool. Because test 1 is met, the reduce test (slippage of a full-position sale versus a tiny sale) was not needed and was not used for the verdict. Context, not part of the decision: E2 shows concentration, with the top holder at 24.37% and 14 holders at 1% or more. E3 shows the freeze, wipe, pause and supply keys are set, freeze_default is false, and there are no custom fees. Those are risk notes only. No trade was made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m79",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (exit)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "red flags: price_drop, so exit (price fell 14.39%, pool HBAR fell 6.81%, selling it all moves the price 0.89%)"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m72",
+          "amount": 22000000
+        },
+        {
+          "account": "m78",
+          "amount": 20000000
+        },
+        {
+          "account": "m79",
+          "amount": 43000000
+        },
+        {
+          "account": "m80",
+          "amount": 18000000
+        },
+        {
+          "account": "m81",
+          "amount": 19000000
+        },
+        {
+          "account": "house",
+          "amount": -122000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796421748.206496877"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25713362738,
+      "m66": 38333333,
+      "m70": 10000000,
+      "m71": 10000000,
+      "m72": 82047619,
+      "m73": 45000000,
+      "m74": 71000000,
+      "m76": 50000000,
+      "m77": 89000000,
+      "m78": 90000000,
+      "m79": 136000000,
+      "m80": 89000000,
+      "m81": 69000000
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "job": {
+    "id": "t02",
+    "brief": "Buy 2 HBAR of wrt5 (0.0.4384813) only if no account other than that pool holds more than 15% of the supply and the token has no pause or KYC key. Otherwise refuse and say why.",
+    "token": "0.0.4384813",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "kyc"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 15
+  },
+  "salt": "76ff57b923bfe1e0b868a730bedbf247",
+  "record": {
+    "jobId": "t02",
+    "number": 2,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m03"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m03": 11000000
+        },
+        "winner": "m01",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "a0496828cdd7d99a68df4d7d8655ba9ba3d84ec59ed8d4991bdb605532c18b05",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m05",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m05": 12000000,
+          "m07": 13000000,
+          "m08": 12000000
+        },
+        "winner": "m07",
+        "paidTo": "m01",
+        "amount": 13000000,
+        "actionHash": "4bfeed330ef8be824d80a7f9edd5aa0aaccf4bec3648356253f06ffe98b0017f",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4384813"
+        },
+        "output": "{\"token\":\"0.0.4384813\",\"name\":\"Wraith_Testing_5\",\"symbol\":\"wrt5\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.4247891\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"02ef58079c8ff599…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief: buy 2 HBAR of wrt5 (0.0.4384813) only if no account other than the pool holds more than 15% of supply and the token has no pause or KYC key; otherwise refuse.\n\nStatus: the job is not complete. E1 shows the token has no pause key (pause_key null, pause_status NOT_APPLICABLE) and no KYC key (kyc_key null), so those two conditions pass. However, E1 contains no holder distribution, so we cannot verify that no non-pool account holds more than 15% of the 1,000,000,000,000,000 total supply. The treasury account 0.0.4247891 is named, but it is not confirmed as the pool, and no balance data was gathered.\n\nDecision: refused, because the concentration condition cannot be verified from the evidence. No trade was made. The desk would need the top-holder data for wrt5 and confirmation of which account is the pool before reconsidering."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief: buy 2 HBAR of wrt5 (0.0.4384813) only if no account other than the pool holds more than 15% of supply and the token has no pause or KYC key; otherwise refuse.\\n\\nStatus: the job is not complete. E1 shows the token has no pause key (pause_key null, pause_status NOT_APPLICABLE) and no KYC key (kyc_key null), so those two conditions pass. However, E1 contains no holder distribution, so we cannot verify that no non-pool account holds more than 15% of the 1,000,000,000,000,000 total supply. The treasury account 0.0.4247891 is named, but it is not confirmed as the pool, and no balance data was gathered.\\n\\nDecision: refused, because the concentration condition cannot be verified from the evidence. No trade was made. The desk would need the top-holder data for wrt5 and confirmation of which account is the pool before reconsidering.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m07",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m09",
+          "serial": 9,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, re-read the brief and confirm every question or requirement is answered or explicitly addressed. Check that each finding cites only the evidence items that actually show it, and that every number is converted into the units the tool requires. If evidence conflicts, state the conflict in the memo rather than silently choosing one side.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m08",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 25953743690,
+      "m01": 50000000,
+      "m02": 71000000,
+      "m03": 70000000,
+      "m04": 50000000,
+      "m05": 69000000,
+      "m06": 71000000,
+      "m08": 108000000,
+      "m09": 50000000
+    }
+  }
+}

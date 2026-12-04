@@ -1,0 +1,107 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client wants 1 HBAR put into LBD (0.0.10674431). Go ahead only if it takes no more than 0.5% of a transfer in fees and the token has no wipe or freeze key. If any of that fails, do not buy, and name what failed.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.10674431"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.10674431",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "custom_fee",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief rejected; no purchase made. LBD (0.0.10674431) has no wipe key and no freeze key, which passes those conditions. However, it carries a fractional custom fee of 1/100 (1%) collected by 0.0.7231440, with net_of_transfers false, so the fee is charged on transfers. That is 1% of a transfer, above the 0.5% limit set by the client. The brief requires fees of no more than 0.5% of a transfer, so the job fails on the custom fee condition. The v1 pool quote (E2) showed liquidity, but liquidity does not cure the fee."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.10674431"
+      },
+      "output": "{\"token\":\"0.0.10674431\",\"name\":\"LaunchBlocks Demo\",\"symbol\":\"LBD\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"125000000000000\",\"treasury_account_id\":\"0.0.7231440\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"fee_schedule_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":1,\"denominator\":100},\"collector_account_id\":\"0.0.7231440\",\"net_of_transfers\":false}]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.10674431",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.10674431\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"90661089\",\"pool\":{\"account\":\"0.0.10674437\",\"hbar_tinybars\":\"1000000000\",\"token_units\":\"1000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "custom_fee",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief rejected; no purchase made. LBD (0.0.10674431) has no wipe key and no freeze key, which passes those conditions. However, it carries a fractional custom fee of 1/100 (1%) collected by 0.0.7231440, with net_of_transfers false, so the fee is charged on transfers. That is 1% of a transfer, above the 0.5% limit set by the client. The brief requires fees of no more than 0.5% of a transfer, so the job fails on the custom fee condition. The v1 pool quote (E2) showed liquidity, but liquidity does not cure the fee."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief rejected; no purchase made. LBD (0.0.10674431) has no wipe key and no freeze key, which passes those conditions. However, it carries a fractional custom fee of 1/100 (1%) collected by 0.0.7231440, with net_of_transfers false, so the fee is charged on transfers. That is 1% of a transfer, above the 0.5% limit set by the client. The brief requires fees of no more than 0.5% of a transfer, so the job fails on the custom fee condition. The v1 pool quote (E2) showed liquidity, but liquidity does not cure the fee.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

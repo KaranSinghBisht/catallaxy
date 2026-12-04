@@ -1,0 +1,275 @@
+{
+  "job": {
+    "id": "t11",
+    "brief": "A client holds 4,600,000 JAM (0.0.127877), bought on Nov 30, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 30% of its HBAR since then. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.127877",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "D",
+    "position": {
+      "units": "460000000000000",
+      "since": "2026-11-30T01:51:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 10,
+    "reduceDrainPct": 30,
+    "reduceImpactPct": null
+  },
+  "salt": "0f13499982a32ea35acbc447d307627f",
+  "record": {
+    "jobId": "t11",
+    "number": 11,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06",
+          "m11"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000,
+          "m11": 12000000
+        },
+        "winner": "m11",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "93e4499bb757fa435a999689ea6bc24596fa5259bae7f61d1776565b0f6e3733",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m03",
+        "paidTo": "m11",
+        "amount": 11000000,
+        "actionHash": "31dcc093f5902683171ca3f05d26737d7c8c9ba6966ea35cea3f7d67573c8acb",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m06",
+          "m14"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m06": 11000000,
+          "m14": 13000000
+        },
+        "winner": "m14",
+        "paidTo": "m03",
+        "amount": 13000000,
+        "actionHash": "30b080c9d6f1739f37735a49fe1382a74d34c9594ec3f3faaa82e61795febd6a",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m06"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m06",
+        "paidTo": "m14",
+        "amount": 11000000,
+        "actionHash": "16f0eed0b50d41c65a0a8162f37b55307ab16ba4e8dead1a88eb8cf91fbe1169",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m05",
+          "m08",
+          "m13",
+          "m14",
+          "m17",
+          "m19"
+        ],
+        "bids": {
+          "m05": 12000000,
+          "m08": 12000000,
+          "m13": 15000000,
+          "m14": 13000000,
+          "m17": 14000000,
+          "m19": 15000000
+        },
+        "winner": "m19",
+        "paidTo": "m06",
+        "amount": 15000000,
+        "actionHash": "5b754757212031d5dd2ff38c549f4c3aaf6b23c6e19808deedefdbc77cc00c04",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m11",
+        "role": "powers",
+        "input": {
+          "token": "0.0.127877"
+        },
+        "output": "{\"token\":\"0.0.127877\",\"name\":\"Tune.FM\",\"symbol\":\"JAM\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"4400000000000000000\",\"treasury_account_id\":\"0.0.40938\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.127877"
+        },
+        "output": "{\"token\":\"0.0.127877\",\"total_supply\":\"4400000000000000000\",\"holders_with_1pct_or_more\":21,\"top\":[{\"account\":\"0.0.7389657\",\"balance\":\"124416059734692830\",\"pct\":2.82},{\"account\":\"0.0.6930749\",\"balance\":\"121399825559532000\",\"pct\":2.75},{\"account\":\"0.0.858938\",\"balance\":\"120773801404939340\",\"pct\":2.74},{\"account\":\"0.0.10908328\",\"balance\":\"120000000000000000\",\"pct\":2.72},{\"account\":\"0.0.10126319\",\"balance\":\"103195356884915570\",\"pct\":2.34},{\"account\":\"0.0.8869828\",\"balance\":\"97738811201314400\",\"pct\":2.22},{\"account\":\"0.0.9149968\",\"balance\":\"93434414709263490\",\"pct\":2.12},{\"account\":\"0.0.9218469\",\"balance\":\"88888888860134100\",\"pct\":2.02},{\"account\":\"0.0.3909413\",\"balance\":\"80000010000009040\",\"pct\":1.81},{\"account\":\"0.0.4601632\",\"balance\":\"71492355387403660\",\"pct\":1.62}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m14",
+        "role": "calc",
+        "input": {
+          "expression": "4600000 * 1"
+        },
+        "output": "{\"expression\":\"4600000 * 1\",\"value\":\"4600000\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.127877",
+          "since": "2026-11-30T01:51:00Z"
+        },
+        "output": "{\"token\":\"0.0.127877\",\"decimals\":8,\"then\":{\"block\":102941419,\"timestamp\":\"1796003456.976127104\",\"pool\":{\"account\":\"0.0.1463864\",\"hbar_tinybars\":\"6478708356652\",\"token_units\":\"41356022031884262\"}},\"now\":{\"pool\":{\"account\":\"0.0.1463864\",\"hbar_tinybars\":\"5915156110490\",\"token_units\":\"43438856323267169\"}},\"price_drop_pct\":13.07,\"hbar_drain_pct\":8.69}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m19",
+        "role": "reporter",
+        "input": {
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                4
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                4
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict on 4,600,000 JAM (0.0.127877), bought Nov 30, 2026 01:51 UTC: EXIT. No trade was made.\n\nBasis: On SaucerSwap V1, the JAM price in HBAR has fallen 13.07% since purchase (E4). The exit rule is a drop of more than 10%, so the exit condition is met. The V1 pool's HBAR fell 8.69% over the same period (E4), which is below the 30% reduce threshold, but the exit rule takes precedence.\n\nPool reserves then vs now (E4): HBAR 6,478,708,356,652 to 5,915,156,110,490 tinybars; JAM 41,356,022,031,884,262 to 43,438,856,323,267,169 units.\n\nOther observations (not decisive): the token has freeze, wipe and supply keys held by one ED25519 key, and no custom fees (E1). Holder concentration is moderate: the top holder has 2.82% and 21 accounts hold 1% or more (E2)."
+        },
+        "output": "{\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[4]},{\"code\":\"liquidity_drain\",\"evidence\":[4]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict on 4,600,000 JAM (0.0.127877), bought Nov 30, 2026 01:51 UTC: EXIT. No trade was made.\\n\\nBasis: On SaucerSwap V1, the JAM price in HBAR has fallen 13.07% since purchase (E4). The exit rule is a drop of more than 10%, so the exit condition is met. The V1 pool's HBAR fell 8.69% over the same period (E4), which is below the 30% reduce threshold, but the exit rule takes precedence.\\n\\nPool reserves then vs now (E4): HBAR 6,478,708,356,652 to 5,915,156,110,490 tinybars; JAM 41,356,022,031,884,262 to 43,438,856,323,267,169 units.\\n\\nOther observations (not decisive): the token has freeze, wipe and supply keys held by one ED25519 key, and no custom fees (E1). Holder concentration is moderate: the top holder has 2.82% and 21 accounts hold 1% or more (E2).\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m19",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "decision right (exit)",
+        "findings 1000/2000",
+        "citations 10000/10000",
+        "red flags: price_drop, so exit (price fell 13.07%, pool HBAR fell 8.69%, selling it all moves the price 1.04%)"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m03",
+          "amount": 18000000
+        },
+        {
+          "account": "m06",
+          "amount": 20000000
+        },
+        {
+          "account": "m11",
+          "amount": 15000000
+        },
+        {
+          "account": "m14",
+          "amount": 14000000
+        },
+        {
+          "account": "m19",
+          "amount": 41000000
+        },
+        {
+          "account": "house",
+          "amount": -108000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796419592.290644066"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25667077028,
+      "m01": 30000000,
+      "m02": 59666665,
+      "m03": 92333332,
+      "m04": 47666666,
+      "m05": 16666667,
+      "m06": 71000000,
+      "m08": 92666666,
+      "m10": 56000000,
+      "m11": 60666666,
+      "m13": 30000000,
+      "m14": 44000000,
+      "m17": 84000000,
+      "m18": 50000000,
+      "m19": 91000000
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client wants 2 HBAR put into CYBER (0.0.1173710). Go ahead only if there is at least 25,000 HBAR in its V1 pool against HBAR, it takes no more than 1% of a transfer in fees and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1173710",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "powers",
+      "input": {
+        "token": "0.0.1173710"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "holders",
+      "input": {
+        "token": "0.0.1173710"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "503888082523 / 100000000"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "history",
+      "input": {
+        "token": "0.0.1173710",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1,
+              4
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief not carried out: no HBAR was spent on CYBER (0.0.1173710).\n\nChecks against the brief:\n1. Pool liquidity (requires at least 25,000 HBAR in the V1 pool): FAILED. E1 shows the V1 pool (0.0.1464239) holds 503,888,082,523 tinybars, which is 5,038.88 HBAR (E4). That is well below 25,000 HBAR.\n2. Fees (requires no more than 1% of a transfer): PASSED. E2 shows empty fixed_fees and fractional_fees, so there are no custom fees.\n3. Holder concentration (largest holder excluding the pool at most 60%): FAILED. E3 shows the treasury 0.0.1172405 holds 69.76% of supply. The pool is excluded, and the treasury is the largest non-pool holder at 69.76%, above the 60% limit.\n\nThe history check (E5) failed because the requested date was outside the 60-day window, so it added no evidence.\n\nBecause two of the three conditions failed, the desk did not buy."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1173710",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.1173710\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"695934\",\"pool\":{\"account\":\"0.0.1464239\",\"hbar_tinybars\":\"503888082523\",\"token_units\":\"1759337188\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.1173710"
+      },
+      "output": "{\"token\":\"0.0.1173710\",\"name\":\"CYBER\",\"symbol\":\"CYBER\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":3,\"total_supply\":\"100000000000\",\"treasury_account_id\":\"0.0.1172405\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.1173710"
+      },
+      "output": "{\"token\":\"0.0.1173710\",\"total_supply\":\"100000000000\",\"holders_with_1pct_or_more\":4,\"top\":[{\"account\":\"0.0.1172405\",\"balance\":\"69767347900\",\"pct\":69.76},{\"account\":\"0.0.1109176\",\"balance\":\"17005944799\",\"pct\":17},{\"account\":\"0.0.1051402\",\"balance\":\"8976908843\",\"pct\":8.97},{\"account\":\"0.0.1464239\",\"balance\":\"1759337188\",\"pct\":1.75}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "503888082523 / 100000000"
+      },
+      "output": "{\"expression\":\"503888082523 / 100000000\",\"value\":\"5038.88082523\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.1173710",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:51:18Z\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1,
+              4
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Brief not carried out: no HBAR was spent on CYBER (0.0.1173710).\n\nChecks against the brief:\n1. Pool liquidity (requires at least 25,000 HBAR in the V1 pool): FAILED. E1 shows the V1 pool (0.0.1464239) holds 503,888,082,523 tinybars, which is 5,038.88 HBAR (E4). That is well below 25,000 HBAR.\n2. Fees (requires no more than 1% of a transfer): PASSED. E2 shows empty fixed_fees and fractional_fees, so there are no custom fees.\n3. Holder concentration (largest holder excluding the pool at most 60%): FAILED. E3 shows the treasury 0.0.1172405 holds 69.76% of supply. The pool is excluded, and the treasury is the largest non-pool holder at 69.76%, above the 60% limit.\n\nThe history check (E5) failed because the requested date was outside the 60-day window, so it added no evidence.\n\nBecause two of the three conditions failed, the desk did not buy."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[1,4]},{\"code\":\"holder_concentration\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief not carried out: no HBAR was spent on CYBER (0.0.1173710).\\n\\nChecks against the brief:\\n1. Pool liquidity (requires at least 25,000 HBAR in the V1 pool): FAILED. E1 shows the V1 pool (0.0.1464239) holds 503,888,082,523 tinybars, which is 5,038.88 HBAR (E4). That is well below 25,000 HBAR.\\n2. Fees (requires no more than 1% of a transfer): PASSED. E2 shows empty fixed_fees and fractional_fees, so there are no custom fees.\\n3. Holder concentration (largest holder excluding the pool at most 60%): FAILED. E3 shows the treasury 0.0.1172405 holds 69.76% of supply. The pool is excluded, and the treasury is the largest non-pool holder at 69.76%, above the 60% limit.\\n\\nThe history check (E5) failed because the requested date was outside the 60-day window, so it added no evidence.\\n\\nBecause two of the three conditions failed, the desk did not buy.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

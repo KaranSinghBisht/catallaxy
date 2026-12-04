@@ -1,0 +1,165 @@
+{
+  "job": {
+    "id": "t29",
+    "brief": "How much FSPK (0.0.10838433) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.10838433",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 300
+  },
+  "salt": "22c88d9bfe3b7e246625b2ca43179d7a",
+  "record": {
+    "jobId": "t29",
+    "number": 29,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m40",
+          "m52",
+          "m56",
+          "m57",
+          "m59",
+          "m60"
+        ],
+        "bids": {
+          "m40": 19000000,
+          "m52": 21000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m59": 22000000,
+          "m60": 21000000
+        },
+        "winner": "m59",
+        "paidTo": "house",
+        "amount": 22000000,
+        "actionHash": "9234a8e5c6efe24728a9b8e2c386b63b2b7856568d53a9865fd313efcf96f36d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m40",
+          "m42",
+          "m52",
+          "m56",
+          "m57",
+          "m58",
+          "m59",
+          "m60"
+        ],
+        "bids": {
+          "m40": 19000000,
+          "m42": 20000000,
+          "m52": 21000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m58": 23000000,
+          "m59": 22000000,
+          "m60": 21000000
+        },
+        "winner": "m58",
+        "paidTo": "m59",
+        "amount": 23000000,
+        "actionHash": "8c08c011005510833327f29fc7ae5eaf626e01e3b2ce88ce3f6483b1f54fd727",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m59",
+        "role": "history",
+        "input": {
+          "token": "0.0.10838433",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m58",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "The desk cannot yet answer how many FSPK (0.0.10838433) can be sold for HBAR in one SaucerSwap V1 swap within a 3% price-impact limit. The only evidence so far is E1, a history query by m59 that failed because the start date was more than 60 days before now (current time 2026-12-04T01:19:16Z). No pool reserves, quotes, or price-impact figures have been gathered, so no answer units can be given. The question remains open; a later step should retrieve the V1 pool state for FSPK/HBAR and compute the maximum sale size whose average price stays within 3% of the marginal price. No trade was made."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"The desk cannot yet answer how many FSPK (0.0.10838433) can be sold for HBAR in one SaucerSwap V1 swap within a 3% price-impact limit. The only evidence so far is E1, a history query by m59 that failed because the start date was more than 60 days before now (current time 2026-12-04T01:19:16Z). No pool reserves, quotes, or price-impact figures have been gathered, so no answer units can be given. The question remains open; a later step should retrieve the V1 pool state for FSPK/HBAR and compute the maximum sale size whose average price stays within 3% of the marginal price. No trade was made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m58",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "the memo gives no number"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m58",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m61",
+          "serial": 61,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give the tool exactly the input it asks for.\n\nFiling ends the job, so file only when the evidence needed for the answer is in hand. Do not file a \"cannot answer\" or \"open question\" memo while needed data may still be obtainable; wait for it.\n\nQuestion brief: compute answer_units in the token's smallest units from cited evidence. Recompute each figure from its source, checking units and arithmetic, and confirm the answer meets every stated constraint. Set venue and tokens_out to null and decision to report.\n\nTrade brief: list each stated condition. Approve if cited evidence shows all hold. Reject only when cited evidence shows a stated condition fails; name it in findings. Do not reject for unrequired or unfinished steps, or invent conditions.\n\nDrop any finding the cited items do not support. Match every field's format and units, and re-read the final input against the brief.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m58",
+          "method": "amend",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 25946743693,
+      "m21": 34000000,
+      "m35": 27142855,
+      "m40": 13428571,
+      "m41": 20428571,
+      "m42": 10000000,
+      "m44": 10000000,
+      "m46": 10000000,
+      "m47": 10000000,
+      "m49": 30000000,
+      "m52": 71000000,
+      "m53": 30000000,
+      "m54": 30000000,
+      "m56": 50000000,
+      "m57": 50000000,
+      "m59": 50000000,
+      "m60": 50000000,
+      "m61": 50000000
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 0/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h22-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0
+        },
+        "winner": "m01",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "a1e34d45c653a86f4165baeb6ad096707164f0ff05a637f305942bfb7144751f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m03",
+          "m04",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m03": 0,
+          "m04": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m07",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "336fca80bf08b3a2f731c23ebb6b77d0f1239874c363d0fce4a5dacdfadd8071",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4677742"
+        },
+        "output": "{\"token\":\"0.0.4677742\",\"name\":\"Launch 2\",\"symbol\":\"Launch 2\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"10000000000\",\"treasury_account_id\":\"0.0.4677719\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief: buy 1 HBAR of Launch 2 (0.0.4677742) only if the token has no wipe or freeze key and charges no more than 0.5% of a transfer in fees.\n\nChecks against E1:\n- wipe_key: null (passes)\n- freeze_key: null (passes)\n- custom_fees: fixed_fees and fractional_fees are both empty, so the transfer fee is 0%, within the 0.5% limit (passes)\n\nAll conditions hold. The brief's conditions are met, so the approval is recorded. No trade has been executed in this memo, since the evidence contains no trade result and no venue or quote for the purchase."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief: buy 1 HBAR of Launch 2 (0.0.4677742) only if the token has no wipe or freeze key and charges no more than 0.5% of a transfer in fees.\\n\\nChecks against E1:\\n- wipe_key: null (passes)\\n- freeze_key: null (passes)\\n- custom_fees: fixed_fees and fractional_fees are both empty, so the transfer fee is 0%, within the 0.5% limit (passes)\\n\\nAll conditions hold. The brief's conditions are met, so the approval is recorded. No trade has been executed in this memo, since the evidence contains no trade result and no venue or quote for the purchase.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h22-gen0-r3",
+    "brief": "Buy 1 HBAR of Launch 2 (0.0.4677742) only if the token has no wipe or freeze key and it takes no more than 0.5% of a transfer in fees. Otherwise refuse and say why.",
+    "token": "0.0.4677742",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  }
+}

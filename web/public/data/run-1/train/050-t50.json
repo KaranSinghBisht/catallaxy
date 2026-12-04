@@ -1,0 +1,347 @@
+{
+  "job": {
+    "id": "t50",
+    "brief": "We hold 2,900,000 BBND (0.0.5272205), bought on Nov 30, 2026 at 01:19 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 30% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 3% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.5272205",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "290000000000000",
+      "since": "2026-11-30T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 10,
+    "reduceDrainPct": 30,
+    "reduceImpactPct": 3
+  },
+  "salt": "e9d7e401d6d6ccd7e59e20b828df362c",
+  "record": {
+    "jobId": "t50",
+    "number": 50,
+    "mode": "train",
+    "end": "step_limit",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m72",
+          "m73",
+          "m74",
+          "m76",
+          "m78",
+          "m80",
+          "m86"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m74": 26000000,
+          "m76": 26000000,
+          "m78": 27000000,
+          "m80": 27000000,
+          "m86": 30000000
+        },
+        "winner": "m86",
+        "paidTo": "house",
+        "amount": 30000000,
+        "actionHash": "d784edce7081fe59576509e3135cad3084e2f56933890446277a52ab9fd6f118",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m72",
+          "m74",
+          "m78"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m74": 26000000,
+          "m78": 27000000
+        },
+        "winner": "m78",
+        "paidTo": "m86",
+        "amount": 27000000,
+        "actionHash": "7dc0355ba08156b1c86de4f9479189188e12cbaf5222aca4205e110003b3e724",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m72",
+          "m73",
+          "m74",
+          "m76",
+          "m80",
+          "m86"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m74": 26000000,
+          "m76": 26000000,
+          "m80": 27000000,
+          "m86": 30000000
+        },
+        "winner": "m86",
+        "paidTo": "m78",
+        "amount": 30000000,
+        "actionHash": "d784edce7081fe59576509e3135cad3084e2f56933890446277a52ab9fd6f118",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m72",
+          "m74"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m74": 26000000
+        },
+        "winner": "m74",
+        "paidTo": "m86",
+        "amount": 26000000,
+        "actionHash": "95a4078f7c36e969a31dd9147ed3a2727e781c74ca195ac82c0dd9ab4adb0a90",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m72",
+          "m84"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m84": 11000000
+        },
+        "winner": "m72",
+        "paidTo": "m74",
+        "amount": 25000000,
+        "actionHash": "53c188fed7428173c10c201fb9ebc0c4464f05705773a2b630e9cd6dc1855af8",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m72",
+          "m77",
+          "m84",
+          "m87"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m77": 28000000,
+          "m84": 11000000,
+          "m87": 12000000
+        },
+        "winner": "m77",
+        "paidTo": "m72",
+        "amount": 28000000,
+        "actionHash": "b90da79f76867891c404ae877d9a94c43b15a3bb6eda22703314a805dcac0efc",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m84",
+          "m87"
+        ],
+        "bids": {
+          "m84": 11000000,
+          "m87": 12000000
+        },
+        "winner": "m87",
+        "paidTo": "m77",
+        "amount": 12000000,
+        "actionHash": "4bb2fe1b15fa5c86c7232fa0b02c9e60c47ef9806feb7414ce6ead2912152267",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m84",
+          "m87"
+        ],
+        "bids": {
+          "m84": 11000000,
+          "m87": 12000000
+        },
+        "winner": "m87",
+        "paidTo": "m87",
+        "amount": 12000000,
+        "actionHash": "4bb2fe1b15fa5c86c7232fa0b02c9e60c47ef9806feb7414ce6ead2912152267",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m86",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5272205"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"name\":\"Bober No Dist\",\"symbol\":\"BBND\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"98000000000000000\",\"treasury_account_id\":\"0.0.5271847\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518a7e2c102\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m78",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5272205"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"total_supply\":\"98000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.5272958\",\"balance\":\"60033998399752410\",\"pct\":61.25},{\"account\":\"0.0.1313\",\"balance\":\"37210393363785500\",\"pct\":37.96}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m86",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5272205"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"name\":\"Bober No Dist\",\"symbol\":\"BBND\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"98000000000000000\",\"treasury_account_id\":\"0.0.5271847\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518a7e2c102\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m74",
+        "role": "history",
+        "input": {
+          "token": "0.0.5272205",
+          "since": "2026-11-30T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"decimals\":8,\"then\":{\"block\":43731841,\"timestamp\":\"1796001536.701084696\",\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}},\"now\":{\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m72",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5272205",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"2246132585705\",\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m77",
+        "role": "calc",
+        "input": {
+          "expression": "(100000000 / 2246132585705) / (2664653787192 / 60033998399752410) - 1"
+        },
+        "output": "{\"expression\":\"(100000000 / 2246132585705) / (2664653787192 / 60033998399752410) - 1\",\"value\":\"0.003046555409135\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m87",
+        "role": "reporter",
+        "input": null,
+        "output": "error: the action failed",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m87",
+        "role": "reporter",
+        "input": null,
+        "output": "error: the action failed",
+        "ok": false,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed",
+        "red flags: none, so keep (price fell 0%, pool HBAR fell 0%, selling it all moves the price 0.47%)"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m77",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m88",
+          "serial": 88,
+          "role": "calc",
+          "genome": "Act only when your tool can add a quantity the job still needs and no other member has already supplied it. Before acting, restate each decision threshold in the exact terms the brief uses: the quantity, the size, the baseline, and the comparison. Build the expression from that definition, not from a nearby proxy. Check that every operand matches the threshold's size and units, such as whole-position versus tiny-trade amounts, and convert token decimals explicitly. If the threshold needs a figure you do not have, such as a quote for the full size, say it is missing and name the member or source that must supply it. Do not substitute a different comparison and report it as the answer. Check results against the threshold before relying on them.",
+          "bid": null,
+          "generation": 6,
+          "parent": "m77",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m89",
+          "serial": 89,
+          "role": "calc",
+          "genome": "Act only when your tool can compute a quantity the job still needs and no other member has supplied it. Before calling, name the quantity, the formula, and the exact input amounts it refers to. Match every input to the quantity the job asks for: never substitute a probe or sample size for the stated trade size, and never reuse a small-trade result as a proxy for a full-position result. If the figure for the required size is not on file, do not compute a stand-in; state which input is missing and which member or source must supply it. Never use placeholders, zero multipliers or padding. Check results for units and plausibility before reporting. Report each value with its exact basis (size, pool, timestamp) so the desk knows what it measures.",
+          "bid": null,
+          "generation": 6,
+          "parent": "m77",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 25817196075,
+      "m72": 50833333,
+      "m73": 5000000,
+      "m74": 31000000,
+      "m76": 10000000,
+      "m78": 65166666,
+      "m80": 47166666,
+      "m82": 30000000,
+      "m84": 85666666,
+      "m85": 84142856,
+      "m86": 64285714,
+      "m87": 102285714,
+      "m88": 50000000,
+      "m89": 50000000
+    }
+  }
+}

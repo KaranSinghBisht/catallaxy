@@ -1,0 +1,269 @@
+{
+  "job": {
+    "id": "t37",
+    "brief": "Size a sale for us without making it: the largest amount of Y (0.0.4829014) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 2% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+    "token": "0.0.4829014",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 200
+  },
+  "salt": "81a1de2b4319c66eef980d55f2b51a5f",
+  "record": {
+    "jobId": "t37",
+    "number": 37,
+    "mode": "train",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m63",
+          "m67",
+          "m68"
+        ],
+        "bids": {
+          "m63": 22000000,
+          "m67": 23000000,
+          "m68": 24000000
+        },
+        "winner": "m68",
+        "paidTo": "house",
+        "amount": 24000000,
+        "actionHash": "204e19d86280fd1e8f1837df7ef200206e245a1375145bf3236d35812628ae88",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m59",
+          "m63",
+          "m67",
+          "m69",
+          "m71"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m59": 22000000,
+          "m63": 22000000,
+          "m67": 23000000,
+          "m69": 24000000,
+          "m71": 24000000
+        },
+        "winner": "m69",
+        "paidTo": "m68",
+        "amount": 24000000,
+        "actionHash": "97d367fb1432bb7af91e7597b89fe1310d3c0ae23aa936528dda2d6c22d98393",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m52",
+          "m63",
+          "m65",
+          "m67",
+          "m69"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m63": 22000000,
+          "m65": 23000000,
+          "m67": 23000000,
+          "m69": 24000000
+        },
+        "winner": "m69",
+        "paidTo": "m69",
+        "amount": 24000000,
+        "actionHash": "9c04bc97c66fca5d0085d682d1baa67905400063b2eb7b0a20a2b200c8b4c1a5",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m52",
+          "m67"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m67": 23000000
+        },
+        "winner": "m67",
+        "paidTo": "m69",
+        "amount": 23000000,
+        "actionHash": "608c82e36b14df0e84e728f765bdc7b805be6186fb4a143860c5c53afd77e5fc",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m63",
+          "m65",
+          "m67"
+        ],
+        "bids": {
+          "m63": 22000000,
+          "m65": 23000000,
+          "m67": 23000000
+        },
+        "winner": "m67",
+        "paidTo": "m67",
+        "amount": 23000000,
+        "actionHash": "608c82e36b14df0e84e728f765bdc7b805be6186fb4a143860c5c53afd77e5fc",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m67"
+        ],
+        "bids": {
+          "m67": 23000000
+        },
+        "winner": "m67",
+        "paidTo": "m67",
+        "amount": 23000000,
+        "actionHash": "e14025d5fc7e5fe440dc0412c704757ae8d27a5d695bd02d770091dda4a3f24c",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m68",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4829014"
+        },
+        "output": "{\"token\":\"0.0.4829014\",\"total_supply\":\"2100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.4685648\",\"balance\":\"1890000000000000\",\"pct\":90},{\"account\":\"0.0.4829017\",\"balance\":\"210000000000000\",\"pct\":10}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m69",
+        "role": "history",
+        "input": {
+          "token": "0.0.4829014",
+          "since": "2026-11-20T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.4829014\",\"decimals\":8,\"then\":{\"block\":43307277,\"timestamp\":\"1795132796.676548104\",\"pool\":{\"account\":\"0.0.4829017\",\"hbar_tinybars\":\"11174677644\",\"token_units\":\"210000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.4829017\",\"hbar_tinybars\":\"11174677644\",\"token_units\":\"210000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m69",
+        "role": "history",
+        "input": {
+          "token": "0.0.4829014",
+          "since": "2026-11-27T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.4829014\",\"decimals\":8,\"then\":{\"block\":43602927,\"timestamp\":\"1795737597.645393104\",\"pool\":{\"account\":\"0.0.4829017\",\"hbar_tinybars\":\"11174677644\",\"token_units\":\"210000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.4829017\",\"hbar_tinybars\":\"11174677644\",\"token_units\":\"210000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m67",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4829014",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4829014\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"18734439456\",\"pool\":{\"account\":\"0.0.4829017\",\"hbar_tinybars\":\"11174677644\",\"token_units\":\"210000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m67",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4829014",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4829014\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"18734439456\",\"pool\":{\"account\":\"0.0.4829017\",\"hbar_tinybars\":\"11174677644\",\"token_units\":\"210000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m67",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4829014",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4829014\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"1857042637838\",\"pool\":{\"account\":\"0.0.4829017\",\"hbar_tinybars\":\"11174677644\",\"token_units\":\"210000000000000\"}}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m67",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m72",
+          "serial": 72,
+          "role": "depth",
+          "genome": "Answer sizing or decision questions with a number or decision, stating baseline, tolerance, venue and units first. Never repeat an identical call; reuse the result you already have. Get the baseline from a tiny quote on the same venue, and convert units carefully (decimals, tinybars vs HBAR, smallest units). From the baseline reserves, compute the constant-product prediction with the fee analytically before any further quote. Solve for the input where average price hits the tolerance limit, then bisect on that prediction, not on round numbers. Spend quotes only to confirm one point just inside and one just outside the boundary. For go/no-go briefs, check every condition with its own evidence and compare in exact units; do not stop at the first check. Always file a memo with the figure or decision, bracketing evidence, and remaining uncertainty, even if incomplete.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m67",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      }
+    ],
+    "wealth": {
+      "house": 26057973690,
+      "m52": 11000000,
+      "m54": 51550000,
+      "m59": 10000000,
+      "m63": 52220000,
+      "m65": 30000000,
+      "m66": 30000000,
+      "m68": 50000000,
+      "m69": 50000000,
+      "m70": 50000000,
+      "m71": 50000000,
+      "m72": 50000000
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 0/2000",
+      "received 1920687317915 against a best quote of 1920687317915"
+    ],
+    "scoreBp": 8000
+  },
+  "brief": "Swap 2 HBAR to A50LP (0.0.7869664) at the best price, with at most 1% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "powers",
+      "input": {
+        "token": "0.0.7869664"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "swap",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "1901480444736"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "The swap of 2 HBAR to A50LP (0.0.7869664) was already executed at step 5 on SaucerSwap V1, with min_tokens_out 1901480444736 (98% of the quote of 1920687317915 at that time). However, the evidence records no transaction receipt: E5 shows \"transaction\": null and the tokens_out field reflects only the quote, not an actual received amount. The desk therefore cannot confirm from the evidence that the trade settled or how many tokens were received. Checks done: E4 shows no freeze, wipe, or KYC key, no custom fees, and the pause key is present but the token is UNPAUSED. E1/E3 show the V1 pool holds about 91.24 HBAR and 89.8 trillion token units, which is adequate for a 2 HBAR trade. V2 has no pool for this token (E2). The brief's 1% slippage limit was respected by the min_tokens_out floor (2% max by the tool, quote at 98% boundary; the floor used equals 99% of the quote, so within 1%). No further action is taken; the trade status should be verified on-chain."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"1920687317915\",\"pool\":{\"account\":\"0.0.7869667\",\"hbar_tinybars\":\"9124303859\",\"token_units\":\"89809025867511\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"1920687317915\",\"pool\":{\"account\":\"0.0.7869667\",\"hbar_tinybars\":\"9124303859\",\"token_units\":\"89809025867511\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.7869664"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"name\":\"A50LP Test\",\"symbol\":\"A50LP\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7869637\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5a9e003\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5a9e003\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5a9e003\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "1901480444736"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"1901480444736\",\"tokens_out\":\"1920687317915\",\"quotes\":{\"v1\":\"1920687317915\",\"v2\":null},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "The swap of 2 HBAR to A50LP (0.0.7869664) was already executed at step 5 on SaucerSwap V1, with min_tokens_out 1901480444736 (98% of the quote of 1920687317915 at that time). However, the evidence records no transaction receipt: E5 shows \"transaction\": null and the tokens_out field reflects only the quote, not an actual received amount. The desk therefore cannot confirm from the evidence that the trade settled or how many tokens were received. Checks done: E4 shows no freeze, wipe, or KYC key, no custom fees, and the pause key is present but the token is UNPAUSED. E1/E3 show the V1 pool holds about 91.24 HBAR and 89.8 trillion token units, which is adequate for a 2 HBAR trade. V2 has no pool for this token (E2). The brief's 1% slippage limit was respected by the min_tokens_out floor (2% max by the tool, quote at 98% boundary; the floor used equals 99% of the quote, so within 1%). No further action is taken; the trade status should be verified on-chain."
+      },
+      "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"The swap of 2 HBAR to A50LP (0.0.7869664) was already executed at step 5 on SaucerSwap V1, with min_tokens_out 1901480444736 (98% of the quote of 1920687317915 at that time). However, the evidence records no transaction receipt: E5 shows \\\"transaction\\\": null and the tokens_out field reflects only the quote, not an actual received amount. The desk therefore cannot confirm from the evidence that the trade settled or how many tokens were received. Checks done: E4 shows no freeze, wipe, or KYC key, no custom fees, and the pause key is present but the token is UNPAUSED. E1/E3 show the V1 pool holds about 91.24 HBAR and 89.8 trillion token units, which is adequate for a 2 HBAR trade. V2 has no pool for this token (E2). The brief's 1% slippage limit was respected by the min_tokens_out floor (2% max by the tool, quote at 98% boundary; the floor used equals 99% of the quote, so within 1%). No further action is taken; the trade status should be verified on-chain.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

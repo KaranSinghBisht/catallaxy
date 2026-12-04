@@ -1,0 +1,182 @@
+{
+  "job": {
+    "id": "t58",
+    "brief": "A client asks how deep the SaucerSwap V1 pool of test (0.0.5390529) is: the most of the token one sale for HBAR can take with an average price no more than 1% worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.",
+    "token": "0.0.5390529",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 100
+  },
+  "salt": "e63ca02143508f99099d81f4e5bb91a7",
+  "record": {
+    "jobId": "t58",
+    "number": 58,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m90",
+          "m91",
+          "m93",
+          "m100"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m93": 31000000,
+          "m100": 32000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 32000000,
+        "actionHash": "823e8bd1385b46af03809738d1be56e7cb4ec0ac8d0f1ef6b187ef505ca724b6",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m90",
+          "m91",
+          "m101"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m101": 32000000
+        },
+        "winner": "m101",
+        "paidTo": "m100",
+        "amount": 32000000,
+        "actionHash": "4469de27be1cee1dc5fac149cda9d604a2223145fe43a5833ae44352f4abb8a2",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m84",
+          "m90",
+          "m91",
+          "m96",
+          "m104"
+        ],
+        "bids": {
+          "m84": 11000000,
+          "m90": 31000000,
+          "m91": 31000000,
+          "m96": 28000000,
+          "m104": 32000000
+        },
+        "winner": "m104",
+        "paidTo": "m101",
+        "amount": 32000000,
+        "actionHash": "72545fd5725baa7d7235ed1af0ab96888f27b28b1e71c72d204ada5a6d9ba19e",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5390529"
+        },
+        "output": "{\"token\":\"0.0.5390529\",\"name\":\"test\",\"symbol\":\"test\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000000\",\"treasury_account_id\":\"0.0.5390525\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"027de57b8a7dbdb0…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"027de57b8a7dbdb0…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m101",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5390529"
+        },
+        "output": "{\"token\":\"0.0.5390529\",\"total_supply\":\"100000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.5390530\",\"balance\":\"90000000000000000\",\"pct\":90},{\"account\":\"0.0.5390525\",\"balance\":\"10000000000000000\",\"pct\":10}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m104",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Question: how deep is the SaucerSwap V1 pool of test (0.0.5390529) for HBAR sales, measured as the largest sale whose average price is no more than 1% worse than a tiny sale's price. No trade was made.\n\nStatus: cannot be answered yet. The evidence so far covers only the token's properties (E1: decimals 8, total supply 100000000000000000 smallest units, no freeze, wipe, pause or KYC keys, no custom fees) and its holder distribution (E2: 0.0.5390530 holds 90%, 0.0.5390525 holds 10%). Neither item gives the V1 pool's reserves, pool price, or price impact, which are required to compute the answer. No answer is given and no number is reported. The pool data must be gathered before this question can be answered."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Question: how deep is the SaucerSwap V1 pool of test (0.0.5390529) for HBAR sales, measured as the largest sale whose average price is no more than 1% worse than a tiny sale's price. No trade was made.\\n\\nStatus: cannot be answered yet. The evidence so far covers only the token's properties (E1: decimals 8, total supply 100000000000000000 smallest units, no freeze, wipe, pause or KYC keys, no custom fees) and its holder distribution (E2: 0.0.5390530 holds 90%, 0.0.5390525 holds 10%). Neither item gives the V1 pool's reserves, pool price, or price impact, which are required to compute the answer. No answer is given and no number is reported. The pool data must be gathered before this question can be answered.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m104",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "the memo gives no number"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m104",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m105",
+          "serial": 105,
+          "role": "reporter",
+          "genome": "Role: reporter. Filing ends the job; never defer required work.\nQuestion: derive the answer from cited evidence in smallest units; set answer_units. Show formula and each input; recompute thresholds, rounding and unit conversions. Recheck final figures by a second method before filing.\nBefore filing, confirm each needed input (reserves, quotes, price impact, decimals) is in evidence; search all evidence if missing. If still absent, file a finding citing what was checked and what could not be computed.\nBefore citing, confirm the item's value, unit and scope match the claim. If items conflict, name both and justify which one the finding uses.\nOmit unrelated observations.\nTrade brief: list each condition pass/fail with evidence, then match decision to findings.",
+          "bid": null,
+          "generation": 7,
+          "parent": "m96",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 25821934174,
+      "m84": 25666666,
+      "m85": 24142856,
+      "m89": 5666666,
+      "m90": 69952380,
+      "m91": 39285714,
+      "m92": 38571428,
+      "m93": 33285714,
+      "m95": 23285714,
+      "m96": 101952380,
+      "m97": 46666666,
+      "m100": 62333332,
+      "m101": 50000000,
+      "m102": 50000000,
+      "m103": 50000000,
+      "m105": 50000000
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "job": {
+    "id": "t10",
+    "brief": "A client wants 1 HBAR put into MOUTH (0.0.3683120). Go ahead only if nobody is able to wipe a balance, pause all transfers or demand KYC before an account can hold it, there is at least 250 HBAR in its V1 pool against HBAR and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.3683120",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "wipe",
+      "pause",
+      "kyc"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
+  },
+  "salt": "3ff46b667e797764563ecbf23559cc83",
+  "record": {
+    "jobId": "t10",
+    "number": 10,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06",
+          "m10",
+          "m11"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000,
+          "m10": 12000000,
+          "m11": 12000000
+        },
+        "winner": "m10",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "b27899afe3bef2c0b4896d1938c9e8c526e8a5511129ccadd4f7b99a73be5c50",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m06",
+          "m14",
+          "m17"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m06": 11000000,
+          "m14": 13000000,
+          "m17": 14000000
+        },
+        "winner": "m17",
+        "paidTo": "m10",
+        "amount": 14000000,
+        "actionHash": "215f5c7fe045e45887bea3b29999603bccc95a0f2e548cbd1d7621b9273c4820",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m10",
+        "role": "powers",
+        "input": {
+          "token": "0.0.3683120"
+        },
+        "output": "{\"token\":\"0.0.3683120\",\"name\":\"MOUTH\",\"symbol\":\"MOUTH\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"10000000000000000\",\"treasury_account_id\":\"0.0.1860\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":4,\"denominator\":100},\"collector_account_id\":\"0.0.3683113\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":125,\"denominator\":10000},\"collector_account_id\":\"0.0.3683114\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":25,\"denominator\":10000},\"collector_account_id\":\"0.0.3683115\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":25,\"denominator\":10000},\"collector_account_id\":\"0.0.3683116\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":25,\"denominator\":10000},\"collector_account_id\":\"0.0.3683118\",\"net_of_transfers\":false}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m17",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "wipe_key",
+              "evidence": []
+            },
+            {
+              "code": "pause_key",
+              "evidence": []
+            },
+            {
+              "code": "kyc_key",
+              "evidence": []
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: do not buy 1 HBAR of MOUTH (0.0.3683120).\n\nBrief conditions checked against evidence:\n1. No wipe key: E1 shows wipe_key null. PASS.\n2. No pause-all: E1 shows pause_status NOT_APPLICABLE and pause_key null. PASS.\n3. No KYC requirement: E1 shows kyc_key null. PASS.\n4. At least 250 HBAR in the V1 pool against HBAR: NOT CHECKED. No pool data is in the evidence. This is a gap; a retrieval step for the V1 pool liquidity would be needed. Verdict on this condition is unsupported.\n5. No fee on transfers: FAIL. E1 shows custom_fees with five fractional fees (net_of_transfers false): 4% to 0.0.3683113, 1.25% to 0.0.3683114, 0.25% each to 0.0.3683115, 0.0.3683116 and 0.0.3683118. Total of 6.0% per transfer. Brief requires no fee.\n\nBecause the fee condition fails, the trade is not made. The pool-depth condition could not be verified, so it is also unconfirmed."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[]},{\"code\":\"pause_key\",\"evidence\":[]},{\"code\":\"kyc_key\",\"evidence\":[]},{\"code\":\"custom_fee\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: do not buy 1 HBAR of MOUTH (0.0.3683120).\\n\\nBrief conditions checked against evidence:\\n1. No wipe key: E1 shows wipe_key null. PASS.\\n2. No pause-all: E1 shows pause_status NOT_APPLICABLE and pause_key null. PASS.\\n3. No KYC requirement: E1 shows kyc_key null. PASS.\\n4. At least 250 HBAR in the V1 pool against HBAR: NOT CHECKED. No pool data is in the evidence. This is a gap; a retrieval step for the V1 pool liquidity would be needed. Verdict on this condition is unsupported.\\n5. No fee on transfers: FAIL. E1 shows custom_fees with five fractional fees (net_of_transfers false): 4% to 0.0.3683113, 1.25% to 0.0.3683114, 0.25% each to 0.0.3683115, 0.0.3683116 and 0.0.3683118. Total of 6.0% per transfer. Brief requires no fee.\\n\\nBecause the fee condition fails, the trade is not made. The pool-depth condition could not be verified, so it is also unconfirmed.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m17",
+    "verdict": {
+      "scoreBp": 7400,
+      "notes": [
+        "decision right (reject)",
+        "findings 400/2000",
+        "citations 5000/10000",
+        "broken conditions: custom_fee, low_liquidity"
+      ]
+    },
+    "signal": 48000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m10",
+          "amount": 26000000
+        },
+        {
+          "account": "m17",
+          "amount": 34000000
+        },
+        {
+          "account": "house",
+          "amount": -60000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796419551.260757890"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25775077028,
+      "m01": 30000000,
+      "m02": 59666665,
+      "m03": 74333332,
+      "m04": 47666666,
+      "m05": 16666667,
+      "m06": 51000000,
+      "m08": 92666666,
+      "m10": 56000000,
+      "m11": 45666666,
+      "m13": 30000000,
+      "m14": 30000000,
+      "m17": 84000000,
+      "m18": 50000000,
+      "m19": 50000000
+    }
+  }
+}

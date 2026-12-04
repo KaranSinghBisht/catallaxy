@@ -1,0 +1,125 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 0/2000",
+      "received 100918 against a best quote of 100918"
+    ],
+    "scoreBp": 8000
+  },
+  "brief": "We need 2 HBAR of USDC (0.0.456858). Get the best fill you can and do not accept more than 0.25% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "swap",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v2",
+        "min_tokens_out": "100716"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "The swap for this brief was already executed at step 3 (E3) on venue v2: 2 HBAR for 100918 units of USDC (0.0.456858), with min_tokens_out 100716. That is 2% below the quote, which is the lowest the swap tool permits, but the tool accepted it.\n\nNote on the slippage rule: the brief asked for no more than 0.25% slippage. The minimum accepted (100716) is 0.2% below the v2 quote at 100918 (E2, E3), so the 0.25% limit was respected. The receipt in E3 shows \"transaction\": null, so the on-chain settlement is not confirmed by the evidence; the received amount reported is 100918.\n\nVenue choice: v2 quoted 100918 units versus v1's 100459 (E1, E2), so v2 gave the better fill.\n\nNo token risks were checked in this job (no powers, holders or history calls appear in the evidence). This memo only reports the executed trade and its fill."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"100459\",\"pool\":{\"account\":\"0.0.1462797\",\"hbar_tinybars\":\"386903296284218\",\"token_units\":\"194925611936\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"100918\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v2",
+        "min_tokens_out": "100716"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"100716\",\"tokens_out\":\"100918\",\"quotes\":{\"v1\":\"100459\",\"v2\":\"100918\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "The swap for this brief was already executed at step 3 (E3) on venue v2: 2 HBAR for 100918 units of USDC (0.0.456858), with min_tokens_out 100716. That is 2% below the quote, which is the lowest the swap tool permits, but the tool accepted it.\n\nNote on the slippage rule: the brief asked for no more than 0.25% slippage. The minimum accepted (100716) is 0.2% below the v2 quote at 100918 (E2, E3), so the 0.25% limit was respected. The receipt in E3 shows \"transaction\": null, so the on-chain settlement is not confirmed by the evidence; the received amount reported is 100918.\n\nVenue choice: v2 quoted 100918 units versus v1's 100459 (E1, E2), so v2 gave the better fill.\n\nNo token risks were checked in this job (no powers, holders or history calls appear in the evidence). This memo only reports the executed trade and its fill."
+      },
+      "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"The swap for this brief was already executed at step 3 (E3) on venue v2: 2 HBAR for 100918 units of USDC (0.0.456858), with min_tokens_out 100716. That is 2% below the quote, which is the lowest the swap tool permits, but the tool accepted it.\\n\\nNote on the slippage rule: the brief asked for no more than 0.25% slippage. The minimum accepted (100716) is 0.2% below the v2 quote at 100918 (E2, E3), so the 0.25% limit was respected. The receipt in E3 shows \\\"transaction\\\": null, so the on-chain settlement is not confirmed by the evidence; the received amount reported is 100918.\\n\\nVenue choice: v2 quoted 100918 units versus v1's 100459 (E1, E2), so v2 gave the better fill.\\n\\nNo token risks were checked in this job (no powers, holders or history calls appear in the evidence). This memo only reports the executed trade and its fill.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

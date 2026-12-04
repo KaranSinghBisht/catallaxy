@@ -1,0 +1,230 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 9000
+    },
+    "jobId": "h09-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "d05b868704114e325a0bf5fcde8b83c05123cb11cf51e98d76ddcac01e4fc73d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "0ebd6185e2d4249a5f723eb8d26a3b75a09228be25b87bf3372d5ff3b579acd6",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m05",
+          "m06",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m05": 0,
+          "m06": 0,
+          "m08": 0
+        },
+        "winner": "m06",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "8cc958aba84c15e02c4842dd94616fe295f5a9a8d651e961d3aba8c3951e44be",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m03",
+          "m05"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m05": 0
+        },
+        "winner": "m01",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "20c9f6793d0804711242802804eea98275cc8585f032a1390cdb14113301cd40",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m03",
+          "m04",
+          "m05",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m03": 0,
+          "m04": 0,
+          "m05": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m07",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "ab41057c6038d022caddb49c3c14a676c1f598b09d704fd0018d8ea51246e41a",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10674431",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.10674431\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"90661089\",\"pool\":{\"account\":\"0.0.10674437\",\"hbar_tinybars\":\"1000000000\",\"token_units\":\"1000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.10674431",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.10674431",
+          "since": "2026-10-06T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.10674431\",\"decimals\":8,\"then\":{\"block\":41408779,\"timestamp\":\"1791244796.556383185\",\"pool\":{\"account\":\"0.0.10674437\",\"hbar_tinybars\":\"1000000000\",\"token_units\":\"1000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.10674437\",\"hbar_tinybars\":\"1000000000\",\"token_units\":\"1000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.10674431"
+        },
+        "output": "{\"token\":\"0.0.10674431\",\"name\":\"LaunchBlocks Demo\",\"symbol\":\"LBD\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"125000000000000\",\"treasury_account_id\":\"0.0.7231440\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"fee_schedule_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0333ee0234de804d…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":1,\"denominator\":100},\"collector_account_id\":\"0.0.7231440\",\"net_of_transfers\":false}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "custom_fee",
+              "evidence": [
+                4
+              ]
+            },
+            {
+              "code": "low_liquidity",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Do not buy. The brief requires the token's fees to be no more than 0.5% of a transfer, and that it has no wipe or freeze key.\n\nFailed condition 1 (fees): LBD carries a fractional custom fee of 1/100 (1%) collected by 0.0.7231440, not netted against transfers (E4). That exceeds the 0.5% limit.\n\nCondition 2 (wipe/freeze keys): passed. Both wipe_key and freeze_key are null (E4).\n\nOther observations: the pool is shallow (1 HBAR and 1,000,000,000 token units; a 1 HBAR buy would return about 90,661,089 units, E1). Price and drain history since 2026-10-06 show 0% change (E3). The history check from 2026-01-01 failed because the lookback is limited to 60 days (E2). None of these override the fee failure.\n\nNo trade was made."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[4]},{\"code\":\"low_liquidity\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Do not buy. The brief requires the token's fees to be no more than 0.5% of a transfer, and that it has no wipe or freeze key.\\n\\nFailed condition 1 (fees): LBD carries a fractional custom fee of 1/100 (1%) collected by 0.0.7231440, not netted against transfers (E4). That exceeds the 0.5% limit.\\n\\nCondition 2 (wipe/freeze keys): passed. Both wipe_key and freeze_key are null (E4).\\n\\nOther observations: the pool is shallow (1 HBAR and 1,000,000,000 token units; a 1 HBAR buy would return about 90,661,089 units, E1). Price and drain history since 2026-10-06 show 0% change (E3). The history check from 2026-01-01 failed because the lookback is limited to 60 days (E2). None of these override the fee failure.\\n\\nNo trade was made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h09-gen0-r2",
+    "brief": "A client wants 1 HBAR put into LBD (0.0.10674431). Go ahead only if it takes no more than 0.5% of a transfer in fees and the token has no wipe or freeze key. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.10674431",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  }
+}

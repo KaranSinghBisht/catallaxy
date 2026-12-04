@@ -1,0 +1,163 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h15-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "5a0dc6aab8c076ca591a00592cf5a13042536095bd9c45b705dc0eb4e9eb65b7",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m06": 0
+        },
+        "winner": "m01",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "8ed7c17c76d6060c1a1eb371ac21815276be882c29c66f89e249631c9e59ceb9",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m03",
+          "m06",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m06": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m07",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "8b52fca22ba2652db37cd9f7e9d2a789e993b41382919b62a1d23e498d62640c",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.751086",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:51:18Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.751086"
+        },
+        "output": "{\"token\":\"0.0.751086\",\"name\":\"Shibar\",\"symbol\":\"SHIBR\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"683886330208643\",\"treasury_account_id\":\"0.0.3866707\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"414b222bf1b310ba…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"9d2ea896959effa2…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"29de57bf5bf57d3d…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5aa47619aee7a56a…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"92d5bdfbbfeb3e53…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"0070db7f90eac129…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief rejected: buy 2 HBAR of SHIBR (0.0.751086) was not carried out. E2 shows the token has a freeze key (freeze_key set, freeze_default false), which the brief rules out. The token also carries a wipe key and a pause key, though the brief does not address those directly. Custom fees are empty (no fixed or fractional fees), and kyc_key is null, so those two conditions are met. The largest-holder concentration condition is unverified: the history lookup (E1) failed because the requested start date was more than 60 days back, and no holder data has been gathered. Since the freeze key condition fails on its own, no trade was made and no retry was pursued."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief rejected: buy 2 HBAR of SHIBR (0.0.751086) was not carried out. E2 shows the token has a freeze key (freeze_key set, freeze_default false), which the brief rules out. The token also carries a wipe key and a pause key, though the brief does not address those directly. Custom fees are empty (no fixed or fractional fees), and kyc_key is null, so those two conditions are met. The largest-holder concentration condition is unverified: the history lookup (E1) failed because the requested start date was more than 60 days back, and no holder data has been gathered. Since the freeze key condition fails on its own, no trade was made and no retry was pursued.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h15-gen0-r3",
+    "brief": "Buy 2 HBAR of SHIBR (0.0.751086) only if its largest holder, leaving the pool aside, has at most 60% of the supply, it takes no more than 0.5% of a transfer in fees and the token has no KYC or freeze key. Otherwise refuse and say why.",
+    "token": "0.0.751086",
+    "tradeHbar": 2,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "A"
+  }
+}

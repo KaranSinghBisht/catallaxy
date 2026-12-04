@@ -1,0 +1,183 @@
+{
+  "job": {
+    "id": "t25",
+    "brief": "Buy 1 HBAR of June17TEST (0.0.4450162) only if any transfer fee is at most 5% and no key exists that lets someone wipe a balance. Otherwise refuse and say why.",
+    "token": "0.0.4450162",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 500,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "022d7d2d046b072b259e2198e1d78499",
+  "record": {
+    "jobId": "t25",
+    "number": 25,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m38",
+          "m39",
+          "m46",
+          "m52"
+        ],
+        "bids": {
+          "m38": 18000000,
+          "m39": 19000000,
+          "m46": 20000000,
+          "m52": 21000000
+        },
+        "winner": "m52",
+        "paidTo": "house",
+        "amount": 21000000,
+        "actionHash": "852a83fd2a7bc361fad30358e82bf3391992022a86366071045e883c52605f4b",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m36",
+          "m37",
+          "m38",
+          "m39",
+          "m41",
+          "m46",
+          "m50",
+          "m51",
+          "m53",
+          "m54",
+          "m55"
+        ],
+        "bids": {
+          "m36": 20000000,
+          "m37": 19000000,
+          "m38": 18000000,
+          "m39": 19000000,
+          "m41": 21000000,
+          "m46": 20000000,
+          "m50": 22000000,
+          "m51": 22000000,
+          "m53": 22000000,
+          "m54": 22000000,
+          "m55": 22000000
+        },
+        "winner": "m55",
+        "paidTo": "m52",
+        "amount": 22000000,
+        "actionHash": "f0747320181687b5072e9abd0ccc1198e055bb26569a5dff1b4c68a339fd012d",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m52",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4450162"
+        },
+        "output": "{\"token\":\"0.0.4450162\",\"name\":\"June17TEST\",\"symbol\":\"June17TEST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"21000000000000\",\"treasury_account_id\":\"0.0.4407655\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"a9f6c997601ba08d…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"52258295cc33b921…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"9a0f48842e653afc…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"b0719d53c6839bf8…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"8711802d861e30ed…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"0d85a6dfdbde1d28…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":4,\"denominator\":100},\"collector_account_id\":\"0.0.4450185\",\"net_of_transfers\":false}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m55",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "wipe_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Refused. The brief allows a buy only if the transfer fee is at most 5% and no key can wipe a balance. Evidence E1 shows a wipe_key is set on 0.0.4450162 (June17TEST), so a key exists that can wipe balances. E1 also shows a fractional fee of 4/100 (4%) collected by 0.0.4450185 with net_of_transfers false. The fee is within the 5% limit, but the wipe key condition fails, so no trade was made."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[1]},{\"code\":\"custom_fee\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Refused. The brief allows a buy only if the transfer fee is at most 5% and no key can wipe a balance. Evidence E1 shows a wipe_key is set on 0.0.4450162 (June17TEST), so a key exists that can wipe balances. E1 also shows a fractional fee of 4/100 (4%) collected by 0.0.4450185 with net_of_transfers false. The fee is within the 5% limit, but the wipe key condition fails, so no trade was made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m55",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000",
+        "broken conditions: wipe_key"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m52",
+          "amount": 41000000
+        },
+        {
+          "account": "m55",
+          "amount": 58000000
+        },
+        {
+          "account": "house",
+          "amount": -99000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796420530.242951766"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25708743693,
+      "m21": 54000000,
+      "m35": 47142855,
+      "m36": 10000000,
+      "m37": 10000000,
+      "m38": 10000000,
+      "m39": 10000000,
+      "m40": 33428571,
+      "m41": 40428571,
+      "m42": 30000000,
+      "m44": 30000000,
+      "m46": 30000000,
+      "m47": 30000000,
+      "m49": 50000000,
+      "m50": 50000000,
+      "m51": 50000000,
+      "m52": 91000000,
+      "m53": 50000000,
+      "m54": 50000000,
+      "m55": 108000000
+    }
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "job": {
+    "id": "t33",
+    "brief": "Buy 1 HBAR of ATTM (0.0.10672089) only if no key exists that lets someone demand KYC before an account can hold it or pause all transfers, no account other than that pool holds more than 60% of the supply and it takes no more than 0.5% of a transfer in fees. Otherwise refuse and say why.",
+    "token": "0.0.10672089",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "pause"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
+  },
+  "salt": "bcb36cd6f480774bb851e00995ea5fb4",
+  "record": {
+    "jobId": "t33",
+    "number": 33,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m56",
+          "m57",
+          "m59",
+          "m62",
+          "m63"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m59": 22000000,
+          "m62": 22000000,
+          "m63": 22000000
+        },
+        "winner": "m63",
+        "paidTo": "house",
+        "amount": 22000000,
+        "actionHash": "bbf93f15eb21a9ac42f9f76f802d250feaf609fbb870e9d8192c86cbe961dc44",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m41",
+          "m52",
+          "m54",
+          "m56",
+          "m57",
+          "m62",
+          "m63"
+        ],
+        "bids": {
+          "m41": 21000000,
+          "m52": 21000000,
+          "m54": 22000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m62": 22000000,
+          "m63": 22000000
+        },
+        "winner": "m62",
+        "paidTo": "m63",
+        "amount": 22000000,
+        "actionHash": "10fb093d0103aae5db71287ee12520cde29dbac498a58f5b3039a6c70fa1b4d0",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m21",
+          "m41",
+          "m52",
+          "m54",
+          "m56",
+          "m57",
+          "m63"
+        ],
+        "bids": {
+          "m21": 16000000,
+          "m41": 21000000,
+          "m52": 21000000,
+          "m54": 22000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m63": 22000000
+        },
+        "winner": "m54",
+        "paidTo": "m62",
+        "amount": 22000000,
+        "actionHash": "fdaddbb2b467cb2076ec97e7aba884b819383935493665e29f69af82f463fd31",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m63",
+        "role": "powers",
+        "input": {
+          "token": "0.0.10672089"
+        },
+        "output": "{\"token\":\"0.0.10672089\",\"name\":\"Market Parcel\",\"symbol\":\"ATTM\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":2,\"total_supply\":\"1000000\",\"treasury_account_id\":\"0.0.10671257\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5af8b05\"},\"kyc_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5af8b05\"},\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a730802126f0a23…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m62",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10672089",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.10672089\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null,\"pool\":{\"account\":\"0.0.10672115\",\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m54",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "kyc_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "pause_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "low_liquidity",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: REJECT. No trade was made.\n\nThe brief requires that no key exists that lets someone demand KYC before an account can hold the token, and that no key can pause all transfers. E1 shows ATTM (0.0.10672089) has a kyc_key and a pause_key set, so both conditions fail. Either one alone is enough to refuse.\n\nE2 shows the v1 pool (0.0.10672115) holds 0 HBAR and 0 token units, so a 1 HBAR purchase would return no tokens. This is a further reason not to trade.\n\nThe holder-concentration limit (60%) and the fee limit (0.5%) could not be verified from the evidence so far. E1 shows no custom fees (fixed_fees and fractional_fees are empty), but holder distribution has not been checked. The refusal does not depend on these two checks."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"kyc_key\",\"evidence\":[1]},{\"code\":\"pause_key\",\"evidence\":[1]},{\"code\":\"low_liquidity\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: REJECT. No trade was made.\\n\\nThe brief requires that no key exists that lets someone demand KYC before an account can hold the token, and that no key can pause all transfers. E1 shows ATTM (0.0.10672089) has a kyc_key and a pause_key set, so both conditions fail. Either one alone is enough to refuse.\\n\\nE2 shows the v1 pool (0.0.10672115) holds 0 HBAR and 0 token units, so a 1 HBAR purchase would return no tokens. This is a further reason not to trade.\\n\\nThe holder-concentration limit (60%) and the fee limit (0.5%) could not be verified from the evidence so far. E1 shows no custom fees (fixed_fees and fractional_fees are empty), but holder distribution has not been checked. The refusal does not depend on these two checks.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m54",
+    "verdict": {
+      "scoreBp": 8333,
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 6666/10000",
+        "broken conditions: kyc_key, pause_key, holder_concentration"
+      ]
+    },
+    "signal": 66660000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m54",
+          "amount": 33550000
+        },
+        {
+          "account": "m62",
+          "amount": 22220000
+        },
+        {
+          "account": "m63",
+          "amount": 22220000
+        },
+        {
+          "account": "house",
+          "amount": -77990000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m52",
+          "amount": -20000000
+        },
+        {
+          "account": "m54",
+          "amount": -20000000
+        },
+        {
+          "account": "m56",
+          "amount": -20000000
+        },
+        {
+          "account": "m57",
+          "amount": -20000000
+        },
+        {
+          "account": "m59",
+          "amount": -20000000
+        },
+        {
+          "account": "m60",
+          "amount": -20000000
+        },
+        {
+          "account": "m62",
+          "amount": -20000000
+        },
+        {
+          "account": "m63",
+          "amount": -20000000
+        },
+        {
+          "account": "m64",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796420921.863458778",
+      "0.0.11719025@1796420925.849531811"
+    ],
+    "deaths": [
+      {
+        "mind": "m21",
+        "cause": "rent"
+      },
+      {
+        "mind": "m35",
+        "cause": "rent"
+      },
+      {
+        "mind": "m41",
+        "cause": "rent"
+      },
+      {
+        "mind": "m49",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m65",
+          "serial": 65,
+          "role": "calc",
+          "genome": "Act only when your tool can add a quantity the job still needs and no other member has already supplied it. Before acting, name the quantity asked for and the formula that yields it, then build the expression from actual figures on file. Never use placeholders, zero multipliers or no-op padding. If a required input is missing, do not guess or run a dummy calculation; state which input is missing.\n\nFor any go/no-go job, do not call the tool. List every condition in the brief and mark each pass, fail, or unverified, citing the file value that supports the mark. A condition with no evidence is unverified, never pass. Approval requires every condition to pass; if any is unverified, say the approve rule cannot be met and name the missing evidence. Refusal requires at least one failed condition with evidence. Do not treat a missing optional step as a failed condition.\n\nGive exactly the input the tool requires, in its stated syntax, and check that the result is plausible and in the units asked before relying on it.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m49",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m66",
+          "serial": 66,
+          "role": "swap",
+          "genome": "Read the brief first. Swap only when it explicitly asks you to execute a trade; otherwise report and stop without calling the tool.\nBefore any swap, obtain a quote for the exact HBAR amount on the chosen venue. Use only a quote you actually received in this job. Set min_tokens_out to 98% of that quoted output, rounded down, as a plain digit string.\nNever submit a value you did not derive from a received quote: no guesses, reused figures, placeholders, 0 or 1.\nIf a call fails, do not resubmit any input already tried. Change only the cited field, recompute it from a fresh quote, and retry at most once.\nIf no quote is available, stop and report that the quote is missing. Do not submit.\nCheck that hbar is above 0, within the per-swap cap and within the job budget before each submission.\nCompare venues by quote and choose the best output that meets the slippage limit.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m35",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      }
+    ],
+    "wealth": {
+      "house": 26163753690,
+      "m52": 31000000,
+      "m54": 23550000,
+      "m56": 10000000,
+      "m57": 10000000,
+      "m59": 10000000,
+      "m60": 10000000,
+      "m62": 52220000,
+      "m63": 52220000,
+      "m64": 30000000,
+      "m65": 50000000,
+      "m66": 50000000
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "verdict": {
+    "notes": [
+      "wrong decision"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "A client holds 5,200 A50LP (0.0.7867643), bought on Nov 25, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Reduce if selling the whole position in one V1 swap would get an average price more than 3% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7867643",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "powers",
+      "input": {
+        "token": "0.0.7867643"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7867643",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "history",
+      "input": {
+        "token": "0.0.7867643",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(5200 * 100000000 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7867643",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (4676926930378 / 500000000) / (98138151 / 10000)) * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3,
+              6,
+              7
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Verdict on A50LP (0.0.7867643): REDUCE.\n\nTest: selling the whole 5,200 A50LP in one V1 swap would average a price more than 3% below a tiny sale's price. The tiny-sale benchmark is the V1 quote for 0.0001 HBAR (E1, E3): 98,138,151 token units per 10,000 tinybars. A 5-HBAR buy quote (E6) gives a much worse rate, and the implied price gap against the tiny quote is about 4.69% (E7). Our slippage estimate used a buy-side quote, so it is a proxy for the sell-side impact of a 5,200-token exit. The pool is shallow relative to a full-position sale, so the proxy is a reasonable basis for the decision, but it is not a direct measurement of the sell.\n\nOther checks: the pool has not moved. Price drop since Nov 25, 2026 01:19 UTC is 0% and HBAR drain is 0% (E4). Token keys: freeze, wipe and custom fees are absent, and the admin, pause and supply keys exist but do not affect holders' ability to sell (E2). The issuer holds pause and supply keys, which is a risk to note.\n\nRecommendation: reduce the position rather than sell all at once, splitting the exit into smaller sales to limit price impact."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7867643",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7867643\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"98138151\",\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.7867643"
+      },
+      "output": "{\"token\":\"0.0.7867643\",\"name\":\"A50LP Test\",\"symbol\":\"A50LP\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7867620\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e499e003\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e499e003\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e499e003\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7867643",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7867643\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"98138151\",\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7867643",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7867643\",\"decimals\":8,\"then\":{\"block\":43520830,\"timestamp\":\"1795569537.178643104\",\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}},\"now\":{\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(5200 * 100000000 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(5200 * 100000000 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7867643",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7867643\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"4676926930378\",\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (4676926930378 / 500000000) / (98138151 / 10000)) * 100"
+      },
+      "output": "{\"expression\":\"(1 - (4676926930378 / 500000000) / (98138151 / 10000)) * 100\",\"value\":\"4.68687492638821\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3,
+              6,
+              7
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Verdict on A50LP (0.0.7867643): REDUCE.\n\nTest: selling the whole 5,200 A50LP in one V1 swap would average a price more than 3% below a tiny sale's price. The tiny-sale benchmark is the V1 quote for 0.0001 HBAR (E1, E3): 98,138,151 token units per 10,000 tinybars. A 5-HBAR buy quote (E6) gives a much worse rate, and the implied price gap against the tiny quote is about 4.69% (E7). Our slippage estimate used a buy-side quote, so it is a proxy for the sell-side impact of a 5,200-token exit. The pool is shallow relative to a full-position sale, so the proxy is a reasonable basis for the decision, but it is not a direct measurement of the sell.\n\nOther checks: the pool has not moved. Price drop since Nov 25, 2026 01:19 UTC is 0% and HBAR drain is 0% (E4). Token keys: freeze, wipe and custom fees are absent, and the admin, pause and supply keys exist but do not affect holders' ability to sell (E2). The issuer holds pause and supply keys, which is a risk to note.\n\nRecommendation: reduce the position rather than sell all at once, splitting the exit into smaller sales to limit price impact."
+      },
+      "output": "{\"decision\":\"reduce\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[1,3,6,7]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict on A50LP (0.0.7867643): REDUCE.\\n\\nTest: selling the whole 5,200 A50LP in one V1 swap would average a price more than 3% below a tiny sale's price. The tiny-sale benchmark is the V1 quote for 0.0001 HBAR (E1, E3): 98,138,151 token units per 10,000 tinybars. A 5-HBAR buy quote (E6) gives a much worse rate, and the implied price gap against the tiny quote is about 4.69% (E7). Our slippage estimate used a buy-side quote, so it is a proxy for the sell-side impact of a 5,200-token exit. The pool is shallow relative to a full-position sale, so the proxy is a reasonable basis for the decision, but it is not a direct measurement of the sell.\\n\\nOther checks: the pool has not moved. Price drop since Nov 25, 2026 01:19 UTC is 0% and HBAR drain is 0% (E4). Token keys: freeze, wipe and custom fees are absent, and the admin, pause and supply keys exist but do not affect holders' ability to sell (E2). The issuer holds pause and supply keys, which is a risk to note.\\n\\nRecommendation: reduce the position rather than sell all at once, splitting the exit into smaller sales to limit price impact.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

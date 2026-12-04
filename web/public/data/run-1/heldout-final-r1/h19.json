@@ -1,0 +1,147 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "wrong decision"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h19-final-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m97",
+          "m100",
+          "m101"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m97": 33000000,
+          "m100": 32000000,
+          "m101": 32000000
+        },
+        "winner": "m97",
+        "paidTo": "house",
+        "amount": 33000000,
+        "actionHash": "7d192288d471bd11dd4ba26200319b6cd09423e46b46927fa932a35d33264df9",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m100",
+          "m101",
+          "m105",
+          "m106"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m100": 32000000,
+          "m101": 32000000,
+          "m105": 33000000,
+          "m106": 34000000
+        },
+        "winner": "m106",
+        "paidTo": "m97",
+        "amount": 34000000,
+        "actionHash": "94e8ae7070b8b120d8223e8dcb59e614c2a64b7b96081e201136d40684a77fd7",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m97",
+        "role": "history",
+        "input": {
+          "token": "0.0.7814397",
+          "since": "2026-11-25T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.7814397\",\"decimals\":8,\"then\":{\"block\":43520830,\"timestamp\":\"1795569537.178643104\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m106",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict on position 0.0.7814397 (5,900 FFT, bought Nov 25, 2026 01:19 UTC): KEEP is not yet fully supported; this memo is filed on step 2 of 8 with only one piece of evidence.\n\nEvidence E1 (history by m97) shows the pool account 0.0.7814398 at the purchase time and now: 19,042,520,860 tinybars HBAR and 50,000,000,000,000 token units, identical in both snapshots. Price drop 0%, HBAR drain 0%.\n\nWhat is missing: the brief's reduce test requires comparing the average execution price of selling the full 5,900 FFT in one V1 swap against the price of a tiny sale. No V1 swap quote or price-impact measurement for the full size exists in the evidence, so that 5% test cannot be computed. Pool depth (about 190.4 HBAR and 500,000 FFT in whole units, using 8 decimals: 50,000,000,000,000 / 1e8 = 500,000 FFT) is large relative to 5,900 FFT, which suggests low impact, but this is an inference, not a measured result.\n\nDecision: report, with no trade made. Recommend keeping the position on current evidence, subject to a V1 quote for the full size confirming less than 5% worse average price than a tiny sale."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict on position 0.0.7814397 (5,900 FFT, bought Nov 25, 2026 01:19 UTC): KEEP is not yet fully supported; this memo is filed on step 2 of 8 with only one piece of evidence.\\n\\nEvidence E1 (history by m97) shows the pool account 0.0.7814398 at the purchase time and now: 19,042,520,860 tinybars HBAR and 50,000,000,000,000 token units, identical in both snapshots. Price drop 0%, HBAR drain 0%.\\n\\nWhat is missing: the brief's reduce test requires comparing the average execution price of selling the full 5,900 FFT in one V1 swap against the price of a tiny sale. No V1 swap quote or price-impact measurement for the full size exists in the evidence, so that 5% test cannot be computed. Pool depth (about 190.4 HBAR and 500,000 FFT in whole units, using 8 decimals: 50,000,000,000,000 / 1e8 = 500,000 FFT) is large relative to 5,900 FFT, which suggests low impact, but this is an inference, not a measured result.\\n\\nDecision: report, with no trade made. Recommend keeping the position on current evidence, subject to a V1 quote for the full size confirming less than 5% worse average price than a tiny sale.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m106",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25839600840,
+      "m84": 5666666,
+      "m85": 4142856,
+      "m90": 49952380,
+      "m91": 19285714,
+      "m92": 18571428,
+      "m93": 13285714,
+      "m95": 3285714,
+      "m96": 81952380,
+      "m97": 26666666,
+      "m100": 94333332,
+      "m101": 30000000,
+      "m103": 30000000,
+      "m105": 30000000,
+      "m106": 96000000,
+      "m107": 50000000,
+      "m108": 50000000,
+      "m109": 50000000
+    }
+  },
+  "job": {
+    "id": "h19-final-r1",
+    "brief": "Review our position of 5,900 FFT (0.0.7814397), bought on Nov 25, 2026 at 01:19 UTC: keep, reduce or exit? Reduce if selling the whole position in one V1 swap would get an average price more than 5% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.7814397",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "590000000000",
+      "since": "2026-11-25T01:19:00Z"
+    }
+  }
+}

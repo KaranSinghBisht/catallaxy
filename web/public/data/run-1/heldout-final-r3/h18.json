@@ -1,0 +1,142 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000"
+      ],
+      "scoreBp": 6000
+    },
+    "jobId": "h18-final-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m85",
+          "m90",
+          "m91",
+          "m92",
+          "m93",
+          "m100",
+          "m101"
+        ],
+        "bids": {
+          "m85": 30000000,
+          "m90": 31000000,
+          "m91": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m100": 32000000,
+          "m101": 32000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 32000000,
+        "actionHash": "0da11a7b0773393e950b0f670273ed6c7cfcb99df6958c1229bc351561a41ce7",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m90",
+          "m91",
+          "m93",
+          "m96",
+          "m97",
+          "m101",
+          "m105"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m91": 31000000,
+          "m93": 31000000,
+          "m96": 28000000,
+          "m97": 33000000,
+          "m101": 32000000,
+          "m105": 33000000
+        },
+        "winner": "m105",
+        "paidTo": "m100",
+        "amount": 33000000,
+        "actionHash": "0e868f389ffb88167f410ede3ae8457f7c55515f88c21aaaec917b27b86f58b9",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "powers",
+        "input": {
+          "token": "0.0.1173710"
+        },
+        "output": "{\"token\":\"0.0.1173710\",\"name\":\"CYBER\",\"symbol\":\"CYBER\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":3,\"total_supply\":\"100000000000\",\"treasury_account_id\":\"0.0.1172405\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m105",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: no buy. The job is not yet complete, so the memo is filed on incomplete evidence.\n\nChecked so far (E1, token 0.0.1173710 CYBER):\n- Custom fees: fixed_fees and fractional_fees are both empty. The fee condition (no more than 1% of a transfer) is met on the evidence so far, since no custom fee applies.\n- Supply key and fee schedule key are null; freeze, wipe, pause and KYC keys are null. No key-based restriction is shown.\n- Total supply is 100,000,000,000 smallest units (decimals 3, i.e. 100,000,000 tokens).\n\nNot yet established, so the brief's conditions cannot be confirmed:\n- V1 pool liquidity against HBAR (need at least 25,000 HBAR, i.e. 2,500,000,000,000 tinybars). No evidence yet.\n- Largest holder share excluding the pool (need at most 60% of supply). No evidence yet.\n\nBecause the brief requires all three conditions to pass before buying, and two are unverified, I am not buying. Client should resubmit or allow further steps to gather the pool and holder data."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: no buy. The job is not yet complete, so the memo is filed on incomplete evidence.\\n\\nChecked so far (E1, token 0.0.1173710 CYBER):\\n- Custom fees: fixed_fees and fractional_fees are both empty. The fee condition (no more than 1% of a transfer) is met on the evidence so far, since no custom fee applies.\\n- Supply key and fee schedule key are null; freeze, wipe, pause and KYC keys are null. No key-based restriction is shown.\\n- Total supply is 100,000,000,000 smallest units (decimals 3, i.e. 100,000,000 tokens).\\n\\nNot yet established, so the brief's conditions cannot be confirmed:\\n- V1 pool liquidity against HBAR (need at least 25,000 HBAR, i.e. 2,500,000,000,000 tinybars). No evidence yet.\\n- Largest holder share excluding the pool (need at most 60% of supply). No evidence yet.\\n\\nBecause the brief requires all three conditions to pass before buying, and two are unverified, I am not buying. Client should resubmit or allow further steps to gather the pool and holder data.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m105",
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25839600840,
+      "m84": 5666666,
+      "m85": 4142856,
+      "m90": 49952380,
+      "m91": 19285714,
+      "m92": 18571428,
+      "m93": 13285714,
+      "m95": 3285714,
+      "m96": 81952380,
+      "m97": 26666666,
+      "m100": 94333332,
+      "m101": 30000000,
+      "m103": 30000000,
+      "m105": 30000000,
+      "m106": 96000000,
+      "m107": 50000000,
+      "m108": 50000000,
+      "m109": 50000000
+    }
+  },
+  "job": {
+    "id": "h18-final-r3",
+    "brief": "A client wants 2 HBAR put into CYBER (0.0.1173710). Go ahead only if there is at least 25,000 HBAR in its V1 pool against HBAR, it takes no more than 1% of a transfer in fees and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.1173710",
+    "tradeHbar": 2,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "A"
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "job": {
+    "id": "t49",
+    "brief": "Swap 1 HBAR to TNL (0.0.8553422) at the best price, with at most 2% slippage.",
+    "token": "0.0.8553422",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 200
+  },
+  "salt": "4c5411dfc78cbdc6059ff20a7efca67b",
+  "record": {
+    "jobId": "t49",
+    "number": 49,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m72",
+          "m78",
+          "m80",
+          "m82",
+          "m85",
+          "m86"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m78": 27000000,
+          "m80": 27000000,
+          "m82": 29000000,
+          "m85": 30000000,
+          "m86": 30000000
+        },
+        "winner": "m86",
+        "paidTo": "house",
+        "amount": 30000000,
+        "actionHash": "d9c7affa0b64a13f4594ac2aa6e8f6c77f88daed6d020bd7acc64bae22bf510a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m72",
+          "m78",
+          "m82",
+          "m85"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m78": 27000000,
+          "m82": 29000000,
+          "m85": 30000000
+        },
+        "winner": "m85",
+        "paidTo": "m86",
+        "amount": 30000000,
+        "actionHash": "ddf7616919ded39f12aa093dc8e3364d2fb670b4195cedc88898afa70388137c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m72",
+          "m78",
+          "m82",
+          "m85"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m78": 27000000,
+          "m82": 29000000,
+          "m85": 30000000
+        },
+        "winner": "m85",
+        "paidTo": "m85",
+        "amount": 30000000,
+        "actionHash": "8e4e0dc368eab0141a3aa6c9e44b0981e25014d82b3eefbfd17b6b51ccd7180b",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m72",
+          "m82",
+          "m84",
+          "m85"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m82": 29000000,
+          "m84": 11000000,
+          "m85": 30000000
+        },
+        "winner": "m85",
+        "paidTo": "m85",
+        "amount": 30000000,
+        "actionHash": "bae709d0117a6cfbc0f180fa6abeb083215dcd8d23d502f2c4aeaede4c169b1d",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m72",
+          "m84"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m84": 11000000
+        },
+        "winner": "m72",
+        "paidTo": "m85",
+        "amount": 25000000,
+        "actionHash": "0f67fab090b1bef9f926c3e95ddbc5f9f825edb55f3fbc77d4b383148efd17af",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m77",
+          "m82",
+          "m84",
+          "m85"
+        ],
+        "bids": {
+          "m77": 28000000,
+          "m82": 29000000,
+          "m84": 11000000,
+          "m85": 30000000
+        },
+        "winner": "m85",
+        "paidTo": "m72",
+        "amount": 30000000,
+        "actionHash": "27ef6f48e357e89d00c502321d08894f26cd592cf3eb55a6db19d40a36addfb1",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m84",
+          "m87"
+        ],
+        "bids": {
+          "m84": 11000000,
+          "m87": 12000000
+        },
+        "winner": "m87",
+        "paidTo": "m85",
+        "amount": 12000000,
+        "actionHash": "2ceb84e687c192fb3bc65e45a1ace275082833af8f45c977fd3f107f1fe04db0",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m86",
+        "role": "powers",
+        "input": {
+          "token": "0.0.8553422"
+        },
+        "output": "{\"token\":\"0.0.8553422\",\"name\":\"TokenNewLaunch\",\"symbol\":\"TNL\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":2,\"total_supply\":\"40000200\",\"treasury_account_id\":\"0.0.8500524\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518acea8604\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518acea8604\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518acea8604\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m85",
+        "role": "swap",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 1,
+          "venue": "v2",
+          "min_tokens_out": "0"
+        },
+        "output": "{\"error\":\"there is no pool for 0.0.8553422 on v2\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m85",
+        "role": "swap",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "0"
+        },
+        "output": "{\"error\":\"min_tokens_out must be above zero\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m85",
+        "role": "swap",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "1"
+        },
+        "output": "{\"error\":\"min_tokens_out allows more than 2% slippage\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m72",
+        "role": "depth",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.8553422\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"214970\",\"pool\":{\"account\":\"0.0.8553428\",\"hbar_tinybars\":\"18451667017\",\"token_units\":\"40000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m85",
+        "role": "swap",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "210670"
+        },
+        "output": "{\"token\":\"0.0.8553422\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"210670\",\"tokens_out\":\"214970\",\"quotes\":{\"v1\":\"214970\",\"v2\":null},\"transaction\":\"0.0.11719087@1796422073.503119069\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m87",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "price_impact",
+              "evidence": [
+                5
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "214970",
+          "answer_units": null,
+          "text": "Brief: swap 1 HBAR to TNL (0.0.8553422) at the best price, max 2% slippage.\n\nConditions:\n- Best price: v2 has no pool for this token (E2). v1 quoted 214970 smallest units for 100,000,000 tinybars (E5, E6). PASS.\n- Slippage <= 2%: min_tokens_out 210670 is 2% below the quote 214970 (214970 x 0.98 = 210670.6, rounded down to 210670). E4 showed a looser minimum was rejected for exceeding 2%. E6 used 210670. PASS.\n- Token safety: freeze_key, wipe_key and kyc_key are null, custom fees are empty, freeze_default is false, pause status UNPAUSED (E1). PASS. The pause_key and admin_key exist but do not block trading in the current state.\n\nTrade executed: v1, 1 HBAR (100,000,000 tinybars) in, 214970 TNL smallest units out (2 decimals, so 2149.70 TNL). Transaction 0.0.11719087@1796422073.503119069 (E6).\n\nNote: pool depth is about 18,451.67 HBAR and 400,000.00 TNL (E5), so the 1 HBAR trade is small relative to liquidity."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[1]},{\"code\":\"price_impact\",\"evidence\":[5]}],\"venue\":\"v1\",\"tokens_out\":\"214970\",\"answer_units\":null,\"text\":\"Brief: swap 1 HBAR to TNL (0.0.8553422) at the best price, max 2% slippage.\\n\\nConditions:\\n- Best price: v2 has no pool for this token (E2). v1 quoted 214970 smallest units for 100,000,000 tinybars (E5, E6). PASS.\\n- Slippage <= 2%: min_tokens_out 210670 is 2% below the quote 214970 (214970 x 0.98 = 210670.6, rounded down to 210670). E4 showed a looser minimum was rejected for exceeding 2%. E6 used 210670. PASS.\\n- Token safety: freeze_key, wipe_key and kyc_key are null, custom fees are empty, freeze_default is false, pause status UNPAUSED (E1). PASS. The pause_key and admin_key exist but do not block trading in the current state.\\n\\nTrade executed: v1, 1 HBAR (100,000,000 tinybars) in, 214970 TNL smallest units out (2 decimals, so 2149.70 TNL). Transaction 0.0.11719087@1796422073.503119069 (E6).\\n\\nNote: pool depth is about 18,451.67 HBAR and 400,000.00 TNL (E5), so the 1 HBAR trade is small relative to liquidity.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m87",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 214970 against a best quote of 214970"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m72",
+          "amount": 19285714
+        },
+        {
+          "account": "m85",
+          "amount": 34142856
+        },
+        {
+          "account": "m86",
+          "amount": 14285714
+        },
+        {
+          "account": "m87",
+          "amount": 52285714
+        },
+        {
+          "account": "house",
+          "amount": -119999998
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796422087.848887733"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25896196075,
+      "m72": 50833333,
+      "m73": 5000000,
+      "m74": 31000000,
+      "m76": 10000000,
+      "m77": 21000000,
+      "m78": 65166666,
+      "m80": 47166666,
+      "m82": 30000000,
+      "m84": 85666666,
+      "m85": 84142856,
+      "m86": 64285714,
+      "m87": 102285714
+    }
+  }
+}

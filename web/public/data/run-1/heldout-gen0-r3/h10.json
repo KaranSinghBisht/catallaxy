@@ -1,0 +1,158 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "wrong decision"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h10-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "c17dbbe604e53853ec2add302fb1e8bec4f5ac6796d71f110c39b5d857d9065a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m05",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m05": 0,
+          "m08": 0
+        },
+        "winner": "m02",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "8e87b902c83f8e0c6e66f954b6e6734cd13b04ebf41fc271733902372a8a3d50",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m05",
+          "m07"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m05": 0,
+          "m07": 0
+        },
+        "winner": "m07",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "21e2f07b26d59b4b38c1bf5f5818146226b7734765a4c8d21c0da6af1ed6f22c",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.5379574",
+          "since": "2026-11-18T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.5379574\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}},\"now\":{\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5379574",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5379574\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"383096356279680\",\"pool\":{\"account\":\"0.0.5383105\",\"hbar_tinybars\":\"27914895252\",\"token_units\":\"107645831130303287\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "keep",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict: KEEP the 180,000,000 mtd position (0.0.5379574). No trade was made.\n\nExit test: E1 shows the SaucerSwap V1 pool (0.0.5383105) at the purchase time (block 43225491) and now holds the same reserves, 27,914,895,252 tinybars HBAR and 107,645,831,130,303,287 token units. The price change since purchase is 0%, far from the 50% drop that triggers an exit. Pool HBAR drain is also 0%.\n\nReduce test: E2 shows a 1 HBAR sale on V1 returns 383,096,356,279,680 token units (0.1 HBAR = 10,000,000 tinybars is not quoted separately). The brief's 5% test compares the average price of selling the whole position in one V1 swap against a tiny sale. The desk has no quote for the full 180,000,000 mtd sale, so that comparison cannot be made from the evidence. A full-size quote is needed before a reduce verdict could be supported. Based on the available evidence, the reduce condition is not shown to hold, so the verdict is keep."
+        },
+        "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict: KEEP the 180,000,000 mtd position (0.0.5379574). No trade was made.\\n\\nExit test: E1 shows the SaucerSwap V1 pool (0.0.5383105) at the purchase time (block 43225491) and now holds the same reserves, 27,914,895,252 tinybars HBAR and 107,645,831,130,303,287 token units. The price change since purchase is 0%, far from the 50% drop that triggers an exit. Pool HBAR drain is also 0%.\\n\\nReduce test: E2 shows a 1 HBAR sale on V1 returns 383,096,356,279,680 token units (0.1 HBAR = 10,000,000 tinybars is not quoted separately). The brief's 5% test compares the average price of selling the whole position in one V1 swap against a tiny sale. The desk has no quote for the full 180,000,000 mtd sale, so that comparison cannot be made from the evidence. A full-size quote is needed before a reduce verdict could be supported. Based on the available evidence, the reduce condition is not shown to hold, so the verdict is keep.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h10-gen0-r3",
+    "brief": "We hold 180,000,000 mtd (0.0.5379574), bought on Nov 18, 2026 at 01:19 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 5% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.5379574",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "18000000000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 104891 against a best quote of 104891"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h21-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m04"
+        ],
+        "bids": {
+          "m02": 0,
+          "m04": 0
+        },
+        "winner": "m04",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "792b3e2301e64e395e6d0540447fc65e76856dc47dffc14d4f6575116310d995",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m04"
+        ],
+        "bids": {
+          "m02": 0,
+          "m04": 0
+        },
+        "winner": "m02",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "cf0c36dc308ef452c62c90fc1691846cd2e2bc04a24f37ff9630dfbea7712383",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m04"
+        ],
+        "bids": {
+          "m04": 0
+        },
+        "winner": "m04",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "8d5a98d8e8553944918952eb6147e64d88db1971e0e4c1071fbdc0737edce539",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m07",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "7ac6b025b62ada78e2bfa997f9b9c9fb4a2d4c3e30f5a80075a2cf8eb814d70c",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.1055472",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "0"
+        },
+        "output": "{\"error\":\"there is no pool for 0.0.1055472 on v1\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.1055472",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"104891\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.1055472",
+          "hbar": 1,
+          "venue": "v2",
+          "min_tokens_out": "102793"
+        },
+        "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"102793\",\"tokens_out\":\"104891\",\"quotes\":{\"v1\":null,\"v2\":\"104891\"},\"transaction\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "custom_fee",
+              "evidence": []
+            }
+          ],
+          "venue": "v2",
+          "tokens_out": "104891",
+          "answer_units": null,
+          "text": "Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on the venue paying more, 2% slippage limit.\n\nFindings: v1 has no pool for this token (E1), so v2 was the only venue with a quote. v2 quoted 104,891 token units for 1 HBAR (E2). The swap at min_tokens_out 102,793 (2% below quote) returned 104,891 units on v2 (E3).\n\nResult: trade executed on v2, 1 HBAR in (100,000,000 tinybars), 104,891 token units received, within the 2% slippage limit.\n\nCaveat: the transaction field in E3 is null, so the on-chain receipt is not confirmed in the evidence. Please verify the receipt before relying on the fill."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[]}],\"venue\":\"v2\",\"tokens_out\":\"104891\",\"answer_units\":null,\"text\":\"Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on the venue paying more, 2% slippage limit.\\n\\nFindings: v1 has no pool for this token (E1), so v2 was the only venue with a quote. v2 quoted 104,891 token units for 1 HBAR (E2). The swap at min_tokens_out 102,793 (2% below quote) returned 104,891 units on v2 (E3).\\n\\nResult: trade executed on v2, 1 HBAR in (100,000,000 tinybars), 104,891 token units received, within the 2% slippage limit.\\n\\nCaveat: the transaction field in E3 is null, so the on-chain receipt is not confirmed in the evidence. Please verify the receipt before relying on the fill.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h21-gen0-r2",
+    "brief": "Buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more. Slippage limit: 2%.",
+    "token": "0.0.1055472",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "B"
+  }
+}

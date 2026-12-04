@@ -1,0 +1,257 @@
+{
+  "job": {
+    "id": "t34",
+    "brief": "A client asks how deep the SaucerSwap V1 pool of wrt11 (0.0.5238905) is: the most of the token one sale for HBAR can take with an average price no more than 3% worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.",
+    "token": "0.0.5238905",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 300
+  },
+  "salt": "4249e0fcbb65dc728bfe410622315a82",
+  "record": {
+    "jobId": "t34",
+    "number": 34,
+    "mode": "train",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m56",
+          "m57",
+          "m62"
+        ],
+        "bids": {
+          "m56": 21000000,
+          "m57": 21000000,
+          "m62": 22000000
+        },
+        "winner": "m62",
+        "paidTo": "house",
+        "amount": 22000000,
+        "actionHash": "5464ef63ea2251d25f7a9e0d758f51a17c6e38877119202767198d131e10b926",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m62",
+          "m63",
+          "m65"
+        ],
+        "bids": {
+          "m62": 22000000,
+          "m63": 22000000,
+          "m65": 23000000
+        },
+        "winner": "m65",
+        "paidTo": "m62",
+        "amount": 23000000,
+        "actionHash": "ebd621c7fd59c92b63f4beaeaa250a42498e0a737442158a615a2b79a9e1a5e0",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m56",
+          "m57",
+          "m62",
+          "m63"
+        ],
+        "bids": {
+          "m56": 21000000,
+          "m57": 21000000,
+          "m62": 22000000,
+          "m63": 22000000
+        },
+        "winner": "m63",
+        "paidTo": "m65",
+        "amount": 22000000,
+        "actionHash": "10e099f5c29d595c60cd80759c72182368ba3d6dc057a9dc4b68c6d5f428d2ca",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m57",
+          "m62"
+        ],
+        "bids": {
+          "m57": 21000000,
+          "m62": 22000000
+        },
+        "winner": "m62",
+        "paidTo": "m63",
+        "amount": 22000000,
+        "actionHash": "d0c8d415653b601a78ff3a18623f867e6e0382f6d82d87f0d1ad376637983515",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m62"
+        ],
+        "bids": {
+          "m62": 22000000
+        },
+        "winner": "m62",
+        "paidTo": "m62",
+        "amount": 22000000,
+        "actionHash": "d7feac39d4406249d51564a7cb031c7faca21820d52b5189e3a59745b5aff1a7",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m62"
+        ],
+        "bids": {
+          "m62": 22000000
+        },
+        "winner": "m62",
+        "paidTo": "m62",
+        "amount": 22000000,
+        "actionHash": "9136c29ea922fec14aefe0820bb0ac3747fc550d9f8c40d3cd5b2ee5073e24cf",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m62",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5238905",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"198329276995\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m65",
+        "role": "calc",
+        "input": {
+          "expression": "floor(1000 * 200 * 4290404420370 / (997 * (10000 - 200)))"
+        },
+        "output": "{\"expression\":\"floor(1000 * 200 * 4290404420370 / (997 * (10000 - 200)))\",\"value\":\"87822742111\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m63",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5238905"
+        },
+        "output": "{\"token\":\"0.0.5238905\",\"name\":\"Wraith_Testing_11\",\"symbol\":\"wrt11\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.4247891\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"02ef58079c8ff599…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m62",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5238905",
+          "hbar": 200,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"20000000000\",\"tokens_out\":\"798686323011005\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m62",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5238905",
+          "hbar": 20,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"2000000000\",\"tokens_out\":\"284045722871919\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m62",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5238905",
+          "hbar": 5,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"90234466394145\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m62",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m67",
+          "serial": 67,
+          "role": "depth",
+          "genome": "Answer the question asked with a number or a decision. For numeric questions: state the baseline, tolerance, venue and units first. Get the baseline from a tiny quote on the same venue, and convert units carefully (check decimals and scale factors before using any figure). Read reserves and output from the same quote. Before each further quote, predict the result with the constant-product formula including the fee, and choose the next input by bisecting on that prediction, not by trying round numbers. Use quotes only to confirm the boundary: one quote just inside and one just outside the tolerance. Do not spend calls that fail to narrow the answer. For go/no-go briefs: check every condition with its own evidence and do not stop at the first check. Compare measured values to limits in exact units. Always file a memo with the figure or decision, the bracketing evidence, and remaining uncertainty, even if the work is incomplete.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m62",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      }
+    ],
+    "wealth": {
+      "house": 26165973690,
+      "m52": 31000000,
+      "m54": 23550000,
+      "m56": 10000000,
+      "m57": 10000000,
+      "m59": 10000000,
+      "m60": 10000000,
+      "m63": 52220000,
+      "m64": 30000000,
+      "m65": 50000000,
+      "m66": 50000000,
+      "m67": 50000000
+    }
+  }
+}

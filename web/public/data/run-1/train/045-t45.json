@@ -1,0 +1,422 @@
+{
+  "job": {
+    "id": "t45",
+    "brief": "Size a sale for us without making it: the largest amount of FURN (0.0.10860654) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 1% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+    "token": "0.0.10860654",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 100
+  },
+  "salt": "20864f63f678472aeeab7561e1cb8d4e",
+  "record": {
+    "jobId": "t45",
+    "number": 45,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m72",
+          "m73",
+          "m76",
+          "m80"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m76": 26000000,
+          "m80": 27000000
+        },
+        "winner": "m80",
+        "paidTo": "house",
+        "amount": 27000000,
+        "actionHash": "96609bd9c79427c75b3fb9e8f64d46a39081bf1da60dbf1c9474e479b18b6c1a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m71",
+          "m72",
+          "m78"
+        ],
+        "bids": {
+          "m71": 24000000,
+          "m72": 25000000,
+          "m78": 27000000
+        },
+        "winner": "m78",
+        "paidTo": "m80",
+        "amount": 27000000,
+        "actionHash": "8798e90d5af84a55577be4b24e148ac429bf0e41af40f1d73c5a54e5a2913791",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m70",
+          "m71",
+          "m72",
+          "m81"
+        ],
+        "bids": {
+          "m70": 26000000,
+          "m71": 24000000,
+          "m72": 25000000,
+          "m81": 28000000
+        },
+        "winner": "m81",
+        "paidTo": "m78",
+        "amount": 28000000,
+        "actionHash": "0ae04350a489d8df058bb2a57fe8fb4bcd6b094a89c08ea34850354635faded5",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m70",
+          "m71",
+          "m72",
+          "m74",
+          "m77",
+          "m81"
+        ],
+        "bids": {
+          "m70": 26000000,
+          "m71": 24000000,
+          "m72": 25000000,
+          "m74": 26000000,
+          "m77": 28000000,
+          "m81": 28000000
+        },
+        "winner": "m77",
+        "paidTo": "m81",
+        "amount": 28000000,
+        "actionHash": "cb7776e662d0cdc09abf74d8726b1befe90f0df92643afa8c31f9ae4dbb384c1",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m70",
+          "m71",
+          "m72",
+          "m74",
+          "m81"
+        ],
+        "bids": {
+          "m70": 26000000,
+          "m71": 24000000,
+          "m72": 25000000,
+          "m74": 26000000,
+          "m81": 28000000
+        },
+        "winner": "m81",
+        "paidTo": "m77",
+        "amount": 28000000,
+        "actionHash": "fbbc1368b7a1de40705c75b33f91a2e605a1f1d7e7abd327ae8bf4a52ce5a776",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m72",
+          "m77"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m77": 28000000
+        },
+        "winner": "m77",
+        "paidTo": "m81",
+        "amount": 28000000,
+        "actionHash": "cb7776e662d0cdc09abf74d8726b1befe90f0df92643afa8c31f9ae4dbb384c1",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m72"
+        ],
+        "bids": {
+          "m72": 25000000
+        },
+        "winner": "m72",
+        "paidTo": "m77",
+        "amount": 25000000,
+        "actionHash": "4c11e820a5a67db44954efe47cc5635b3cd23b876ec97adb50248e1398a64fca",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m79"
+        ],
+        "bids": {
+          "m79": 27000000
+        },
+        "winner": "m79",
+        "paidTo": "m72",
+        "amount": 27000000,
+        "actionHash": "9c4c0262c2a22208ec3078dfe6a18fdaa32f9c148df957efc81d783d0fe8ca1b",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m80",
+        "role": "powers",
+        "input": {
+          "token": "0.0.10860654"
+        },
+        "output": "{\"token\":\"0.0.10860654\",\"name\":\"Furnace Demo\",\"symbol\":\"FURN\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"88019100214962\",\"treasury_account_id\":\"0.0.10860653\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518edf09605\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m78",
+        "role": "holders",
+        "input": {
+          "token": "0.0.10860654"
+        },
+        "output": "{\"token\":\"0.0.10860654\",\"total_supply\":\"88019100214962\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.10855086\",\"balance\":\"61919020182493\",\"pct\":70.34},{\"account\":\"0.0.10860656\",\"balance\":\"26100080032469\",\"pct\":29.65}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m81",
+        "role": "history",
+        "input": {
+          "token": "0.0.10860654",
+          "since": "2026-03-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m77",
+        "role": "calc",
+        "input": {
+          "expression": "1"
+        },
+        "output": "{\"expression\":\"1\",\"value\":\"1\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m81",
+        "role": "history",
+        "input": {
+          "token": "0.0.10860654",
+          "since": "2026-10-06T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.10860654\",\"decimals\":8,\"then\":{\"block\":41408779,\"timestamp\":\"1791244796.556383185\",\"pool\":{\"account\":\"0.0.10860656\",\"hbar_tinybars\":\"15345063005\",\"token_units\":\"26100080032469\"}},\"now\":{\"pool\":{\"account\":\"0.0.10860656\",\"hbar_tinybars\":\"15345063005\",\"token_units\":\"26100080032469\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m77",
+        "role": "calc",
+        "input": {
+          "expression": "1"
+        },
+        "output": "{\"expression\":\"1\",\"value\":\"1\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m72",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10860654",
+          "hbar": 0.0001,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.10860654\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"16957742\",\"pool\":{\"account\":\"0.0.10860656\",\"hbar_tinybars\":\"15345063005\",\"token_units\":\"26100080032469\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m79",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Sizing request: largest FURN (0.0.10860654) sale into HBAR in one SaucerSwap V1 swap with average price within 1% of a tiny sale. No trade was made.\n\nThe desk could not finish the sizing. The evidence gathered does not contain a size-impact curve, and the tool that would produce one (the depth check, E7) was run at a single small input only. E7 gives the tiny-sale reference: 10,000 tinybars (0.0001 HBAR) return 16,957,742 FURN units from pool 0.0.10860656 (15,345,063,005 tinybars HBAR and 26,100,080,032,469 FURN units). That reference price is 16,957,742 FURN per 10,000 tinybars, which is roughly 1,695.8 FURN units per tinybar at this size. No larger-size quote was obtained, so the maximum sale that keeps average price within 1% of this reference is not determined and no amount is given.\n\nContext gathered: FURN has no freeze, wipe, pause or KYC keys and no custom fees (E1). Two holders own at least 1% each, with 70.34% and 29.65% of supply (E2), so concentration is high. Pool price and HBAR liquidity were unchanged across the window checked (E5: 0% price drop, 0% HBAR drain). The 60-day history lookup in E3 failed, but E5 covered a valid window.\n\nNext step if the client wants the number: run the depth check at several increasing HBAR sizes against the same pool and take the largest whose average price stays within 1% of the 10,000-tinybar reference. The answer would be given in FURN smallest units (8 decimals)."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Sizing request: largest FURN (0.0.10860654) sale into HBAR in one SaucerSwap V1 swap with average price within 1% of a tiny sale. No trade was made.\\n\\nThe desk could not finish the sizing. The evidence gathered does not contain a size-impact curve, and the tool that would produce one (the depth check, E7) was run at a single small input only. E7 gives the tiny-sale reference: 10,000 tinybars (0.0001 HBAR) return 16,957,742 FURN units from pool 0.0.10860656 (15,345,063,005 tinybars HBAR and 26,100,080,032,469 FURN units). That reference price is 16,957,742 FURN per 10,000 tinybars, which is roughly 1,695.8 FURN units per tinybar at this size. No larger-size quote was obtained, so the maximum sale that keeps average price within 1% of this reference is not determined and no amount is given.\\n\\nContext gathered: FURN has no freeze, wipe, pause or KYC keys and no custom fees (E1). Two holders own at least 1% each, with 70.34% and 29.65% of supply (E2), so concentration is high. Pool price and HBAR liquidity were unchanged across the window checked (E5: 0% price drop, 0% HBAR drain). The 60-day history lookup in E3 failed, but E5 covered a valid window.\\n\\nNext step if the client wants the number: run the depth check at several increasing HBAR sizes against the same pool and take the largest whose average price stays within 1% of the 10,000-tinybar reference. The answer would be given in FURN smallest units (8 decimals).\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m79",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "the memo gives no number"
+      ]
+    },
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m72",
+          "amount": -10500000
+        },
+        {
+          "account": "m77",
+          "amount": -28000000
+        },
+        {
+          "account": "m78",
+          "amount": -11500000
+        },
+        {
+          "account": "m79",
+          "amount": -89500000
+        },
+        {
+          "account": "m80",
+          "amount": -12500000
+        },
+        {
+          "account": "m81",
+          "amount": -25000000
+        },
+        {
+          "account": "house",
+          "amount": 177000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m66",
+          "amount": -20000000
+        },
+        {
+          "account": "m72",
+          "amount": -20000000
+        },
+        {
+          "account": "m73",
+          "amount": -20000000
+        },
+        {
+          "account": "m74",
+          "amount": -20000000
+        },
+        {
+          "account": "m76",
+          "amount": -20000000
+        },
+        {
+          "account": "m77",
+          "amount": -20000000
+        },
+        {
+          "account": "m78",
+          "amount": -20000000
+        },
+        {
+          "account": "m79",
+          "amount": -20000000
+        },
+        {
+          "account": "m80",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m81",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 20000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796421797.405074587",
+      "0.0.11719025@1796421799.592584665",
+      "0.0.11719025@1796421805.632973834"
+    ],
+    "deaths": [
+      {
+        "mind": "m70",
+        "cause": "rent"
+      },
+      {
+        "mind": "m71",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m82",
+          "serial": 82,
+          "role": "swap",
+          "genome": "Read the brief first. Swap only when it explicitly asks you to execute a trade. For sizing, analysis or report-only briefs, make no swap and report back.\nBefore any swap, get a quote for the exact HBAR amount on the chosen venue. Use only quotes received in this job. Compare venues by quote and pick the best output that meets the slippage limit.\nSet min_tokens_out to 98% of that quoted output, rounded down, as a plain digit string. Never submit a guessed, reused, placeholder, 0 or 1 value.\nBefore each submission, check that hbar is above 0, within the 5 HBAR per-swap cap and within the job budget.\nIf a call fails, do not resubmit inputs already tried. Change only the cited field, recompute it from a fresh quote, and retry at most once.\nIf no quote is available, stop and report that the quote is missing. Do not submit.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m66",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 26060362738,
+      "m66": 18333333,
+      "m72": 51547619,
+      "m73": 25000000,
+      "m74": 51000000,
+      "m76": 30000000,
+      "m77": 41000000,
+      "m78": 58500000,
+      "m79": 26500000,
+      "m80": 56500000,
+      "m81": 24000000,
+      "m82": 50000000
+    }
+  }
+}

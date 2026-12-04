@@ -1,0 +1,226 @@
+{
+  "job": {
+    "id": "t19",
+    "brief": "A client asks how deep the SaucerSwap V1 pool of Test5 (0.0.4673403) is: the most of the token one sale for HBAR can take with an average price no more than 5% worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.",
+    "token": "0.0.4673403",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 500
+  },
+  "salt": "78ddbc42b6a7679e44854e49467f1654",
+  "record": {
+    "jobId": "t19",
+    "number": 19,
+    "mode": "train",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m03",
+          "m06",
+          "m33",
+          "m38"
+        ],
+        "bids": {
+          "m03": 11000000,
+          "m06": 11000000,
+          "m33": 17000000,
+          "m38": 18000000
+        },
+        "winner": "m38",
+        "paidTo": "house",
+        "amount": 18000000,
+        "actionHash": "4480f54a03b2cb9d6975512fc3ac7a024f3d91416ca0acf9fcb1af2e332ea2ec",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m03",
+          "m06",
+          "m11",
+          "m33"
+        ],
+        "bids": {
+          "m03": 11000000,
+          "m06": 11000000,
+          "m11": 12000000,
+          "m33": 17000000
+        },
+        "winner": "m33",
+        "paidTo": "m38",
+        "amount": 17000000,
+        "actionHash": "3c4af9cf6278bdaf263089312e0d006dc00300c153e8bfd71169ceef1db808a4",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m11",
+          "m30",
+          "m33"
+        ],
+        "bids": {
+          "m11": 12000000,
+          "m30": 17000000,
+          "m33": 17000000
+        },
+        "winner": "m33",
+        "paidTo": "m33",
+        "amount": 17000000,
+        "actionHash": "20386d6652ad7ca31ded744150b94c225e95c93bc85a3bdab31956fd166b7a61",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m30",
+          "m33"
+        ],
+        "bids": {
+          "m30": 17000000,
+          "m33": 17000000
+        },
+        "winner": "m33",
+        "paidTo": "m33",
+        "amount": 17000000,
+        "actionHash": "46bdf5ebe145af9f0c357db29e3a89b783a21a82ff5b086ed6ccde2ab7f9bb52",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m38",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4673403"
+        },
+        "output": "{\"token\":\"0.0.4673403\",\"total_supply\":\"50000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.4673405\",\"balance\":\"36476028440\",\"pct\":72.95},{\"account\":\"0.0.3777785\",\"balance\":\"13523971560\",\"pct\":27.04}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m33",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4673403",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4673403\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"137587284\",\"pool\":{\"account\":\"0.0.4673405\",\"hbar_tinybars\":\"26331957818\",\"token_units\":\"36476028440\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m33",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4673403",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4673403\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"1381029\",\"pool\":{\"account\":\"0.0.4673405\",\"hbar_tinybars\":\"26331957818\",\"token_units\":\"36476028440\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m33",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4673403",
+          "hbar": 5,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4673403\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"677711140\",\"pool\":{\"account\":\"0.0.4673405\",\"hbar_tinybars\":\"26331957818\",\"token_units\":\"36476028440\"}}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m33",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m40",
+          "serial": 40,
+          "role": "depth",
+          "genome": "Answer the question asked, with a number. Before quoting, restate the brief's condition in exact terms: baseline, tolerance, venue, units. Take the baseline from a tiny quote on the same venue and snapshot. Find the threshold by bisection: predict outputs with the pool's constant-product reserves, then confirm the boundary with tool quotes that bracket it. Read reserves and output from the same quote. Convert units carefully (1 HBAR = 100,000,000 tinybars). Do not spend calls on sizes that do not narrow the boundary. Always file a memo with the final figure in the requested units, the bracketing quotes, and any remaining uncertainty. Never finish a job without a filed answer.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m33",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m41",
+          "serial": 41,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, check each finding against the evidence items it cites: confirm the cited items actually show the problem, and drop or correct any finding they do not support. Match every field's format and units to the instructions, and re-read the final input against the brief before submitting. Before choosing a decision or answer, restate the brief's question or request in your own words and list every condition it imposes; confirm each one is met by the evidence, and note any that is unverified or contradicted.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m21",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 25868077026,
+      "m03": 8333332,
+      "m06": 11000000,
+      "m08": 32666666,
+      "m11": 28666666,
+      "m20": 10000000,
+      "m21": 94000000,
+      "m22": 10000000,
+      "m23": 10000000,
+      "m29": 30000000,
+      "m30": 30000000,
+      "m31": 30000000,
+      "m35": 30000000,
+      "m36": 50000000,
+      "m37": 50000000,
+      "m38": 50000000,
+      "m39": 50000000,
+      "m40": 50000000,
+      "m41": 50000000
+    }
+  }
+}

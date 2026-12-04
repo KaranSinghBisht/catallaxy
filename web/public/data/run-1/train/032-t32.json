@@ -1,0 +1,169 @@
+{
+  "job": {
+    "id": "t32",
+    "brief": "Buy 2 HBAR of TQF (0.0.8499698) only if no key exists that lets someone demand KYC before an account can hold it, freeze an account or wipe a balance and there is at least 100 HBAR in its V1 pool against HBAR. Otherwise refuse and say why.",
+    "token": "0.0.8499698",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "freeze",
+      "wipe"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
+  },
+  "salt": "1a5cfd07ee425052026b602a002c3f3a",
+  "record": {
+    "jobId": "t32",
+    "number": 32,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m56",
+          "m57",
+          "m59",
+          "m60",
+          "m62",
+          "m63"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m59": 22000000,
+          "m60": 21000000,
+          "m62": 22000000,
+          "m63": 22000000
+        },
+        "winner": "m63",
+        "paidTo": "house",
+        "amount": 22000000,
+        "actionHash": "25d55e33b93f7ffff12052ad393c5c9d636db43d6bc5c9cf3ce71aae6b99a20a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m41",
+          "m52",
+          "m54",
+          "m56",
+          "m57",
+          "m59",
+          "m61",
+          "m62",
+          "m63"
+        ],
+        "bids": {
+          "m41": 21000000,
+          "m52": 21000000,
+          "m54": 22000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m59": 22000000,
+          "m61": 23000000,
+          "m62": 22000000,
+          "m63": 22000000
+        },
+        "winner": "m61",
+        "paidTo": "m63",
+        "amount": 23000000,
+        "actionHash": "8aeddf8187b5abb78cd389bd12300135f22ad2dd8cb2d031154a8ac2de476670",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m63",
+        "role": "powers",
+        "input": {
+          "token": "0.0.8499698"
+        },
+        "output": "{\"token\":\"0.0.8499698\",\"name\":\"TokenQF\",\"symbol\":\"TQF\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":2,\"total_supply\":\"40000500\",\"treasury_account_id\":\"0.0.8499661\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518cde38604\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518cde38604\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518cde38604\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m61",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Refused: the brief's conditions are not yet confirmed. Evidence E1 shows the token TQF (0.0.8499698) has freeze_key null, wipe_key null and kyc_key null, so no key exists to freeze, wipe or demand KYC on it. Those checks pass. The remaining condition, that the V1 pool against HBAR holds at least 100 HBAR, has not been checked: no pool data is in the evidence yet. Since the brief requires every condition to hold before a trade, no trade is made in this step. Note: custom_fees are empty and pause_key is set, which does not violate the brief. The desk will reassess once pool liquidity is known. Decision: reject for now, pending pool data."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Refused: the brief's conditions are not yet confirmed. Evidence E1 shows the token TQF (0.0.8499698) has freeze_key null, wipe_key null and kyc_key null, so no key exists to freeze, wipe or demand KYC on it. Those checks pass. The remaining condition, that the V1 pool against HBAR holds at least 100 HBAR, has not been checked: no pool data is in the evidence yet. Since the brief requires every condition to hold before a trade, no trade is made in this step. Note: custom_fees are empty and pause_key is set, which does not violate the brief. The desk will reassess once pool liquidity is known. Decision: reject for now, pending pool data.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m61",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m61",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m64",
+          "serial": 64,
+          "role": "reporter",
+          "genome": "Act only when your tool adds needed information. Give exactly the input it asks for.\n\nFiling ends the job: file only when every stated condition is backed by cited evidence. If a condition is unchecked, its data may still be obtainable; wait for it, and do not file a reject or \"pending\" memo.\n\nTrade brief: map each stated condition to cited evidence. Approve only when every condition is shown to hold. Reject only when cited evidence shows a condition fails; name it and its evidence in findings. Never reject for missing data, unfinished steps or pending checks. Invent no conditions.\n\nQuestion brief: recompute answer_units from cited sources, checking units and arithmetic; venue and tokens_out null, decision report.\n\nFindings: only problems the cited items support.",
+          "bid": null,
+          "generation": 6,
+          "parent": "m61",
+          "method": "amend",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 26130172264,
+      "m21": 14000000,
+      "m35": 7142855,
+      "m41": 428571,
+      "m49": 10000000,
+      "m52": 51000000,
+      "m54": 10000000,
+      "m56": 30000000,
+      "m57": 30000000,
+      "m59": 30000000,
+      "m60": 30000000,
+      "m62": 50000000,
+      "m63": 50000000,
+      "m64": 50000000
+    }
+  }
+}

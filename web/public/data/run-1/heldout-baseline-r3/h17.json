@@ -1,0 +1,125 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 1920687317915 against a best quote of 1920687317915"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 2 HBAR to A50LP (0.0.7869664) at the best price, with at most 1% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "swap",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "1901480444736"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "1920687317915",
+        "answer_units": null,
+        "text": "Brief: swap 2 HBAR to A50LP (0.0.7869664) at the best price, with at most 1% slippage. Quotes: V1 offered 1920687317915 units for 2 HBAR; V2 had no pool for this token (E2). V1 was therefore the only and best venue. The swap (E3) was run on V1 with min_tokens_out 1901480444736, which is 1% below the quote, and the receipt shows 1920687317915 units received, matching the quote. Slippage stayed within 1%. Note: the swap result shows transaction null, so the on-chain transaction reference should be verified. No token-level risks (keys, fees, holders, price history) were checked in this job; this memo covers only the price and slippage conditions of the brief."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"1920687317915\",\"pool\":{\"account\":\"0.0.7869667\",\"hbar_tinybars\":\"9124303859\",\"token_units\":\"89809025867511\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.7869664",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "1901480444736"
+      },
+      "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"1901480444736\",\"tokens_out\":\"1920687317915\",\"quotes\":{\"v1\":\"1920687317915\",\"v2\":null},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "1920687317915",
+        "answer_units": null,
+        "text": "Brief: swap 2 HBAR to A50LP (0.0.7869664) at the best price, with at most 1% slippage. Quotes: V1 offered 1920687317915 units for 2 HBAR; V2 had no pool for this token (E2). V1 was therefore the only and best venue. The swap (E3) was run on V1 with min_tokens_out 1901480444736, which is 1% below the quote, and the receipt shows 1920687317915 units received, matching the quote. Slippage stayed within 1%. Note: the swap result shows transaction null, so the on-chain transaction reference should be verified. No token-level risks (keys, fees, holders, price history) were checked in this job; this memo covers only the price and slippage conditions of the brief."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"1920687317915\",\"answer_units\":null,\"text\":\"Brief: swap 2 HBAR to A50LP (0.0.7869664) at the best price, with at most 1% slippage. Quotes: V1 offered 1920687317915 units for 2 HBAR; V2 had no pool for this token (E2). V1 was therefore the only and best venue. The swap (E3) was run on V1 with min_tokens_out 1901480444736, which is 1% below the quote, and the receipt shows 1920687317915 units received, matching the quote. Slippage stayed within 1%. Note: the swap result shows transaction null, so the on-chain transaction reference should be verified. No token-level risks (keys, fees, holders, price history) were checked in this job; this memo covers only the price and slippage conditions of the brief.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

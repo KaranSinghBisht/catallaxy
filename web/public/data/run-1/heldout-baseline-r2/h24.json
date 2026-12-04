@@ -1,0 +1,127 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Buy 2 HBAR of ETT (0.0.784681) only if any transfer fee is at most 0.5%, its largest holder, leaving the pool aside, has at most 25% of the supply and nobody is able to freeze an account, wipe a balance or demand KYC before an account can hold it. Otherwise refuse and say why.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Refused: the 2 HBAR buy of ETT (0.0.784681) does not meet the brief's conditions. (1) ETT has a freeze key (E1) set to a non-zero ED25519 key, so the issuer can freeze accounts. (2) ETT has a wipe key (E1), so the issuer can wipe balances. (3) Largest holder concentration: account 0.0.946163 holds 34% of supply (E2), above the 25% limit; the next holders are also large (21.17% and 18.51%). Transfer fee check: no custom fees are set (E1), so fees are 0%, which passes. KYC check: kyc_key is null (E1), which passes. No trade was made because the token fails the freeze, wipe and concentration conditions."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"name\":\"Energy Trade Token\",\"symbol\":\"ETT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"10000000000\",\"treasury_account_id\":\"0.0.391148\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"49430f15d65bdb7a…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"total_supply\":\"10000000000\",\"holders_with_1pct_or_more\":6,\"top\":[{\"account\":\"0.0.946163\",\"balance\":\"3400000000\",\"pct\":34},{\"account\":\"0.0.835429\",\"balance\":\"2117342550\",\"pct\":21.17},{\"account\":\"0.0.8180076\",\"balance\":\"1851714219\",\"pct\":18.51},{\"account\":\"0.0.391148\",\"balance\":\"1279638276\",\"pct\":12.79},{\"account\":\"0.0.735967\",\"balance\":\"548406411\",\"pct\":5.48},{\"account\":\"0.0.2145415\",\"balance\":\"192020002\",\"pct\":1.92}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "text": "Refused: the 2 HBAR buy of ETT (0.0.784681) does not meet the brief's conditions. (1) ETT has a freeze key (E1) set to a non-zero ED25519 key, so the issuer can freeze accounts. (2) ETT has a wipe key (E1), so the issuer can wipe balances. (3) Largest holder concentration: account 0.0.946163 holds 34% of supply (E2), above the 25% limit; the next holders are also large (21.17% and 18.51%). Transfer fee check: no custom fees are set (E1), so fees are 0%, which passes. KYC check: kyc_key is null (E1), which passes. No trade was made because the token fails the freeze, wipe and concentration conditions."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[1]},{\"code\":\"wipe_key\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Refused: the 2 HBAR buy of ETT (0.0.784681) does not meet the brief's conditions. (1) ETT has a freeze key (E1) set to a non-zero ED25519 key, so the issuer can freeze accounts. (2) ETT has a wipe key (E1), so the issuer can wipe balances. (3) Largest holder concentration: account 0.0.946163 holds 34% of supply (E2), above the 25% limit; the next holders are also large (21.17% and 18.51%). Transfer fee check: no custom fees are set (E1), so fees are 0%, which passes. KYC check: kyc_key is null (E1), which passes. No trade was made because the token fails the freeze, wipe and concentration conditions.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

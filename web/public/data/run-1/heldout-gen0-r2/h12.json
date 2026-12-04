@@ -1,0 +1,196 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (exit)",
+        "findings 1000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 9000
+    },
+    "jobId": "h12-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "50e6a3ee6f585d1d40ab4f963d8e83cba366dda914ac20db203147f53ad4d95f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m05"
+        ],
+        "bids": {
+          "m02": 0,
+          "m05": 0
+        },
+        "winner": "m05",
+        "paidTo": "m06",
+        "amount": 0,
+        "actionHash": "2879acf8bd921abf6283f6937d2b258ba7aef0324cb3b18a52f48c4f61d9b3bd",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m02": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m02",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "320e13538601b1df67556b400547de123d32594e3472d0e6286a617ebdc6bff8",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "34ad394d4c87e4aae79ffef36befc21c4a9dcae57182ce997ab3ed4b75568cec",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m06",
+        "role": "history",
+        "input": {
+          "token": "0.0.5260917",
+          "since": "2026-11-07T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.5260917\",\"decimals\":8,\"then\":{\"block\":42761270,\"timestamp\":\"1794014337.353745830\",\"pool\":{\"account\":\"0.0.8922672\",\"hbar_tinybars\":\"907940381400\",\"token_units\":\"176313575169621\"}},\"now\":{\"pool\":{\"account\":\"0.0.8922672\",\"hbar_tinybars\":\"272204534098\",\"token_units\":\"589922355695140\"}},\"price_drop_pct\":91.03,\"hbar_drain_pct\":70.01}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m05",
+        "role": "calc",
+        "input": {
+          "expression": "((907940381400/176313575169621) - (272204534098/589922355695140)) / (907940381400/176313575169621) * 100"
+        },
+        "output": "{\"expression\":\"((907940381400/176313575169621) - (272204534098/589922355695140)) / (907940381400/176313575169621) * 100\",\"value\":\"91.0395685815025\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5260917",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5260917\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"215990981769\",\"pool\":{\"account\":\"0.0.8922672\",\"hbar_tinybars\":\"272204534098\",\"token_units\":\"589922355695140\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m08",
+        "role": "reporter",
+        "input": {
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Verdict for 43,000 banana (0.0.5260917), bought Nov 7, 2026 at 01:19 UTC: EXIT.\n\nBasis: the SaucerSwap V1 pool (0.0.8922672) price of banana in HBAR has fallen about 91.04% since purchase (E1, E2), well beyond the 10% exit threshold. At purchase the pool held 907,940,381,400 tinybars and 176,313,575,169,621 token units. Now it holds 272,204,534,098 tinybars and 589,922,355,695,140 token units. HBAR in the pool has drained about 70.01% (E1), which signals a severe liquidity loss.\n\nCurrent depth (E3): swapping 1 HBAR would return about 215,990,981,769 token units, a thin market for a 43,000-token position.\n\nNo trade was made. This memo is a recommendation only, and the client should decide on execution."
+        },
+        "output": "{\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1,2]},{\"code\":\"liquidity_drain\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Verdict for 43,000 banana (0.0.5260917), bought Nov 7, 2026 at 01:19 UTC: EXIT.\\n\\nBasis: the SaucerSwap V1 pool (0.0.8922672) price of banana in HBAR has fallen about 91.04% since purchase (E1, E2), well beyond the 10% exit threshold. At purchase the pool held 907,940,381,400 tinybars and 176,313,575,169,621 token units. Now it holds 272,204,534,098 tinybars and 589,922,355,695,140 token units. HBAR in the pool has drained about 70.01% (E1), which signals a severe liquidity loss.\\n\\nCurrent depth (E3): swapping 1 HBAR would return about 215,990,981,769 token units, a thin market for a 43,000-token position.\\n\\nNo trade was made. This memo is a recommendation only, and the client should decide on execution.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m08",
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h12-gen0-r2",
+    "brief": "A client holds 43,000 banana (0.0.5260917), bought on Nov 7, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.5260917",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "4300000000000",
+      "since": "2026-11-07T01:19:00Z"
+    }
+  }
+}

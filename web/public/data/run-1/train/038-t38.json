@@ -1,0 +1,176 @@
+{
+  "job": {
+    "id": "t38",
+    "brief": "Swap 3 HBAR to ALPHA (0.0.5599) at the best price, with at most 2% slippage.",
+    "token": "0.0.5599",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 200
+  },
+  "salt": "b956d48aaab52953d9f7a2888bec3455",
+  "record": {
+    "jobId": "t38",
+    "number": 38,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m66",
+          "m68",
+          "m72"
+        ],
+        "bids": {
+          "m66": 25000000,
+          "m68": 24000000,
+          "m72": 25000000
+        },
+        "winner": "m72",
+        "paidTo": "house",
+        "amount": 25000000,
+        "actionHash": "21eb4db6e3b238de43410b5cf1463938b1f94c0858e5a40378c868c5e3f5b134",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m66",
+          "m68",
+          "m69"
+        ],
+        "bids": {
+          "m52": 21000000,
+          "m66": 25000000,
+          "m68": 24000000,
+          "m69": 24000000
+        },
+        "winner": "m66",
+        "paidTo": "m72",
+        "amount": 25000000,
+        "actionHash": "716146013682acca02cabe9582739180d797467bdf17f9340712b9e011d7aea5",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m54"
+        ],
+        "bids": {
+          "m54": 22000000
+        },
+        "winner": "m54",
+        "paidTo": "m66",
+        "amount": 22000000,
+        "actionHash": "08c4b998b948e6279d192b3003ba354f063752bf83be7c1e007c9c408b9968bf",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m72",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5599",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5599\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"2871240576\",\"pool\":{\"account\":\"0.0.2661048\",\"hbar_tinybars\":\"22456332919741\",\"token_units\":\"215574700960368\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m66",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5599",
+          "hbar": 3,
+          "venue": "v1",
+          "min_tokens_out": "2813815764"
+        },
+        "output": "{\"token\":\"0.0.5599\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"2813815764\",\"tokens_out\":\"2871240576\",\"quotes\":{\"v1\":\"2871240576\",\"v2\":null},\"transaction\":\"0.0.11719087@1796421311.178794474\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m54",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "2871240576",
+          "answer_units": null,
+          "text": "Brief: swap 3 HBAR to ALPHA (0.0.5599) at the best price, with at most 2% slippage.\n\nResult: The swap was executed on venue v1 for 300000000 tinybars (3 HBAR). Tokens received: 2871240576 units of 0.0.5599. The v2 quote was null, so v1 was the only available venue and the best price.\n\nSlippage check: the minimum acceptable output was set to 2813815764 units, which is 2% below the quoted 2871240576 (2871240576 x 0.98 = 2813815764). The received amount is within the 2% limit.\n\nEvidence: E1 gave the v1 quote and pool state (pool 0.0.2661048, roughly 224.56k HBAR and 215.57T token units), which is consistent with a fair price. E2 shows the swap with the min-output guard and the transaction ID 0.0.11719087@1796421311.178794474.\n\nNo issues were found with the brief's conditions."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"2871240576\",\"answer_units\":null,\"text\":\"Brief: swap 3 HBAR to ALPHA (0.0.5599) at the best price, with at most 2% slippage.\\n\\nResult: The swap was executed on venue v1 for 300000000 tinybars (3 HBAR). Tokens received: 2871240576 units of 0.0.5599. The v2 quote was null, so v1 was the only available venue and the best price.\\n\\nSlippage check: the minimum acceptable output was set to 2813815764 units, which is 2% below the quoted 2871240576 (2871240576 x 0.98 = 2813815764). The received amount is within the 2% limit.\\n\\nEvidence: E1 gave the v1 quote and pool state (pool 0.0.2661048, roughly 224.56k HBAR and 215.57T token units), which is consistent with a fair price. E2 shows the swap with the min-output guard and the transaction ID 0.0.11719087@1796421311.178794474.\\n\\nNo issues were found with the brief's conditions.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m54",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 2871240576 against a best quote of 2871240576"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m54",
+          "amount": 61333333
+        },
+        {
+          "account": "m66",
+          "amount": 30333333
+        },
+        {
+          "account": "m72",
+          "amount": 33333333
+        },
+        {
+          "account": "house",
+          "amount": -124999999
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796421319.125005552"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25932973691,
+      "m52": 11000000,
+      "m54": 112883333,
+      "m59": 10000000,
+      "m63": 52220000,
+      "m65": 30000000,
+      "m66": 60333333,
+      "m68": 50000000,
+      "m69": 50000000,
+      "m70": 50000000,
+      "m71": 50000000,
+      "m72": 83333333
+    }
+  }
+}

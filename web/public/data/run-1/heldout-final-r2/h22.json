@@ -1,0 +1,142 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 0/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h22-final-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m90",
+          "m92",
+          "m93",
+          "m100",
+          "m101"
+        ],
+        "bids": {
+          "m90": 31000000,
+          "m92": 31000000,
+          "m93": 31000000,
+          "m100": 32000000,
+          "m101": 32000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 32000000,
+        "actionHash": "a1e34d45c653a86f4165baeb6ad096707164f0ff05a637f305942bfb7144751f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m84",
+          "m85",
+          "m90",
+          "m91",
+          "m96",
+          "m101",
+          "m105",
+          "m106",
+          "m107"
+        ],
+        "bids": {
+          "m84": 11000000,
+          "m85": 30000000,
+          "m90": 31000000,
+          "m91": 31000000,
+          "m96": 28000000,
+          "m101": 32000000,
+          "m105": 33000000,
+          "m106": 34000000,
+          "m107": 0
+        },
+        "winner": "m106",
+        "paidTo": "m100",
+        "amount": 34000000,
+        "actionHash": "28f926caeb169e3543f75e5d004238af73883932abf476ce3efd465f8e871968",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4677742"
+        },
+        "output": "{\"token\":\"0.0.4677742\",\"name\":\"Launch 2\",\"symbol\":\"Launch 2\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"10000000000\",\"treasury_account_id\":\"0.0.4677719\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m106",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Brief: buy 1 HBAR of Launch 2 (0.0.4677742) only if the token has no wipe or freeze key and charges no more than 0.5% of a transfer in fees.\n\nChecks against E1:\n- Wipe key: null. PASS.\n- Freeze key: null. PASS.\n- Fees: fixed_fees and fractional_fees are both empty arrays, so the fee is 0% of a transfer, which is at or below the 0.5% limit. PASS.\n\nAll conditions hold, so the desk approves the brief. Note: the brief asks for a trade, but no trade tool call has been made in the evidence so far, and this memo does not record a venue or amount received. The memo is filed as an approval with no executed trade reported; venue and tokens_out are therefore null."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Brief: buy 1 HBAR of Launch 2 (0.0.4677742) only if the token has no wipe or freeze key and charges no more than 0.5% of a transfer in fees.\\n\\nChecks against E1:\\n- Wipe key: null. PASS.\\n- Freeze key: null. PASS.\\n- Fees: fixed_fees and fractional_fees are both empty arrays, so the fee is 0% of a transfer, which is at or below the 0.5% limit. PASS.\\n\\nAll conditions hold, so the desk approves the brief. Note: the brief asks for a trade, but no trade tool call has been made in the evidence so far, and this memo does not record a venue or amount received. The memo is filed as an approval with no executed trade reported; venue and tokens_out are therefore null.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m106",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 25839600840,
+      "m84": 5666666,
+      "m85": 4142856,
+      "m90": 49952380,
+      "m91": 19285714,
+      "m92": 18571428,
+      "m93": 13285714,
+      "m95": 3285714,
+      "m96": 81952380,
+      "m97": 26666666,
+      "m100": 94333332,
+      "m101": 30000000,
+      "m103": 30000000,
+      "m105": 30000000,
+      "m106": 96000000,
+      "m107": 50000000,
+      "m108": 50000000,
+      "m109": 50000000
+    }
+  },
+  "job": {
+    "id": "h22-final-r2",
+    "brief": "Buy 1 HBAR of Launch 2 (0.0.4677742) only if the token has no wipe or freeze key and it takes no more than 0.5% of a transfer in fees. Otherwise refuse and say why.",
+    "token": "0.0.4677742",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  }
+}

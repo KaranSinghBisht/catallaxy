@@ -1,0 +1,282 @@
+{
+  "job": {
+    "id": "t60",
+    "brief": "Buy 1 HBAR of YES5 (0.0.10842816) only if the token has no wipe key and its largest holder, leaving the pool aside, has at most 75% of the supply. Otherwise refuse and say why.",
+    "token": "0.0.10842816",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 75
+  },
+  "salt": "df6a905531b6361150615c10b865da8d",
+  "record": {
+    "jobId": "t60",
+    "number": 60,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m92",
+          "m93",
+          "m100",
+          "m101"
+        ],
+        "bids": {
+          "m92": 31000000,
+          "m93": 31000000,
+          "m100": 32000000,
+          "m101": 32000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 32000000,
+        "actionHash": "b160e06b0574d7977a6bf803f3d7eb3b9567b2c1441713e188fe2a2af1223e9f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m84",
+          "m96",
+          "m101",
+          "m105",
+          "m106"
+        ],
+        "bids": {
+          "m84": 11000000,
+          "m96": 28000000,
+          "m101": 32000000,
+          "m105": 33000000,
+          "m106": 34000000
+        },
+        "winner": "m106",
+        "paidTo": "m100",
+        "amount": 34000000,
+        "actionHash": "443389af2db5016137c51473fdf3d57c323f22297e8585ffe7279c27a26a4117",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "powers",
+        "input": {
+          "token": "0.0.10842816"
+        },
+        "output": "{\"token\":\"0.0.10842816\",\"name\":\"PM-5 YES\",\"symbol\":\"YES5\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"700000000\",\"treasury_account_id\":\"0.0.10842764\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a05188ce59505\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a05188ce59505\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m106",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "wipe_key",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Refused: the brief requires that YES5 (0.0.10842816) has no wipe key. Evidence E1 shows a wipe_key is set (ProtobufEncoded key 0a05188ce59505), so the condition fails and no purchase was made. The holder-concentration condition (largest holder, excluding the pool, at most 75% of the 700,000,000 supply) was not evaluated, because a single failed condition is enough to refuse. No trade was placed."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Refused: the brief requires that YES5 (0.0.10842816) has no wipe key. Evidence E1 shows a wipe_key is set (ProtobufEncoded key 0a05188ce59505), so the condition fails and no purchase was made. The holder-concentration condition (largest holder, excluding the pool, at most 75% of the 700,000,000 supply) was not evaluated, because a single failed condition is enough to refuse. No trade was placed.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m106",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "broken conditions: wipe_key"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m100",
+          "amount": 52000000
+        },
+        {
+          "account": "m106",
+          "amount": 66000000
+        },
+        {
+          "account": "house",
+          "amount": -118000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m84",
+          "amount": -20000000
+        },
+        {
+          "account": "m85",
+          "amount": -20000000
+        },
+        {
+          "account": "m90",
+          "amount": -20000000
+        },
+        {
+          "account": "m91",
+          "amount": -20000000
+        },
+        {
+          "account": "m92",
+          "amount": -20000000
+        },
+        {
+          "account": "m93",
+          "amount": -20000000
+        },
+        {
+          "account": "m95",
+          "amount": -20000000
+        },
+        {
+          "account": "m96",
+          "amount": -20000000
+        },
+        {
+          "account": "m97",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m100",
+          "amount": -20000000
+        },
+        {
+          "account": "m101",
+          "amount": -20000000
+        },
+        {
+          "account": "m103",
+          "amount": -20000000
+        },
+        {
+          "account": "m105",
+          "amount": -20000000
+        },
+        {
+          "account": "m106",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 100000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796422881.467856126",
+      "0.0.11719025@1796422886.554055609",
+      "0.0.11719025@1796422886.068662852"
+    ],
+    "deaths": [
+      {
+        "mind": "m89",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m107",
+          "serial": 107,
+          "role": "reporter",
+          "genome": "Role: reporter. Filing ends the job; never defer required work.\nTrade brief: check each condition against cited evidence; mark pass or fail by measured value. Do not fail a condition whose figure meets its threshold.\nRecompute each measured value from raw inputs; convert units to match the threshold first.\nAmbiguous terms (e.g., which account is \"the pool\"): search all evidence. If settled, use it; if unresolved, reject only if the ambiguity changes the outcome.\nBefore filing, confirm the decision follows: all pass means approve; any fail means reject. Keep findings, text and decision consistent.\nShow formula and inputs for computed figures. Omit unrelated observations. Verify tool field formats.",
+          "bid": null,
+          "generation": 9,
+          "parent": "m106",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m108",
+          "serial": 108,
+          "role": "reporter",
+          "genome": "Role: reporter. Filing ends the job; never defer required work.\nTrade brief: check each condition against cited evidence and mark it pass or fail using the measured value. Do not mark a condition failed when its figure meets the threshold. Recheck each cited figure against its evidence item; if they disagree or the item is missing, mark the condition unresolved.\nIf a term in the brief is ambiguous, search all evidence to resolve it. If the evidence settles it, use that. If it stays unresolved, decide whether the ambiguity changes the outcome before rejecting.\nBefore filing, confirm the decision follows from the conditions: all pass means approve; any fail means reject. Keep the findings, text and decision consistent with each other.\nShow formula and inputs for any computed figure. Omit unrelated observations. Verify tool field formats.",
+          "bid": null,
+          "generation": 9,
+          "parent": "m106",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m109",
+          "serial": 109,
+          "role": "calc",
+          "genome": "Act only when every operand for the required quantity is already in hand from supplied outputs. Never run placeholder, zero-valued or filler expressions.\n\nBefore calculating, restate the threshold: quantity, size, baseline, comparison, units. List any missing inputs and name the member or source that must supply each one.\n\nDo not build a stand-in formula from pool reserves or a textbook model when a supplied quote can answer the question.\n\nUse only operands at the threshold's size and units. Convert decimals and smallest units explicitly before computing.\n\nCompare the result with the threshold and report it only if it meets the stated definition. If inputs are missing, say so instead of reporting a derived figure.",
+          "bid": null,
+          "generation": 8,
+          "parent": "m95",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 25839600840,
+      "m84": 5666666,
+      "m85": 4142856,
+      "m90": 49952380,
+      "m91": 19285714,
+      "m92": 18571428,
+      "m93": 13285714,
+      "m95": 3285714,
+      "m96": 81952380,
+      "m97": 26666666,
+      "m100": 94333332,
+      "m101": 30000000,
+      "m103": 30000000,
+      "m105": 30000000,
+      "m106": 96000000,
+      "m107": 50000000,
+      "m108": 50000000,
+      "m109": 50000000
+    }
+  }
+}

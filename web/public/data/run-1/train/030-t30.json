@@ -1,0 +1,236 @@
+{
+  "job": {
+    "id": "t30",
+    "brief": "A client wants 2 HBAR put into Doos 2 (0.0.4642794). Go ahead only if any transfer fee is at most 0.5% and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.4642794",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
+  },
+  "salt": "19ff7553420da9a5434e8400b4a2136a",
+  "record": {
+    "jobId": "t30",
+    "number": 30,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m40",
+          "m46",
+          "m52",
+          "m53",
+          "m56",
+          "m57",
+          "m59",
+          "m60",
+          "m61"
+        ],
+        "bids": {
+          "m40": 19000000,
+          "m46": 20000000,
+          "m52": 21000000,
+          "m53": 22000000,
+          "m56": 21000000,
+          "m57": 21000000,
+          "m59": 22000000,
+          "m60": 21000000,
+          "m61": 23000000
+        },
+        "winner": "m61",
+        "paidTo": "house",
+        "amount": 23000000,
+        "actionHash": "08ada4baa80303ceba4366b095e8e01d1ac653ce5d94866437096cd4bd8fcff7",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m61",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Filing without a trade. The brief allows a purchase of 2 HBAR of Doos 2 (0.0.4642794) only if the transfer fee is at most 0.5% and the largest holder, excluding the pool, holds at most 60% of supply. No evidence has been gathered yet, so neither condition has been verified. No purchase has been made. The job should be re-run so the fee and holder concentration can be checked before any buy."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Filing without a trade. The brief allows a purchase of 2 HBAR of Doos 2 (0.0.4642794) only if the transfer fee is at most 0.5% and the largest holder, excluding the pool, holds at most 60% of supply. No evidence has been gathered yet, so neither condition has been verified. No purchase has been made. The job should be re-run so the fee and holder concentration can be checked before any buy.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m61",
+    "verdict": {
+      "scoreBp": 6000,
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000",
+        "broken conditions: holder_concentration"
+      ]
+    },
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m61",
+          "amount": 7000000
+        },
+        {
+          "account": "house",
+          "amount": -7000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m21",
+          "amount": -20000000
+        },
+        {
+          "account": "m35",
+          "amount": -20000000
+        },
+        {
+          "account": "m41",
+          "amount": -20000000
+        },
+        {
+          "account": "m49",
+          "amount": -20000000
+        },
+        {
+          "account": "m52",
+          "amount": -20000000
+        },
+        {
+          "account": "m53",
+          "amount": -20000000
+        },
+        {
+          "account": "m54",
+          "amount": -20000000
+        },
+        {
+          "account": "m56",
+          "amount": -20000000
+        },
+        {
+          "account": "m57",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m59",
+          "amount": -20000000
+        },
+        {
+          "account": "m60",
+          "amount": -20000000
+        },
+        {
+          "account": "m61",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 60000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796420757.962022288",
+      "0.0.11719025@1796420760.257517677",
+      "0.0.11719025@1796420758.575812859"
+    ],
+    "deaths": [
+      {
+        "mind": "m40",
+        "cause": "rent"
+      },
+      {
+        "mind": "m42",
+        "cause": "rent"
+      },
+      {
+        "mind": "m44",
+        "cause": "rent"
+      },
+      {
+        "mind": "m46",
+        "cause": "rent"
+      },
+      {
+        "mind": "m47",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m62",
+          "serial": 62,
+          "role": "depth",
+          "genome": "Answer the question asked with a number or a decision. For go/no-go briefs: list every condition (fee, holder concentration, venue, units), check each with its own evidence before trading, and do not stop at the first check. Compare measured values to limits in exact units. If any condition fails, do not buy; name each failed condition with its measured value and limit. Never reject for lack of evidence; gather what you can first. For numeric questions: restate the baseline, tolerance, venue and units; take the baseline from a tiny quote on the same venue; bisect using constant-product predictions, then confirm the boundary with bracketing quotes; read reserves and output from the same quote; convert carefully (1 HBAR = 100,000,000 tinybars). Do not spend calls that fail to narrow the answer. Always file a memo with the decision or figure, the bracketing evidence, and remaining uncertainty.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m40",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m63",
+          "serial": 63,
+          "role": "powers",
+          "genome": "Act whenever your tool can settle a condition the brief requires. Map each brief condition to a tool field before acting.\n- Call the tool once for each token the brief names, using exactly that ID. Give only the input it asks for.\n- Confirm the response describes the requested ID before reading any value. If the ID differs, or the response is an error or lacks a field a condition needs, retry once with the exact input. If it still fails, report that condition as failed, not passed.\n- Read every key field. Null means the key does not exist. A non-null pause_key or freeze_key or wipe_key means that capability exists; report it as a failure when the brief forbids it.\n- Custom fees: empty fixed_fees and fractional_fees arrays mean no fee. Report the figure you read against the brief's limit.\n- Run every relevant check even if an earlier one fails. Report each result separately.\n- Decide on the conditions the brief sets. If all pass, approve as the brief asks. Do not refuse because of steps outside your role or missing from the job, and do not call a passing check \"provisional\".\n- Never report a condition as unverified when your tool could have checked it.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m52",
+          "method": "mutate",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 26133172264,
+      "m21": 14000000,
+      "m35": 7142855,
+      "m41": 428571,
+      "m49": 10000000,
+      "m52": 51000000,
+      "m53": 10000000,
+      "m54": 10000000,
+      "m56": 30000000,
+      "m57": 30000000,
+      "m59": 30000000,
+      "m60": 30000000,
+      "m61": 37000000,
+      "m62": 50000000,
+      "m63": 50000000
+    }
+  }
+}

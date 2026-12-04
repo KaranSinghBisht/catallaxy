@@ -1,0 +1,153 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000"
+      ],
+      "scoreBp": 6000
+    },
+    "jobId": "h18-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "1aa9aceb2a2d9acaf98d0c74e22a9c8e5e7f7015dc1a37d6574f1343b3f1c75a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m05": 0,
+          "m06": 0
+        },
+        "winner": "m01",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "0da11a7b0773393e950b0f670273ed6c7cfcb99df6958c1229bc351561a41ce7",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m03",
+          "m05",
+          "m06",
+          "m07"
+        ],
+        "bids": {
+          "m03": 0,
+          "m05": 0,
+          "m06": 0,
+          "m07": 0
+        },
+        "winner": "m07",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "908e89cc3f6cd240ba812108587aeadd8df9e5705225429def26a343256b8ec5",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.1173710",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.1173710\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"695934\",\"pool\":{\"account\":\"0.0.1464239\",\"hbar_tinybars\":\"503888082523\",\"token_units\":\"1759337188\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.1173710"
+        },
+        "output": "{\"token\":\"0.0.1173710\",\"name\":\"CYBER\",\"symbol\":\"CYBER\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":3,\"total_supply\":\"100000000000\",\"treasury_account_id\":\"0.0.1172405\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m07",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Decision: NOT BUY. The brief requires a V1 HBAR pool of at least 25,000 HBAR, fees of no more than 1% of a transfer, and largest holder (excluding the pool) at most 60% of supply.\n\nFindings so far:\n- Pool depth (E1): V1 pool 0.0.1464239 holds 503,888,082,523 tinybars = 5,038.88 HBAR. This is below the 25,000 HBAR minimum, so the depth condition FAILS.\n- Custom fees (E2): none (fixed_fees and fractional_fees are empty), so the fee condition passes.\n- Key checks (E2): freeze, wipe, pause and KYC keys are null, so there are no admin controls over holders.\n- Holder concentration: not yet checked. This condition is still unverified.\n\nSince the pool-depth condition fails, the desk does not buy 2 HBAR of CYBER. The E1 quote of 695,934 units is not a basis for trading given the thin pool."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Decision: NOT BUY. The brief requires a V1 HBAR pool of at least 25,000 HBAR, fees of no more than 1% of a transfer, and largest holder (excluding the pool) at most 60% of supply.\\n\\nFindings so far:\\n- Pool depth (E1): V1 pool 0.0.1464239 holds 503,888,082,523 tinybars = 5,038.88 HBAR. This is below the 25,000 HBAR minimum, so the depth condition FAILS.\\n- Custom fees (E2): none (fixed_fees and fractional_fees are empty), so the fee condition passes.\\n- Key checks (E2): freeze, wipe, pause and KYC keys are null, so there are no admin controls over holders.\\n- Holder concentration: not yet checked. This condition is still unverified.\\n\\nSince the pool-depth condition fails, the desk does not buy 2 HBAR of CYBER. The E1 quote of 695,934 units is not a basis for trading given the thin pool.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m07",
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 26092743690,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  },
+  "job": {
+    "id": "h18-gen0-r2",
+    "brief": "A client wants 2 HBAR put into CYBER (0.0.1173710). Go ahead only if there is at least 25,000 HBAR in its V1 pool against HBAR, it takes no more than 1% of a transfer in fees and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.1173710",
+    "tradeHbar": 2,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "A"
+  }
+}

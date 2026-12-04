@@ -1,0 +1,171 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 104891 against a best quote of 104891"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more. Slippage limit: 2%.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055472"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "102793"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "104891",
+        "answer_units": null,
+        "text": "Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more, slippage limit 2%.\n\nFindings: V1 has no pool for this token (E1), so V2 is the only venue with a quote, at 104891 units for 1 HBAR (E2, E3). Token checks (E4): no freeze, wipe or KYC key, no custom fees, unpaused. Admin, pause and supply keys exist, but they do not block a holder from trading.\n\nTrade: swap of 1 HBAR on V2 with min_tokens_out 102793 (2% below the quote). The recorded result (E5) shows tokens_out 104891 on V2. The transaction field is null, so I cannot confirm from the evidence that the swap settled. The receipt reports 104891 tokens received; this memo records that figure as the reported output."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"104891\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"104891\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055472"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"name\":\"Tether USD\",\"symbol\":\"USDT[hts]\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"56737188683\",\"treasury_account_id\":\"0.0.540219\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055472",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "102793"
+      },
+      "output": "{\"token\":\"0.0.1055472\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"102793\",\"tokens_out\":\"104891\",\"quotes\":{\"v1\":null,\"v2\":\"104891\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "104891",
+        "answer_units": null,
+        "text": "Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more, slippage limit 2%.\n\nFindings: V1 has no pool for this token (E1), so V2 is the only venue with a quote, at 104891 units for 1 HBAR (E2, E3). Token checks (E4): no freeze, wipe or KYC key, no custom fees, unpaused. Admin, pause and supply keys exist, but they do not block a holder from trading.\n\nTrade: swap of 1 HBAR on V2 with min_tokens_out 102793 (2% below the quote). The recorded result (E5) shows tokens_out 104891 on V2. The transaction field is null, so I cannot confirm from the evidence that the swap settled. The receipt reports 104891 tokens received; this memo records that figure as the reported output."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v2\",\"tokens_out\":\"104891\",\"answer_units\":null,\"text\":\"Brief: buy USDT[hts] (0.0.1055472) with 1 HBAR on whichever venue pays more, slippage limit 2%.\\n\\nFindings: V1 has no pool for this token (E1), so V2 is the only venue with a quote, at 104891 units for 1 HBAR (E2, E3). Token checks (E4): no freeze, wipe or KYC key, no custom fees, unpaused. Admin, pause and supply keys exist, but they do not block a holder from trading.\\n\\nTrade: swap of 1 HBAR on V2 with min_tokens_out 102793 (2% below the quote). The recorded result (E5) shows tokens_out 104891 on V2. The transaction field is null, so I cannot confirm from the evidence that the swap settled. The receipt reports 104891 tokens received; this memo records that figure as the reported output.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

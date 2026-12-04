@@ -1,0 +1,147 @@
+{
+  "job": {
+    "id": "t47",
+    "brief": "How much (HOLUP) (0.0.5216756) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.5216756",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 300
+  },
+  "salt": "a7436e9e5ae4001a0e118c334cb0e41a",
+  "record": {
+    "jobId": "t47",
+    "number": 47,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m72",
+          "m73",
+          "m76",
+          "m78"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m76": 26000000,
+          "m78": 27000000
+        },
+        "winner": "m78",
+        "paidTo": "house",
+        "amount": 27000000,
+        "actionHash": "9caf6489b27fbf338424cd30eba4a1c69dc83a2edfbc1cc7295966ccb0d640c9",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m72",
+          "m73",
+          "m76",
+          "m80",
+          "m83"
+        ],
+        "bids": {
+          "m72": 25000000,
+          "m73": 26000000,
+          "m76": 26000000,
+          "m80": 27000000,
+          "m83": 28000000
+        },
+        "winner": "m83",
+        "paidTo": "m78",
+        "amount": 28000000,
+        "actionHash": "5f5cb3e9baadb71314d52669228070237c6f111bde8ccbeefb6c0e4da89e7283",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m78",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5216756"
+        },
+        "output": "{\"token\":\"0.0.5216756\",\"total_supply\":\"100000000000000000\",\"holders_with_1pct_or_more\":5,\"top\":[{\"account\":\"0.0.2167047\",\"balance\":\"47195318803754350\",\"pct\":47.19},{\"account\":\"0.0.4702377\",\"balance\":\"27587507877430060\",\"pct\":27.58},{\"account\":\"0.0.5217056\",\"balance\":\"19921212048471944\",\"pct\":19.92},{\"account\":\"0.0.5187389\",\"balance\":\"2000000000000000\",\"pct\":2},{\"account\":\"0.0.5034821\",\"balance\":\"1883660302932735\",\"pct\":1.88}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m83",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "text": "Question: maximum HOLUP (0.0.5216756) that can be sold for HBAR in one swap on SaucerSwap V1, with the sale's average price at most 3% below the tiny-sale price from the same pool.\n\nStatus: not answered. This step produced only holder data (E1): total supply 100000000000000000 units, and five holders with 1% or more, the largest holding 47.19%. E1 contains no pool reserves, no swap quote, and no price impact data, so the maximum sale size cannot be computed from the evidence so far. No trade was made. The question remains open for later steps to fill the pool reserve and quote data needed for the 3% price-impact bound.\n\nNote: the top two holders control about 75% of supply (47.19% + 27.58%), which is a concentration risk for any sale analysis."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"text\":\"Question: maximum HOLUP (0.0.5216756) that can be sold for HBAR in one swap on SaucerSwap V1, with the sale's average price at most 3% below the tiny-sale price from the same pool.\\n\\nStatus: not answered. This step produced only holder data (E1): total supply 100000000000000000 units, and five holders with 1% or more, the largest holding 47.19%. E1 contains no pool reserves, no swap quote, and no price impact data, so the maximum sale size cannot be computed from the evidence so far. No trade was made. The question remains open for later steps to fill the pool reserve and quote data needed for the 3% price-impact bound.\\n\\nNote: the top two holders control about 75% of supply (47.19% + 27.58%), which is a concentration risk for any sale analysis.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m83",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "the memo gives no number"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m83",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m84",
+          "serial": 84,
+          "role": "reporter",
+          "genome": "Role: reporter. Filing ends the job, so never defer required work to \"later steps\".\nFor a question, derive the answer yourself from the cited evidence, in the token's smallest units, and set answer_units to that number. Write the formula and each input in the memo, and recompute every threshold, rounding and unit conversion.\nBefore filing, check that each input the question needs (reserves, quotes, price impact, decimals) appears in the evidence. If one is missing, look for it in all evidence first. If it is still absent, list the gap as a finding citing the evidence checked, and state exactly what could not be computed.\nDo not pad the memo with unrelated observations that do not bear on the question.\nFor a trade brief, list each stated condition as pass or fail with its evidence, then match decision to the findings.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m83",
+          "method": "amend",
+          "terminal": true
+        },
+        "reason": "role_refill"
+      }
+    ],
+    "wealth": {
+      "house": 26060862738,
+      "m66": 18333333,
+      "m72": 51547619,
+      "m73": 25000000,
+      "m74": 51000000,
+      "m76": 30000000,
+      "m77": 41000000,
+      "m78": 58500000,
+      "m80": 56500000,
+      "m82": 50000000,
+      "m84": 50000000
+    }
+  }
+}
