@@ -2,6 +2,7 @@ import type { JobView, ToolResult, ToolsPort } from "../../engine/ports";
 import type { Mind } from "../../engine/types";
 import type { DeskLimits } from "../guardrails";
 import { deskJobOf, type JobWorlds } from "../worlds";
+import { calc } from "./calc";
 import { depth } from "./depth";
 import { holders } from "./holders";
 import { powers } from "./powers";
@@ -9,8 +10,11 @@ import { reporter } from "./reporter";
 import { swap } from "./swap";
 import type { DeskTool } from "./tool";
 
-/** Layer 1: three analysts, one trader and the role that closes the job. */
-export const LAYER_1: readonly DeskTool[] = [powers, depth, holders, swap, reporter];
+/**
+ * The desk's tools, one per role. Layer 1: three analysts (powers, depth, holders), one trader (swap)
+ * and the role that closes the job (reporter). Layer 2 adds the calculator (calc).
+ */
+export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, calc, reporter];
 
 /** The engine's tools port for the desk: a mind's role names its one tool. */
 export class DeskTools implements ToolsPort {
@@ -19,7 +23,7 @@ export class DeskTools implements ToolsPort {
   constructor(
     private readonly worlds: JobWorlds,
     private readonly limits: DeskLimits,
-    tools: readonly DeskTool[] = LAYER_1,
+    tools: readonly DeskTool[] = DESK_TOOLS,
   ) {
     this.byRole = new Map(tools.map((tool) => [tool.role, tool]));
   }

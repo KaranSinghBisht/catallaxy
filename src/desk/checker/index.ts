@@ -3,6 +3,7 @@ import { hbar } from "../../engine/money";
 import type { DeskLimits } from "../guardrails";
 import { memoSchema, type Memo } from "../types";
 import { deskJobOf, type JobWorlds } from "../worlds";
+import { capacityTruth, scoreCapacity } from "./capacity";
 import { scoreExecution } from "./execution";
 import { tradeSummary } from "./trade";
 import { vetTruth } from "./truth";
@@ -28,6 +29,10 @@ export class DeskChecker implements CheckerPort {
     const sizeTinybars = BigInt(hbar(deskJob.tradeHbar));
     if (deskJob.family === "B") {
       return scoreExecution({ sizeTinybars, maxSlippageBp: deskJob.rule.maxSlippageBp, memo, trade });
+    }
+    if (deskJob.family === "E") {
+      const truth = await capacityTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
+      return scoreCapacity({ truth, memo, trade });
     }
     const truth = await vetTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
     return scoreVet({ token: deskJob.token, sizeTinybars, truth, memo, trade, evidence, limits: this.limits });

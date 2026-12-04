@@ -103,6 +103,20 @@ export function executionJob(maxSlippageBp = 100): DeskJob {
   };
 }
 
+/** A depth question on SAUCE, recorded at a block like every family-E job. */
+export function capacityJob(maxImpactBp = 200): DeskJob {
+  return {
+    id: "job-e",
+    family: "E",
+    brief: "How many SAUCE (0.0.1183558, smallest units) can one sale on SaucerSwap V1 take with at most 2% price impact? Do not trade.",
+    token: SAUCE,
+    tradeHbar: 1,
+    network: "testnet",
+    snapshot: { block: 43_901_436, timestamp: "1796349082.073210104" },
+    rule: { maxImpactBp },
+  };
+}
+
 export const TEST_LIMITS: DeskLimits = { ...DEFAULT_LIMITS, allowTokens: [SAUCE] };
 
 /** Worlds over in-memory facts, with dry-run trades. */

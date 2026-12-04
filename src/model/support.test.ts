@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
 import { evidenceItem } from "../desk/testing";
-import { LAYER_1 } from "../desk/tools/index";
+import { DESK_TOOLS } from "../desk/tools/index";
 import { limiter } from "./limit";
 import { loadPrompts, renderEvidence } from "./prompts";
 import { strictSchema } from "./schema";
@@ -14,7 +14,7 @@ import { costNano, daySpendFile, formatUsd, HAIKU_5_5, SpendMeter, usd } from ".
 describe("strict schemas", () => {
   const UNSUPPORTED = ["pattern", "minimum", "maximum", "exclusiveMinimum", "maxLength", "maxItems", "$schema"];
 
-  it.each(LAYER_1.map((tool) => [tool.role, tool] as const))("%s: a closed object with no unsupported keyword", (_role, tool) => {
+  it.each(DESK_TOOLS.map((tool) => [tool.role, tool] as const))("%s: a closed object with no unsupported keyword", (_role, tool) => {
     const schema = strictSchema(tool.input);
     const text = JSON.stringify(schema);
     for (const keyword of UNSUPPORTED) expect(text).not.toContain(`"${keyword}"`);
@@ -25,18 +25,18 @@ describe("strict schemas", () => {
   });
 
   it("keeps enums and nullable fields", () => {
-    const reporter = LAYER_1.find((tool) => tool.role === "reporter");
+    const reporter = DESK_TOOLS.find((tool) => tool.role === "reporter");
     if (reporter === undefined) throw new Error("no reporter");
     const text = JSON.stringify(strictSchema(reporter.input));
-    expect(text).toContain('"enum":["approve","reject"]');
+    expect(text).toContain('"enum":["approve","reject","report"]');
     expect(text).toContain('{"type":"null"}');
   });
 });
 
 describe("prompts", () => {
-  it("loads a frozen prompt for every layer-1 role", () => {
-    const book = loadPrompts(LAYER_1.map((tool) => tool.role));
-    expect(Object.keys(book.roles)).toEqual(["powers", "depth", "holders", "swap", "reporter"]);
+  it("loads a frozen prompt for every role", () => {
+    const book = loadPrompts(DESK_TOOLS.map((tool) => tool.role));
+    expect(Object.keys(book.roles)).toEqual(["powers", "depth", "holders", "swap", "calc", "reporter"]);
     expect(book.generation0).toMatch(/^Act when/);
     expect(book.act).toContain("{{role}}");
   });

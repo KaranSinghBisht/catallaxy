@@ -1,4 +1,5 @@
 import { parseArgs } from "node:util";
+import { capacityTruth } from "../desk/checker/capacity";
 import { vetTruth } from "../desk/checker/truth";
 import { LiveFacts } from "../desk/facts";
 import type { DeskJob } from "../desk/types";
@@ -60,6 +61,18 @@ async function checkExecution(job: DeskJob & { family: "B" }, facts: LiveFacts):
   return { job, answer: `${venue} (${gap})`, warnings };
 }
 
+async function checkCapacity(job: DeskJob & { family: "E" }, facts: LiveFacts): Promise<Row> {
+  const truth = await capacityTruth(job.token, job.rule, facts);
+  if (truth === null) return { job, answer: "no pool", warnings: ["the token has no V1 pool at this block, so the question has no answer"] };
+  const warnings = job.snapshot === null ? ["a depth question must be recorded at a block, or its answer moves"] : [];
+  return { job, answer: `capacity ${truth} units (${job.rule.maxImpactBp / 100}% impact)`, warnings };
+}
+
+function check(job: DeskJob, facts: LiveFacts): Promise<Row> {
+  if (job.family === "A") return checkVet(job, facts);
+  return job.family === "B" ? checkExecution(job, facts) : checkCapacity(job, facts);
+}
+
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { jobs: { type: "string", default: "jobs/train" } } });
   const jobs = loadJobs(values.jobs);
@@ -69,7 +82,7 @@ async function main(): Promise<void> {
   const answers: string[] = [];
   for (const [index, job] of jobs.entries()) {
     const facts = new LiveFacts(job.network, job.snapshot);
-    const row = job.family === "A" ? await checkVet(job, facts) : await checkExecution(job, facts);
+    const row = await check(job, facts);
     if (row.warnings.length > 0) warned += 1;
     answers.push(`${job.family}:${row.answer.split(/[: (]/)[0]}`);
     const where = `${job.network}, ${job.snapshot === null ? "live" : `block ${job.snapshot.block}`}`;

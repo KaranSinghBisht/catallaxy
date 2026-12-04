@@ -11,15 +11,16 @@ import { FakeRegistry } from "../registry/fake";
 import { silentLogger } from "../run/log";
 import { DeskChecker } from "./checker/index";
 import type { Holder } from "./facts";
-import { executionJob, fakeWorlds, SAUCE, SAUCE_POOL, sauceToken, TEST_LIMITS, vetJob, type FakeToken } from "./testing";
+import { executionJob, fakeWorlds, SAUCE, SAUCE_POOL, sauceToken, TEST_LIMITS, vetJob, type FakeToken, capacityJob } from "./testing";
 import { DeskTools } from "./tools/index";
 import type { DeskJob } from "./types";
 import { toEngineJob } from "./worlds";
+import { sellCapacity } from "./checker/capacity";
 
 /** The whole pipeline with a scripted expert in place of the model: engine, tools, checker, chain. */
 
 const FLOAT = hbar(100);
-const seeds: SeedMind[] = ["powers", "depth", "holders", "swap", "reporter", "reporter"].map((role) => ({
+const seeds: SeedMind[] = ["powers", "depth", "holders", "swap", "calc", "reporter", "reporter"].map((role) => ({
   role,
   genome: "scripted",
   terminal: role === "reporter",
@@ -63,9 +64,9 @@ describe("the desk, end to end, with a scripted expert", () => {
     expect(record.verdict.scoreBp).toBe(10_000);
     expect(record.void).toBe(false);
     expect(JSON.parse(record.evidence[4]?.output ?? "{}")).toMatchObject({ venue: "v1", tokens_out: "113370078" });
-    // Every mind that acted is richer than it started; the idle second reporter is not.
-    for (const id of ["m01", "m02", "m03", "m04", "m05"]) expect(balanceOf(state.ledger, id)).toBeGreaterThan(hbar(0.5));
-    expect(balanceOf(state.ledger, "m06")).toBe(hbar(0.5));
+    // Every mind that acted is richer than it started; the idle calculator and second reporter are not.
+    for (const id of ["m01", "m02", "m03", "m04", "m06"]) expect(balanceOf(state.ledger, id)).toBeGreaterThan(hbar(0.5));
+    for (const id of ["m05", "m07"]) expect(balanceOf(state.ledger, id)).toBe(hbar(0.5));
     expect(Object.fromEntries(chain.balances)).toEqual({ ...state.ledger });
     expect(totalMoney(state.ledger)).toBe(FLOAT);
   });
@@ -102,6 +103,16 @@ describe("the desk, end to end, with a scripted expert", () => {
     const { train } = await desk(flipped);
     const { record } = await train(executionJob(100));
     expect(JSON.parse(record.evidence[2]?.output ?? "{}")).toMatchObject({ venue: "v2" });
+    expect(record.verdict.scoreBp).toBe(10_000);
+  });
+
+  it("answers a depth question from the pool's reserves without trading", async () => {
+    const { train } = await desk();
+    const job = capacityJob(200);
+    const { record } = await train(job);
+    expect(roles(record)).toEqual(["depth", "calc", "reporter"]);
+    const memo = JSON.parse(record.evidence[2]?.output ?? "{}");
+    expect(memo).toMatchObject({ decision: "report", answer_units: String(sellCapacity(BigInt(sauceToken.pool.tokenUnits), 200)) });
     expect(record.verdict.scoreBp).toBe(10_000);
   });
 

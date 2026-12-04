@@ -66,7 +66,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `prompts/` | Claude | The wake-up question and the two birth instructions follow the paper's; the wording is ours. The builder may edit them before the training run |
 | `src/model/` (Anthropic adapter, prompt builder, strict schemas, spend meter) and its tests | Claude | Written from Anthropic's SDK reference; tested against a stand-in client |
 | `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
-| `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all five tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
+| `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all the desk's tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
 | `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-3` is a scripted pipeline test |
 | `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
@@ -79,5 +79,6 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/run/` (train, heldout, model-check, retire, assemble, files, jobs, report) and its tests | Claude | The commands that play jobs on testnet, save a run's files and resume it |
 | `src/desk/dex.ts`, `src/desk/v2-call.ts` | Claude | Addresses from SaucerSwap's documentation; a V2 quote is the buy itself, simulated (see `docs/notes/spikes.md`) |
 | `src/desk/draft.ts`, `src/run/jobs-draft.ts`, `src/run/jobs-check.ts` | Claude | Draft job files from scouted tokens and work out each job's right answer |
+| `src/desk/calc.ts`, `src/desk/tools/calc.ts`, `src/desk/checker/capacity.ts`, `prompts/roles/calc.md` | Claude | Layer 2 begins: a calculator (a small parser; no text is ever run as code) and family E, how much of a token one sale on SaucerSwap V1 can take within a price impact. The pool formula was checked against the router's own quotes at past blocks on mainnet and testnet; those quotes are test vectors |
 | `jobs/scout-*.json` | Output of `npm run scout` | Facts about real tokens, read from the mirror node at one block |
 | `jobs/train/`, `jobs/heldout/` | Drafted by `npm run jobs:draft` (Claude's code), then edited and approved by the builder | Each file is a brief and its hidden rule. The drafter picks the token and the thresholds and writes the brief from sentence patterns |

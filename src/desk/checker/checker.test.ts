@@ -32,7 +32,7 @@ function receipt(job: DeskJob, venue: "v1" | "v2", overrides: Partial<SwapReceip
   };
 }
 
-const memo = (fields: Partial<Memo>): Memo => ({ decision: "approve", findings: [], venue: null, tokens_out: null, text: "", ...fields });
+const memo = (fields: Partial<Memo>): Memo => ({ decision: "approve", findings: [], venue: null, tokens_out: null, answer_units: null, text: "", ...fields });
 
 async function score(job: DeskJob, evidence: Evidence[], tokens: Record<string, FakeToken> = { [SAUCE]: sauceToken }) {
   const { worlds } = fakeWorlds(tokens);

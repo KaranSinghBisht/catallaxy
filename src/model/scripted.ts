@@ -29,7 +29,7 @@ const depthOut = z.object({
   venue: z.enum(["v1", "v2"]),
   hbar_in_tinybars: z.string(),
   tokens_out: z.string().nullable(),
-  pool: z.object({ account: z.string().nullable(), hbar_tinybars: z.string() }).optional(),
+  pool: z.object({ account: z.string().nullable(), hbar_tinybars: z.string(), token_units: z.string() }).optional(),
 });
 const holdersOut = z.object({ token: z.string(), top: z.array(z.object({ account: z.string(), pct: z.number() })) });
 
@@ -83,6 +83,7 @@ function report(decision: Memo["decision"], findings: Memo["findings"], evidence
     findings,
     venue: receipt?.data.venue ?? null,
     tokens_out: receipt?.data.tokens_out ?? null,
+    answer_units: null,
     text,
   };
   return { role: "reporter", input: memoSchema.parse(memo) };
@@ -131,11 +132,34 @@ function executionPlan(job: DeskJob & { family: "B" }, evidence: readonly Eviden
   return report("approve", [], evidence, "Bought at the better venue.");
 }
 
+const calcOut = z.object({ expression: z.string(), value: z.string() });
+
+/** Reads the V1 pool's token reserve, works out the capacity with calc, and reports it. */
+function capacityPlan(job: DeskJob & { family: "E" }, evidence: readonly Evidence[]): Step | null {
+  const v1 = find(evidence, "depth", depthOut, (d) => d.token === job.token && d.venue === "v1" && d.pool !== undefined);
+  if (v1 === null) return { role: "depth", input: { token: job.token, hbar: 1, venue: "v1" } };
+  const reserve = v1.data.pool?.token_units ?? "0";
+  const p = job.rule.maxImpactBp;
+  const expression = `floor(1000 * ${p} * ${reserve} / (997 * (10000 - ${p})))`;
+  const result = find(evidence, "calc", calcOut, (c) => c.expression === expression);
+  if (result === null) return { role: "calc", input: { expression } };
+  const memo: Memo = {
+    decision: "report",
+    findings: [],
+    venue: null,
+    tokens_out: null,
+    answer_units: result.data.value,
+    text: `One sale of up to ${result.data.value} units stays within the price impact limit on SaucerSwap V1.`,
+  };
+  return { role: "reporter", input: memoSchema.parse(memo) };
+}
+
 /** What a perfect desk does next, or null when it has nothing left to do. */
 export function nextStep(view: JobView): Step | null {
   if (view.evidence.some((item) => item.final && item.ok)) return null;
   const job = deskJobSchema.parse(view.job.data);
-  return job.family === "A" ? vetPlan(job, view.evidence) : executionPlan(job, view.evidence);
+  if (job.family === "A") return vetPlan(job, view.evidence);
+  return job.family === "B" ? executionPlan(job, view.evidence) : capacityPlan(job, view.evidence);
 }
 
 export class ScriptedModel implements ModelPort {

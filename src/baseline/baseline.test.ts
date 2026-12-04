@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DeskChecker } from "../desk/checker/index";
 import { executionJob, fakeWorlds, SAUCE, TEST_LIMITS, vetJob } from "../desk/testing";
-import { DeskTools, LAYER_1 } from "../desk/tools/index";
+import { DeskTools, DESK_TOOLS } from "../desk/tools/index";
 import type { DeskJob } from "../desk/types";
 import { engineConfig } from "../engine/config";
 import { StopRun } from "../engine/ports";
@@ -15,7 +15,7 @@ import { runPasses, summarise } from "./passes";
 import { playSolo, type SoloPorts } from "./play";
 import { loadBaselineText, soloSystem } from "./prompt";
 
-const ROLES = LAYER_1.map((tool) => tool.role);
+const ROLES = DESK_TOOLS.map((tool) => tool.role);
 const config = engineConfig();
 
 function ports(chooser: Chooser): SoloPorts {
@@ -48,7 +48,7 @@ function claude(answers: (ModelReply | Error)[], meter = new SpendMeter(HAIKU_5_
   return { chooser: new ClaudeChooser(model, system), requests };
 }
 
-const memo = { decision: "approve", findings: [], venue: null, tokens_out: null, text: "done" };
+const memo = { decision: "approve", findings: [], venue: null, tokens_out: null, answer_units: null, text: "done" };
 const depthCall = (venue: string) => toolUse("depth", { token: SAUCE, hbar: 2, venue });
 const swapCall = toolUse("swap", { token: SAUCE, hbar: 2, venue: "v1", min_tokens_out: "112300000" });
 
@@ -92,7 +92,7 @@ describe("a full job", () => {
     const { chooser, requests } = claude([...answers, reply([toolUse("reporter", memo)])]);
     const record = await playSolo(vetJob(), ports(chooser), config);
     expect(record.end).toBe("final_answer");
-    expect(requests[6]?.tools).toHaveLength(5);
+    expect(requests[6]?.tools).toHaveLength(DESK_TOOLS.length);
     expect(requests[7]?.tools?.map(nameOf)).toEqual(["reporter"]);
   });
 });

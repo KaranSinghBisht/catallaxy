@@ -1,5 +1,5 @@
 import { evidenceItem, roleMind, SAUCE, vetJob, viewOf } from "../desk/testing";
-import { LAYER_1 } from "../desk/tools/index";
+import { DESK_TOOLS } from "../desk/tools/index";
 import { AnthropicModel } from "../model/anthropic";
 import { modelClient, providerLabel, requireProvider } from "../model/client";
 import { loadPrompts } from "../model/prompts";
@@ -18,10 +18,10 @@ import { say } from "./report";
 async function main(): Promise<void> {
   const env = loadEnv(modelEnvSchema);
   say(`Model calls go through ${providerLabel(requireProvider(env))}.`);
-  const prompts = loadPrompts(LAYER_1.map((tool) => tool.role));
+  const prompts = loadPrompts(DESK_TOOLS.map((tool) => tool.role));
   const meter = new SpendMeter(HAIKU_5_5, usd(0.05), usd(env.MAX_USD_PER_DAY));
   const toolFor = (role: string) => {
-    const tool = LAYER_1.find((candidate) => candidate.role === role);
+    const tool = DESK_TOOLS.find((candidate) => candidate.role === role);
     if (tool === undefined) throw new Error(`no tool for ${role}`);
     return tool;
   };

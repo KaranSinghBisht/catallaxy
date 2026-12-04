@@ -1,14 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { evidenceItem, roleMind, SAUCE, vetJob, viewOf } from "../desk/testing";
-import { LAYER_1 } from "../desk/tools/index";
+import { DESK_TOOLS } from "../desk/tools/index";
 import { StopRun, type BirthContext } from "../engine/ports";
 import { silentLogger } from "../run/log";
 import { AnthropicModel, ModelError, type CallTrace, type MessagesClient, type ModelReply, type ModelRequest, type ModelSettings } from "./anthropic";
 import { loadPrompts } from "./prompts";
 import { HAIKU_5_5, SpendMeter, usd } from "./spend";
 
-const prompts = loadPrompts(LAYER_1.map((tool) => tool.role));
+const prompts = loadPrompts(DESK_TOOLS.map((tool) => tool.role));
 const STRATEGY = "Check before you leap.";
 const mind = (role: string) => ({ ...roleMind(role), genome: STRATEGY });
 
@@ -30,7 +30,7 @@ function setup(answers: (ModelReply | Error)[], settings: Partial<ModelSettings>
     },
   };
   const toolFor = (role: string) => {
-    const tool = LAYER_1.find((candidate) => candidate.role === role);
+    const tool = DESK_TOOLS.find((candidate) => candidate.role === role);
     if (tool === undefined) throw new Error(`no tool ${role}`);
     return tool;
   };

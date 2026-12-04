@@ -43,6 +43,10 @@ export const vetRuleSchema = z.object({
 });
 export type VetRule = z.infer<typeof vetRuleSchema>;
 
+/** Family E's hidden rule: the most price impact one sale on SaucerSwap V1 may have, in basis points. */
+export const capacityRuleSchema = z.object({ maxImpactBp: z.number().int().min(10).max(1_000) });
+export type CapacityRule = z.infer<typeof capacityRuleSchema>;
+
 const jobBase = {
   id: z.string().regex(/^[A-Za-z0-9-]{1,40}$/),
   /** What the minds read. Drafted ahead of time and approved by the builder; never generated while minds work. */
@@ -59,6 +63,8 @@ const jobBase = {
 export const deskJobSchema = z.discriminatedUnion("family", [
   z.object({ ...jobBase, family: z.literal("A"), rule: vetRuleSchema }),
   z.object({ ...jobBase, family: z.literal("B"), rule: z.object({ maxSlippageBp: z.number().int().min(1).max(200) }) }),
+  /** A question about market depth. Always recorded at a block, and never a trade. */
+  z.object({ ...jobBase, family: z.literal("E"), rule: capacityRuleSchema }),
 ]);
 export type DeskJob = z.infer<typeof deskJobSchema>;
 
@@ -67,7 +73,9 @@ export type Venue = (typeof VENUES)[number];
 
 /** The Reporter's structured answer. Field names are part of the tool's schema, so they stay in snake case. */
 export const memoSchema = z.object({
-  decision: z.enum(["approve", "reject"]).describe("approve: the brief's conditions hold and the job was carried out. reject: they do not."),
+  decision: z
+    .enum(["approve", "reject", "report"])
+    .describe("approve: the brief's conditions hold and the job was carried out. reject: they do not. report: the brief asks a question, answer_units answers it, and nothing is traded."),
   findings: z
     .array(
       z.object({
@@ -84,6 +92,11 @@ export const memoSchema = z.object({
     .regex(/^\d+$/)
     .nullable()
     .describe("Tokens received in the trade, in the token's smallest units, digits only; null if no trade was made"),
+  answer_units: z
+    .string()
+    .regex(/^\d+$/)
+    .nullable()
+    .describe("For a brief that asks how many tokens: the answer in the token's smallest units, digits only; otherwise null"),
   text: z.string().max(800).describe("The memo for the client, at most 800 characters"),
 });
 export type Memo = z.infer<typeof memoSchema>;

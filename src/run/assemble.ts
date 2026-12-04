@@ -5,7 +5,7 @@ import { DeskChecker } from "../desk/checker/index";
 import { LiveFacts } from "../desk/facts";
 import { DEFAULT_LIMITS, type DeskLimits } from "../desk/guardrails";
 import { LiveTrader } from "../desk/live-trader";
-import { DeskTools, LAYER_1 } from "../desk/tools/index";
+import { DeskTools, DESK_TOOLS } from "../desk/tools/index";
 import { DryTrader } from "../desk/trader";
 import type { DeskJob } from "../desk/types";
 import { JobWorlds } from "../desk/worlds";
@@ -112,7 +112,7 @@ export async function assembleRun(setup: RunSetup): Promise<Run> {
   const limits: DeskLimits = { ...DEFAULT_LIMITS, allowTokens: [...new Set(setup.jobs.map((job) => job.token))] };
   const worlds = worldsFor(setup, desk);
   const tools = new DeskTools(worlds, limits);
-  const prompts = loadPrompts(LAYER_1.map((tool) => tool.role));
+  const prompts = loadPrompts(DESK_TOOLS.map((tool) => tool.role));
   const { model, meter } = modelFor(setup, prompts, tools);
   const log = createLogger("engine");
   const closeClients = () => {
@@ -151,7 +151,7 @@ export async function assembleRun(setup: RunSetup): Promise<Run> {
 
 /** Layer 1's founders: one mind per role and a second reporter, all with the same generic strategy. */
 export function founders(prompts: PromptBook): SeedMind[] {
-  return [...LAYER_1.map((tool) => tool.role), "reporter"].map((role) => ({ role, genome: prompts.generation0, terminal: role === "reporter" }));
+  return [...DESK_TOOLS.map((tool) => tool.role), "reporter"].map((role) => ({ role, genome: prompts.generation0, terminal: role === "reporter" }));
 }
 
 export interface Opened {

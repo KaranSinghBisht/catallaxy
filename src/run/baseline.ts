@@ -7,7 +7,7 @@ import { type SoloPorts, type SoloRecord } from "../baseline/play";
 import { loadBaselineText, soloSystem } from "../baseline/prompt";
 import { DeskChecker } from "../desk/checker/index";
 import { DEFAULT_LIMITS } from "../desk/guardrails";
-import { DeskTools, LAYER_1 } from "../desk/tools/index";
+import { DeskTools, DESK_TOOLS } from "../desk/tools/index";
 import type { DeskJob } from "../desk/types";
 import { engineConfig } from "../engine/config";
 import { AnthropicModel, DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
@@ -29,7 +29,7 @@ import { say } from "./report";
  *   npm run baseline -- --run main --jobs jobs/heldout --repeat 3
  */
 
-const ROLES = LAYER_1.map((tool) => tool.role);
+const ROLES = DESK_TOOLS.map((tool) => tool.role);
 
 function parseOptions(args: string[]) {
   const { values } = parseArgs({
