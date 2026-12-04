@@ -42,7 +42,7 @@ async function score(job: DeskJob, evidence: Evidence[], tokens: Record<string, 
 describe("the truth of a vetting job", () => {
   const truth = (job: DeskJob, token: FakeToken) => {
     if (job.family !== "A") throw new Error("not a vetting job");
-    return vetTruth(SAUCE, job.rule, fakeWorlds({ [SAUCE]: token }).facts);
+    return vetTruth(SAUCE, job.rule, fakeWorlds({ [SAUCE]: token }).facts, job.network);
   };
 
   it("approves when no condition is broken", async () => {

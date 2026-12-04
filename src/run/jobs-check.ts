@@ -5,6 +5,8 @@ import { describePlan, freezeChecks, pctText } from "../desk/place";
 import { reviewTruthFor } from "../desk/checker/review";
 import { vetTruth } from "../desk/checker/truth";
 import { LiveFacts } from "../desk/facts";
+import { feedCheck } from "../desk/feeds";
+import type { Network } from "../chain/client";
 import type { DeskJob, VetRule } from "../desk/types";
 import { hbar } from "../engine/money";
 import { loadJobs } from "./jobs";
@@ -24,7 +26,7 @@ interface Row {
 }
 
 /** A vetting rule's numbers that sit close to the token's own, so a small change would flip the answer. */
-async function nearLimits(tokenId: string, rule: VetRule, facts: LiveFacts): Promise<string[]> {
+async function nearLimits(tokenId: string, rule: VetRule, facts: LiveFacts, network: Network): Promise<string[]> {
   const warnings: string[] = [];
   const pool = await facts.pool(tokenId);
   const poolHbar = Number(BigInt(pool.hbarTinybars) / 100_000_000n);
@@ -35,13 +37,19 @@ async function nearLimits(tokenId: string, rule: VetRule, facts: LiveFacts): Pro
     const largest = (await facts.holders(tokenId)).find((holder) => holder.account !== pool.pool)?.pct ?? 0;
     if (Math.abs(largest - rule.maxHolderPct) < 3) warnings.push(`the largest holder has ${largest}%, close to the limit of ${rule.maxHolderPct}%`);
   }
+  const maxGapBp = rule.maxGapBp ?? null;
+  const gap = maxGapBp === null ? null : ((await feedCheck(facts, network, tokenId))?.gapBp ?? null);
+  // A move in HBAR's price shifts every gap measured in HBAR, so a gap near its limit can flip within the hour.
+  if (maxGapBp !== null && gap !== null && Math.abs(Math.abs(gap) - maxGapBp) < maxGapBp * 0.2 + 100) {
+    warnings.push(`the pool is ${gap / 100}% from Chainlink's price, close to the limit of ${maxGapBp / 100}%`);
+  }
   return warnings;
 }
 
 async function checkVet(job: DeskJob & { family: "A" | "G" }, facts: LiveFacts): Promise<Row> {
-  const truth = await vetTruth(job.token, job.rule, facts);
+  const truth = await vetTruth(job.token, job.rule, facts, job.network);
   const token = await facts.token(job.token);
-  const warnings = await nearLimits(job.token, job.rule, facts);
+  const warnings = await nearLimits(job.token, job.rule, facts, job.network);
   if (truth.decision === "approve" && token !== null) {
     // The right answer is to buy, so the buy must be able to succeed and fill at the quote.
     const fees = token.custom_fees.fixed_fees.length + token.custom_fees.fractional_fees.length;
@@ -68,12 +76,12 @@ async function checkProvide(job: DeskJob & { family: "G" }, facts: LiveFacts): P
 
 /** A guarded move: the vetting answer, as the move it calls for. No buy is made, so only the limits are checked. */
 async function checkGuarded(job: DeskJob & { family: "F" }, facts: LiveFacts): Promise<Row> {
-  const truth = await vetTruth(job.token, job.rule, facts);
+  const truth = await vetTruth(job.token, job.rule, facts, job.network);
   const broken = truth.findings.join(", ");
   const pass = truth.decision === "approve";
   const action = job.kind === "propose" ? (pass ? `propose ${job.tradeHbar} HBAR` : "propose nothing") : pass ? `the ${job.tradeHbar} HBAR move stands` : "cancel the move";
   const answer = pass ? `approve (${action})` : `reject (${action}): ${broken}`;
-  return { job, answer, warnings: await nearLimits(job.token, job.rule, facts) };
+  return { job, answer, warnings: await nearLimits(job.token, job.rule, facts, job.network) };
 }
 
 async function checkExecution(job: DeskJob & { family: "B" }, facts: LiveFacts): Promise<Row> {

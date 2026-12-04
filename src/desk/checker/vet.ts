@@ -24,6 +24,8 @@ export const FINDING_SOURCES: Record<FindingCode, readonly string[]> = {
   custom_fee: ["powers"],
   low_liquidity: ["depth"],
   holder_concentration: ["holders"],
+  feed_gap: ["feed"],
+  feed_stale: ["feed"],
 };
 
 export interface VetCase {

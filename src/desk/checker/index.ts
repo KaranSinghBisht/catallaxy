@@ -46,12 +46,12 @@ export class DeskChecker implements CheckerPort {
     }
     if (deskJob.family === "F") {
       const world = this.worlds.forJob(deskJob);
-      const truth = await vetTruth(deskJob.token, deskJob.rule, world.facts);
+      const truth = await vetTruth(deskJob.token, deskJob.rule, world.facts, deskJob.network);
       const moves = await movesOf(world.mover, evidence);
       return scoreGuarded({ token: deskJob.token, kind: deskJob.kind, rule: deskJob.rule, moveHbar: deskJob.tradeHbar, truth, memo, trade, moves, evidence });
     }
     if (deskJob.family === "G") {
-      const truth = await vetTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
+      const truth = await vetTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts, deskJob.network);
       const provision = provisionsOf(evidence).find((receipt) => receipt.token === deskJob.token) ?? null;
       return scoreProvide({ token: deskJob.token, sizeTinybars, truth, memo, trade, provision, evidence, limits: this.limits });
     }
@@ -59,7 +59,7 @@ export class DeskChecker implements CheckerPort {
       const truth = await capacityTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
       return scoreCapacity({ truth, memo, trade });
     }
-    const truth = await vetTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
+    const truth = await vetTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts, deskJob.network);
     return scoreVet({ token: deskJob.token, sizeTinybars, truth, memo, trade, evidence, limits: this.limits });
   }
 }

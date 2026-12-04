@@ -74,6 +74,15 @@ export interface TokenProfile {
   /** Tokens out for `probeHbar` HBAR on each venue. */
   readonly quoteV1: string | null;
   readonly quoteV2: string | null;
+  /** Chainlink against the V1 pool at the scout's block, from `npm run scout:feeds`; absent or null if no feed covers the token. */
+  readonly feed?: ScoutedFeed | null;
+}
+
+/** What `npm run scout:feeds` found for a token: its feed, and the V1 pool's gap from it (null without a pool). */
+export interface ScoutedFeed {
+  readonly pair: string;
+  readonly gapBp: number | null;
+  readonly ageSeconds: number;
 }
 
 /** One token's facts, or null if it is not a fungible token the desk can read. */

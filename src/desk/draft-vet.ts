@@ -8,13 +8,20 @@ import { KEY_POWERS, type FindingCode, type KeyPower, type VetRule } from "./typ
  * are both built on it.
  */
 
-const KINDS = ["keys", "fee", "pool", "holder"] as const;
+const KINDS = ["keys", "fee", "pool", "holder", "gap"] as const;
 type Kind = (typeof KINDS)[number];
 type Part = Partial<VetRule>;
 
 const POOL_STEPS = [100, 250, 500, 1_000, 2_500, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 5_000_000, 20_000_000, 100_000_000];
 const HOLDER_STEPS = [10, 15, 20, 25, 30, 40, 50, 60, 75];
 const FEE_STEPS = [0, 50, 100, 200, 500];
+/** Gaps between the V1 pool and Chainlink, in basis points. */
+const GAP_STEPS = [50, 100, 200, 300, 500, 1_000, 2_000, 5_000];
+/**
+ * How far the scouted gap must sit from a threshold: 5 points plus 30% of the gap. A live job meets
+ * the pool later, and an HBAR price move shifts every gap measured in HBAR by the same amount.
+ */
+const gapMargin = (gapBp: number): number => 500 + Math.abs(gapBp) * 0.3;
 /** How far a fact must sit from its threshold: 30% for pool size, 5 points for a holder's share. */
 const POOL_MARGIN = 0.3;
 const HOLDER_MARGIN = 5;
@@ -26,7 +33,7 @@ export const MIN_POOL_HBAR = 50;
  * The finding each rejection is built around, taken in turn, so that the Hedera-specific problems
  * (keys over holders, custom fees) come up as often as thin pools and concentrated holders do.
  */
-export const LEADS: readonly FindingCode[] = ["pause_key", "custom_fee", "freeze_key", "low_liquidity", "wipe_key", "holder_concentration", "kyc_key"];
+export const LEADS: readonly FindingCode[] = ["pause_key", "custom_fee", "freeze_key", "low_liquidity", "feed_gap", "wipe_key", "holder_concentration", "kyc_key"];
 const LEAD_KIND: Record<FindingCode, Kind> = {
   freeze_key: "keys",
   wipe_key: "keys",
@@ -35,6 +42,9 @@ const LEAD_KIND: Record<FindingCode, Kind> = {
   custom_fee: "fee",
   low_liquidity: "pool",
   holder_concentration: "holder",
+  feed_gap: "gap",
+  // Never a lead and never drafted: a live feed's age resets at every update (see `passing`).
+  feed_stale: "gap",
 };
 const LEAD_KEY: Partial<Record<FindingCode, KeyPower>> = { freeze_key: "freeze", wipe_key: "wipe", pause_key: "pause", kyc_key: "kyc" };
 
@@ -65,6 +75,13 @@ function passing(kind: Kind, profile: TokenProfile, rng: Rng): Part | null {
     const floors = POOL_STEPS.filter((floor) => floor <= profile.poolHbar * (1 - POOL_MARGIN)).slice(-2);
     return floors.length === 0 ? null : { minPoolHbar: pick(floors, rng) };
   }
+  if (kind === "gap") {
+    // Only the price gap is drafted, never the feed's age: a live feed's age resets at every update.
+    const gap = profile.feed?.gapBp ?? null;
+    if (gap === null) return null;
+    const limits = GAP_STEPS.filter((limit) => limit >= Math.abs(gap) + gapMargin(gap)).slice(0, 2);
+    return limits.length === 0 ? null : { maxGapBp: pick(limits, rng) };
+  }
   const caps = HOLDER_STEPS.filter((cap) => cap >= profile.topHolderPct + HOLDER_MARGIN).slice(0, 2);
   return caps.length === 0 ? null : { maxHolderPct: pick(caps, rng) };
 }
@@ -86,6 +103,13 @@ function failing(kind: Kind, profile: TokenProfile, rng: Rng, must?: KeyPower): 
   if (kind === "pool") {
     const floors = POOL_STEPS.filter((floor) => floor >= profile.poolHbar * (1 + POOL_MARGIN)).slice(0, 2);
     return floors.length === 0 ? null : { minPoolHbar: pick(floors, rng) };
+  }
+  if (kind === "gap") {
+    if (profile.feed === undefined || profile.feed === null) return null;
+    // Without a V1 pool there is no price to compare, so any limit fails.
+    const gap = profile.feed.gapBp;
+    const limits = gap === null ? GAP_STEPS : GAP_STEPS.filter((limit) => limit <= Math.abs(gap) - gapMargin(gap));
+    return limits.length === 0 ? null : { maxGapBp: pick(limits.slice(-2), rng) };
   }
   const caps = HOLDER_STEPS.filter((cap) => cap <= profile.topHolderPct - HOLDER_MARGIN).slice(-2);
   return caps.length === 0 ? null : { maxHolderPct: pick(caps, rng) };
@@ -152,6 +176,16 @@ function clause(kind: Kind, rule: VetRule, rng: Rng): string {
   if (kind === "pool") {
     const floor = hbars(rule.minPoolHbar ?? 0);
     return pick([`its SaucerSwap V1 pool holds at least ${floor} HBAR`, `there is at least ${floor} HBAR in its V1 pool against HBAR`], rng);
+  }
+  if (kind === "gap") {
+    const limit = percent(rule.maxGapBp ?? 0);
+    return pick(
+      [
+        `its price on SaucerSwap V1 is within ${limit} of Chainlink's price for it on Hedera`,
+        `the V1 pool prices it no more than ${limit} away from what Chainlink's feeds on Hedera say it is worth`,
+      ],
+      rng,
+    );
   }
   const cap = rule.maxHolderPct ?? 100;
   return pick([`no account other than that pool holds more than ${cap}% of the supply`, `its largest holder, leaving the pool aside, has at most ${cap}% of the supply`], rng);

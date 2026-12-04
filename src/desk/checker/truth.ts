@@ -1,5 +1,6 @@
 import { hbar } from "../../engine/money";
 import type { FactSource, TokenFacts } from "../facts";
+import { feedCheck } from "../feeds";
 import type { FindingCode, VetRule } from "../types";
 
 /** The right answer to a vetting job, worked out from the same facts the tools showed. */
@@ -14,7 +15,20 @@ function breaksFeeLimit(token: TokenFacts, maxFeeBp: number): boolean {
   return token.custom_fees.fractional_fees.some((fee) => fee.amount.numerator * 10_000 > maxFeeBp * fee.amount.denominator);
 }
 
-export async function vetTruth(tokenId: string, rule: VetRule, facts: FactSource): Promise<VetTruth> {
+/** The oracle conditions: a pool price too far from Chainlink's (or no V1 price at all), and a feed too old. */
+async function feedFindings(tokenId: string, rule: VetRule, facts: FactSource, network: "testnet" | "mainnet"): Promise<FindingCode[]> {
+  const maxGapBp = rule.maxGapBp ?? null;
+  const maxAgeHours = rule.maxFeedAgeHours ?? null;
+  if (maxGapBp === null && maxAgeHours === null) return [];
+  const check = await feedCheck(facts, network, tokenId);
+  if (check === null) throw new Error(`the rule asks about Chainlink's price of ${tokenId}, but no feed covers it on ${network}`);
+  const findings: FindingCode[] = [];
+  if (maxGapBp !== null && (check.gapBp === null || Math.abs(check.gapBp) > maxGapBp)) findings.push("feed_gap");
+  if (maxAgeHours !== null && check.ageSeconds > maxAgeHours * 3_600) findings.push("feed_stale");
+  return findings;
+}
+
+export async function vetTruth(tokenId: string, rule: VetRule, facts: FactSource, network: "testnet" | "mainnet"): Promise<VetTruth> {
   const token = await facts.token(tokenId);
   if (token === null) throw new Error(`the job's token ${tokenId} does not exist`);
   const findings: FindingCode[] = [];
@@ -29,5 +43,6 @@ export async function vetTruth(tokenId: string, rule: VetRule, facts: FactSource
     const largest = (await facts.holders(tokenId)).find((holder) => holder.account !== pool.pool);
     if (largest !== undefined && largest.pct > rule.maxHolderPct) findings.push("holder_concentration");
   }
+  findings.push(...(await feedFindings(tokenId, rule, facts, network)));
   return { decision: findings.length === 0 ? "approve" : "reject", findings };
 }

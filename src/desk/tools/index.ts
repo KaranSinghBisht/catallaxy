@@ -4,6 +4,7 @@ import type { DeskLimits } from "../guardrails";
 import { deskJobOf, type JobWorlds } from "../worlds";
 import { calc } from "./calc";
 import { depth } from "./depth";
+import { feed } from "./feed";
 import { history } from "./history";
 import { yields } from "./yields";
 import { holders } from "./holders";
@@ -16,10 +17,10 @@ import type { DeskTool } from "./tool";
 
 /**
  * The desk's tools, one per role. Layer 1: three analysts (powers, depth, holders), one trader (swap)
- * and the role that closes the job (reporter). Layer 2 adds the calculator (calc), price history (history) and
- * yields (yields); layer 3 the guarded move (schedule) and liquidity (liquidity).
+ * and the role that closes the job (reporter). Layer 2 adds the calculator (calc), price history (history),
+ * yields (yields) and Chainlink's price feeds (feed); layer 3 the guarded move (schedule) and liquidity (liquidity).
  */
-export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, liquidity, schedule, calc, history, yields, reporter];
+export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, feed, swap, liquidity, schedule, calc, history, yields, reporter];
 
 /** The engine's tools port for the desk: a mind's role names its one tool. */
 export class DeskTools implements ToolsPort {

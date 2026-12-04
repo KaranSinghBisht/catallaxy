@@ -36,7 +36,7 @@ describe("strict schemas", () => {
 describe("prompts", () => {
   it("loads a frozen prompt for every role", () => {
     const book = loadPrompts(DESK_TOOLS.map((tool) => tool.role));
-    expect(Object.keys(book.roles)).toEqual(["powers", "depth", "holders", "swap", "liquidity", "schedule", "calc", "history", "yields", "reporter"]);
+    expect(Object.keys(book.roles)).toEqual(["powers", "depth", "holders", "feed", "swap", "liquidity", "schedule", "calc", "history", "yields", "reporter"]);
     expect(book.generation0).toMatch(/^Act when/);
     expect(book.act).toContain("{{role}}");
   });

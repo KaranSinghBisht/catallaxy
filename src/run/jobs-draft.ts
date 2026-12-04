@@ -11,6 +11,7 @@ import { seededRng } from "../engine/rng";
 import { say } from "./report";
 import { readHistories, readScout } from "./scout-file";
 import { readPlaceMoments } from "./yields-file";
+import { feedKey, FEEDS_FILE, readFeedBook, type FeedBook } from "./feeds-file";
 
 /**
  * Drafts the job files from scouted tokens, for the builder to read, edit and approve.
@@ -34,11 +35,15 @@ import { readPlaceMoments } from "./yields-file";
  * moment, so they move no tokens. The default pattern is AABBGGCDEF.
  */
 
-function readCandidates(paths: readonly string[]): Candidate[] {
+/** The scouted tokens, each with Chainlink's view of it from `npm run scout:feeds` when a feed covers it. */
+function readCandidates(paths: readonly string[], feeds: FeedBook): Candidate[] {
   const byToken = new Map<string, Candidate>();
   for (const path of paths) {
     const { network, snapshot, profiles } = readScout(path);
-    for (const profile of profiles) byToken.set(`${network}:${profile.token}`, { network, snapshot, profile });
+    for (const profile of profiles) {
+      const feed = feeds[feedKey(network, profile.token, snapshot.block)] ?? null;
+      byToken.set(`${network}:${profile.token}`, { network, snapshot, profile: { ...profile, feed } });
+    }
   }
   return [...byToken.values()];
 }
@@ -139,10 +144,11 @@ function main(): void {
       yields: { type: "string", default: "jobs/yields-mainnet.json" },
       pattern: { type: "string" },
       final: { type: "string" },
+      feeds: { type: "string", default: FEEDS_FILE },
     },
   });
   const rng = seededRng(Number(values.seed));
-  const candidates = readCandidates(values.scout.split(","));
+  const candidates = readCandidates(values.scout.split(","), readFeedBook(values.feeds));
   const histories = readHistories(values.scout.split(","));
   if (values.final !== undefined) {
     const moments = existsSync(values.yields) ? readPlaceMoments(values.yields) : [];

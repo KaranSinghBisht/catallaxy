@@ -24,6 +24,8 @@ export const FINDING_CODES = [
   "custom_fee",
   "low_liquidity",
   "holder_concentration",
+  "feed_gap",
+  "feed_stale",
 ] as const;
 export type FindingCode = (typeof FINDING_CODES)[number];
 
@@ -44,6 +46,13 @@ export const vetRuleSchema = z.object({
   minPoolHbar: z.number().min(0).nullable(),
   /** The largest share of supply one account, other than that pool, may hold, in percent (1 or more). */
   maxHolderPct: z.number().min(1).max(100).nullable(),
+  /**
+   * The most the V1 pool's price may differ from Chainlink's, in basis points either way (src/desk/feeds.ts).
+   * Optional, so that job files drafted before it parse, and serialise, as they were committed.
+   */
+  maxGapBp: z.number().int().min(1).nullable().optional(),
+  /** The oldest Chainlink's feeds may be at the job's moment, in hours. Optional, as above. */
+  maxFeedAgeHours: z.number().positive().nullable().optional(),
 });
 export type VetRule = z.infer<typeof vetRuleSchema>;
 

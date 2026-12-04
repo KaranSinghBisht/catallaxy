@@ -109,11 +109,41 @@ function report(decision: Memo["decision"], findings: Memo["findings"], evidence
 
 type Finding = Memo["findings"][number];
 
+const feedOut = z.object({ token: z.string(), gap_pct: z.number().nullable(), feeds: z.array(z.object({ age_hours: z.number() })) });
+type FeedFound = Found<z.infer<typeof feedOut>>;
+
+/** The feed's answer when the rule has an oracle condition, or the step that asks for it. */
+function oracle(job: DeskJob & { rule: VetRule }, evidence: readonly Evidence[]): { feed: FeedFound | null; ask: Step | null } {
+  if ((job.rule.maxGapBp ?? null) === null && (job.rule.maxFeedAgeHours ?? null) === null) return { feed: null, ask: null };
+  const feed = find(evidence, "feed", feedOut, (f) => f.token === job.token);
+  return { feed, ask: feed === null ? { role: "feed", input: { token: job.token } } : null };
+}
+
+/** The oracle conditions the feed's answer breaks. */
+function feedFindings(rule: VetRule, feed: FeedFound | null): FindingCode[] {
+  if (feed === null) return [];
+  const codes: FindingCode[] = [];
+  const gap = feed.data.gap_pct;
+  const maxGapBp = rule.maxGapBp ?? null;
+  if (maxGapBp !== null && (gap === null || Math.round(Math.abs(gap) * 100) > maxGapBp)) codes.push("feed_gap");
+  const maxAge = rule.maxFeedAgeHours ?? null;
+  if (maxAge !== null && Math.max(...feed.data.feeds.map((one) => one.age_hours)) > maxAge) codes.push("feed_stale");
+  return codes;
+}
+
+interface VetFacts {
+  readonly powers: Found<z.infer<typeof powersOut>>;
+  readonly v1: Found<z.infer<typeof depthOut>>;
+  readonly holders: Found<z.infer<typeof holdersOut>> | null;
+  readonly feed: FeedFound | null;
+}
+
 /** The broken conditions, judged from the tools' answers alone. */
-function judge(rule: VetRule, facts: { powers: Found<z.infer<typeof powersOut>>; v1: Found<z.infer<typeof depthOut>>; holders: Found<z.infer<typeof holdersOut>> | null }): Finding[] {
+function judge(rule: VetRule, facts: VetFacts): Finding[] {
   const found: Finding[] = [];
   const add = (code: FindingCode, n: number): void => void found.push({ code, evidence: [n] });
-  const { powers, v1, holders } = facts;
+  const { powers, v1, holders, feed } = facts;
+  for (const code of feedFindings(rule, feed)) add(code, feed?.n ?? 0);
   for (const power of rule.forbidKeys) {
     if (powers.data[`${power}_key`] !== null) add(`${power}_key`, powers.n);
   }
@@ -136,8 +166,10 @@ function vetPlan(job: DeskJob & { family: "A" }, evidence: readonly Evidence[]):
   if (ask !== null || v1 === null) return ask;
   const holders = find(evidence, "holders", holdersOut, (h) => h.token === job.token);
   if (job.rule.maxHolderPct !== null && holders === null) return { role: "holders", input: { token: job.token } };
+  const { feed, ask: askFeed } = oracle(job, evidence);
+  if (askFeed !== null) return askFeed;
 
-  const findings = judge(job.rule, { powers, v1, holders });
+  const findings = judge(job.rule, { powers, v1, holders, feed });
   if (findings.length > 0) return report("reject", findings, evidence, "The token breaks the brief's conditions, so the desk did not buy.");
   if (find(evidence, "swap", swapReceiptSchema) === null) return buy(job, evidence, 100);
   return report("approve", [], evidence, "Every condition holds. The desk bought the token.");
@@ -153,8 +185,10 @@ function providePlan(job: DeskJob & { family: "G" }, evidence: readonly Evidence
   if (ask !== null || v1 === null) return ask;
   const holders = find(evidence, "holders", holdersOut, (h) => h.token === job.token);
   if (job.rule.maxHolderPct !== null && holders === null) return { role: "holders", input: { token: job.token } };
+  const { feed, ask: askFeed } = oracle(job, evidence);
+  if (askFeed !== null) return askFeed;
 
-  const findings = judge(job.rule, { powers, v1, holders });
+  const findings = judge(job.rule, { powers, v1, holders, feed });
   if (findings.length > 0) return report("reject", findings, evidence, "The token breaks the brief's conditions, so the desk bought nothing and added no liquidity.");
   if (find(evidence, "swap", swapReceiptSchema) === null) return buy(job, evidence, 100);
   if (find(evidence, "liquidity", liquidityOut) === null) return { role: "liquidity", input: { op: "add", hbar: job.tradeHbar } };
@@ -171,8 +205,10 @@ function guardedPlan(job: DeskJob & { family: "F" }, evidence: readonly Evidence
   if (v1 === null) return { role: "depth", input: { token: job.token, hbar: 1, venue: "v1" } };
   const holders = find(evidence, "holders", holdersOut, (h) => h.token === job.token);
   if (job.rule.maxHolderPct !== null && holders === null) return { role: "holders", input: { token: job.token } };
+  const { feed, ask: askFeed } = oracle(job, evidence);
+  if (askFeed !== null) return askFeed;
 
-  const findings = judge(job.rule, { powers, v1, holders });
+  const findings = judge(job.rule, { powers, v1, holders, feed });
   const moved = find(evidence, "schedule", scheduleOut, (s) => s.op !== "show");
   if (job.kind === "propose") {
     if (findings.length > 0) return report("reject", findings, evidence, "The token breaks the brief's conditions, so the desk proposed no move.");
