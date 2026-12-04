@@ -1,10 +1,11 @@
 import type { Evidence, JobView } from "../engine/ports";
 import { testMind } from "../engine/testing";
 import type { Mind } from "../engine/types";
-import type { FactSource, Holder, PoolFacts, TokenFacts } from "./facts";
+import type { FactSource, Holder, PastPool, PoolFacts, TokenFacts } from "./facts";
 import { DEFAULT_LIMITS, type DeskLimits } from "./guardrails";
 import { DryTrader } from "./trader";
-import type { DeskJob, Venue, VetRule } from "./types";
+import type { DeskJob, ReviewRule, Venue, VetRule } from "./types";
+import { consensusOf } from "./when";
 import { JobWorlds, toEngineJob } from "./worlds";
 
 /** Test helpers for the desk: a token recorded from testnet, and facts held in memory. */
@@ -37,6 +38,8 @@ export interface FakeToken {
   readonly facts: TokenFacts;
   readonly holders: readonly Holder[];
   readonly pool: PoolFacts;
+  /** The V1 pool at any past moment; the current pool when unset. */
+  readonly past?: PoolFacts;
   /** Tokens out per HBAR on each venue; null = no pool there. Quotes are linear, which is enough for tests. */
   readonly perHbar: Readonly<Record<Venue, number | null>>;
 }
@@ -65,6 +68,11 @@ export class FakeFacts implements FactSource {
 
   async pool(tokenId: string): Promise<PoolFacts> {
     return this.tokens[tokenId]?.pool ?? { pool: null, hbarTinybars: "0", tokenUnits: "0" };
+  }
+
+  async poolAt(tokenId: string, seconds: number): Promise<PastPool> {
+    const token = this.tokens[tokenId];
+    return { at: { block: 1, timestamp: consensusOf(seconds) }, pool: token?.past ?? token?.pool ?? { pool: null, hbarTinybars: "0", tokenUnits: "0" } };
   }
 
   async quote(venue: Venue, tokenId: string, tinybars: bigint): Promise<bigint | null> {
@@ -114,6 +122,21 @@ export function capacityJob(maxImpactBp = 200): DeskJob {
     network: "testnet",
     snapshot: { block: 43_901_436, timestamp: "1796349082.073210104" },
     rule: { maxImpactBp },
+  };
+}
+
+/** A review of 500 SAUCE bought on Nov 20, recorded at the same block as the depth question. Exits on a 20% drop unless told otherwise. */
+export function reviewJob(rule: Partial<ReviewRule> = {}, units = "500000000"): DeskJob {
+  return {
+    id: "job-d",
+    family: "D",
+    brief: "We hold 500 SAUCE (0.0.1183558), bought on 2026-11-20 at 14:05 UTC. Keep, reduce or exit? Do not trade.",
+    token: SAUCE,
+    tradeHbar: 1,
+    network: "testnet",
+    snapshot: { block: 43_901_436, timestamp: "1796349082.073210104" },
+    position: { units, since: "2026-11-20T14:05:00Z" },
+    rule: { exitDropPct: 20, reduceDrainPct: null, reduceImpactPct: null, ...rule },
   };
 }
 

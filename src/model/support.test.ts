@@ -28,7 +28,7 @@ describe("strict schemas", () => {
     const reporter = DESK_TOOLS.find((tool) => tool.role === "reporter");
     if (reporter === undefined) throw new Error("no reporter");
     const text = JSON.stringify(strictSchema(reporter.input));
-    expect(text).toContain('"enum":["approve","reject","report"]');
+    expect(text).toContain('"enum":["approve","reject","report","keep","reduce","exit"]');
     expect(text).toContain('{"type":"null"}');
   });
 });
@@ -36,7 +36,7 @@ describe("strict schemas", () => {
 describe("prompts", () => {
   it("loads a frozen prompt for every role", () => {
     const book = loadPrompts(DESK_TOOLS.map((tool) => tool.role));
-    expect(Object.keys(book.roles)).toEqual(["powers", "depth", "holders", "swap", "calc", "reporter"]);
+    expect(Object.keys(book.roles)).toEqual(["powers", "depth", "holders", "swap", "calc", "history", "reporter"]);
     expect(book.generation0).toMatch(/^Act when/);
     expect(book.act).toContain("{{role}}");
   });

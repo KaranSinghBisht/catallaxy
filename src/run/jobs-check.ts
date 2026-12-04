@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 import { capacityTruth } from "../desk/checker/capacity";
+import { reviewTruthFor } from "../desk/checker/review";
 import { vetTruth } from "../desk/checker/truth";
 import { LiveFacts } from "../desk/facts";
 import type { DeskJob } from "../desk/types";
@@ -68,8 +69,27 @@ async function checkCapacity(job: DeskJob & { family: "E" }, facts: LiveFacts): 
   return { job, answer: `capacity ${truth} units (${job.rule.maxImpactBp / 100}% impact)`, warnings };
 }
 
+/** How close, in percentage points, a review's numbers may come to a limit before a slightly different read could flip it. */
+const REVIEW_MARGIN = 2;
+
+async function checkReview(job: DeskJob & { family: "D" }, facts: LiveFacts): Promise<Row> {
+  const truth = await reviewTruthFor(job, facts);
+  if (truth === null) return { job, answer: "no pool", warnings: ["the token had no V1 pool at the purchase or at the job's block"] };
+  const { priceDropPct, hbarDrainPct, impactPct } = truth.change;
+  const warnings = job.snapshot === null ? ["a review must be recorded at a block, or its answer moves"] : [];
+  const near = (value: number, limit: number | null, name: string): void => {
+    if (limit !== null && Math.abs(value - limit) < REVIEW_MARGIN) warnings.push(`${name} ${value}% is within ${REVIEW_MARGIN} points of the brief's ${limit}%`);
+  };
+  near(priceDropPct, job.rule.exitDropPct, "the price drop");
+  near(hbarDrainPct, job.rule.reduceDrainPct, "the HBAR drain");
+  near(impactPct, job.rule.reduceImpactPct, "the sale's price impact");
+  const flags = truth.flags.join(", ") || "no red flags";
+  return { job, answer: `${truth.decision} (${flags}; price −${priceDropPct}%, HBAR −${hbarDrainPct}%, impact ${impactPct}%)`, warnings };
+}
+
 function check(job: DeskJob, facts: LiveFacts): Promise<Row> {
   if (job.family === "A") return checkVet(job, facts);
+  if (job.family === "D") return checkReview(job, facts);
   return job.family === "B" ? checkExecution(job, facts) : checkCapacity(job, facts);
 }
 

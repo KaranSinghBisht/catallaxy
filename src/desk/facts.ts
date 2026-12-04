@@ -6,6 +6,7 @@ import { ContractRevert, mirrorGet } from "../chain/mirror";
 import { DEX, V2_FEES } from "./dex";
 import type { Snapshot, Venue } from "./types";
 import { amountOutOf, buyCallData } from "./v2-call";
+import { blockAt } from "./when";
 
 /**
  * The facts the desk's tools and the checker read, from the mirror node and by free contract
@@ -60,6 +61,13 @@ export interface FactSource {
   pool(tokenId: string): Promise<PoolFacts>;
   /** Tokens out (smallest units) for `tinybars` of HBAR in, or null if the venue has no pool. */
   quote(venue: Venue, tokenId: string, tinybars: bigint): Promise<bigint | null>;
+  /** The V1 pool as it was in the last block that started at or before `seconds` (Unix time). */
+  poolAt(tokenId: string, seconds: number): Promise<PastPool>;
+}
+
+export interface PastPool {
+  readonly at: Snapshot;
+  readonly pool: PoolFacts;
 }
 
 const factoryAbi = parseAbi(["function getPair(address a, address b) view returns (address)"]);
@@ -120,6 +128,13 @@ export class LiveFacts implements FactSource {
           balance: String(row.balance),
           pct: Number((BigInt(row.balance) * 10_000n) / supply) / 100,
         }));
+    });
+  }
+
+  poolAt(tokenId: string, seconds: number): Promise<PastPool> {
+    return this.once(`poolAt:${tokenId}:${seconds}`, async () => {
+      const at = await blockAt(this.network, seconds);
+      return { at, pool: await new LiveFacts(this.network, at).pool(tokenId) };
     });
   }
 

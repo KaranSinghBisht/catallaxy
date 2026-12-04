@@ -133,6 +133,32 @@ function executionPlan(job: DeskJob & { family: "B" }, evidence: readonly Eviden
 }
 
 const calcOut = z.object({ expression: z.string(), value: z.string() });
+const historyOut = z.object({
+  token: z.string(),
+  now: z.object({ pool: z.object({ token_units: z.string() }).nullable() }),
+  price_drop_pct: z.number().nullable(),
+  hbar_drain_pct: z.number().nullable(),
+});
+
+/** Reads the pool's history, works out the sale's price impact with calc when the brief asks, and gives the verdict. */
+function reviewPlan(job: DeskJob & { family: "D" }, evidence: readonly Evidence[]): Step | null {
+  const past = find(evidence, "history", historyOut, (h) => h.token === job.token);
+  if (past === null) return { role: "history", input: { token: job.token, since: job.position.since } };
+  const { rule } = job;
+  const flags: Finding[] = [];
+  const cite = (code: Finding["code"]): void => void flags.push({ code, evidence: [past.n] });
+  if (rule.exitDropPct !== null && (past.data.price_drop_pct ?? 0) > rule.exitDropPct) cite("price_drop");
+  if (rule.reduceDrainPct !== null && (past.data.hbar_drain_pct ?? 0) > rule.reduceDrainPct) cite("liquidity_drain");
+  if (rule.reduceImpactPct !== null) {
+    const units = job.position.units;
+    const expression = `100 * 997 * ${units} / (1000 * ${past.data.now.pool?.token_units ?? "0"} + 997 * ${units})`;
+    const impact = find(evidence, "calc", calcOut, (c) => c.expression === expression);
+    if (impact === null) return { role: "calc", input: { expression } };
+    if (Number(impact.data.value) > rule.reduceImpactPct) cite("price_impact");
+  }
+  const decision = flags.some((flag) => flag.code === "price_drop") ? "exit" : flags.length > 0 ? "reduce" : "keep";
+  return report(decision, flags, evidence, `Review of the position: ${decision}.`);
+}
 
 /** Reads the V1 pool's token reserve, works out the capacity with calc, and reports it. */
 function capacityPlan(job: DeskJob & { family: "E" }, evidence: readonly Evidence[]): Step | null {
@@ -159,6 +185,7 @@ export function nextStep(view: JobView): Step | null {
   if (view.evidence.some((item) => item.final && item.ok)) return null;
   const job = deskJobSchema.parse(view.job.data);
   if (job.family === "A") return vetPlan(job, view.evidence);
+  if (job.family === "D") return reviewPlan(job, view.evidence);
   return job.family === "B" ? executionPlan(job, view.evidence) : capacityPlan(job, view.evidence);
 }
 

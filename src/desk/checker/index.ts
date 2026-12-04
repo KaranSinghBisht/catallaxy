@@ -5,6 +5,7 @@ import { memoSchema, type Memo } from "../types";
 import { deskJobOf, type JobWorlds } from "../worlds";
 import { capacityTruth, scoreCapacity } from "./capacity";
 import { scoreExecution } from "./execution";
+import { reviewTruthFor, scoreReview } from "./review";
 import { tradeSummary } from "./trade";
 import { vetTruth } from "./truth";
 import { scoreVet } from "./vet";
@@ -29,6 +30,10 @@ export class DeskChecker implements CheckerPort {
     const sizeTinybars = BigInt(hbar(deskJob.tradeHbar));
     if (deskJob.family === "B") {
       return scoreExecution({ sizeTinybars, maxSlippageBp: deskJob.rule.maxSlippageBp, memo, trade });
+    }
+    if (deskJob.family === "D") {
+      const truth = await reviewTruthFor(deskJob, this.worlds.forJob(deskJob).facts);
+      return scoreReview({ token: deskJob.token, truth, memo, trade, evidence });
     }
     if (deskJob.family === "E") {
       const truth = await capacityTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
