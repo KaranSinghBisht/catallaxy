@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { connectChain, connectDesk, type Desk, type House } from "../chain/setup";
 import type { HederaChain } from "../chain/hedera";
 import { mirrorBalance } from "../chain/mirror";
@@ -102,7 +104,9 @@ async function registryFor(setup: RunSetup, log: EngineLog): Promise<{ registry:
   const file = new FileRegistry(`${dir}/registry.json`);
   if (setup.ens === undefined) return { registry: file };
   const { openRunEns } = await import("./ens");
-  return openRunEns({ env: setup.ens, runName: setup.runName, dir, network: setup.env.HEDERA_NETWORK, file, log });
+  // A run that has played before is a restart: ENS is then checked against the lineage topic.
+  const resumed = existsSync(join(dir, "state.json"));
+  return openRunEns({ env: setup.ens, runName: setup.runName, dir, network: setup.env.HEDERA_NETWORK, file, log, resumed });
 }
 
 export async function assembleRun(setup: RunSetup): Promise<Run> {

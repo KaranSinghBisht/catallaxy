@@ -21,6 +21,15 @@ const mind: MindRecord = {
   bid: 1000, method: "seed", parent: null, genomeHash: "a".repeat(64),
 };
 
+/** A mirror node holding one page of the lineage topic. */
+function mirrorWith(bodies: readonly object[]) {
+  const encode = (body: object): string => Buffer.from(JSON.stringify(body), "utf8").toString("base64");
+  return async () => ({
+    messages: bodies.map((body, index) => ({ sequence_number: index + 1, consensus_timestamp: `${index + 1}.0`, message: encode(body) })),
+    links: { next: null },
+  });
+}
+
 function fixture() {
   const dir = mkdtempSync(join(tmpdir(), "ens-run-"));
   const file = new FileRegistry(join(dir, "registry.json"));
@@ -122,4 +131,34 @@ it("reports exhausted writes, and gives the reason a setup failed without its UR
   await vi.advanceTimersByTimeAsync(125_000);
   await run.close();
   expect(say).toHaveBeenCalledExactlyOnceWith("ENS: 0 records written, 0 queued for the next start, 1 failed.");
+});
+
+it("checks ENS against the lineage topic at a restart and queues the topic's version of each differing name", async () => {
+  const f = fixture();
+  const first = await f.open();
+  await first.registry.put(mind);
+  await first.close();
+  // The topic says m01 died and m02 was born, but the earlier start never got either to ENS.
+  const born = (id: string, account: string) => ({ v: 1, t: "birth", run: "pilot", id, a: account, n: Number(id.slice(1)), r: "powers", g: 0, by: null, how: "seed", why: "seed", j: null, h: "a".repeat(64) });
+  const lineage = [born("m01", "0.0.502"), { v: 1, t: "death", run: "pilot", id: "m01", why: "job", j: "t01" }, born("m02", "0.0.503"), { ...born("x9", "0.0.1"), run: "another-run" }];
+  const options = { file: f.file, env: { ENS_PARENT_NAME: "base.eth", ENS_WRITER_KEY: "unused", SEPOLIA_RPC_URL: "unused" }, log: silentLogger, runName: "pilot", dir: f.dir, network: "testnet" as const };
+  const clients = () => ({ client: () => f.client, setup: f.setup });
+  const restarted = await openRunEns({ ...options, resumed: true, mirror: mirrorWith(lineage) }, clients, f.path);
+  expect(say).toHaveBeenCalledWith("ENS: 2 names queued for repair from the lineage topic.");
+  await restarted.close();
+  expect(f.client.names.get("m01.pilot.base.eth")?.texts.get("eth.base.status")).toBe("bankrupt");
+  expect(f.client.names.get("m02.pilot.base.eth")?.texts.get("eth.base.account")).toBe("hedera:testnet:0.0.503");
+  // The file is the run's own record and is left as it was.
+  expect(f.file.get("m01")?.status).toBe("alive");
+  expect(f.file.get("m02")).toBeUndefined();
+});
+
+it("goes on with a warning when the restart check cannot read the topic", async () => {
+  const f = fixture();
+  const warn = vi.spyOn(silentLogger, "warn");
+  const options = { file: f.file, env: { ENS_PARENT_NAME: "base.eth", ENS_WRITER_KEY: "unused", SEPOLIA_RPC_URL: "unused" }, log: silentLogger, runName: "pilot", dir: f.dir, network: "testnet" as const };
+  const failing = async () => { throw new Error("mirror down at https://user:secret@mirror.invalid"); };
+  const restarted = await openRunEns({ ...options, resumed: true, mirror: failing }, () => ({ client: () => f.client, setup: f.setup }), f.path);
+  await restarted.close();
+  expect(warn).toHaveBeenCalledWith("ens: the restart check against the lineage topic did not run", { reason: expect.not.stringContaining("secret") });
 });

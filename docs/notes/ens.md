@@ -171,11 +171,25 @@ goes to the dashboard file first, then to the background queue in `runs/<run>/en
 At exit the command gives the queue up to 120 seconds to drain. Its final ENS line counts mind records
 written during this invocation, records still queued for the next ENS start, and failures (the queue’s failed list plus any enqueue rejections during this invocation).
 
-Run `npm run ens:check -- --run pilot` with `SEPOLIA_RPC_URL` and `ENS_PARENT_NAME` to compare the file
-with ENS. This read-only command needs no writer key. It reports each mind and any skipped names,
-and exits with code 1 for differences, missing minds or skipped names.
+Run `npm run ens:check -- --run pilot` with `SEPOLIA_RPC_URL` and `ENS_PARENT_NAME` to compare ENS with
+the run's file and with the `lineage` topic. This read-only command needs no writer key. It reports each
+mind and any skipped names, then checks ENS against the topic (spec §7: the topic is what happened, so
+it wins): a name ENS lacks, a field ENS has wrong (account, serial, role, status, generation, parent,
+method, genome hash; the topic carries no bids), a name the topic never mentions, and topic messages that
+do not fit (a second birth, a death without a birth). It exits with code 1 if anything differs.
+`--repair` lists the names it would write from the topic; `--repair --send` writes them from the writer
+key (Sepolia transactions; the bid comes from the run's file, or else stays as ENS has it).
 
-This wiring is tested against the fake client only and has never written to Sepolia.
+**At a restart.** A run started with `--ens` that has played before (its `state.json` exists) does the
+same check before the first job and queues the topic's version of every differing name. If Sepolia or the
+mirror node cannot be read, the run goes on with a warning. The run's own file is never changed by
+this. The engine itself resumes from its state file: ENS holds a hash of each mind's prompt, not the
+prompt, so it is the public list of who exists, checked against the topic, not a backup of the minds.
+
+The `--ens` wiring in the run commands is tested against the fake client; the same registry code wrote on
+Sepolia in spike 06 (`docs/notes/spikes.md`). The topic check was run read-only against Sepolia and the
+testnet mirror node on Sat Dec 5, ~1 AM IST: it read the two spike names (`m01` alive, `m02` bankrupt)
+and reported them as unknown to the topic, which is right, since the spike published no births.
 
 Use the writer key for this queue only. The queue sends one transaction at a time, which keeps nonces simple.
 If a start fails in setup, the error gives the reason in one line with any URL removed.
@@ -234,10 +248,10 @@ If a start fails in setup, the error gives the reason in one line with any URL r
 
 ## Untested (say so in the demo if it matters)
 
-- **Every write on Sepolia:** deploying the resolver and registries, `register`, the record `multicall`s,
-  `setSubregistry`, `setParent`, and the queue against a real chain. The writes were simulated with `eth_call` only.
-- A name three levels down (`m01.spike06.catallaxy.eth`) resolving through the Universal Resolver ❓. Two levels
-  was shown working on other people's names.
+- A whole run with `--ens` on Sepolia ❓. Every kind of write was made once in spike 06 ✅ (deploying the
+  resolver and registries, `register`, the record `multicall`s, `setSubregistry`, `setParent`, the queue), and
+  a name three levels down resolves through the Universal Resolver ✅.
+- `ens:check --repair --send` against a real chain ❓ (it uses the same `syncMind` as the queue).
 - Whether the ENS app and explorer list names under a UserRegistry, and how far their index lags ❓.
 - A transaction stuck with too little gas.
   - The queue waits 180 s for a receipt, then retries.

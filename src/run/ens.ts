@@ -3,7 +3,8 @@ import { createPublicClient, createWalletClient, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { readDeployment, type Deployment } from "../chain/deployment";
-import type { EngineLog, RegistryPort } from "../engine/ports";
+import type { EngineLog, MindRecord, RegistryPort } from "../engine/ports";
+import type { MirrorGet } from "../replay/mirror";
 import { BothRegistry } from "../registry/both";
 import type { EnsClient } from "../registry/ens/client";
 import { readEnsDeployment, writeEnsDeployment, type EnsDeployment } from "../registry/ens/deployment";
@@ -22,8 +23,13 @@ interface RunEnsOptions {
   readonly runName: string;
   readonly dir: string;
   readonly network: HederaEnv["HEDERA_NETWORK"];
-  readonly file: RegistryPort;
+  /** The run's own registry file; its records give the bids that the lineage topic does not carry. */
+  readonly file: RegistryPort & { get(id: string): MindRecord | undefined };
   readonly log: EngineLog;
+  /** A restart of a run that has played before: ENS is then checked against the lineage topic. */
+  readonly resumed?: boolean;
+  /** How the restart check reads the mirror node; tests pass a stand-in. */
+  readonly mirror?: MirrorGet;
 }
 
 interface EnsClients {
@@ -31,7 +37,7 @@ interface EnsClients {
   client(deployment: EnsDeployment): EnsClient;
 }
 
-function writerClients(env: EnsEnv, signal: AbortSignal): EnsClients {
+export function writerClients(env: EnsEnv, signal: AbortSignal): EnsClients {
   const transport = sepoliaTransport(env.SEPOLIA_RPC_URL, { fetchOptions: { signal } });
   const publicClient = createPublicClient({ chain: sepolia, transport });
   const key: Hex = `0x${env.ENS_WRITER_KEY.replace(/^0x/, "")}`;
@@ -71,7 +77,14 @@ export async function openRunEns(options: RunEnsOptions, clientsFor = writerClie
     writeEnsDeployment(deployment, deploymentPath);
   }
   writeRunEns(dir, deployment);
-  const ens = new EnsRegistry({ client: clients.client(deployment), layout, log, queuePath: join(dir, "ens-queue.json") });
+  const client = clients.client(deployment);
+  const ens = new EnsRegistry({ client, layout, log, queuePath: join(dir, "ens-queue.json") });
+  if (options.resumed === true) {
+    const { repairOnRestart } = await import("./ens-topic");
+    const bidOf = (id: string) => file.get(id)?.bid;
+    const queued = await repairOnRestart({ run: options.runName, client, layout, ens, bidOf, log, ...(options.mirror === undefined ? {} : { get: options.mirror }) });
+    if (queued > 0) say(`ENS: ${queued} names queued for repair from the lineage topic.`);
+  }
   const registry = new BothRegistry(file, ens, log);
   return {
     registry,

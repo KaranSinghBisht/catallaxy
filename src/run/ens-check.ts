@@ -13,6 +13,7 @@ import { ViemEnsClient } from "../registry/ens/viem-client";
 import { mindRecordSchema } from "../registry/mind-record";
 import { runLayout } from "./ens";
 import { ensReadEnvSchema, loadEnv } from "./env";
+import { repairEns, topicCheck } from "./ens-topic";
 import { say } from "./report";
 import { describeError } from "../registry/errors";
 
@@ -58,7 +59,11 @@ function filePopulation(path: string): MindRecord[] {
 }
 
 export async function ensCheck(args: string[]): Promise<number> {
-  const { values } = parseArgs({ args, options: { run: { type: "string" } } });
+  const { values } = parseArgs({
+    args,
+    options: { run: { type: "string" }, repair: { type: "boolean", default: false }, send: { type: "boolean", default: false } },
+  });
+  if (values.send && !values.repair) throw new Error("--send goes with --repair");
   const run = z.string().regex(/^[a-z0-9-]{1,30}$/).safeParse(values.run);
   if (!run.success) throw new Error("--run is required: lowercase letters, digits and hyphens");
   const env = loadEnv(ensReadEnvSchema);
@@ -77,7 +82,11 @@ export async function ensCheck(args: string[]): Promise<number> {
   }
   const { agrees, lines } = comparePopulation(file, population);
   for (const line of lines) say(line);
-  return agrees ? 0 : 1;
+  const bids = new Map(file.map((mind) => [mind.id, mind.bid]));
+  const topic = await topicCheck(run.data, (id) => bids.get(id), population);
+  for (const line of topic.lines) say(line);
+  if (values.repair) await repairEns(topic.repairs, values.send ? { deployment, layout } : null);
+  return agrees && topic.agrees ? 0 : 1;
 }
 
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
