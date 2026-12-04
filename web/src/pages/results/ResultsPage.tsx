@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { EmptyState, Notice, TableScroll } from "../../components/common";
+import { EmptyState, TableScroll } from "../../components/common";
 import { useRun } from "../../context/RunContext";
-import { heldoutRows, isScripted, SCRIPTED_LABEL, trainingScores } from "../../data/results";
+import { heldoutRows, trainingScores } from "../../data/results";
 import { formatMean, formatScore, PASS_BP, plural } from "../../lib/format";
 import { HeldoutTable } from "./HeldoutTable";
 import { TrainingChart } from "./TrainingChart";
@@ -18,7 +18,6 @@ export function ResultsPage() {
     <>
       <div className="page__head">
         <h1>Results</h1>
-        {isScripted(run) ? <Notice kind="scripted">{SCRIPTED_LABEL}</Notice> : null}
       </div>
 
       <section className="card" aria-labelledby="train-heading">
