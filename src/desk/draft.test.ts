@@ -112,6 +112,17 @@ describe("a drafted job set", () => {
     expect(new Set(vetted).size).toBe(vetted.length);
   });
 
+  it("spreads execution jobs over tokens and never repeats a token with the same size", () => {
+    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true }, seededRng(1)).filter((job) => job.family === "B");
+    const pairs = jobs.map((job) => `${job.token}:${job.tradeHbar}`);
+    expect(new Set(pairs).size).toBe(pairs.length);
+    expect(new Set(jobs.map((job) => job.token)).size).toBeGreaterThanOrEqual(6);
+    const quotedOnV2 = new Set(candidates.filter((candidate) => candidate.profile.quoteV2 !== null).map((candidate) => candidate.profile.token));
+    const onV2 = jobs.filter((job) => quotedOnV2.has(job.token)).length;
+    expect(onV2).toBeGreaterThanOrEqual(4);
+    expect(onV2).toBeLessThanOrEqual(6);
+  });
+
   it("makes testnet jobs live and mainnet jobs recorded, or everything recorded", () => {
     const live = draftJobs(candidates, { prefix: "t", count: 12, live: true }, seededRng(2));
     for (const job of live) expect(job.snapshot === null).toBe(job.network === "testnet");

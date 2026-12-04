@@ -26,8 +26,8 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 | Hedera: accounts, multi-signer settlement, deletion with a sweep, topics (`src/chain/`) | Wired to the engine and run on testnet: every mind's balance matched the ledger to the tinybar ([`docs/notes/spikes.md`](docs/notes/spikes.md)) |
 | The desk, layer 1 (`src/desk/`): five tools (`powers`, `depth`, `holders`, `swap`, `reporter`), guardrails in code, a checker in code for two job families | Built, with unit tests. Run on testnet with a scripted expert: a real swap on SaucerSwap V1 and on V2, and a token refused for a 66.8% holder (spike 05) |
 | Model-backed minds (`src/model/`, `prompts/`): Claude Haiku 5.5, one strict tool call per decision, spend caps | Built and tested against a stand-in client. **Not yet run against the real API** |
-| Job briefs (`jobs/`) | Not written yet; `npm run scout` profiles real tokens to write them from |
-| Training and held-out runs, results | Not started |
+| Job briefs (`jobs/`) | Drafted by `npm run jobs:draft` from scouted tokens: 30 training jobs (live on testnet) and 20 held-out jobs (recorded, testnet and mainnet). **Not yet edited or approved by the builder**; `npm run jobs:check` works out each answer |
+| Training and held-out runs, results | Commands built (`npm run train`, `heldout`, `model:check`) and tried on testnet with a scripted expert in place of the model. **No run with real minds yet** |
 | ENS registry | Not started |
 | Dashboard | Not started |
 

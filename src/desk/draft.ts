@@ -211,31 +211,43 @@ function vetJob(candidate: Candidate, slot: Slot, base: Pick<DeskJob, "id" | "to
   return { ...base, family: "A", tradeHbar, brief: vetBrief(candidate.profile, tradeHbar, drafted, rng), rule: drafted.rule };
 }
 
-function executionJob(candidate: Candidate, base: Pick<DeskJob, "id" | "token" | "network" | "snapshot">, rng: Rng): DeskJob | null {
+/** `taken` holds the token-and-size pairs already used, so a token that comes round again gets another size. */
+function executionJob(candidate: Candidate, base: Pick<DeskJob, "id" | "token" | "network" | "snapshot">, taken: Set<string>, rng: Rng): DeskJob | null {
   if (!buyable(candidate.profile)) return null;
-  const tradeHbar = pick([1, 2, 3], rng);
+  const tradeHbar = shuffled([1, 2, 3], rng).find((size) => !taken.has(`${base.token}:${size}`));
+  if (tradeHbar === undefined) return null;
+  taken.add(`${base.token}:${tradeHbar}`);
   const maxSlippageBp = pick([50, 100, 200], rng);
   return { ...base, family: "B", tradeHbar, brief: executionBrief(candidate.profile, tradeHbar, maxSlippageBp, rng), rule: { maxSlippageBp } };
 }
 
 /**
- * Drafts `plan.count` jobs. A vetting job takes a token no earlier job in the set used. An execution
- * job prefers a token that V2 quotes, so that the venue is a real choice, and those may repeat with
- * another size.
+ * Drafts `plan.count` jobs. A vetting job takes a token no earlier job in the set used. Execution
+ * jobs alternate between a token that V2 quotes, where the venue is a real choice (these take
+ * turns, each time with another size), and a fresh token that only V1 trades.
  */
 export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng: Rng): DeskJob[] {
   const pool = shuffled(candidates.filter((candidate) => usable(candidate.profile)), rng);
   const onV2 = pool.filter((candidate) => candidate.profile.quoteV2 !== null && buyable(candidate.profile));
   const used = new Set<string>();
+  const taken = new Set<string>();
   const jobs: DeskJob[] = [];
+  let executions = 0;
   for (const [index, slot] of slots(plan.count, rng).entries()) {
     const id = `${plan.prefix}${String(index + 1).padStart(2, "0")}`;
-    const choices = slot.family === "B" && onV2.length > 0 ? shuffled(onV2, rng) : pool.filter((candidate) => !used.has(candidate.profile.token));
+    const fresh = pool.filter((candidate) => !used.has(candidate.profile.token));
+    let choices = fresh;
+    if (slot.family === "B") {
+      const turn = onV2.length === 0 ? 0 : Math.floor(executions / 2) % onV2.length;
+      const inTurn = [...onV2.slice(turn), ...onV2.slice(0, turn)];
+      choices = executions % 2 === 0 ? [...inTurn, ...fresh] : [...fresh.filter((candidate) => candidate.profile.quoteV2 === null), ...inTurn];
+      executions += 1;
+    }
     let job: DeskJob | null = null;
     for (const candidate of choices) {
       const live = plan.live && candidate.network === "testnet";
       const base = { id, token: candidate.profile.token, network: candidate.network, snapshot: live ? null : candidate.snapshot };
-      job = slot.family === "A" ? vetJob(candidate, slot, base, rng) : executionJob(candidate, base, rng);
+      job = slot.family === "A" ? vetJob(candidate, slot, base, rng) : executionJob(candidate, base, taken, rng);
       if (job !== null) break;
     }
     if (job === null) throw new Error(`no scouted token fits job ${id} (${slot.family}, ${slot.target}); scout more tokens`);

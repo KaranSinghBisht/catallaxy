@@ -1,0 +1,18 @@
+{
+  "id": "t17",
+  "token": "0.0.10860071",
+  "network": "testnet",
+  "snapshot": null,
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Check FURN (0.0.10860071) before we buy 2 HBAR of it. Our conditions: nobody is able to pause all transfers or wipe a balance, any transfer fee is at most 1% and no account other than that pool holds more than 75% of the supply. Buy if they all hold; if not, reject and list the problems.",
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "wipe"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": 75
+  }
+}
