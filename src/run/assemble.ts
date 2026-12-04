@@ -15,7 +15,8 @@ import { foundingMessage } from "../engine/messages";
 import { hbar } from "../engine/money";
 import type { EngineLog, ModelPort, Ports, RegistryPort } from "../engine/ports";
 import { seededRng } from "../engine/rng";
-import { anthropicClient, AnthropicModel, type ModelSettings } from "../model/anthropic";
+import { AnthropicModel, type ModelSettings } from "../model/anthropic";
+import { modelClient } from "../model/client";
 import { loadPrompts, type PromptBook } from "../model/prompts";
 import { ScriptedModel } from "../model/scripted";
 import { daySpendFile, HAIKU_5_5, SpendMeter, usd } from "../model/spend";
@@ -85,7 +86,7 @@ function modelFor(setup: RunSetup, prompts: PromptBook, tools: DeskTools): { mod
   if (setup.model === "scripted") return { model: new ScriptedModel(), meter: null };
   const meter = spendMeterFor(setup.modelEnv);
   const model = new AnthropicModel({
-    client: anthropicClient(setup.modelEnv.ANTHROPIC_API_KEY),
+    client: modelClient(setup.modelEnv),
     meter,
     prompts,
     toolFor: (role) => tools.toolFor(role),

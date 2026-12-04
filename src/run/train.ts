@@ -5,6 +5,7 @@ import { engineConfig } from "../engine/config";
 import { trainJob, type EconomyState } from "../engine/economy";
 import { StopRun } from "../engine/ports";
 import { seededRng } from "../engine/rng";
+import { requireProvider } from "../model/client";
 import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy, type Run } from "./assemble";
 import { ensureFloat } from "./float";
@@ -105,7 +106,7 @@ export async function train(argv: string[]): Promise<void> {
   const ens = args.ens ? loadEnv(ensEnvSchema) : undefined;
   const env = loadEnv(hederaEnvSchema);
   const modelEnv = loadEnv(modelEnvSchema);
-  if (args.model === "claude" && modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
+  if (args.model === "claude") requireProvider(modelEnv);
   const jobs = loadJobs(args.jobs);
   const files = new RunFiles(`runs/${args.run}`);
   const config = engineConfig({ maxPopulation: Number(args["max-minds"]) });

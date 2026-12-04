@@ -20,6 +20,8 @@ export const hederaEnvSchema = z.object({
 
 export const modelEnvSchema = z.object({
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  /** Used when there is no Anthropic key: the same model through OpenRouter. */
+  OPENROUTER_API_KEY: z.string().min(1).optional(),
   MAX_USD_PER_RUN: usd.default(5),
   MAX_USD_PER_DAY: usd.default(10),
 });

@@ -282,9 +282,3 @@ export class AnthropicModel implements ModelPort {
     return this.write("amend", source, this.deps.prompts.amend, amendTurn(source, tool, context));
   }
 }
-
-/** The real client. Credentials come from the environment; the SDK retries rate limits and server errors. */
-export function anthropicClient(apiKey: string | undefined, maxRetries = 6): MessagesClient {
-  const client = new Anthropic({ ...(apiKey === undefined ? {} : { apiKey }), maxRetries });
-  return { create: (body) => client.messages.create(body) };
-}

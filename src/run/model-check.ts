@@ -1,6 +1,7 @@
 import { evidenceItem, roleMind, SAUCE, vetJob, viewOf } from "../desk/testing";
 import { LAYER_1 } from "../desk/tools/index";
-import { anthropicClient, AnthropicModel } from "../model/anthropic";
+import { AnthropicModel } from "../model/anthropic";
+import { modelClient, providerLabel, requireProvider } from "../model/client";
 import { loadPrompts } from "../model/prompts";
 import { formatUsd, HAIKU_5_5, SpendMeter, usd } from "../model/spend";
 import { loadEnv, modelEnvSchema } from "./env";
@@ -16,7 +17,7 @@ import { say } from "./report";
 
 async function main(): Promise<void> {
   const env = loadEnv(modelEnvSchema);
-  if (env.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env");
+  say(`Model calls go through ${providerLabel(requireProvider(env))}.`);
   const prompts = loadPrompts(LAYER_1.map((tool) => tool.role));
   const meter = new SpendMeter(HAIKU_5_5, usd(0.05), usd(env.MAX_USD_PER_DAY));
   const toolFor = (role: string) => {
@@ -24,7 +25,7 @@ async function main(): Promise<void> {
     if (tool === undefined) throw new Error(`no tool for ${role}`);
     return tool;
   };
-  const model = new AnthropicModel({ client: anthropicClient(env.ANTHROPIC_API_KEY), meter, prompts, toolFor, log: createLogger("model-check") });
+  const model = new AnthropicModel({ client: modelClient(env), meter, prompts, toolFor, log: createLogger("model-check") });
   const mind = { ...roleMind("depth"), genome: prompts.generation0 };
   const job = vetJob({ forbidKeys: ["wipe"], minPoolHbar: 5_000 });
   const view = viewOf(job, [evidenceItem(1, "powers", { token: SAUCE, wipe_key: null, freeze_key: null })], 2);

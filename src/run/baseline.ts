@@ -10,7 +10,8 @@ import { DEFAULT_LIMITS } from "../desk/guardrails";
 import { DeskTools, LAYER_1 } from "../desk/tools/index";
 import type { DeskJob } from "../desk/types";
 import { engineConfig } from "../engine/config";
-import { anthropicClient, AnthropicModel, DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
+import { AnthropicModel, DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
+import { modelClient } from "../model/client";
 import { loadPrompts } from "../model/prompts";
 import { formatUsd, type SpendMeter } from "../model/spend";
 import { recordedWorlds, spendMeterFor } from "./assemble";
@@ -51,11 +52,10 @@ function parseOptions(args: string[]) {
 function chooserFor(model: "claude" | "scripted", files: RunFiles, tools: DeskTools): { chooser: Chooser; meter: SpendMeter | null } {
   if (model === "scripted") return { chooser: new ScriptedChooser(), meter: null };
   const modelEnv = loadEnv(modelEnvSchema);
-  if (modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
   const meter = spendMeterFor(modelEnv);
   const prompts = loadPrompts(ROLES);
   const solo = new AnthropicModel({
-    client: anthropicClient(modelEnv.ANTHROPIC_API_KEY),
+    client: modelClient(modelEnv),
     meter,
     prompts,
     toolFor: (role) => tools.toolFor(role),

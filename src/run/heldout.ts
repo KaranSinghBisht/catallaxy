@@ -6,6 +6,7 @@ import { engineConfig } from "../engine/config";
 import { testJob } from "../engine/economy";
 import { StopRun } from "../engine/ports";
 import { DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
+import { requireProvider } from "../model/client";
 import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy } from "./assemble";
 import { openMessage, ruleSalt } from "./commit";
@@ -48,7 +49,7 @@ export async function heldout(args: string[]): Promise<void> {
   const ens = values.ens ? loadEnv(ensEnvSchema) : undefined;
   const env = loadEnv(hederaEnvSchema);
   const modelEnv = loadEnv(modelEnvSchema);
-  if (values.model === "claude" && modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
+  if (values.model === "claude") requireProvider(modelEnv);
   const jobs = loadJobs(values.jobs);
   const files = new RunFiles(`runs/${values.run}`);
   const config = engineConfig();
