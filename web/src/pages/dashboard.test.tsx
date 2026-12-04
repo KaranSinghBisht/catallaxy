@@ -67,6 +67,26 @@ it("names each mind under the run's ENS parent when the run was played with ENS"
   expect(resolve).not.toContain("this run was played without ENS");
 });
 
+it("shows a mind's ERC-8004 identity only for a run whose minds were given identities", () => {
+  const deployment = { network: "testnet" as const, topics: { jobs: "0.0.1", steps: "0.0.2", lineage: "0.0.3" } };
+  const id = fixtureRun.state.minds[0]?.id ?? "m01";
+  const page = (run: typeof fixtureRun): string => renderToStaticMarkup(
+    <MemoryRouter initialEntries={[`/${run.name}/minds/${id}`]}>
+      <RunProvider run={run}>
+        <Routes>
+          <Route path="/:run/minds/:mindId" element={<MindPage />} />
+        </Routes>
+      </RunProvider>
+    </MemoryRouter>,
+  );
+  expect(page({ ...fixtureRun, deployment })).not.toContain("ERC-8004");
+  const agent = { agentId: "301", owner: "0x88abff49b63934ac9814cf6daf300c4b1ff08de5", transfer: "0.0.5@1800000000.000000002", ensRecord: null };
+  const identity = { registry: "eip155:296:0x8004A818BFB912233c491871b3d84c89A494BD9e", agents: { [id]: agent } };
+  const shown = page({ ...fixtureRun, deployment: { ...deployment, identity } });
+  expect(shown).toContain("ERC-8004 identity");
+  expect(shown).toContain("agent 301");
+});
+
 it("names the job folders in the replay command when the run was played on kept ones", () => {
   const run = { ...fixtureRun, jobDirs: ["jobs/sample-3/train", "jobs/sample-3/heldout"] };
   const html = renderToStaticMarkup(<MemoryRouter><RunProvider run={run}><ReplayPage /></RunProvider></MemoryRouter>);
