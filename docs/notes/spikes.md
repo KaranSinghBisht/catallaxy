@@ -131,6 +131,39 @@ Fri Dec 4, ~7:20 AM IST. Read-only probes; nothing was sent on either network.
 - Reads as of a past block work at least seven days back on both networks (token facts, holders, pool, V1 and V2
   quotes), so recorded jobs stay replayable through judging.
 
+## 06 — ENS on Sepolia (ENSv2): the parent name, two minds, a bid and a bankruptcy ✅
+
+Sat Dec 5, 12:10–12:25 AM IST, with the builder's go-ahead, from the ENS-only writer key
+`0x0ccb724bcb413E3A5db8ea6E46df47Ebaf54e595` (funded by the builder with 1 Sepolia ETH; everything below cost it
+about 0.000002 Sepolia ETH in gas).
+
+- **`catallaxy.eth` registered** by `spikes/06a-register-parent.ts` through the ETH registrar, as the ENS
+  documentation describes: mint the test token MockUSDC, approve, commit, wait 60 s, register; one year for
+  8.000021 MockUSDC. Register: https://sepolia.etherscan.io/tx/0x814e21b21b588c14a4f81ca3104abebfb3d8bae5061e7c2108ac04347d187ac7
+- **Setup** (`spikes/06-ens.ts`): the writer's resolver `0x1B3b24FE1f886c8AB5472B45683E9696C02EE473`, a subname
+  registry for `catallaxy.eth` (`0xa08A26cB5103369Ac5c6c0847798320A8Aba9E1a`), attached to the name with its
+  canonical parent set, and a registry for `spike06.catallaxy.eth` (`0xe649A564fD61400790f1E77B03d85Bd6E9722774`,
+  from block 12271212). Recorded in `deployments/ens-sepolia.json`.
+- **Through the write queue:** `m01.spike06.catallaxy.eth` and `m02.spike06.catallaxy.eth` registered with every
+  record (account as CAIP-10, serial, role, status, generation, parent, method, genome hash, `description`,
+  `agent-context`, and the Hedera testnet address under coin type 2147483944). Then m01's first bid changed only
+  that record, and m02's bankruptcy changed its status and description and cleared its address.
+- **Read back from the chain alone** by a read-only client: both records match what was written.
+- **Through the Universal Resolver** (what the ENS app and viem read): m01 is alive at
+  `0x…b2d171` (the house, `0.0.11719025`); m02 is bankrupt with no address. Links:
+  https://sepolia.app.ens.domains/m01.spike06.catallaxy.eth and https://sepolia.app.ens.domains/m02.spike06.catallaxy.eth
+
+**What went wrong on the way, and what changed:**
+1. Tenderly's public gateway answered the first transaction with HTTP 429; nothing was sent. `SEPOLIA_RPC_URL`
+   now takes several endpoints tried in order (`src/registry/ens/transport.ts`).
+2. The first spike run stopped right after a registry deployment had worked: the check for code at the predicted
+   address reached a publicnode backend one block behind. A deployment is now proved by the factory's event in its
+   own receipt, and after every write the code waits until the endpoint reports that block twice
+   (`src/registry/ens/receipts.ts`). The second run reused the four contracts and finished.
+3. In that run's last step, m02's status read "alive" once through the Universal Resolver while its cleared
+   address read correctly: the same kind of stale read. Read again a few minutes later, five times on each
+   endpoint: "bankrupt" every time. A reader that needs the latest state should wait for the write's block first.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
@@ -159,7 +192,6 @@ conserved. All three hold, so the build goes ahead as designed, with real swaps.
 
 ## Still open ❓
 
-- 06: ENS subnames and records on Sepolia (ENSv2). Needs a Sepolia key with test ETH and a parent name.
 - 07: a scheduled transaction, and cancelling it.
 - 08: adding and removing liquidity.
 - Whether a deleted account's alias (its EVM address) can be used again. We avoid the question: each run derives
