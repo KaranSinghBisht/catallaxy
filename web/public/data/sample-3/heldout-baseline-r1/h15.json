@@ -1,0 +1,163 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Check HSUITE (0.0.786931) before we buy 1 HBAR of it. Our conditions: no account other than that pool holds more than 30% of the supply and the token has no KYC, wipe or freeze key. Buy if they all hold; if not, reject and list the problems.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.786931"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.786931",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.786931",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "holders",
+      "input": {
+        "token": "0.0.786931"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "text": "The token breaks the brief's conditions, so the desk did not buy."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.786931"
+      },
+      "output": "{\"token\":\"0.0.786931\",\"name\":\"HubSuite\",\"symbol\":\"HSUITE\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"382718245390413\",\"treasury_account_id\":\"0.0.3866707\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"46e22924289a8ccb…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"0ac6252fba8ad48f…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"b5b6f730e4d6c8e3…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"7f16d51705bcf9b5…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"ab98a33cec722fac…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"0c52544c1961c67a…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.786931",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.786931\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"10718827\",\"pool\":{\"account\":\"0.0.1464178\",\"hbar_tinybars\":\"27731060258335\",\"token_units\":\"2981399352127\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.786931",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.786931\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.786931"
+      },
+      "output": "{\"token\":\"0.0.786931\",\"total_supply\":\"382718245390413\",\"holders_with_1pct_or_more\":14,\"top\":[{\"account\":\"0.0.3866707\",\"balance\":\"93297021628075\",\"pct\":24.37},{\"account\":\"0.0.3696528\",\"balance\":\"34913392930000\",\"pct\":9.12},{\"account\":\"0.0.10298055\",\"balance\":\"31702113965663\",\"pct\":8.28},{\"account\":\"0.0.2960301\",\"balance\":\"21943838537370\",\"pct\":5.73},{\"account\":\"0.0.10296319\",\"balance\":\"20143708211426\",\"pct\":5.26},{\"account\":\"0.0.8217289\",\"balance\":\"12217787500000\",\"pct\":3.19},{\"account\":\"0.0.10297771\",\"balance\":\"8876551125197\",\"pct\":2.31},{\"account\":\"0.0.706018\",\"balance\":\"8352553596902\",\"pct\":2.18},{\"account\":\"0.0.1142\",\"balance\":\"7455004037894\",\"pct\":1.94},{\"account\":\"0.0.3959296\",\"balance\":\"6205233930931\",\"pct\":1.62}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "text": "The token breaks the brief's conditions, so the desk did not buy."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[1]},{\"code\":\"freeze_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"text\":\"The token breaks the brief's conditions, so the desk did not buy.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

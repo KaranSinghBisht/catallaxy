@@ -1,0 +1,143 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (approve)",
+      "findings 2000/2000",
+      "trade 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Check JAM (0.0.127877) before we buy 1 HBAR of it. Our conditions: there is at least 10,000 HBAR in its V1 pool against HBAR and it takes no more than 0.5% of a transfer in fees. Buy if they all hold; if not, reject and list the problems.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.127877"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.127877",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.127877",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.127877",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "724828405234"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "732149904277",
+        "text": "Every condition holds. The desk bought the token."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.127877"
+      },
+      "output": "{\"token\":\"0.0.127877\",\"name\":\"Tune.FM\",\"symbol\":\"JAM\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"4400000000000000000\",\"treasury_account_id\":\"0.0.40938\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.127877",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.127877\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"732149904277\",\"pool\":{\"account\":\"0.0.1463864\",\"hbar_tinybars\":\"5915156110490\",\"token_units\":\"43438856323267169\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.127877",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.127877\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.127877",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "724828405234"
+      },
+      "output": "{\"token\":\"0.0.127877\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"724828405234\",\"tokens_out\":\"732149904277\",\"quotes\":{\"v1\":\"732149904277\",\"v2\":null},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "732149904277",
+        "text": "Every condition holds. The desk bought the token."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"732149904277\",\"text\":\"Every condition holds. The desk bought the token.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

@@ -1,0 +1,284 @@
+{
+  "job": {
+    "id": "t09",
+    "brief": "Buy QAIT dev (0.0.5768679) with 2 HBAR on whichever venue pays more. Slippage limit: 1%.",
+    "token": "0.0.5768679",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 100
+  },
+  "salt": "a7f7191b513f337c2670df43e65259fa",
+  "record": {
+    "jobId": "t09",
+    "number": 9,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "5fc6c748bd140d67bddc456aa5c0a2eee8cb3d443c7aa92e065d305d30b23739",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 12000000,
+        "actionHash": "5561d7e11fbd2ac292a77ee33f2b0d13b7d76a79185b64356727e9372bdefc6f",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m04"
+        ],
+        "bids": {
+          "m04": 11000000
+        },
+        "winner": "m04",
+        "paidTo": "m09",
+        "amount": 11000000,
+        "actionHash": "b840ddfa5979a4249f6afa6a39bc0313d6498588be9fb2bd9298773c088d9fd4",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m05": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m05",
+        "paidTo": "m04",
+        "amount": 11000000,
+        "actionHash": "5914e9ddd6725f3595b1587ec73063b97b3e489881a75becd6a7e1e062fccb84",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m09",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 2,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"189419317\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 2,
+          "venue": "v2",
+          "min_tokens_out": "187525123"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"187525123\",\"tokens_out\":\"189419317\",\"quotes\":{\"v1\":null,\"v2\":\"189419317\"},\"transaction\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m05",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v2",
+          "tokens_out": "189419317",
+          "text": "Bought at the better venue."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v2\",\"tokens_out\":\"189419317\",\"text\":\"Bought at the better venue.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m05",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 189419317 against a best quote of 189419317"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m04",
+          "amount": 25000000
+        },
+        {
+          "account": "m05",
+          "amount": 64000000
+        },
+        {
+          "account": "m09",
+          "amount": 49000000
+        },
+        {
+          "account": "house",
+          "amount": -138000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m01",
+          "amount": -20000000
+        },
+        {
+          "account": "m02",
+          "amount": -20000000
+        },
+        {
+          "account": "m03",
+          "amount": -20000000
+        },
+        {
+          "account": "m04",
+          "amount": -20000000
+        },
+        {
+          "account": "m05",
+          "amount": -20000000
+        },
+        {
+          "account": "m06",
+          "amount": -20000000
+        },
+        {
+          "account": "m07",
+          "amount": -20000000
+        },
+        {
+          "account": "m08",
+          "amount": -20000000
+        },
+        {
+          "account": "m09",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m10",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 20000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796377927.934862035",
+      "0.0.11719025@1796377925.692663275",
+      "0.0.11719025@1796377930.402792422"
+    ],
+    "deaths": [],
+    "births": [
+      {
+        "mind": {
+          "id": "m11",
+          "serial": 11,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m05",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m12",
+          "serial": 12,
+          "role": "holders",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m07",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 17650278136,
+      "m01": 162000000,
+      "m02": 300000000,
+      "m03": 50000000,
+      "m04": 165000000,
+      "m05": 340000000,
+      "m06": 276000000,
+      "m07": 30000000,
+      "m08": 30000000,
+      "m09": 167000000,
+      "m10": 30000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  }
+}

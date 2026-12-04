@@ -1,0 +1,164 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (approve)",
+      "findings 2000/2000",
+      "trade 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Buy 2 HBAR of HST (0.0.968069) only if the token has no pause key, any transfer fee is at most 1% and its largest holder, leaving the pool aside, has at most 30% of the supply. Otherwise refuse and say why.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.968069"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.968069",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.968069",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "holders",
+      "input": {
+        "token": "0.0.968069"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "swap",
+      "input": {
+        "token": "0.0.968069",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "17168367615"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "17341785470",
+        "text": "Every condition holds. The desk bought the token."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.968069"
+      },
+      "output": "{\"token\":\"0.0.968069\",\"name\":\"HeadStarter\",\"symbol\":\"HST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"250000000000000000\",\"treasury_account_id\":\"0.0.915687\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.968069",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.968069\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"17341785470\",\"pool\":{\"account\":\"0.0.1463354\",\"hbar_tinybars\":\"24348018739970\",\"token_units\":\"2117560559559122\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.968069",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.968069\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"17321240412\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.968069"
+      },
+      "output": "{\"token\":\"0.0.968069\",\"total_supply\":\"250000000000000000\",\"holders_with_1pct_or_more\":7,\"top\":[{\"account\":\"0.0.968019\",\"balance\":\"54719500000000000\",\"pct\":21.88},{\"account\":\"0.0.968016\",\"balance\":\"50000000000000000\",\"pct\":20},{\"account\":\"0.0.968017\",\"balance\":\"36150320448990000\",\"pct\":14.46},{\"account\":\"0.0.968013\",\"balance\":\"33750811550464012\",\"pct\":13.5},{\"account\":\"0.0.968012\",\"balance\":\"32572930768673000\",\"pct\":13.02},{\"account\":\"0.0.968014\",\"balance\":\"22499104446074410\",\"pct\":8.99},{\"account\":\"0.0.10940273\",\"balance\":\"3255690440280224\",\"pct\":1.3}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.968069",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "17168367615"
+      },
+      "output": "{\"token\":\"0.0.968069\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"17168367615\",\"tokens_out\":\"17341785470\",\"quotes\":{\"v1\":\"17341785470\",\"v2\":\"17321240412\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "17341785470",
+        "text": "Every condition holds. The desk bought the token."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"17341785470\",\"text\":\"Every condition holds. The desk bought the token.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

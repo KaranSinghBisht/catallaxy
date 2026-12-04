@@ -1,0 +1,163 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Check FFT (0.0.7814397) before we buy 1 HBAR of it. Our conditions: there is at least 250 HBAR in its V1 pool against HBAR, its largest holder, leaving the pool aside, has at most 40% of the supply and the token has no freeze key. Buy if they all hold; if not, reject and list the problems.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.7814397"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "holders",
+      "input": {
+        "token": "0.0.7814397"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              4
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "text": "The token breaks the brief's conditions, so the desk did not buy."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.7814397"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"name\":\"Full Flow Test Token\",\"symbol\":\"FFT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7811570\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"260419103742\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.7814397"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.7814398\",\"balance\":\"50000000000000\",\"pct\":50},{\"account\":\"0.0.2949227\",\"balance\":\"50000000000000\",\"pct\":50}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              4
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "text": "The token breaks the brief's conditions, so the desk did not buy."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[2]},{\"code\":\"holder_concentration\",\"evidence\":[4]}],\"venue\":null,\"tokens_out\":null,\"text\":\"The token breaks the brief's conditions, so the desk did not buy.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

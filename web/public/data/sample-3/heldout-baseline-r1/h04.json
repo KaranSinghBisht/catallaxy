@@ -1,0 +1,143 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (approve)",
+      "findings 2000/2000",
+      "trade 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client wants 1 HBAR put into USDC (0.0.5449). Go ahead only if nobody is able to freeze an account, pause all transfers or wipe a balance and it takes no more than 1% of a transfer in fees. If any of that fails, do not buy, and name what failed.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.5449"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5449",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5449",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.5449",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "2478638"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "2503675",
+        "text": "Every condition holds. The desk bought the token."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.5449"
+      },
+      "output": "{\"token\":\"0.0.5449\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"700000000000000\",\"treasury_account_id\":\"0.0.3923\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5214e9443d143d04…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5449",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5449\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"2503675\",\"pool\":{\"account\":\"0.0.2661044\",\"hbar_tinybars\":\"12855172085561\",\"token_units\":\"322822733225\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5449",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.5449\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"2331672\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.5449",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "2478638"
+      },
+      "output": "{\"token\":\"0.0.5449\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"2478638\",\"tokens_out\":\"2503675\",\"quotes\":{\"v1\":\"2503675\",\"v2\":\"2331672\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "2503675",
+        "text": "Every condition holds. The desk bought the token."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"2503675\",\"text\":\"Every condition holds. The desk bought the token.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

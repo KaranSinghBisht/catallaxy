@@ -1,0 +1,123 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 10048986487 against a best quote of 10048986487"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 1 HBAR to HLQT (0.0.4360535) at the best price, with at most 0.1% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4360535",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4360535",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "swap",
+      "input": {
+        "token": "0.0.4360535",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "10038937500"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "10048986487",
+        "text": "Bought at the better venue."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4360535",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.4360535\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"10048986487\",\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"26408530408\",\"token_units\":\"2671823963717\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4360535",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.4360535\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9993138912\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.4360535",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "10038937500"
+      },
+      "output": "{\"token\":\"0.0.4360535\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"10038937500\",\"tokens_out\":\"10048986487\",\"quotes\":{\"v1\":\"10048986487\",\"v2\":\"9993138912\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "10048986487",
+        "text": "Bought at the better venue."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"10048986487\",\"text\":\"Bought at the better venue.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

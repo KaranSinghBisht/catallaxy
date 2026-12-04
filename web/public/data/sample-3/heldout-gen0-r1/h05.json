@@ -1,0 +1,168 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 908575991709 against a best quote of 908575991709"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h05-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "9c2cce7db9f041898455678c7189075f4b355ef054be43c38c0795df393edd00",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "4f1b81c2eec76061276de2b3e7c9787e04e66bcef292dc56b30df15766553e78",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m04"
+        ],
+        "bids": {
+          "m04": 0
+        },
+        "winner": "m04",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "82898c68f82d5db174a22c977d0f9241b10e26571d3330c75e328767dd3029f8",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m05": 0,
+          "m06": 0
+        },
+        "winner": "m06",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "a95cf61d2a9744a38201badfdeae6c48e39c44b1f56a07284cd96eccae464e67",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10890595",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.10890595\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"908575991709\",\"pool\":{\"account\":\"0.0.10890597\",\"hbar_tinybars\":\"100199999999\",\"token_units\":\"914041117299342\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10890595",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.10890595\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.10890595",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "890404471874"
+        },
+        "output": "{\"token\":\"0.0.10890595\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"890404471874\",\"tokens_out\":\"908575991709\",\"quotes\":{\"v1\":\"908575991709\",\"v2\":null},\"transaction\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m06",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "908575991709",
+          "text": "Bought at the better venue."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"908575991709\",\"text\":\"Bought at the better venue.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m06",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 19000278136,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000
+    }
+  },
+  "job": {
+    "id": "h05-gen0-r1",
+    "brief": "Buy V4ED (0.0.10890595) with 1 HBAR on whichever venue pays more. Slippage limit: 2%.",
+    "token": "0.0.10890595",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "B"
+  }
+}

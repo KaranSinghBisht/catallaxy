@@ -29,11 +29,30 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 | Job briefs (`jobs/`) | Drafted by `npm run jobs:draft` from scouted tokens: 30 training jobs (live on testnet) and 20 held-out jobs (recorded, testnet and mainnet). **Not yet edited or approved by the builder**; `npm run jobs:check` works out each answer |
 | Training and held-out runs, results | Commands built (`npm run train`, `heldout`, `model:check`) and tried on testnet with a scripted expert in place of the model. **No run with real minds yet** |
 | ENS registry (`src/registry/ens/`, `spikes/06-ens.ts`, [`docs/notes/ens.md`](docs/notes/ens.md)) | Built against ENSv2 on Sepolia: each mind a subname with its records, a write queue that never blocks a job, a restart that reads the population back from ENS. Reads were run on Sepolia and writes were simulated. **Nothing has been written to Sepolia yet** (it needs the builder's key and parent name), and it is not yet connected to the run commands |
-| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay. It shows `sample-2`, a scripted pipeline test, until there is a real run. **Not deployed**; resolving ENS names waits on the registry |
+| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results (generation 0, final population and baseline side by side), replay. It shows `sample-3`, a rehearsal with a scripted expert that is labelled as a pipeline test on every page, until there is a real run. **Not deployed**; resolving ENS names waits on the registry |
 | Single-agent baseline (`npm run baseline`) | Built and tried on the 20 held-out jobs with the scripted expert. **Not yet run with the model** |
-| Replay from public data (`npm run replay -- --run <name>`) | Built. It recomputes a run from the three topics and the mirror node alone, with the engine's own code. The 9-job testnet sample (`sample-2`, a scripted pipeline test) matched: every settlement, all 12 balances, all 9 rule commitments. Deaths and void jobs are tested against the fake chain only |
+| Replay from public data (`npm run replay -- --run <name>`) | Built. It recomputes a run from the three topics and the mirror node alone, with the engine's own code. The testnet rehearsal `sample-3` (9 training jobs and two held-out passes of 20, scripted expert) matched: every settlement, all 12 balances, and all 49 rule commitments once the held-out rules were revealed (`npm run reveal`). Deaths and void jobs are tested against the fake chain only |
 
 Run the checks with `npm install && npm run check`.
+
+### The order of a run
+
+Every command takes `--run <name>`; `--model scripted` swaps the minds for an expert that reads the hidden rule,
+which tests the pipeline and proves nothing about the minds. The rehearsal `sample-3` was played in this order
+on testnet on Fri Dec 4.
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `npm run model:check` | Three paid calls (well under a cent) to see that the model answers in the shapes the engine needs. Nothing touches the chain |
+| 2 | `npm run heldout -- --run <name> --label gen0 --repeat 3` | Founds the economy and plays the held-out jobs frozen: nobody is paid, born or removed |
+| 3 | `npm run train -- --run <name>` | Plays the training jobs for real: auctions, payments, deaths, births. Stop and start it at will; it resumes |
+| 4 | `npm run heldout -- --run <name> --label final --repeat 3` | The same held-out jobs with the population as it now is |
+| 5 | `npm run baseline -- --run <name> --repeat 3` | One agent with all five tools on the same held-out jobs, scored by the same checker |
+| 6 | `npm run reveal -- --run <name> --send` | Posts the held-out jobs' rules and salts, so their commitments can be checked. Only after the last held-out pass |
+| 7 | `npm run replay -- --run <name>` | Recomputes the run from public data and compares it with the chain |
+| 8 | `npm run publish:traces -- --run <name>` | Copies the run's traces into the dashboard's data. Do this before `npm run retire`, which is for test runs only |
+
+Job files must not change once a run has started: the replay compares them with what was posted.
 
 - Design spec: [`docs/specs/2026-12-04-catallaxy-design.md`](docs/specs/2026-12-04-catallaxy-design.md)
 - Implementation plan: [`docs/plans/2026-12-04-catallaxy-plan.md`](docs/plans/2026-12-04-catallaxy-plan.md)

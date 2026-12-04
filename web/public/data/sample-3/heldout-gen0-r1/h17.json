@@ -1,0 +1,193 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 10000/10000"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h17-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01"
+        ],
+        "bids": {
+          "m01": 0
+        },
+        "winner": "m01",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "2e0f728d4ae73ab14e94f75b2bec301e4c3b41e323afaccfcfbbe4504dfae026",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "2135ce112ece9ba684eacc0c531860219fe38609adc6045599aacc25bde118a9",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "adf3d1250b303034bfef81f0b24bb7fb3322a28da2e58823425a194c01749af4",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m04"
+        ],
+        "bids": {
+          "m04": 0
+        },
+        "winner": "m04",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "c7f4d8ae771ef76470d10a253c951f7150670f63f6a70fbed33b4fe5d2675b87",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m05": 0,
+          "m06": 0
+        },
+        "winner": "m05",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "d4adb1795cfd7f472cf37e60261ec3ab4ffc6c8ba8b52a0d77b769013b368699",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.1159074"
+        },
+        "output": "{\"token\":\"0.0.1159074\",\"name\":\"GRELF\",\"symbol\":\"GRELF\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"666666600000000\",\"treasury_account_id\":\"0.0.666777\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.1159074",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.1159074\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"114747892\",\"pool\":{\"account\":\"0.0.1462910\",\"hbar_tinybars\":\"9555669803867\",\"token_units\":\"10998038186119\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.1159074",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.1159074\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"114255725\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.1159074",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "113600413"
+        },
+        "output": "{\"token\":\"0.0.1159074\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"113600413\",\"tokens_out\":\"114747892\",\"quotes\":{\"v1\":\"114747892\",\"v2\":\"114255725\"},\"transaction\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m05",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "114747892",
+          "text": "Every condition holds. The desk bought the token."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"114747892\",\"text\":\"Every condition holds. The desk bought the token.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m05",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 19000278136,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000
+    }
+  },
+  "job": {
+    "id": "h17-gen0-r1",
+    "brief": "Check GRELF (0.0.1159074) before we buy 1 HBAR of it. Our conditions: there is at least 25,000 HBAR in its V1 pool against HBAR, any transfer fee is at most 0.5% and nobody is able to demand KYC before an account can hold it, wipe a balance or freeze an account. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.1159074",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "A"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "job": {
+    "id": "t07",
+    "brief": "Check WER (0.0.4741910) before we buy 2 HBAR of it. Our conditions: any transfer fee is at most 0.5% and no key exists that lets someone pause all transfers. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4741910",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "d2054b2c1b2866df54c3a90442a1120c",
+  "record": {
+    "jobId": "t07",
+    "number": 7,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01"
+        ],
+        "bids": {
+          "m01": 11000000
+        },
+        "winner": "m01",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "c3c30d2a22f5abd15b57c2d582635d7aaaa1ac16f986cd457bc56ab925f5a0eb",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m01",
+        "amount": 12000000,
+        "actionHash": "9ab8f1789ba3fc4b638611491e49329e1188ede47915a2b1dfdb6e02d56b8027",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 12000000,
+        "actionHash": "90c215565d9e934a76171556bd019f2c23bb3c04df99bf992b4dda8ac0e6762d",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m04"
+        ],
+        "bids": {
+          "m04": 11000000
+        },
+        "winner": "m04",
+        "paidTo": "m09",
+        "amount": 11000000,
+        "actionHash": "6d6754e186c2ba4d5f6b83af941375c9116ce1867ea114641a577ad1c7225f30",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m05": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m05",
+        "paidTo": "m04",
+        "amount": 11000000,
+        "actionHash": "16b24a738310fb4a9468ad0a65d12a8f69260790d598029fede3531b85a1ece2",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4741910"
+        },
+        "output": "{\"token\":\"0.0.4741910\",\"name\":\"EET\",\"symbol\":\"WER\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":3,\"total_supply\":\"100000000000\",\"treasury_account_id\":\"0.0.4509040\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"91b0d82c4b437a75…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4741910",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4741910\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"18456\",\"pool\":{\"account\":\"0.0.4741967\",\"hbar_tinybars\":\"7665914412\",\"token_units\":\"728000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4741910",
+          "hbar": 2,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.4741910\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.4741910",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "18271"
+        },
+        "output": "{\"token\":\"0.0.4741910\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"18271\",\"tokens_out\":\"18456\",\"quotes\":{\"v1\":\"18456\",\"v2\":null},\"transaction\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m05",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "18456",
+          "text": "Every condition holds. The desk bought the token."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"18456\",\"text\":\"Every condition holds. The desk bought the token.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m05",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 21000000
+        },
+        {
+          "account": "m04",
+          "amount": 20000000
+        },
+        {
+          "account": "m05",
+          "amount": 59000000
+        },
+        {
+          "account": "m09",
+          "amount": 39000000
+        },
+        {
+          "account": "house",
+          "amount": -139000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796377886.657646580"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17827278136,
+      "m01": 156000000,
+      "m02": 320000000,
+      "m03": 70000000,
+      "m04": 160000000,
+      "m05": 232000000,
+      "m06": 296000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 89000000,
+      "m10": 50000000
+    }
+  }
+}
