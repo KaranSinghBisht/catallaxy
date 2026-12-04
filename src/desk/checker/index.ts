@@ -1,0 +1,35 @@
+import type { CheckerPort, Evidence, Job, Verdict } from "../../engine/ports";
+import { hbar } from "../../engine/money";
+import type { DeskLimits } from "../guardrails";
+import { memoSchema, type Memo } from "../types";
+import { deskJobOf, type JobWorlds } from "../worlds";
+import { scoreExecution } from "./execution";
+import { tradeSummary } from "./trade";
+import { vetTruth } from "./truth";
+import { scoreVet } from "./vet";
+
+/** The memo the `reporter` tool accepted, or null if the job ended without one. */
+export function memoOf(evidence: readonly Evidence[]): Memo | null {
+  const filed = evidence.find((item) => item.final && item.ok);
+  return filed === undefined ? null : memoSchema.parse(JSON.parse(filed.output));
+}
+
+/** The desk's checker. It is code: it reads the hidden rule, the facts and the tools' own records. */
+export class DeskChecker implements CheckerPort {
+  constructor(
+    private readonly worlds: JobWorlds,
+    private readonly limits: Pick<DeskLimits, "maxSlippageBp">,
+  ) {}
+
+  async score(job: Job, evidence: readonly Evidence[]): Promise<Verdict> {
+    const deskJob = deskJobOf(job);
+    const memo = memoOf(evidence);
+    const trade = tradeSummary(evidence, deskJob.token);
+    const sizeTinybars = BigInt(hbar(deskJob.tradeHbar));
+    if (deskJob.family === "B") {
+      return scoreExecution({ sizeTinybars, maxSlippageBp: deskJob.rule.maxSlippageBp, memo, trade });
+    }
+    const truth = await vetTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
+    return scoreVet({ token: deskJob.token, sizeTinybars, truth, memo, trade, evidence, limits: this.limits });
+  }
+}

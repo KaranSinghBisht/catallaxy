@@ -20,12 +20,15 @@ export interface EvmCall {
   /** Tinybars sent with the call. */
   readonly value?: number;
   readonly gas?: number;
+  /** A block number to read the state at; the latest block if left out. */
+  readonly block?: number;
 }
 
 const resultSchema = z.object({ result: z.string().regex(/^0x[0-9a-fA-F]*$/) });
 
 async function call(network: Network, request: EvmCall, estimate: boolean): Promise<Hex> {
-  const body = { block: "latest", estimate, ...request };
+  const { block, ...rest } = request;
+  const body = { ...rest, block: block === undefined ? "latest" : String(block), estimate };
   return resultSchema.parse(await mirrorPost(network, "/api/v1/contracts/call", body)).result as Hex;
 }
 
