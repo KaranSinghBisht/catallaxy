@@ -7,6 +7,7 @@ import { depth } from "./depth";
 import { history } from "./history";
 import { yields } from "./yields";
 import { holders } from "./holders";
+import { liquidity } from "./liquidity";
 import { powers } from "./powers";
 import { reporter } from "./reporter";
 import { schedule } from "./schedule";
@@ -16,9 +17,9 @@ import type { DeskTool } from "./tool";
 /**
  * The desk's tools, one per role. Layer 1: three analysts (powers, depth, holders), one trader (swap)
  * and the role that closes the job (reporter). Layer 2 adds the calculator (calc), price history (history) and
- * yields (yields).
+ * yields (yields); layer 3 the guarded move (schedule) and liquidity (liquidity).
  */
-export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, schedule, calc, history, yields, reporter];
+export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, liquidity, schedule, calc, history, yields, reporter];
 
 /** The engine's tools port for the desk: a mind's role names its one tool. */
 export class DeskTools implements ToolsPort {

@@ -133,6 +133,11 @@ export const deskJobSchema = z.discriminatedUnion("family", [
    * not. Never a swap.
    */
   z.object({ ...jobBase, family: z.literal("F"), kind: z.enum(["propose", "pending"]), rule: vetRuleSchema }),
+  /**
+   * Provide liquidity: if the token passes the rule, buy it with `tradeHbar` and add what was bought with
+   * up to `tradeHbar` more to its SaucerSwap V1 pool against HBAR. If not, buy nothing and say why.
+   */
+  z.object({ ...jobBase, family: z.literal("G"), rule: vetRuleSchema }),
 ]);
 export type DeskJob = z.infer<typeof deskJobSchema>;
 
@@ -152,8 +157,8 @@ export const memoSchema = z.object({
   decision: z
     .enum(["approve", "reject", "report", "keep", "reduce", "exit", "place"])
     .describe(
-      "approve: the brief's conditions hold and the job was carried out: the trade made, or a move for the client to sign proposed or left to stand. " +
-        "reject: they do not: nothing bought, no move proposed, or the waiting move cancelled. " +
+      "approve: the brief's conditions hold and the job was carried out: the trade made (and the liquidity added, if asked), or a move for the client to sign proposed or left to stand. " +
+        "reject: they do not: nothing bought or added, no move proposed, or the waiting move cancelled. " +
         "report: the brief asks a question, answer_units answers it, and nothing is traded. " +
         "keep, reduce or exit: the verdict on a held position the brief asks you to review; nothing is traded. " +
         "place: the brief asks where to put cash for yield, allocation gives the plan, and nothing is traded.",
@@ -206,3 +211,18 @@ export const swapReceiptSchema = z.object({
   transaction: z.string().nullable(),
 });
 export type SwapReceipt = z.infer<typeof swapReceiptSchema>;
+
+/** What the `liquidity` tool added to a V1 pool. */
+export const provisionReceiptSchema = z.object({
+  op: z.literal("add"),
+  token: tokenId,
+  hbar_in_tinybars: digits,
+  tokens_in: digits,
+  /** What the job bought that the pool did not take: it stays with the desk. */
+  tokens_kept: digits,
+  /** LP units received; `null` for a dry run, which mints nothing. */
+  lp_units: digits.nullable(),
+  /** `null` for a dry run. */
+  transaction: z.string().nullable(),
+});
+export type ProvisionReceipt = z.infer<typeof provisionReceiptSchema>;

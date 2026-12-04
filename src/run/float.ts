@@ -25,9 +25,19 @@ const HOUSE_TARGET = hbar(200);
  */
 const SCHEDULE_COST = hbar(1);
 
+/**
+ * Providing liquidity (family G) spends `tradeHbar` on the swap and as much again into the pool. Its
+ * allowance and addition cost about 1.07 and 1.73 HBAR in fees on testnet (spike 08).
+ */
+const PROVIDE_COST = hbar(3);
+
 /** What the desk must hold to trade every live job once, fees included, in tinybars. */
 export function deskNeed(jobs: readonly DeskJob[]): number {
-  const cost = (job: DeskJob): number => (job.family === "F" ? SCHEDULE_COST : hbar(job.tradeHbar) + SWAP_COST);
+  const cost = (job: DeskJob): number => {
+    if (job.family === "F") return SCHEDULE_COST;
+    if (job.family === "G") return 2 * hbar(job.tradeHbar) + SWAP_COST + PROVIDE_COST;
+    return hbar(job.tradeHbar) + SWAP_COST;
+  };
   return jobs.filter((job) => job.snapshot === null).reduce((sum, job) => sum + cost(job), 0);
 }
 

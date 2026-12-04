@@ -14,6 +14,7 @@ import { fakeWorlds, TEST_LIMITS, vetJob } from "./testing";
 import { DOVU, PLACE_TOKENS, placeJob, POOLS, SAUCE_MAINNET, USDC, WHBAR, YIELDS } from "./testing-place";
 import { DeskTools } from "./tools/index";
 import { yields } from "./tools/yields";
+import { DryProvider } from "./provider";
 import { DryTrader } from "./trader";
 import type { DeskJob } from "./types";
 import { toEngineJob } from "./worlds";
@@ -44,7 +45,7 @@ async function desk() {
 
 describe("the yields tool", () => {
   const { facts } = fakeWorlds(PLACE_TOKENS, YIELDS);
-  const context = (job: DeskJob) => ({ job, facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), limits: TEST_LIMITS, evidence: [] });
+  const context = (job: DeskJob) => ({ job, facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), provider: new DryProvider(facts), limits: TEST_LIMITS, evidence: [] });
 
   it("lists the job's pools with their figures on its date, highest first as asked", async () => {
     const result = await yields.run({ sort_by: "fees" }, context(placeJob()));

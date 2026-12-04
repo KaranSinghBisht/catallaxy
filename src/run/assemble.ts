@@ -9,9 +9,11 @@ import { DeskChecker } from "../desk/checker/index";
 import { LiveFacts } from "../desk/facts";
 import { DEFAULT_LIMITS, type DeskLimits } from "../desk/guardrails";
 import { liveScheduleOps } from "../desk/live-mover";
+import { LiveProvider } from "../desk/live-provider";
 import { LiveTrader } from "../desk/live-trader";
 import { dryScheduleOps, openMover, type ScheduleOps } from "../desk/mover";
 import { DeskTools, DESK_TOOLS } from "../desk/tools/index";
+import { DryProvider } from "../desk/provider";
 import { DryTrader } from "../desk/trader";
 import type { DeskJob } from "../desk/types";
 import { JobWorlds } from "../desk/worlds";
@@ -83,9 +85,10 @@ function worldsFor(setup: RunSetup, desk: Desk): JobWorlds {
     const live = job.snapshot === null;
     if (live && job.network !== network) throw new Error(`job ${job.id} is live on ${job.network} but this run is on ${network}`);
     const facts = new LiveFacts(job.network, job.snapshot);
-    if (!live || !setup.liveTrades) return { facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)) };
+    if (!live || !setup.liveTrades) return { facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), provider: new DryProvider(facts) };
     const trader = new LiveTrader({ network, client: desk.client, trader: desk.evmAddress, facts });
-    return { facts, trader, mover: openMover(job, (job.family === "F" ? liveMoves() : null) ?? dryScheduleOps(job)) };
+    const provider = job.family === "G" ? new LiveProvider({ network, client: desk.client, owner: desk.id, provider: desk.evmAddress }) : new DryProvider(facts);
+    return { facts, trader, provider, mover: openMover(job, (job.family === "F" ? liveMoves() : null) ?? dryScheduleOps(job)) };
   });
 }
 
@@ -94,7 +97,7 @@ export function recordedWorlds(): JobWorlds {
   return new JobWorlds((job) => {
     if (job.snapshot === null) throw new Error(`job ${job.id} is live; only recorded jobs can be replayed`);
     const facts = new LiveFacts(job.network, job.snapshot);
-    return { facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)) };
+    return { facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), provider: new DryProvider(facts) };
   });
 }
 

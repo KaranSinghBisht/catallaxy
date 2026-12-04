@@ -7,6 +7,7 @@ import { DEFAULT_LIMITS } from "../src/desk/guardrails";
 import { liveScheduleOps } from "../src/desk/live-mover";
 import { openMover, type Mover } from "../src/desk/mover";
 import { schedule } from "../src/desk/tools/schedule";
+import { DryProvider } from "../src/desk/provider";
 import { DryTrader } from "../src/desk/trader";
 import { deskJobSchema, type DeskJob } from "../src/desk/types";
 import type { Evidence } from "../src/engine/ports";
@@ -30,7 +31,7 @@ const jobOf = (kind: "propose" | "pending"): DeskJob =>
 /** Plays one call of the tool as a mind would, and adds its answer to the job's evidence. */
 async function call(job: DeskJob, mover: Mover, evidence: Evidence[], input: { op: "propose" | "show" | "cancel"; hbar: number | null }): Promise<Record<string, unknown>> {
   const facts = new LiveFacts("testnet", null);
-  const context = { job, facts, trader: new DryTrader(facts), mover, limits: { ...DEFAULT_LIMITS, allowTokens: [SAUCE] }, evidence };
+  const context = { job, facts, trader: new DryTrader(facts), mover, provider: new DryProvider(facts), limits: { ...DEFAULT_LIMITS, allowTokens: [SAUCE] }, evidence };
   const result = await schedule.run(input, context);
   const n = evidence.length + 1;
   evidence.push({ n, step: n, mind: "spike", role: "schedule", input, output: result.output, ok: result.ok, final: false });

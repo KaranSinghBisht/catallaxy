@@ -25,6 +25,11 @@ describe("the float a run needs", () => {
     expect(deskNeed([guarded, job("b", 3, true)])).toBe(hbar(1) + hbar(3) + hbar(2));
   });
 
+  it("counts both sides of a live liquidity job, the swap's fee and the addition's fees", () => {
+    const provide: DeskJob = { ...job("g", 2, true), family: "G", rule: { forbidKeys: [], maxFeeBp: null, minPoolHbar: 100, maxHolderPct: null } } as DeskJob;
+    expect(deskNeed([provide])).toBe(2 * hbar(2) + hbar(2) + hbar(3));
+  });
+
   it("sends nothing when both accounts hold enough", () => {
     expect(shortfalls({ house: hbar(150), desk: hbar(40) }, hbar(30))).toEqual({ toHouse: 0, toDesk: 0 });
   });

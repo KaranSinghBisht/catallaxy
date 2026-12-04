@@ -1,14 +1,16 @@
 import type { Job } from "../engine/ports";
 import type { FactSource } from "./facts";
 import type { Mover } from "./mover";
+import type { Provider } from "./provider";
 import type { Trader } from "./trader";
 import { deskJobSchema, type DeskJob } from "./types";
 
-/** What a job's tools and its checker share: one view of the facts, one way to trade and one way to schedule moves. */
+/** What a job's tools and its checker share: one view of the facts, one way to trade, one to add liquidity and one to schedule moves. */
 export interface JobWorld {
   readonly facts: FactSource;
   readonly trader: Trader;
   readonly mover: Mover;
+  readonly provider: Provider;
 }
 
 /** The desk's part of an engine job. Throws if the job was not made by `toEngineJob`. */

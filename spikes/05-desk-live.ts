@@ -5,6 +5,7 @@ import { DeskChecker } from "../src/desk/checker/index";
 import { LiveFacts } from "../src/desk/facts";
 import { DEFAULT_LIMITS, type DeskLimits } from "../src/desk/guardrails";
 import { LiveTrader } from "../src/desk/live-trader";
+import { DryProvider } from "../src/desk/provider";
 import { dryScheduleOps, openMover } from "../src/desk/mover";
 import { DeskTools } from "../src/desk/tools/index";
 import type { DeskJob } from "../src/desk/types";
@@ -54,7 +55,7 @@ run("spike 05", async () => {
     const worlds = new JobWorlds((job) => {
       const facts = new LiveFacts("testnet", null);
       live.set(job.id, facts);
-      return { facts, trader: new LiveTrader({ network: "testnet", client: desk.client, trader: desk.evmAddress, facts }), mover: openMover(job, dryScheduleOps(job)) };
+      return { facts, trader: new LiveTrader({ network: "testnet", client: desk.client, trader: desk.evmAddress, facts }), mover: openMover(job, dryScheduleOps(job)), provider: new DryProvider(facts) };
     });
     const ports: Ports = {
       model: new ScriptedModel(),

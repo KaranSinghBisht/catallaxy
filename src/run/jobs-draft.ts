@@ -62,16 +62,16 @@ function splitMainnet(mainnet: readonly Candidate[], book: HistoryBook): { forTr
   return { forTraining, heldOut: mainnet.filter((candidate) => !training.has(candidate.profile.token)) };
 }
 
-/** Each block holds two vetting jobs and one of each other family; placements (C) need the yields file. */
-const WITH_PLACEMENTS: readonly DraftFamily[] = ["A", "A", "B", "C", "D", "E", "F"];
-const WITHOUT_PLACEMENTS: readonly DraftFamily[] = ["A", "A", "B", "D", "E", "F"];
+/** Each block holds one job of each family; placements (C) need the yields file. */
+const WITH_PLACEMENTS: readonly DraftFamily[] = ["A", "B", "C", "D", "E", "F", "G"];
+const WITHOUT_PLACEMENTS: readonly DraftFamily[] = ["A", "B", "D", "E", "F", "G"];
 
-/** The families in every block: `--pattern` as letters (such as AABCDEF), or the default for the files there are. */
+/** The families in every block: `--pattern` as letters (such as AABCDEFG), or the default for the files there are. */
 function patternOf(text: string | undefined, placements: boolean): readonly DraftFamily[] {
   if (text === undefined) return placements ? WITH_PLACEMENTS : WITHOUT_PLACEMENTS;
   const letters = [...text.toUpperCase()];
   const families = letters.filter((letter): letter is DraftFamily => (DRAFT_FAMILIES as readonly string[]).includes(letter));
-  if (letters.length === 0 || families.length !== letters.length) throw new Error("--pattern takes family letters from A to F, such as AABCDEF");
+  if (letters.length === 0 || families.length !== letters.length) throw new Error("--pattern takes family letters from A to G, such as ABCDEFG");
   if (families.includes("C") && !placements) throw new Error("--pattern asks for placements (C) but there is no yields file: run npm run scout:yields");
   return families;
 }

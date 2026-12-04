@@ -1,6 +1,7 @@
 import type { Network } from "../chain/client";
 import { pick, shuffled, type Rng } from "../engine/rng";
 import { guardedJob, type GuardKind } from "./draft-guarded";
+import { provideJob } from "./draft-provide";
 import { draftPlacement, type PlaceMoment } from "./draft-place";
 import { reviewJob, type HistoryBook } from "./draft-review";
 import type { ReviewDecision } from "./review";
@@ -47,8 +48,8 @@ export function executionBrief(profile: TokenProfile, tradeHbar: number, maxSlip
   );
 }
 
-export type DraftFamily = "A" | "B" | "C" | "D" | "E" | "F";
-export const DRAFT_FAMILIES: readonly DraftFamily[] = ["A", "B", "C", "D", "E", "F"];
+export type DraftFamily = "A" | "B" | "C" | "D" | "E" | "F" | "G";
+export const DRAFT_FAMILIES: readonly DraftFamily[] = ["A", "B", "C", "D", "E", "F", "G"];
 /** Two vetting jobs, one execution job, one position review and one depth question in every block of five. */
 export const DEFAULT_PATTERN: readonly DraftFamily[] = ["A", "A", "B", "D", "E"];
 /** Review verdicts take turns, so each is a third of the reviews. */
@@ -104,6 +105,7 @@ function slots(count: number, pattern: readonly DraftFamily[], rng: Rng): Slot[]
   if (pattern.length === 0) throw new Error("the pattern of job families is empty");
   const out: Slot[] = [];
   let vets = 0;
+  let provides = 0;
   let reviews = 0;
   let guards = 0;
   while (out.length < count) {
@@ -114,11 +116,14 @@ function slots(count: number, pattern: readonly DraftFamily[], rng: Rng): Slot[]
         guards += 1;
         continue;
       }
-      const reject = family === "A" && vets % 2 === 1;
-      const lead = reject ? (LEADS[Math.floor(vets / 2) % LEADS.length] ?? null) : null;
+      // Vetting decisions alternate within each family that vets: A on its own, G (liquidity) on its own.
+      const turn = family === "A" ? vets : family === "G" ? provides : 0;
+      const reject = (family === "A" || family === "G") && turn % 2 === 1;
+      const lead = reject ? (LEADS[Math.floor(turn / 2) % LEADS.length] ?? null) : null;
       const review = family === "D" ? (REVIEW_TURNS[reviews % REVIEW_TURNS.length] ?? null) : null;
       out.push({ family, target: reject ? "reject" : "approve", lead, review, guard: null });
       if (family === "A") vets += 1;
+      if (family === "G") provides += 1;
       if (family === "D") reviews += 1;
     }
   }
@@ -253,6 +258,7 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
       const base = { id, token: candidate.profile.token, network: candidate.network, snapshot: live ? null : candidate.snapshot };
       if (asked.family === "A") return vetJob(candidate, asked, base, rng);
       if (asked.family === "F") return guardedJob(candidate.profile, { kind: asked.guard ?? "propose", target: asked.target, lead: asked.lead }, base, rng);
+      if (asked.family === "G") return provideJob(candidate.profile, asked.target, asked.lead, base, rng);
       if (asked.family === "D") return reviewJob(candidate, base, taken, asked.review ?? "keep", plan.histories ?? new Map(), rng);
       return asked.family === "B" ? executionJob(candidate, base, taken, rng) : capacityJob(candidate, base, taken, rng);
     };

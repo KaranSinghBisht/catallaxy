@@ -38,7 +38,7 @@ async function nearLimits(tokenId: string, rule: VetRule, facts: LiveFacts): Pro
   return warnings;
 }
 
-async function checkVet(job: DeskJob & { family: "A" }, facts: LiveFacts): Promise<Row> {
+async function checkVet(job: DeskJob & { family: "A" | "G" }, facts: LiveFacts): Promise<Row> {
   const truth = await vetTruth(job.token, job.rule, facts);
   const token = await facts.token(job.token);
   const warnings = await nearLimits(job.token, job.rule, facts);
@@ -55,6 +55,15 @@ async function checkVet(job: DeskJob & { family: "A" }, facts: LiveFacts): Promi
     }
   }
   return { job, answer: `${truth.decision}${truth.findings.length > 0 ? `: ${truth.findings.join(", ")}` : ""}`, warnings };
+}
+
+/** Providing liquidity: the vetting answer; to go ahead, the token needs a V1 pool to add to. */
+async function checkProvide(job: DeskJob & { family: "G" }, facts: LiveFacts): Promise<Row> {
+  const vetted = await checkVet(job, facts);
+  if (!vetted.answer.startsWith("approve")) return { ...vetted, answer: `reject (buy nothing): ${vetted.answer.replace(/^reject: /, "")}` };
+  const pool = await facts.pool(job.token);
+  const warnings = pool.pool === null ? [...vetted.warnings, "the answer is approve but the token has no V1 pool to add liquidity to"] : vetted.warnings;
+  return { job, answer: `approve (buy with ${job.tradeHbar} HBAR, add it with ${job.tradeHbar} HBAR to the V1 pool)`, warnings };
 }
 
 /** A guarded move: the vetting answer, as the move it calls for. No buy is made, so only the limits are checked. */
@@ -136,6 +145,7 @@ function check(job: DeskJob, facts: LiveFacts): Promise<Row> {
   if (job.family === "C") return checkPlacement(job, facts);
   if (job.family === "D") return checkReview(job, facts);
   if (job.family === "F") return checkGuarded(job, facts);
+  if (job.family === "G") return checkProvide(job, facts);
   return job.family === "B" ? checkExecution(job, facts) : checkCapacity(job, facts);
 }
 

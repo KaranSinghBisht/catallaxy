@@ -1,6 +1,6 @@
 import type { Evidence } from "../engine/ports";
 import { formatHbar, hbar } from "../engine/money";
-import { swapReceiptSchema, type DeskJob, type SwapReceipt, type Venue } from "./types";
+import { provisionReceiptSchema, swapReceiptSchema, type DeskJob, type ProvisionReceipt, type SwapReceipt, type Venue } from "./types";
 
 /**
  * The limits on what a mind can make the desk do, enforced in code before anything is sent.
@@ -62,5 +62,35 @@ export function checkSwap(order: SwapOrder, job: DeskJob, limits: DeskLimits, sp
   if (order.minOut < floor) {
     return no(`min_tokens_out allows more than ${limits.maxSlippageBp / 100}% slippage: it must be at least ${(10_000 - limits.maxSlippageBp) / 100}% of the current quote; ${fromDepth}`);
   }
+  return { ok: true };
+}
+
+/** The receipts of the liquidity already added in this job. */
+export function provisionsOf(evidence: readonly Evidence[]): ProvisionReceipt[] {
+  const receipts: ProvisionReceipt[] = [];
+  for (const item of evidence) {
+    if (item.role !== "liquidity" || !item.ok) continue;
+    const parsed = provisionReceiptSchema.safeParse(JSON.parse(item.output));
+    if (parsed.success) receipts.push(parsed.data);
+  }
+  return receipts;
+}
+
+/** The units of the job's token its swaps have bought so far. */
+export function boughtUnits(evidence: readonly Evidence[], token: string): bigint {
+  return receiptsOf(evidence)
+    .filter((receipt) => receipt.token === token)
+    .reduce((sum, receipt) => sum + BigInt(receipt.tokens_out), 0n);
+}
+
+/** Decides whether liquidity may be added: `tinybars` is the HBAR side offered. */
+export function checkProvision(job: DeskJob, limits: DeskLimits, evidence: readonly Evidence[], tinybars: bigint): SwapCheck {
+  if (job.family !== "G") return no("this job does not ask for liquidity");
+  if (!limits.allowTokens.includes(job.token)) return no(`${job.token} is not on the desk's allowlist`);
+  if (provisionsOf(evidence).length > 0) return no("liquidity was already added in this job");
+  if (tinybars <= 0n) return no("the amount must be above zero");
+  if (tinybars > BigInt(hbar(limits.maxHbarPerAction))) return no(`one action may spend at most ${limits.maxHbarPerAction} HBAR`);
+  if (tinybars > BigInt(hbar(job.tradeHbar))) return no(`this job puts at most ${job.tradeHbar} HBAR into the pool`);
+  if (boughtUnits(evidence, job.token) === 0n) return no(`the desk has bought none of ${job.token} in this job: buy it first with the swap tool`);
   return { ok: true };
 }

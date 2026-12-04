@@ -4,6 +4,7 @@ import type { Mind } from "../engine/types";
 import type { FactSource, Holder, PastPool, PoolFacts, TokenFacts } from "./facts";
 import { DEFAULT_LIMITS, type DeskLimits } from "./guardrails";
 import { dryScheduleOps, openMover } from "./mover";
+import { DryProvider } from "./provider";
 import { DryTrader } from "./trader";
 import type { DeskJob, ReviewRule, Venue, VetRule, YieldPool } from "./types";
 import { consensusOf } from "./when";
@@ -164,7 +165,7 @@ export function fakeWorlds(
   facts: FakeFacts;
 } {
   const facts = new FakeFacts(tokens, yieldTable);
-  return { worlds: new JobWorlds((job) => ({ facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)) })), facts };
+  return { worlds: new JobWorlds((job) => ({ facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), provider: new DryProvider(facts) })), facts };
 }
 
 export function viewOf(job: DeskJob, evidence: readonly Evidence[] = [], step = evidence.length + 1): JobView {

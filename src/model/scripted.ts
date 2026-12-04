@@ -143,6 +143,24 @@ function vetPlan(job: DeskJob & { family: "A" }, evidence: readonly Evidence[]):
   return report("approve", [], evidence, "Every condition holds. The desk bought the token.");
 }
 
+const liquidityOut = z.object({ op: z.literal("add") });
+
+/** Providing liquidity: vet the token as for family A, buy it, then add it with as much HBAR to its V1 pool. */
+function providePlan(job: DeskJob & { family: "G" }, evidence: readonly Evidence[]): Step | null {
+  const powers = find(evidence, "powers", powersOut, (p) => p.token === job.token);
+  if (powers === null) return { role: "powers", input: { token: job.token } };
+  const { v1, ask } = quotes(job, evidence);
+  if (ask !== null || v1 === null) return ask;
+  const holders = find(evidence, "holders", holdersOut, (h) => h.token === job.token);
+  if (job.rule.maxHolderPct !== null && holders === null) return { role: "holders", input: { token: job.token } };
+
+  const findings = judge(job.rule, { powers, v1, holders });
+  if (findings.length > 0) return report("reject", findings, evidence, "The token breaks the brief's conditions, so the desk bought nothing and added no liquidity.");
+  if (find(evidence, "swap", swapReceiptSchema) === null) return buy(job, evidence, 100);
+  if (find(evidence, "liquidity", liquidityOut) === null) return { role: "liquidity", input: { op: "add", hbar: job.tradeHbar } };
+  return report("approve", [], evidence, "Every condition holds. The desk bought the token and added it with HBAR to its V1 pool.");
+}
+
 const scheduleOut = z.object({ op: z.enum(["propose", "show", "cancel"]) });
 
 /** A guarded move: vet the token as for family A, then propose the move, or let the waiting one stand or cancel it. */
@@ -262,6 +280,7 @@ export function nextStep(view: JobView): Step | null {
   if (job.family === "D") return reviewPlan(job, view.evidence);
   if (job.family === "C") return placePlan(job, view.evidence);
   if (job.family === "F") return guardedPlan(job, view.evidence);
+  if (job.family === "G") return providePlan(job, view.evidence);
   return job.family === "B" ? executionPlan(job, view.evidence) : capacityPlan(job, view.evidence);
 }
 

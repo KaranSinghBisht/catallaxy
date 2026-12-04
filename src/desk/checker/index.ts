@@ -6,6 +6,8 @@ import { deskJobOf, type JobWorlds } from "../worlds";
 import { capacityTruth, scoreCapacity } from "./capacity";
 import { movesOf } from "../mover";
 import { scoreGuarded } from "./guarded";
+import { provisionsOf } from "../guardrails";
+import { scoreProvide } from "./provide";
 import { placeTruthFor, scorePlacement } from "./placement";
 import { scoreExecution } from "./execution";
 import { reviewTruthFor, scoreReview } from "./review";
@@ -47,6 +49,11 @@ export class DeskChecker implements CheckerPort {
       const truth = await vetTruth(deskJob.token, deskJob.rule, world.facts);
       const moves = await movesOf(world.mover, evidence);
       return scoreGuarded({ token: deskJob.token, kind: deskJob.kind, rule: deskJob.rule, moveHbar: deskJob.tradeHbar, truth, memo, trade, moves, evidence });
+    }
+    if (deskJob.family === "G") {
+      const truth = await vetTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
+      const provision = provisionsOf(evidence).find((receipt) => receipt.token === deskJob.token) ?? null;
+      return scoreProvide({ token: deskJob.token, sizeTinybars, truth, memo, trade, provision, evidence, limits: this.limits });
     }
     if (deskJob.family === "E") {
       const truth = await capacityTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
