@@ -1,0 +1,19 @@
+{
+  "id": "t03",
+  "token": "0.0.4384813",
+  "network": "testnet",
+  "snapshot": null,
+  "family": "A",
+  "tradeHbar": 1,
+  "brief": "Buy 1 HBAR of wrt5 (0.0.4384813) only if no account other than that pool holds more than 15% of the supply, nobody is able to pause all transfers, demand KYC before an account can hold it or wipe a balance and any transfer fee is at most 0.5%. Otherwise refuse and say why.",
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 15
+  }
+}

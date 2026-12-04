@@ -1,0 +1,18 @@
+{
+  "id": "t44",
+  "token": "0.0.5599",
+  "network": "testnet",
+  "snapshot": null,
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 40,
+  "brief": "Set up a 40 HBAR move from the client into ALPHA (0.0.5599) for the client to sign, but only if no key exists that lets someone wipe a balance, any transfer fee is at most 0.5% and its SaucerSwap V1 pool holds at least 1,000,000 HBAR. Otherwise propose no move and say why. Do not swap.",
+  "rule": {
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": 1000000,
+    "maxHolderPct": null
+  }
+}

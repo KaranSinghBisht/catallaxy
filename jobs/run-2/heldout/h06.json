@@ -1,0 +1,21 @@
+{
+  "id": "h06",
+  "token": "0.0.8498885",
+  "network": "testnet",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Check TDF (0.0.8498885) before we buy 2 HBAR of it. Our conditions: no account other than that pool holds more than 15% of the supply and nobody is able to freeze an account or pause all transfers. Buy if they all hold; if not, reject and list the problems.",
+  "rule": {
+    "forbidKeys": [
+      "freeze",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 15
+  }
+}

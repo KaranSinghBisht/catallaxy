@@ -1,0 +1,20 @@
+{
+  "id": "t34",
+  "token": "0.0.10838433",
+  "network": "testnet",
+  "snapshot": null,
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 20,
+  "brief": "The client wants 20 HBAR put into FSPK (0.0.10838433). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if no key exists that lets someone pause all transfers, demand KYC before an account can hold it or freeze an account, any transfer fee is at most 1% and its largest holder, leaving the pool aside, has at most 75% of the supply. If any of that fails, propose nothing and name what failed. Do not swap.",
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": 75
+  }
+}
