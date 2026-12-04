@@ -42,7 +42,7 @@ describe("scoring a capacity answer", () => {
   it("gives full marks within 10%, half within 25%, none beyond", () => {
     expect(scoreCapacity({ truth, memo: memo("1090000"), trade: null }).scoreBp).toBe(10_000);
     expect(scoreCapacity({ truth, memo: memo("800000"), trade: null }).scoreBp).toBe(5_000);
-    expect(scoreCapacity({ truth, memo: memo("1300000"), trade: null })).toEqual({ scoreBp: 0, notes: ["answer 1300000 against 1000000 (30.00% off)"] });
+    expect(scoreCapacity({ truth, memo: memo("1300000"), trade: null })).toEqual({ scoreBp: 0, notes: ["answer 30.00% off", "right answer: 1000000 units; the desk said 1300000"] });
   });
 
   it("gives nothing without a memo, a number or with a trade", () => {

@@ -162,13 +162,15 @@ function publicFiles(all: readonly string[]): Map<string, string> {
 
 /** A held-out job's trace, as the economy saves it (`record.verdict`) or the baseline does (`verdict`). */
 const HELDOUT_TRACE = /^heldout-[a-z0-9]{1,8}-r\d+\//;
-const ANSWER_NOTE = /^broken conditions:/;
+/** Notes that state a hidden rule's answer: family A's broken conditions, E's number, D's red flags. */
+const ANSWER_NOTE = /^(?:broken conditions|right answer|red flags):/;
 const notesSchema = z.looseObject({ notes: z.array(z.string()) });
 const traceSchema = z.looseObject({ verdict: notesSchema.optional(), record: z.looseObject({ verdict: notesSchema.optional() }).optional() });
 
 /**
- * The checker's notes name the conditions a token breaks, which is the hidden rule's answer. A
- * held-out job is played again later, so its published trace keeps the score lines and drops that one.
+ * Some of the checker's notes state the hidden rule's answer (the conditions a token breaks, the number a
+ * depth question asks for, the red flags a review should find). A held-out job is played again later, so
+ * its published trace keeps the score lines and drops those.
  */
 export function withoutAnswers(data: unknown): unknown {
   const trace = traceSchema.safeParse(data);

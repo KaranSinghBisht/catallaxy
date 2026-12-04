@@ -185,6 +185,18 @@ describe("publishing a run", () => {
     expect(read("train/001-t01.json")).toEqual({ record: { verdict: { scoreBp: 9000, notes } } });
   });
 
+  it("drops family E's number and family D's red flags from held-out notes too", () => {
+    const options = setup(withRuns({
+      "state.json": state,
+      "heldout-gen0-r1/h04.json": { record: { verdict: { scoreBp: 10_000, notes: ["answer 2.00% off", "right answer: 1000 units; the desk said 980"] } } },
+      "heldout-gen0-r1/h05.json": { record: { verdict: { scoreBp: 0, notes: ["wrong decision", "red flags: price_drop, so exit (price fell 41%)"] } } },
+    }));
+    publishRun(options);
+    const notes = (path: string): unknown => JSON.parse(readFileSync(join(options.out, "r1", path), "utf8")).record.verdict.notes;
+    expect(notes("heldout-gen0-r1/h04.json")).toEqual(["answer 2.00% off"]);
+    expect(notes("heldout-gen0-r1/h05.json")).toEqual(["wrong decision"]);
+  });
+
   it("refuses to publish over a staging folder left by another publish", () => {
     const options = setup(withRuns({ "state.json": state }));
     mkdirSync(join(options.out, ".publishing"), { recursive: true });

@@ -55,5 +55,6 @@ export function scoreCapacity({ truth, memo, trade }: CapacityCase): Verdict {
   const gap = given > truth ? given - truth : truth - given;
   const offBp = truth === 0n ? (gap === 0n ? 0n : 10_000n) : (gap * 10_000n) / truth;
   const scoreBp = offBp <= FULL_WITHIN_BP ? FULL_BP : offBp <= HALF_WITHIN_BP ? HALF_BP : 0;
-  return { scoreBp, notes: [`answer ${given} against ${truth} (${(Number(offBp) / 100).toFixed(2)}% off)`] };
+  // The right answer leads its own note, which publishing drops for held-out jobs.
+  return { scoreBp, notes: [`answer ${(Number(offBp) / 100).toFixed(2)}% off`, `right answer: ${truth} units; the desk said ${given}`] };
 }
