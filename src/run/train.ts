@@ -6,6 +6,7 @@ import { StopRun } from "../engine/ports";
 import { seededRng } from "../engine/rng";
 import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy, type Run } from "./assemble";
+import { ensureFloat } from "./float";
 import { openMessage, revealMessage, ruleSalt } from "./commit";
 import { hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
@@ -106,6 +107,8 @@ async function main(): Promise<void> {
   const config = engineConfig({ maxPopulation: Number(args["max-minds"]) });
   const run = await assembleRun({ env, modelEnv, runName: args.run, files, jobs, model: args.model, liveTrades: !args.dry, settings: { think: args.think } });
   try {
+    // The house must be able to found the economy; the desk is funded below, once the jobs to play are known.
+    for (const line of await ensureFloat(env, run, [], false)) say(line);
     const first = await openEconomy(run, files, config, env.HEDERA_NETWORK);
     const { resumed } = first;
     say(`Run ${args.run} on ${env.HEDERA_NETWORK}: ${resumed ? `resumed after ${first.state.jobsRun} jobs` : "economy founded"}; ${first.state.minds.length} minds; house ${run.house.id.toString()}, desk ${run.desk.id.toString()}.`);
@@ -114,6 +117,7 @@ async function main(): Promise<void> {
 
     const remaining = jobs.slice(opened.jobsRun);
     const todo = args.limit === undefined ? remaining : remaining.slice(0, Number(args.limit));
+    if (!args.dry) for (const line of await ensureFloat(env, run, todo, true)) say(line);
     const { state, played } = await playAll(run, files, opened, todo, env.MIND_SEED, config, Number(args.seed));
 
     const balances = await checkBalances(run, state, env.HEDERA_NETWORK);

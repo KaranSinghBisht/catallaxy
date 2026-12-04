@@ -1,0 +1,60 @@
+import { AccountId, PrivateKey } from "@hiero-ledger/sdk";
+import { transferHbar } from "../chain/accounts";
+import { newClient } from "../chain/client";
+import { mirrorBalance } from "../chain/mirror";
+import type { Desk, House } from "../chain/setup";
+import type { DeskJob } from "../desk/types";
+import { formatHbar, hbar } from "../engine/money";
+import type { HederaEnv } from "./env";
+
+/**
+ * Before a testnet run: makes sure the desk can pay for every live trade and the house for births,
+ * rewards and fees. A swap that fails because the desk ran dry would be scored against the minds,
+ * which is the builder's fault and not theirs. Test HBAR only: on mainnet the builder funds the
+ * accounts by hand.
+ */
+
+/** A swap's network fee on testnet has been about 1.5 HBAR. */
+const SWAP_COST = hbar(2);
+const HOUSE_FLOOR = hbar(60);
+const HOUSE_TARGET = hbar(200);
+
+/** What the desk must hold to trade every live job once, fees included, in tinybars. */
+export function deskNeed(jobs: readonly DeskJob[]): number {
+  return jobs.filter((job) => job.snapshot === null).reduce((sum, job) => sum + hbar(job.tradeHbar) + SWAP_COST, 0);
+}
+
+/** What each account is short of, given what it holds. The house also has to hold what it passes on to the desk. */
+export function shortfalls(held: { house: number; desk: number }, need: number): { toHouse: number; toDesk: number } {
+  const toDesk = Math.max(0, need - held.desk);
+  const toHouse = held.house >= HOUSE_FLOOR + toDesk ? 0 : HOUSE_TARGET + toDesk - held.house;
+  return { toHouse, toDesk };
+}
+
+export async function ensureFloat(env: HederaEnv, accounts: { house: House; desk: Desk }, jobs: readonly DeskJob[], liveTrades: boolean): Promise<string[]> {
+  const network = env.HEDERA_NETWORK;
+  if (network !== "testnet") throw new Error("the float is topped up on testnet only");
+  const { house, desk } = accounts;
+  const held = {
+    house: (await mirrorBalance(network, house.id.toString())) ?? 0,
+    desk: (await mirrorBalance(network, desk.id.toString())) ?? 0,
+  };
+  const need = liveTrades ? deskNeed(jobs) : 0;
+  const { toHouse, toDesk } = shortfalls(held, need);
+  const lines = [`Float: the house holds ${formatHbar(held.house)}, the desk ${formatHbar(held.desk)}; the live trades need ${formatHbar(need)}.`];
+  if (toHouse > 0) {
+    const funder = newClient(network, env.HEDERA_OPERATOR_ID, PrivateKey.fromStringECDSA(env.HEDERA_OPERATOR_KEY));
+    try {
+      const legs = [{ accountId: AccountId.fromString(env.HEDERA_OPERATOR_ID), amount: -toHouse }, { accountId: house.id, amount: toHouse }];
+      const sent = await transferHbar(funder, legs, [], "catallaxy float: house");
+      lines.push(`Float: the funding account sent the house ${formatHbar(toHouse)} (${sent.transactionId}).`);
+    } finally {
+      funder.close();
+    }
+  }
+  if (toDesk > 0) {
+    const sent = await transferHbar(house.client, [{ accountId: house.id, amount: -toDesk }, { accountId: desk.id, amount: toDesk }], [], "catallaxy float: desk");
+    lines.push(`Float: the house sent the desk ${formatHbar(toDesk)} (${sent.transactionId}).`);
+  }
+  return lines;
+}
