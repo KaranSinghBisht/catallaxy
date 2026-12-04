@@ -6,7 +6,7 @@ The engine can rebuild its population from these names alone.
 
 Markers: ✅ checked against an official source or on chain · ⚠️ secondhand · ❓ unknown.
 
-**Status, Fri Dec 4, 2026, ~3 PM IST.** The code is written and unit-tested, and every read path has been run
+**Status, Fri Dec 4, 2026, ~3 PM IST.** The code is written and unit-tested, and the adapter's read paths have been run
 against Sepolia. **No transaction has been sent.** Everything that writes to Sepolia is untested until the builder
 runs spike 06 with their own key. Some writes were simulated with `eth_call`, which sends nothing; this file says
 which ones.
@@ -145,27 +145,32 @@ These are listed as "later" in the spec, §7.
 2. It reads each name's records and checks them with zod.
 3. It returns the minds in the order they were first registered, plus `skipped` names, each with a reason.
 
-The spec (§7) says the engine compares this list with the `lineage` topic, the topic wins, and ENS is repaired. That
-comparison belongs to the wiring: to repair, call `put` with the topic's version of each record that differs.
+The spec (§7) says the engine compares this list with the `lineage` topic, the topic wins, and ENS is repaired. Reconciliation against the topic is future work.
 
-## Wiring (for the orchestrator; not done here)
+## Wiring
 
-```ts
-const parent = `train.${env.ENS_PARENT_NAME}`;                      // one parent per population
-const deployment = readEnsDeployment(parent)
-  ?? (await ensureEnsSetup({ publicClient, walletClient, parent, say })).deployment;  // sends transactions
-writeEnsDeployment(deployment);
-const client = new ViemEnsClient({ publicClient, walletClient, ...deployment });
-const layout = layoutFor({ parent, hederaNetwork: "testnet", lineageTopic });
-const registry = new EnsRegistry({ client, layout, queuePath: join(runDir, "ens-queue.json"), log });
-// pass `registry` to the engine as its RegistryPort
-// before exit: await registry.queue.idle() (or registry.queue.stop() to leave the rest for the next start),
-// then report registry.queue.status().failed
-// restart: const { records, skipped } = await readPopulation(client, layout)
+Training and held-out runs use `runs/<run>/registry.json` by default. To mirror updates to ENS, set
+`SEPOLIA_RPC_URL`, `ENS_WRITER_KEY` and `ENS_PARENT_NAME`, then pass `--ens` on each start, for example:
+
+```sh
+npm run train -- --run pilot --ens
+npm run heldout -- --run pilot --label gen0 --ens
 ```
 
-- Use one writer key for the queue only. The queue sends one transaction at a time, which keeps nonces simple.
-- A read-only `ViemEnsClient` (no `walletClient`) is enough for the dashboard and for restore.
+Both commands use `<run>.<ENS_PARENT_NAME>`. The first ENS start for that parent runs setup on Sepolia
+and saves its deployment in `deployments/ens-sepolia.json`. Later starts reuse it. Each registry update
+goes to the dashboard file first, then to the background queue in `runs/<run>/ens-queue.json`.
+At exit the command gives the queue up to 120 seconds to drain. Its final ENS line counts mind records
+written during this invocation, records still queued for the next ENS start, and failures (the queue’s failed list plus any enqueue rejections during this invocation).
+
+Run `npm run ens:check -- --run pilot` with `SEPOLIA_RPC_URL` and `ENS_PARENT_NAME` to compare the file
+with ENS. This read-only command needs no writer key. It reports each mind and any skipped names,
+and exits with code 1 for differences, missing minds or skipped names.
+
+This wiring is tested against the fake client only and has never written to Sepolia.
+
+Use the writer key for this queue only. The queue sends one transaction at a time, which keeps nonces simple.
+If a start fails in setup, the error gives the reason in one line with any URL removed.
 
 ## What the builder does
 
