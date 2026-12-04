@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { z } from "zod";
+import { readRunEns } from "../registry/ens/run-note";
 
 /**
  * Copies a run's trace files from runs/<run>/ into web/public/data/<run>/ for the dashboard, and
@@ -193,7 +194,10 @@ function copyDeployment(options: PublishOptions, network: string, target: string
   if (!existsSync(path)) return false;
   const parsed = deploymentSchema.safeParse(readJson(path));
   if (!parsed.success || parsed.data.network !== network) throw new Error(`${path} is not a readable ${network} deployment`);
-  writeFileSync(join(target, "deployment.json"), `${JSON.stringify(parsed.data, null, 2)}\n`);
+  // A run played with --ens also says where its minds are named, so the dashboard can resolve them.
+  const ens = readRunEns(join(options.from, options.run));
+  const published = ens === null ? parsed.data : { ...parsed.data, ens };
+  writeFileSync(join(target, "deployment.json"), `${JSON.stringify(published, null, 2)}\n`);
   return true;
 }
 

@@ -131,6 +131,18 @@ describe("publishing a run", () => {
     expect(JSON.parse(readFileSync(join(options.out, "r1/deployment.json"), "utf8"))).toEqual(publicData);
   });
 
+  it("adds where a run played with --ens names its minds, and refuses a note it cannot read", () => {
+    const ens = { chain: "sepolia", parent: "r1.catallaxy.eth", registry: `0x${"1".repeat(40)}`, resolver: `0x${"2".repeat(40)}` };
+    const options = setup({ ...files, "runs/r1/ens.json": ens });
+    publishRun(options);
+    expect(JSON.parse(readFileSync(join(options.out, "r1/deployment.json"), "utf8")).ens).toEqual(ens);
+    put(options.from, "r1/ens.json", { ...ens, parent: "Not A Name" });
+    expect(() => publishRun(options)).toThrow(/ens\.json is not a readable ENS note/);
+    expect(existsSync(join(options.out, ".publishing"))).toBe(false);
+    put(options.from, "r1/ens.json", "{oops");
+    expect(() => publishRun(options)).toThrow(/not a readable ENS note: not JSON/);
+  });
+
   it("preserves partial topic IDs from a deployment still being set up", () => {
     const options = setup(files);
     const partial = { network: "testnet", topics: { jobs: "0.0.1" } };

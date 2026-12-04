@@ -41,6 +41,8 @@ it("saves a parent deployment once and uses the Hedera deployment in its records
   await first.close();
   expect(f.setup).toHaveBeenCalledWith(f.client.parent);
   expect(readEnsDeployment(f.client.parent, f.path)?.fromBlock).toBe(9n);
+  const one = "0x0000000000000000000000000000000000000001";
+  expect(JSON.parse(readFileSync(join(f.dir, "ens.json"), "utf8"))).toEqual({ chain: "sepolia", parent: "pilot.base.eth", registry: one, resolver: one });
   const texts = f.client.names.get("m01.pilot.base.eth")?.texts;
   expect(texts?.get("eth.base.account")).toBe("hedera:testnet:0.0.502");
   expect(texts?.get("agent-context")).toContain(`testnet topic ${readDeployment("testnet").topics.lineage}`);

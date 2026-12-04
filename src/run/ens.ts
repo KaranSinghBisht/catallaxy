@@ -10,6 +10,7 @@ import { readEnsDeployment, writeEnsDeployment, type EnsDeployment } from "../re
 import { layoutFor } from "../registry/ens/records";
 import { describeError } from "../registry/errors";
 import { EnsRegistry } from "../registry/ens/registry";
+import { writeRunEns } from "../registry/ens/run-note";
 import { ensureEnsSetup } from "../registry/ens/setup";
 import { sepoliaTransport } from "../registry/ens/transport";
 import { ViemEnsClient } from "../registry/ens/viem-client";
@@ -69,6 +70,7 @@ export async function openRunEns(options: RunEnsOptions, clientsFor = writerClie
     }
     writeEnsDeployment(deployment, deploymentPath);
   }
+  writeRunEns(dir, deployment);
   const ens = new EnsRegistry({ client: clients.client(deployment), layout, log, queuePath: join(dir, "ens-queue.json") });
   const registry = new BothRegistry(file, ens, log);
   return {
