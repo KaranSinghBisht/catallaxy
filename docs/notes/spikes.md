@@ -194,6 +194,31 @@ cancelled its own proposal. The mirror node showed both deleted and never execut
 with the time it was sent (`… @1796420504`): the network refuses a schedule identical to one it already holds, so
 without it a move proposed again after a cancel, or a job played again after a restart, would be refused.
 
+## 08 — Liquidity on SaucerSwap V1 from code: in and out of the HBAR/SAUCE pool ✅
+
+Sat Dec 5, 3:23 AM IST, `npx tsx spikes/08-liquidity.ts`. The funding account (it accepts any token) did everything,
+so the house and the desk, which run-1 was using, were not touched. The calls are those of Hedera's own
+`hedera-dev/hak-saucerswap-plugin` (`src/tools/liquidity.ts`); the code is `src/desk/liquidity.ts`.
+
+- **The pool, read for free:** the factory's `getPair(WHBAR, SAUCE)` gives the pair, and the pair's `lpToken()`
+  names the HTS token that stands for a share: `0.0.2656383`, with 5,511,980,508,154 units issued against 75,806 HBAR
+  and 4,272,090 SAUCE.
+- **In:** 123.6 SAUCE bought for 2.2 HBAR (`0.0.10455530@1796421171.031507041`), an allowance for the router
+  (`…@1796421173.968487502`), then `addLiquidityETH` with 2 HBAR attached and a 1% minimum on both sides
+  (`…@1796421182.278981631`): the router took 2 HBAR and 112.147009 SAUCE and minted 145,063,972 LP units, which the
+  mirror node showed in the account with no association step. The router used less SAUCE than offered because the
+  spike's own purchase had moved the price after the pool was read; it takes the amount that matches the ratio and
+  leaves the rest.
+- **Out:** an allowance for the LP token (`…@1796421183.181214252`), then `removeLiquidityETH` of all 145,063,972
+  units (`…@1796421189.314599589`): 1.99999998 HBAR and 112.147008 SAUCE came back, one unit of each short of what
+  went in.
+
+**What it settled.** A desk can provide liquidity and take it back from code, with minimums on both sides like a
+swap's. Taking liquidity out is the dearest call the desk makes: it used 2.37M gas (it burns the LP token and
+unwraps the HBAR), against 0.95M to add and 0.85M for a swap, and Hedera bills at least 80% of the gas limit. A
+round trip costs about 9.7 HBAR on testnet with two allowances, so a liquidity job only makes sense for amounts
+far above that, or as a one-way move.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
@@ -213,6 +238,8 @@ Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR 
 | Create a schedule (a payment from the client, admin key and memo) | 0.2157 | $0.011 |
 | Delete a schedule | 0.0235 | $0.0012 |
 | Sign a schedule (the payment then runs) | 0.0235 | $0.0012 |
+| Add liquidity to a V1 pool, HBAR and SAUCE (954k gas used, 1.11M limit) | 1.7275 | $0.082 |
+| Take liquidity out of a V1 pool (2.37M gas used, 2.76M limit) | 4.2873 | $0.204 |
 
 **What this means for a run.** A birth costs the house about 1.5 HBAR on testnet: 1.01 in fees plus the 0.5
 starting wealth. The simulation expects about 47 births and 33 deaths in 30 jobs, so a 30-job training run needs
@@ -225,6 +252,5 @@ conserved. All three hold, so the build goes ahead as designed, with real swaps.
 
 ## Still open ❓
 
-- 08: adding and removing liquidity.
 - Whether a deleted account's alias (its EVM address) can be used again. We avoid the question: each run derives
   its minds' keys under its own name, so no key is ever reused.
