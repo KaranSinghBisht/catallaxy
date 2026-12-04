@@ -50,4 +50,12 @@ step "publish the traces to the dashboard's data"
 npm run -s publish:traces -- --run "$run" --jobs "$jobs/train" --jobs "$jobs/heldout"
 step "results"
 npm run -s results -- --run "$run"
+if [[ ${#ens_flag[@]} -gt 0 ]]; then
+  # The ENS queue writes in the background and can still hold writes when the last --ens step ends
+  # (run-1 left 61). Write the topic's version of every name that differs, then check: the first
+  # command's exit code describes ENS before its repairs, so only the second one counts.
+  step "ENS: write what is still queued, then check"
+  npm run -s ens:check -- --run "$run" --repair --send || true
+  npm run -s ens:check -- --run "$run"
+fi
 step "done"
