@@ -109,6 +109,24 @@ describe("a reply with several tool calls", () => {
   });
 });
 
+describe("a reply cut off by the output cap", () => {
+  it("plays its first call when a whole call came before the cut", async () => {
+    const { chooser } = claude([reply([toolUse("powers", { token: SAUCE }), toolUse("powers", {})], "max_tokens"), reply([toolUse("reporter", memo)])]);
+    const record = await playSolo(vetJob(), ports(chooser), config);
+    expect(record.evidence.map((item) => [item.role, item.ok])).toEqual([
+      ["powers", true],
+      ["reporter", true],
+    ]);
+  });
+
+  it("wastes the step when its only call was cut off", async () => {
+    const { chooser } = claude([reply([toolUse("powers", {})], "max_tokens"), reply([toolUse("reporter", memo)])]);
+    const record = await playSolo(vetJob(), ports(chooser), config);
+    expect(record.evidence[0]).toMatchObject({ role: "none", ok: false });
+    expect(record.end).toBe("final_answer");
+  });
+});
+
 describe("the baseline's prompt", () => {
   it("names every tool it is offered and no fixed count", () => {
     const system = soloSystem({ book: loadPrompts(ROLES), baseline: loadBaselineText(), roles: ROLES, toolDescription: () => "a tool" });
