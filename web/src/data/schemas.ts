@@ -36,6 +36,8 @@ export const deploymentSchema = z.object({
   house: z.string().optional(),
   desk: z.string().optional(),
   topics: z.object({ jobs: z.string(), steps: z.string(), lineage: z.string() }),
+  /** Where the run's minds are named, for a run played with ENS. */
+  ens: z.object({ chain: z.literal("sepolia"), parent: z.string().min(1), registry: z.string().optional(), resolver: z.string().optional() }).optional(),
 });
 export type Deployment = z.infer<typeof deploymentSchema>;
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { expect, it } from "vitest";
 import { RunProvider } from "../context/RunContext";
 import { fixtureRun } from "../fixtures/economy";
@@ -8,7 +8,8 @@ import { applyPage, emptyLive } from "../mirror/live";
 import indexHtml from "../../index.html?raw";
 import { HomePage } from "./HomePage";
 import { ReplayPage } from "./ReplayPage";
-import { ResolvePage } from "./ResolvePage";
+import { MindPage } from "./minds/MindPage";
+import { ResolvePage } from "./resolve/ResolvePage";
 import { JobDetail } from "./floor/JobDetail";
 import { LivePanel } from "./floor/LivePanel";
 
@@ -39,5 +40,28 @@ it("describes settlement, replay and registry availability", () => {
   expect(indexHtml).toContain(settlement);
   expect(render(<HomePage />)).toContain(settlement.replace("'", "&#x27;"));
   expect(render(<ReplayPage />)).toContain("payments and balances from public records");
-  expect(render(<ResolvePage />)).toContain("Once the ENS registry is connected");
+  const resolve = render(<ResolvePage />);
+  expect(resolve).toContain("Type one to read its account, role and status live from ENS (Sepolia).");
+  expect(resolve).toContain("m02.spike06.catallaxy.eth");
+  expect(resolve).toContain("this run was played without ENS");
+});
+
+it("names each mind under the run's ENS parent when the run was played with ENS", () => {
+  const ens = { chain: "sepolia" as const, parent: "pilot.catallaxy.eth" };
+  const run = { ...fixtureRun, deployment: { network: "testnet" as const, topics: { jobs: "0.0.1", steps: "0.0.2", lineage: "0.0.3" }, ens } };
+  const id = fixtureRun.state.minds[0]?.id ?? "m01";
+  const mindPage = renderToStaticMarkup(
+    <MemoryRouter initialEntries={[`/${run.name}/minds/${id}`]}>
+      <RunProvider run={run}>
+        <Routes>
+          <Route path="/:run/minds/:mindId" element={<MindPage />} />
+        </Routes>
+      </RunProvider>
+    </MemoryRouter>,
+  );
+  expect(mindPage).toContain(`${id}.pilot.catallaxy.eth`);
+  expect(mindPage).toContain(`href="https://sepolia.app.ens.domains/${id}.pilot.catallaxy.eth"`);
+  const resolve = renderToStaticMarkup(<MemoryRouter><RunProvider run={run}><ResolvePage /></RunProvider></MemoryRouter>);
+  expect(resolve).toContain(`${id}.pilot.catallaxy.eth`);
+  expect(resolve).not.toContain("this run was played without ENS");
 });

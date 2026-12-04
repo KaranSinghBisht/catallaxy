@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Fetcher } from "../data/fetchJson";
-import { looksLikeName, resolveName } from "../names/resolveName";
+import { looksLikeName } from "../names/resolveName";
 import { applyPage, emptyLive, nextDelay } from "./live";
 import { parseMessage } from "./messages";
 import { decodeBody, readTopic, type TopicPage } from "./topics";
@@ -145,9 +145,6 @@ describe("polite polling", () => {
 });
 
 describe("resolving a name", () => {
-  it("says the registry is not connected and invents nothing", async () => {
-    expect(await resolveName("  Powers-3.Catallaxy.eth ")).toEqual({ status: "not-connected", name: "powers-3.catallaxy.eth" });
-  });
   it("recognises the shape of an ENS name", () => {
     expect(looksLikeName("powers-3.catallaxy.eth")).toBe(true);
     expect(looksLikeName("catallaxy")).toBe(false);

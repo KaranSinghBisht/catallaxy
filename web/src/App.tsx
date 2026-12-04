@@ -4,7 +4,7 @@ import { RouteErrorBoundary } from "./components/RouteErrorBoundary";
 import { Shell } from "./components/Shell";
 import { HomePage } from "./pages/HomePage";
 import { ReplayPage } from "./pages/ReplayPage";
-import { ResolvePage } from "./pages/ResolvePage";
+import { ResolvePage } from "./pages/resolve/ResolvePage";
 import { RunLayout } from "./pages/RunLayout";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { FloorPage } from "./pages/floor/FloorPage";

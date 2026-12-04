@@ -1,87 +1,83 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
-import { Notice } from "../components/common";
-import { useRun } from "../context/RunContext";
-import { looksLikeName, resolveName, type NameResult } from "../names/resolveName";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Notice } from "../../components/common";
+import { useRun } from "../../context/RunContext";
+import { mindName, SPIKE_NAMES } from "../../names/ens";
+import { looksLikeName, resolveName, type NameResult } from "../../names/resolveName";
+import { NameRecord } from "./NameRecord";
 
-type Outcome = { readonly kind: "idle" } | { readonly kind: "invalid" } | { readonly kind: "failed"; readonly message: string } | { readonly kind: "done"; readonly result: NameResult };
+type Outcome =
+  | { readonly kind: "idle" }
+  | { readonly kind: "invalid" }
+  | { readonly kind: "reading"; readonly name: string }
+  | { readonly kind: "done"; readonly result: NameResult; readonly at: Date };
 
-function OutcomeView({ outcome, run }: { readonly outcome: Outcome; readonly run: string }) {
-  if (outcome.kind === "invalid") return <Notice kind="problem">That is not shaped like an ENS name. A name has dots, for example powers-3.example.eth.</Notice>;
-  if (outcome.kind === "failed") return <Notice kind="problem" title="The lookup failed">{outcome.message}</Notice>;
-  if (outcome.kind !== "done") return null;
-  const { result } = outcome;
-  if (result.status === "not-connected") {
-    return (
-      <Notice title="The ENS registry is not connected yet">
-        <p>
-          <span className="mono">{result.name}</span> was not looked up. Nothing is guessed here: no account, role or status is shown for a name this page has not read from the registry.
-        </p>
-        <p>
-          Until the registry is connected, the account of every mind is on its page under <Link to={`/${run}/minds`}>Minds</Link>, taken from the run&rsquo;s published registry file.
-        </p>
-      </Notice>
-    );
-  }
-  if (result.status === "not-found") return <Notice title="No such name">{result.name} is not in the registry.</Notice>;
+/** Names worth trying: a few of this run's minds when it was played with ENS, and the spike's two. */
+function Examples() {
+  const { run, minds } = useRun();
+  const parent = run.deployment?.ens?.parent;
+  const names = [...(parent === undefined ? [] : minds.slice(0, 3).map((view) => mindName(view.mind.id, parent))), ...SPIKE_NAMES];
   return (
-    <div className="card">
-      <dl className="facts">
-        <div>
-          <dt>Name</dt>
-          <dd className="mono">{result.record.name}</dd>
-        </div>
-        <div>
-          <dt>Account</dt>
-          <dd className="mono">{result.record.account}</dd>
-        </div>
-        <div>
-          <dt>Role</dt>
-          <dd>{result.record.role}</dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>{result.record.status}</dd>
-        </div>
-      </dl>
-    </div>
+    <p className="muted">
+      Try{" "}
+      {names.map((name, index) => (
+        <span key={name}>
+          {index === 0 ? null : ", "}
+          <Link className="mono" to={`?name=${encodeURIComponent(name)}`}>
+            {name}
+          </Link>
+        </span>
+      ))}
+      {parent === undefined ? <> (test names from the ENS spike: this run was played without ENS)</> : null}.
+    </p>
   );
 }
 
 export function ResolvePage() {
-  const { run } = useRun();
-  const [name, setName] = useState("");
+  const [params, setParams] = useSearchParams();
+  const asked = (params.get("name") ?? "").trim().toLowerCase();
+  const [draft, setDraft] = useState(asked);
   const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
+
+  useEffect(() => {
+    setDraft(asked);
+    if (asked === "") return setOutcome({ kind: "idle" });
+    if (!looksLikeName(asked)) return setOutcome({ kind: "invalid" });
+    let current = true;
+    setOutcome({ kind: "reading", name: asked });
+    void resolveName(asked).then((result) => {
+      if (current) setOutcome({ kind: "done", result, at: new Date() });
+    });
+    return () => {
+      current = false;
+    };
+  }, [asked]);
 
   const submit = (event: FormEvent): void => {
     event.preventDefault();
-    if (!looksLikeName(name)) {
-      setOutcome({ kind: "invalid" });
-      return;
-    }
-    resolveName(name).then(
-      (result) => setOutcome({ kind: "done", result }),
-      (error: unknown) => setOutcome({ kind: "failed", message: error instanceof Error ? error.message : "The lookup failed." }),
-    );
+    setParams({ name: draft.trim().toLowerCase() });
   };
 
   return (
     <>
       <div className="page__head">
         <h1>Resolve a name</h1>
-        <p className="lede">Once the ENS registry is connected, you can look up a mind’s name to see its account, role and status.</p>
+        <p className="lede">Every mind has an ENS name. Type one to read its account, role and status live from ENS (Sepolia).</p>
       </div>
       <form className="resolve-form" onSubmit={submit}>
         <label htmlFor="ens-name">ENS name</label>
         <div className="resolve-form__row">
-          <input id="ens-name" type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="powers-3.example.eth" autoComplete="off" spellCheck={false} />
+          <input id="ens-name" type="text" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={SPIKE_NAMES[0]} autoComplete="off" spellCheck={false} />
           <button type="submit" className="button button--primary">
             Resolve
           </button>
         </div>
       </form>
+      <Examples />
       <div aria-live="polite">
-        <OutcomeView outcome={outcome} run={run.name} />
+        {outcome.kind === "invalid" ? <Notice kind="problem">That is not shaped like an ENS name. A mind&rsquo;s name has dots, for example {SPIKE_NAMES[0]}.</Notice> : null}
+        {outcome.kind === "reading" ? <p className="muted">Reading {outcome.name} from Sepolia&hellip;</p> : null}
+        {outcome.kind === "done" ? <NameRecord result={outcome.result} at={outcome.at} /> : null}
       </div>
     </>
   );

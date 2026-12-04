@@ -4,6 +4,7 @@ import { useRun } from "../../context/RunContext";
 import { methodText } from "../../data/jobView";
 import { childrenOf, currentWealth, wealthHistory, type MindView } from "../../data/minds";
 import { accountUrl, formatHbar, formatScore } from "../../lib/format";
+import { ensAppUrl, mindName } from "../../names/ens";
 import { WealthChart } from "./WealthChart";
 
 function Relatives({ view, kids }: { readonly view: MindView; readonly kids: readonly MindView[] }) {
@@ -51,6 +52,8 @@ export function MindPage() {
   const history = wealthHistory(run.jobs, mind.id);
   const wealth = view.alive ? currentWealth(run, mind.id) : null;
   const account = view.account;
+  const parent = run.deployment?.ens?.parent;
+  const ensName = parent === undefined ? null : mindName(mind.id, parent);
   return (
     <>
       <div className="page__head">
@@ -90,7 +93,20 @@ export function MindPage() {
           </div>
           <div>
             <dt>ENS name</dt>
-            <dd className="muted">not available yet</dd>
+            <dd>
+              {ensName === null ? (
+                <span className="muted">none: this run was played without ENS</span>
+              ) : (
+                <>
+                  <Link className="mono" to={`/${run.name}/resolve?name=${encodeURIComponent(ensName)}`}>
+                    {ensName}
+                  </Link>{" "}
+                  <ExternalLink href={ensAppUrl(ensName)} site="the ENS app">
+                    ENS app
+                  </ExternalLink>
+                </>
+              )}
+            </dd>
           </div>
         </dl>
       </section>

@@ -15,12 +15,13 @@ export function Notice({ kind, title, children }: { readonly kind?: "scripted" |
   );
 }
 
-export function ExternalLink({ href, children }: { readonly href: string | null; readonly children: ReactNode }) {
+/** A link that opens another site in a new tab; `site` names it for screen readers (HashScan by default). */
+export function ExternalLink({ href, children, site = "HashScan" }: { readonly href: string | null; readonly children: ReactNode; readonly site?: string }) {
   if (href === null) return <span>{children}</span>;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">
       {children}
-      <span className="visually-hidden"> (opens HashScan in a new tab)</span>
+      <span className="visually-hidden"> (opens {site} in a new tab)</span>
     </a>
   );
 }
