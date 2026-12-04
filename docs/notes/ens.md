@@ -183,9 +183,11 @@ If a start fails in setup, the error gives the reason in one line with any URL r
    - `catallaxy.eth` was available at 2:55 PM IST ✅. One year costs 8.000021 MockUSDC ✅, and anyone can mint
      MockUSDC ✅.
    - Registration is commit, wait at least 60 s, then register ✅.
-   - Whether the Sepolia app offers MockUSDC at checkout is ❓. If it doesn't, the registrar can be called directly:
-     mint, approve, commit, wait, register (ETH registrar docs). No script for that is included, because
-     registering is the builder's action.
+   - Whether the Sepolia app offers MockUSDC at checkout is ❓. The registrar can be called directly instead:
+     `npx tsx spikes/06a-register-parent.ts` (added Fri Dec 4, ~9:20 PM) shows the price and what it would send,
+     and with `--send` it mints the test token, approves, commits, waits 60 s and registers, with the writer as
+     owner. Its read-only mode was run on Sepolia ✅ (the name was still available, the registrar holds the
+     registrar role in the ETH registry); **`--send` has not been run**, and is run only on the builder's go-ahead.
 4. **Fill in `.env`:**
    - `SEPOLIA_RPC_URL`: an Alchemy, Infura or Tenderly URL that keeps log history.
    - `ENS_WRITER_KEY`

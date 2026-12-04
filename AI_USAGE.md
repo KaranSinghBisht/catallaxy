@@ -72,6 +72,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
 | `src/run/reveal.ts`, `src/run/reveals.ts` | Claude | Posts the held-out jobs' rules after the last held-out pass. What is owed is read from the jobs topic |
 | `src/model/client.ts` | Claude | Chooses where model calls go from the key that is set; OpenRouter's request shape was taken from its documentation and tested against a local stand-in server |
+| `spikes/06a-register-parent.ts` | Claude | Registers the parent .eth name on Sepolia through the ETH registrar, with call shapes from the ENS documentation; read-only unless `--send` |
 | `src/run/ens.ts`, `src/run/ens-check.ts`, `src/registry/both.ts` | Codex from Claude's brief; read, checked and corrected by Claude | Connects the ENS registry to the run commands behind `--ens`, and a read-only comparison of ENS with the run's file |
 | `src/registry/ens/`, `src/registry/queue.ts`, `spikes/06-ens.ts`, `docs/notes/ens.md` | Claude (an Opus 5.5 agent) | The ENSv2 registry on Sepolia through viem. Contract calls were checked against the ENS contracts' source and documentation; reads were run on Sepolia, writes only simulated |
 | `src/replay/`, `src/run/replay.ts` | Claude (an Opus 5.5 agent; run and checked by the main session) | Recomputes a run from public data only and compares it with the chain. It reuses the engine's functions; it adds a founding message to the jobs topic |
