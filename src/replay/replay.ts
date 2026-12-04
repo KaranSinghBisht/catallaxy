@@ -57,6 +57,8 @@ function checkRestarts(messages: RunMessages, stoppedAt: string | null, findings
 }
 
 export function replayRun(messages: RunMessages, defaults: EngineConfig, findings: Findings = new Findings()): Replay {
+  const ours = messages.counts.jobs.ours + messages.counts.steps.ours + messages.counts.lineage.ours;
+  if (ours === 0) findings.mismatch(null, `no message on the three topics belongs to run "${messages.run}"`);
   for (const text of messages.malformed) findings.mismatch(null, `malformed message: ${text}`);
   const founded = foundRun(messages, defaults, findings);
   let state = founded.state;

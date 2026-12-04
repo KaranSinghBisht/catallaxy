@@ -20,6 +20,8 @@ export interface JobRow {
   readonly number: number;
   readonly mode: "train" | "test";
   readonly steps: number;
+  /** Each step's published action hash, in order. */
+  readonly hashes: readonly string[];
   readonly scoreBp: number;
   readonly end: JobEnd;
   /** As the replay finds it. */
@@ -116,7 +118,7 @@ export function replayTrainJob(state: ReplayState, plan: JobPlan, config: Engine
     accounts: c.accounts,
   };
   const row: JobRow = {
-    jobId: plan.jobId, number, mode: "train", steps: plan.steps.length, scoreBp: result.s, end: played.end, void: settled.isVoid,
+    jobId: plan.jobId, number, mode: "train", steps: plan.steps.length, hashes: plan.steps.map((step) => step.h), scoreBp: result.s, end: played.end, void: settled.isVoid,
     settlement: settled.settlement, rent, tx: result.tx, deaths: c.deaths, births: c.births, ledger: next.ledger, minds: next.minds.length,
   };
   return { state: next, row };
@@ -131,7 +133,7 @@ export function replayTestJob(state: ReplayState, plan: JobPlan, config: EngineC
   if (result.tx.length > 0) book.mismatch(`a test job moves no money, but its result names ${result.tx.length} transactions`);
   for (const message of plan.lineage) book.mismatch(`lineage #${message.seq}: a ${message.t} during a test job`);
   return {
-    jobId: plan.jobId, number: 0, mode: "test", steps: plan.steps.length, scoreBp: result.s, end: played.end, void: false,
+    jobId: plan.jobId, number: 0, mode: "test", steps: plan.steps.length, hashes: plan.steps.map((step) => step.h), scoreBp: result.s, end: played.end, void: false,
     settlement: [], rent: [], tx: result.tx, deaths: [], births: [], ledger: state.ledger, minds: state.minds.length,
   };
 }

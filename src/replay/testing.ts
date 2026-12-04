@@ -29,6 +29,8 @@ export interface Snapshot {
 
 export interface Scenario {
   readonly chain: FakeChain;
+  /** The engine's state after the last job. */
+  readonly state: EconomyState;
   readonly records: readonly JobRecord[];
   readonly snapshots: readonly Snapshot[];
   readonly jobFiles: ReadonlyMap<string, DeskJob>;
@@ -96,5 +98,5 @@ export async function playScenario(input: ScenarioInput): Promise<Scenario> {
       snapshots.push(snapshot(chain, record.jobId));
     }
   }
-  return { chain, records, snapshots, jobFiles: new Map([...train, ...held].map((job) => [job.id, job])) };
+  return { chain, state, records, snapshots, jobFiles:new Map([...train, ...held].map((job) => [job.id, job])) };
 }
