@@ -1,15 +1,21 @@
 {
   "id": "t16",
-  "token": "0.0.4690875",
+  "token": "0.0.10646401",
   "network": "testnet",
-  "snapshot": null,
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check WAAAAAAAAA (0.0.4690875) before we buy 2 HBAR of it. Our conditions: it charges no fee on transfers, there is at least 500 HBAR in its V1 pool against HBAR and its largest holder, leaving the pool aside, has at most 60% of the supply. Buy if they all hold; if not, reject and list the problems.",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "D",
+  "tradeHbar": 1,
+  "brief": "A client holds 14 sUSD (0.0.10646401), bought on Nov 7, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 40% since we bought. Otherwise reduce if the V1 pool has lost more than 50% of its HBAR since then. Otherwise keep. Do not trade; just give the verdict.",
+  "position": {
+    "units": "14000000",
+    "since": "2026-11-07T01:19:00Z"
+  },
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 0,
-    "minPoolHbar": 500,
-    "maxHolderPct": 60
+    "exitDropPct": 40,
+    "reduceDrainPct": 50,
+    "reduceImpactPct": null
   }
 }

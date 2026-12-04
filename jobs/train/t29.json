@@ -2,16 +2,14 @@
   "id": "t29",
   "token": "0.0.10838433",
   "network": "testnet",
-  "snapshot": null,
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check FSPK (0.0.10838433) before we buy 2 HBAR of it. Our conditions: nobody is able to freeze an account, no account other than that pool holds more than 75% of the supply and any transfer fee is at most 1%. Buy if they all hold; if not, reject and list the problems.",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "E",
+  "tradeHbar": 1,
+  "brief": "How much FSPK (0.0.10838433) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
   "rule": {
-    "forbidKeys": [
-      "freeze"
-    ],
-    "maxFeeBp": 100,
-    "minPoolHbar": null,
-    "maxHolderPct": 75
+    "maxImpactBp": 300
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "h15",
-  "token": "0.0.1067095",
+  "token": "0.0.751086",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
@@ -8,11 +8,14 @@
   },
   "family": "A",
   "tradeHbar": 2,
-  "brief": "A client wants 2 HBAR put into $FROGMI (0.0.1067095). Go ahead only if it charges no fee on transfers, there is at least 250 HBAR in its V1 pool against HBAR and its largest holder, leaving the pool aside, has at most 50% of the supply. If any of that fails, do not buy, and name what failed.",
+  "brief": "Buy 2 HBAR of SHIBR (0.0.751086) only if its largest holder, leaving the pool aside, has at most 60% of the supply, it takes no more than 0.5% of a transfer in fees and the token has no KYC or freeze key. Otherwise refuse and say why.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 0,
-    "minPoolHbar": 250,
-    "maxHolderPct": 50
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
   }
 }

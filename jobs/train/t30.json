@@ -3,10 +3,13 @@
   "token": "0.0.4642794",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 1,
-  "brief": "Buy Doos 2 (0.0.4642794) with 1 HBAR on whichever venue pays more. Slippage limit: 2%.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "A client wants 2 HBAR put into Doos 2 (0.0.4642794). Go ahead only if any transfer fee is at most 0.5% and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 200
+    "forbidKeys": [],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
   }
 }

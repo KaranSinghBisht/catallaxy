@@ -1,21 +1,18 @@
 {
   "id": "h03",
-  "token": "0.0.7812370",
+  "token": "0.0.10890595",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of LPTRADE (0.0.7812370) only if nobody is able to freeze an account or pause all transfers and its SaucerSwap V1 pool holds at least 100 HBAR. Otherwise refuse and say why.",
+  "tradeHbar": 1,
+  "brief": "Buy 1 HBAR of V4ED (0.0.10890595) only if there is at least 250 HBAR in its V1 pool against HBAR, its largest holder, leaving the pool aside, has at most 15% of the supply and any transfer fee is at most 1%. Otherwise refuse and say why.",
   "rule": {
-    "forbidKeys": [
-      "freeze",
-      "pause"
-    ],
-    "maxFeeBp": null,
-    "minPoolHbar": 100,
-    "maxHolderPct": null
+    "forbidKeys": [],
+    "maxFeeBp": 100,
+    "minPoolHbar": 250,
+    "maxHolderPct": 15
   }
 }

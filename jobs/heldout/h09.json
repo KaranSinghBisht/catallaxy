@@ -1,20 +1,21 @@
 {
   "id": "h09",
-  "token": "0.0.887176",
-  "network": "mainnet",
+  "token": "0.0.10674431",
+  "network": "testnet",
   "snapshot": {
-    "block": 103100009,
-    "timestamp": "1796349078.888876358"
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
   },
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of GoldCrab (0.0.887176) only if nobody is able to pause all transfers and its SaucerSwap V1 pool holds at least 250 HBAR. Otherwise refuse and say why.",
+  "brief": "A client wants 1 HBAR put into LBD (0.0.10674431). Go ahead only if it takes no more than 0.5% of a transfer in fees and the token has no wipe or freeze key. If any of that fails, do not buy, and name what failed.",
   "rule": {
     "forbidKeys": [
-      "pause"
+      "wipe",
+      "freeze"
     ],
-    "maxFeeBp": null,
-    "minPoolHbar": 250,
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
     "maxHolderPct": null
   }
 }

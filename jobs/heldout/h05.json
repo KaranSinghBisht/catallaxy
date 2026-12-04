@@ -1,22 +1,21 @@
 {
   "id": "h05",
-  "token": "0.0.5379574",
+  "token": "0.0.8498885",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
   "family": "A",
-  "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into mtd (0.0.5379574). Go ahead only if the token has no KYC, wipe or freeze key, its SaucerSwap V1 pool holds at least 100 HBAR and it takes no more than 0.5% of a transfer in fees. If any of that fails, do not buy, and name what failed.",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of TDF (0.0.8498885) only if no key exists that lets someone pause all transfers or freeze an account, it charges no fee on transfers and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse and say why.",
   "rule": {
     "forbidKeys": [
-      "kyc",
-      "wipe",
+      "pause",
       "freeze"
     ],
-    "maxFeeBp": 50,
-    "minPoolHbar": 100,
+    "maxFeeBp": 0,
+    "minPoolHbar": 500,
     "maxHolderPct": null
   }
 }

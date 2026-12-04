@@ -2,14 +2,20 @@
   "id": "t01",
   "token": "0.0.7873879",
   "network": "testnet",
-  "snapshot": null,
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of B45LP (0.0.7873879) only if any transfer fee is at most 1% and there is at least 100 HBAR in its V1 pool against HBAR. Otherwise refuse and say why.",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "D",
+  "tradeHbar": 1,
+  "brief": "A client holds 3,300 B45LP (0.0.7873879), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Reduce if the V1 pool has lost more than 25% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 3% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "position": {
+    "units": "330000000000",
+    "since": "2026-11-18T01:19:00Z"
+  },
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 100,
-    "minPoolHbar": 100,
-    "maxHolderPct": null
+    "exitDropPct": null,
+    "reduceDrainPct": 25,
+    "reduceImpactPct": 3
   }
 }

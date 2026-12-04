@@ -1,15 +1,19 @@
 {
   "id": "t17",
-  "token": "0.0.7851632",
+  "token": "0.0.4690875",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "Size a sale for us without making it: the largest amount of FFT (0.0.7851632) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 3% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+  "snapshot": null,
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "A client wants 2 HBAR put into WAAAAAAAAA (0.0.4690875). Go ahead only if no key exists that lets someone freeze an account, demand KYC before an account can hold it or pause all transfers and no account other than that pool holds more than 60% of the supply. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxImpactBp": 300
+    "forbidKeys": [
+      "freeze",
+      "kyc",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
   }
 }

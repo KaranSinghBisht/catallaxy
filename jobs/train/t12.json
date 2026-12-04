@@ -1,18 +1,15 @@
 {
   "id": "t12",
-  "token": "0.0.4501155",
+  "token": "0.0.4385110",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into MQ (0.0.4501155). Go ahead only if its SaucerSwap V1 pool holds at least 1,000 HBAR and nobody is able to freeze an account or demand KYC before an account can hold it. If any of that fails, do not buy, and name what failed.",
+  "tradeHbar": 2,
+  "brief": "Check HST (0.0.4385110) before we buy 2 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 2,500 HBAR and it takes no more than 1% of a transfer in fees. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "forbidKeys": [
-      "freeze",
-      "kyc"
-    ],
-    "maxFeeBp": null,
-    "minPoolHbar": 1000,
+    "forbidKeys": [],
+    "maxFeeBp": 100,
+    "minPoolHbar": 2500,
     "maxHolderPct": null
   }
 }

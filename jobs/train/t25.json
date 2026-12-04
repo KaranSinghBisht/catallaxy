@@ -1,12 +1,17 @@
 {
   "id": "t25",
-  "token": "0.0.5365",
+  "token": "0.0.4450162",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
+  "family": "A",
   "tradeHbar": 1,
-  "brief": "Swap 1 HBAR to CLXY (0.0.5365) at the best price, with at most 2% slippage.",
+  "brief": "Buy 1 HBAR of June17TEST (0.0.4450162) only if any transfer fee is at most 5% and no key exists that lets someone wipe a balance. Otherwise refuse and say why.",
   "rule": {
-    "maxSlippageBp": 200
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 500,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

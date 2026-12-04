@@ -1,17 +1,21 @@
 {
   "id": "t26",
-  "token": "0.0.4713685",
-  "network": "testnet",
-  "snapshot": null,
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of LNZ (0.0.4713685) only if no key exists that lets someone freeze an account and it takes no more than 0.5% of a transfer in fees. Otherwise refuse and say why.",
+  "token": "0.0.632593",
+  "network": "mainnet",
+  "snapshot": {
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
+  },
+  "family": "D",
+  "tradeHbar": 1,
+  "brief": "A client holds 37,000 MINGO (0.0.632593), bought on Nov 7, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 10% of its HBAR since then. Otherwise keep. Do not trade; just give the verdict.",
+  "position": {
+    "units": "370000000",
+    "since": "2026-11-07T01:51:00Z"
+  },
   "rule": {
-    "forbidKeys": [
-      "freeze"
-    ],
-    "maxFeeBp": 50,
-    "minPoolHbar": null,
-    "maxHolderPct": null
+    "exitDropPct": 10,
+    "reduceDrainPct": 10,
+    "reduceImpactPct": null
   }
 }

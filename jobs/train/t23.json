@@ -1,19 +1,21 @@
 {
   "id": "t23",
-  "token": "0.0.4626930",
+  "token": "0.0.4641907",
   "network": "testnet",
-  "snapshot": null,
-  "family": "A",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "D",
   "tradeHbar": 1,
-  "brief": "Check blah-II (0.0.4626930) before we buy 1 HBAR of it. Our conditions: the token has no pause, KYC or freeze key and no account other than that pool holds more than 60% of the supply. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "A client holds 3 Thurs 2 (0.0.4641907), bought on Nov 25, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 20% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "position": {
+    "units": "3000000",
+    "since": "2026-11-25T01:19:00Z"
+  },
   "rule": {
-    "forbidKeys": [
-      "pause",
-      "kyc",
-      "freeze"
-    ],
-    "maxFeeBp": null,
-    "minPoolHbar": null,
-    "maxHolderPct": 60
+    "exitDropPct": 20,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 1
   }
 }

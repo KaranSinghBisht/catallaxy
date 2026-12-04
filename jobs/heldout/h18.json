@@ -1,15 +1,18 @@
 {
   "id": "h18",
-  "token": "0.0.541564",
+  "token": "0.0.1173710",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
     "timestamp": "1796349078.888876358"
   },
-  "family": "B",
-  "tradeHbar": 1,
-  "brief": "Buy WETH[hts] (0.0.541564) with 1 HBAR on whichever venue pays more. Slippage limit: 0.25%.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "A client wants 2 HBAR put into CYBER (0.0.1173710). Go ahead only if there is at least 25,000 HBAR in its V1 pool against HBAR, it takes no more than 1% of a transfer in fees and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 25
+    "forbidKeys": [],
+    "maxFeeBp": 100,
+    "minPoolHbar": 25000,
+    "maxHolderPct": 60
   }
 }

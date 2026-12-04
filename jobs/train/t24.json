@@ -1,15 +1,18 @@
 {
   "id": "t24",
-  "token": "0.0.4641907",
+  "token": "0.0.4713685",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "How much Thurs 2 (0.0.4641907) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 0.5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "snapshot": null,
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of LNZ (0.0.4713685) only if the token has no pause or freeze key and transfers of it carry no custom fee. Otherwise refuse and say why.",
   "rule": {
-    "maxImpactBp": 50
+    "forbidKeys": [
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

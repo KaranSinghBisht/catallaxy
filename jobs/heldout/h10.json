@@ -1,21 +1,21 @@
 {
   "id": "h10",
-  "token": "0.0.784681",
-  "network": "mainnet",
+  "token": "0.0.5379574",
+  "network": "testnet",
   "snapshot": {
-    "block": 103100009,
-    "timestamp": "1796349078.888876358"
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
   },
-  "family": "A",
+  "family": "D",
   "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of ETT (0.0.784681) only if no account other than that pool holds more than 25% of the supply, any transfer fee is at most 0.5% and nobody is able to wipe a balance or freeze an account. Otherwise refuse and say why.",
+  "brief": "We hold 180,000,000 mtd (0.0.5379574), bought on Nov 18, 2026 at 01:19 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 5% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "position": {
+    "units": "18000000000000000",
+    "since": "2026-11-18T01:19:00Z"
+  },
   "rule": {
-    "forbidKeys": [
-      "wipe",
-      "freeze"
-    ],
-    "maxFeeBp": 50,
-    "minPoolHbar": null,
-    "maxHolderPct": 25
+    "exitDropPct": 50,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 5
   }
 }

@@ -1,18 +1,19 @@
 {
   "id": "t10",
-  "token": "0.0.7961329",
+  "token": "0.0.3683120",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Check A50LP (0.0.7961329) before we buy 1 HBAR of it. Our conditions: no key exists that lets someone wipe a balance or freeze an account and any transfer fee is at most 1%. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "A client wants 1 HBAR put into MOUTH (0.0.3683120). Go ahead only if nobody is able to wipe a balance, pause all transfers or demand KYC before an account can hold it, there is at least 250 HBAR in its V1 pool against HBAR and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
   "rule": {
     "forbidKeys": [
       "wipe",
-      "freeze"
+      "pause",
+      "kyc"
     ],
-    "maxFeeBp": 100,
-    "minPoolHbar": null,
+    "maxFeeBp": 0,
+    "minPoolHbar": 250,
     "maxHolderPct": null
   }
 }

@@ -1,12 +1,18 @@
 {
   "id": "t15",
-  "token": "0.0.10646401",
+  "token": "0.0.4626930",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
+  "family": "A",
   "tradeHbar": 1,
-  "brief": "Buy sUSD (0.0.10646401) with 1 HBAR on whichever venue pays more. Slippage limit: 0.5%.",
+  "brief": "A client wants 1 HBAR put into blah-II (0.0.4626930). Go ahead only if transfers of it carry no custom fee and nobody is able to pause all transfers or freeze an account. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }
