@@ -69,6 +69,16 @@ export interface CallTrace {
   readonly outputTokens: number;
 }
 
+/** One step of a single agent that holds several tools (the baseline, not a mind). */
+export interface SoloCall {
+  readonly system: string;
+  readonly turn: string;
+  /** The tools offered, by role name. */
+  readonly roles: readonly string[];
+  readonly job: string;
+  readonly step: number;
+}
+
 export interface AnthropicModelDeps {
   readonly client: MessagesClient;
   readonly meter: SpendMeter;
@@ -210,6 +220,37 @@ export class AnthropicModel implements ModelPort {
     const input = this.answer(reply, mind.role, z.unknown());
     this.note("act", mind, view, reply, input);
     return input;
+  }
+
+  /**
+   * One step of the baseline agent: the same model, effort and output cap as a mind's action, all of
+   * `call.roles` offered, and exactly one tool call required. Returns the tool's name and input.
+   */
+  async choose(call: SoloCall): Promise<{ role: string; input: unknown }> {
+    const reply = await this.ask("act", {
+      model: this.settings.model,
+      max_tokens: this.settings.actMaxTokens,
+      thinking: { type: "disabled" },
+      output_config: { effort: this.settings.effort },
+      system: call.system,
+      messages: [{ role: "user", content: call.turn }],
+      tools: call.roles.map((role) => this.toolOf(role)),
+      tool_choice: { type: "any", disable_parallel_tool_use: true },
+    });
+    const uses = reply.content.flatMap((block) => (block.type === "tool_use" ? [block] : []));
+    const [use] = uses;
+    if (uses.length !== 1 || use === undefined) throw new ModelError(`the model made ${uses.length} tool calls, not one`);
+    if (!call.roles.includes(use.name)) throw new ModelError("the model called a tool that was not offered");
+    this.deps.trace?.({
+      kind: "act",
+      mind: "solo",
+      job: call.job,
+      step: call.step,
+      answer: { role: use.name, input: use.input },
+      inputTokens: reply.usage.input_tokens,
+      outputTokens: reply.usage.output_tokens,
+    });
+    return { role: use.name, input: use.input };
   }
 
   private async write(kind: "mutate" | "amend", mind: Mind, instructions: string, material: string): Promise<string> {

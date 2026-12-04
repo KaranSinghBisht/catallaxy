@@ -58,6 +58,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `prompts/` | Claude | The wake-up question and the two birth instructions follow the paper's; the wording is ours. The builder may edit them before the training run |
 | `src/model/` (Anthropic adapter, prompt builder, strict schemas, spend meter) and its tests | Claude | Written from Anthropic's SDK reference; tested against a stand-in client |
 | `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
+| `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all five tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
 | `src/run/` (train, heldout, model-check, retire, assemble, files, jobs, report) and its tests | Claude | The commands that play jobs on testnet, save a run's files and resume it |
 | `src/desk/dex.ts`, `src/desk/v2-call.ts` | Claude | Addresses from SaucerSwap's documentation; a V2 quote is the buy itself, simulated (see `docs/notes/spikes.md`) |
