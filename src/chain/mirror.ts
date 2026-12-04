@@ -30,18 +30,33 @@ export async function mirrorGet(network: Network, path: string, attempts = 4): P
   throw new ChainError(`mirror node request failed for ${path} (status ${lastStatus})`);
 }
 
-/** POST to a mirror-node path (used for free contract calls). Throws with the node's own reason on a revert. */
-export async function mirrorPost(network: Network, path: string, body: unknown): Promise<unknown> {
-  const response = await fetch(`${BASE[network]}${path}`, {
-    method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify(body),
-  });
-  const parsed = (await response.json().catch(() => null)) as unknown;
-  if (response.ok) return parsed;
-  const detail = errorSchema.safeParse(parsed);
-  const reason = detail.success ? detail.data._status.messages.map((m) => m.detail ?? m.message).join("; ") : "";
-  throw new ChainError(`mirror node call failed for ${path} (status ${response.status}) ${reason}`.trim());
+/**
+ * POST to a mirror-node path (used for free contract calls). Throws with the node's own reason on
+ * a revert (status 400). Retries on throttling, server errors and dropped connections.
+ */
+export async function mirrorPost(network: Network, path: string, body: unknown, attempts = 4): Promise<unknown> {
+  let last = "no response";
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    if (attempt > 0) await sleep(500 * 2 ** attempt);
+    let response: Response;
+    try {
+      response = await fetch(`${BASE[network]}${path}`, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      last = "the connection failed";
+      continue;
+    }
+    const parsed = (await response.json().catch(() => null)) as unknown;
+    if (response.ok) return parsed;
+    const detail = errorSchema.safeParse(parsed);
+    const reason = detail.success ? detail.data._status.messages.map((m) => m.detail ?? m.message).join("; ") : "";
+    last = `status ${response.status}${reason === "" ? "" : ` ${reason}`}`;
+    if (response.status !== 429 && response.status < 500) break;
+  }
+  throw new ChainError(`mirror node call failed for ${path} (${last})`);
 }
 
 const errorSchema = z.object({

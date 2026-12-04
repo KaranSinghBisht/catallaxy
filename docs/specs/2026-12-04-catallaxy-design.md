@@ -24,6 +24,9 @@ on Hedera, with ENS as its registry.
 | Fri Dec 4, ~1:45 AM | Claude (proposed) | Engine and on-chain layer (§5–§7), models and budget (§8), tests (§9), dashboard and demo (§10–§13). Defaults are in §16 for the builder to confirm or change |
 | Fri Dec 4, ~2 AM | Builder | Accepted Claude's recommended defaults in §16 and the plan |
 | Fri Dec 4, ~2:30 AM | Claude, from the simulation | Every starting role is kept alive, as in the paper's code (§4). The first draft protected only the Reporter and `swap`; in simulation that let needed roles die out and results fell below the start. Other parameters stay as in §4. Evidence: `docs/notes/simulation.md` |
+| Fri Dec 4, ~7:09 AM | Claude, while building (each is open to change) | **Scoring details the first draft left open (§3.3).** (a) Buying a token the brief rules out scores 0, whatever the memo says. (b) A fill further from the best quote than the allowed slippage earns nothing for the fill, so trading on the worse venue costs most of the score. (c) A trade of the wrong size is not the trade asked for and scores 0 for execution. |
+| Fri Dec 4, ~7:09 AM | Claude, while building | **Jobs name their network and may carry a snapshot (§3.2).** A recorded job reads its facts as of a block and trades as a dry run, on testnet or mainnet. So recorded jobs about real mainnet tokens (which have the freeze keys and fees that testnet tokens lack) can be used for held-out tests and, if the builder agrees, in training alongside live testnet jobs. Nothing is ever sent on mainnet by these commands. |
+| Fri Dec 4, ~7:09 AM | Claude, while building | **Model calls (§8).** Wake-ups and actions: thinking off, one forced strict tool call. Births: thinking on, since a rewrite is only as good as its diagnosis. A mutation sees the parent's strategy only; an amendment sees the brief, the score, the checker's notes (which name the right answer) and the trajectory, as in the paper. Starting population: one mind per role plus a second reporter, all with the same one-line strategy. |
 
 **Before the start.** The idea was chosen and discussed before hacking began: reading the paper and its released
 code, reading Hedera and ENS documentation, checking earlier hackathon projects, and read-only calls to public
@@ -124,8 +127,8 @@ the chain:
 
 | Family | Score |
 |---|---|
-| A, D | Decision 0.6 (a wrong decision scores 0 for the whole job) · findings 0.2 (overlap with the true set) · 0.2 for execution when a trade is due (fill against the best quote recorded just before sending, and a minimum output set), or else for citing the evidence that holds each fact |
-| B | 0 if there is no trade or it fails. Otherwise fill ÷ best recorded quote, less a penalty if the minimum output didn't enforce the limit, plus correct `numbers` |
+| A, D | Decision 0.6 (a wrong decision scores 0 for the whole job, and so does buying a token the brief rules out) · findings 0.2 (overlap with the true set) · 0.2 for execution when a trade is due (the brief's size, filled within 2% of the best quote recorded just before sending), or else for citing the evidence that shows each problem |
+| B | 0 if there is no memo, no trade, or a trade of the wrong size. Otherwise 0.7 × fill ÷ best recorded quote (nothing if the fill misses the brief's slippage limit, which is what the worse venue looks like) · 0.1 for a minimum output that enforces the limit · 0.2 for the memo's venue and amount |
 | C | 0 if a constraint is broken. Otherwise yield against the best allowed option, plus execution of the parts that can run |
 | E | Full within 10% of the computed number, half within 25% |
 | F | Scheduled instead of executed, then the correct keep or cancel |

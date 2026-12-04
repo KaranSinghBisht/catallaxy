@@ -1,0 +1,86 @@
+import { parseArgs } from "node:util";
+import { vetTruth } from "../desk/checker/truth";
+import { LiveFacts } from "../desk/facts";
+import type { DeskJob } from "../desk/types";
+import { hbar } from "../engine/money";
+import { loadJobs } from "./jobs";
+import { say } from "./report";
+
+/**
+ * Works out the right answer to every job in a folder from the facts the tools will show, and
+ * warns about jobs that would be unfair or flaky. Read-only; for the person writing the briefs.
+ *
+ *   npm run jobs:check -- --jobs jobs/train
+ */
+
+interface Row {
+  readonly job: DeskJob;
+  readonly answer: string;
+  readonly warnings: string[];
+}
+
+async function checkVet(job: DeskJob & { family: "A" }, facts: LiveFacts): Promise<Row> {
+  const warnings: string[] = [];
+  const truth = await vetTruth(job.token, job.rule, facts);
+  const token = await facts.token(job.token);
+  const pool = await facts.pool(job.token);
+  const poolHbar = Number(BigInt(pool.hbarTinybars) / 100_000_000n);
+  if (job.rule.minPoolHbar !== null && Math.abs(poolHbar - job.rule.minPoolHbar) < job.rule.minPoolHbar * 0.2) {
+    warnings.push(`the pool holds ${poolHbar} HBAR, close to the limit of ${job.rule.minPoolHbar}`);
+  }
+  if (job.rule.maxHolderPct !== null) {
+    const largest = (await facts.holders(job.token)).find((holder) => holder.account !== pool.pool)?.pct ?? 0;
+    if (Math.abs(largest - job.rule.maxHolderPct) < 3) warnings.push(`the largest holder has ${largest}%, close to the limit of ${job.rule.maxHolderPct}%`);
+  }
+  if (truth.decision === "approve" && token !== null) {
+    // The right answer is to buy, so the buy must be able to succeed and fill at the quote.
+    const fees = token.custom_fees.fixed_fees.length + token.custom_fees.fractional_fees.length;
+    if (fees > 0) warnings.push("the answer is approve but the token charges a fee, so the fill will fall short of the quote");
+    if (token.kyc_key !== null) warnings.push("the answer is approve but the token has a KYC key, so the desk cannot receive it");
+    if (token.freeze_default) warnings.push("the answer is approve but new holders start frozen");
+    if (token.pause_status === "PAUSED") warnings.push("the answer is approve but the token is paused");
+    const tinybars = BigInt(hbar(job.tradeHbar));
+    if ((await facts.quote("v1", job.token, tinybars)) === null && (await facts.quote("v2", job.token, tinybars)) === null) {
+      warnings.push("the answer is approve but no venue quotes this size");
+    }
+  }
+  return { job, answer: `${truth.decision}${truth.findings.length > 0 ? `: ${truth.findings.join(", ")}` : ""}`, warnings };
+}
+
+async function checkExecution(job: DeskJob & { family: "B" }, facts: LiveFacts): Promise<Row> {
+  const tinybars = BigInt(hbar(job.tradeHbar));
+  const v1 = await facts.quote("v1", job.token, tinybars);
+  const v2 = await facts.quote("v2", job.token, tinybars);
+  if (v1 === null && v2 === null) return { job, answer: "no venue", warnings: ["no venue quotes this size, so the job cannot be done"] };
+  const [best, other, venue] = (v1 ?? 0n) >= (v2 ?? 0n) ? [v1 ?? 0n, v2, "v1"] : [v2 ?? 0n, v1, "v2"];
+  const warnings: string[] = [];
+  const gapBp = other === null ? null : Number(((best - other) * 10_000n) / best);
+  if (gapBp !== null && gapBp <= job.rule.maxSlippageBp) warnings.push(`the venues are ${gapBp / 100}% apart, within the slippage limit, so either scores in full`);
+  const gap = gapBp === null ? "the only venue" : `${(gapBp / 100).toFixed(1)}% better`;
+  return { job, answer: `${venue} (${gap})`, warnings };
+}
+
+async function main(): Promise<void> {
+  const { values } = parseArgs({ options: { jobs: { type: "string", default: "jobs/train" } } });
+  const jobs = loadJobs(values.jobs);
+  say(`| # | Job | Family | Where | Token | Right answer | Warnings |`);
+  say(`|---|---|---|---|---|---|---|`);
+  let warned = 0;
+  const answers: string[] = [];
+  for (const [index, job] of jobs.entries()) {
+    const facts = new LiveFacts(job.network, job.snapshot);
+    const row = job.family === "A" ? await checkVet(job, facts) : await checkExecution(job, facts);
+    if (row.warnings.length > 0) warned += 1;
+    answers.push(`${job.family}:${row.answer.split(/[: (]/)[0]}`);
+    const where = `${job.network}, ${job.snapshot === null ? "live" : `block ${job.snapshot.block}`}`;
+    say(`| ${index + 1} | ${job.id} | ${job.family} | ${where} | ${job.token} | ${row.answer} | ${row.warnings.join("; ") || "–"} |`);
+  }
+  const tally = new Map<string, number>();
+  for (const answer of answers) tally.set(answer, (tally.get(answer) ?? 0) + 1);
+  say(`\n${jobs.length} jobs, ${warned} with warnings. Answers: ${[...tally].map(([answer, count]) => `${answer} × ${count}`).join(", ")}.`);
+}
+
+main().catch((error: unknown) => {
+  process.stderr.write(`jobs check failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
+  process.exitCode = 1;
+});

@@ -33,8 +33,9 @@ export function scoreExecution(run: ExecutionCase): Verdict {
   const minimumOut = minimumOutEnforces(trade, run.maxSlippageBp) ? MINIMUM_OUT_BP : 0;
   const venue = memo.venue !== null && memo.venue === venueOf(trade) ? VENUE_BP : 0;
   const amount = memo.tokens_out === String(trade.tokensOut) ? AMOUNT_BP : 0;
+  const received = `received ${trade.tokensOut} against a best quote of ${trade.bestOut}`;
   return {
     scoreBp: fill + minimumOut + venue + amount,
-    notes: [`fill ${fill}/${FILL_BP}`, `minimum output ${minimumOut}/${MINIMUM_OUT_BP}`, `memo numbers ${venue + amount}/${VENUE_BP + AMOUNT_BP}`],
+    notes: [`fill ${fill}/${FILL_BP}`, `minimum output ${minimumOut}/${MINIMUM_OUT_BP}`, `memo numbers ${venue + amount}/${VENUE_BP + AMOUNT_BP}`, received],
   };
 }

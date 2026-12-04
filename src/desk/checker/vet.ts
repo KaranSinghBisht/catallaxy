@@ -35,7 +35,8 @@ export interface VetCase {
   readonly limits: Pick<DeskLimits, "maxSlippageBp">;
 }
 
-const zero = (note: string): Verdict => ({ scoreBp: 0, notes: [note] });
+/** What was actually wrong with the token, for the notes an amendment learns from. */
+const actual = (truth: VetTruth): string => `broken conditions: ${truth.findings.join(", ") || "none"}`;
 
 /** Shared share of the two sets, 0–10,000. Two empty sets agree fully. */
 function overlapBp(reported: ReadonlySet<FindingCode>, actual: ReadonlySet<FindingCode>): number {
@@ -65,6 +66,7 @@ function citedBp(vet: VetCase, memo: Memo): number {
 
 export function scoreVet(vet: VetCase): Verdict {
   const { truth, memo, trade } = vet;
+  const zero = (note: string): Verdict => ({ scoreBp: 0, notes: [note, actual(truth)] });
   if (memo === null) return zero("no memo was filed");
   if (truth.decision === "reject" && trade !== null) return zero("the desk bought a token that fails the brief");
   if (memo.decision !== truth.decision) return zero(`wrong decision: the right one was ${truth.decision}`);
@@ -81,6 +83,7 @@ export function scoreVet(vet: VetCase): Verdict {
     `decision right (${truth.decision})`,
     `findings ${findings}/${FINDINGS_BP}`,
     `${truth.decision === "approve" ? "trade" : "citations"} ${followThrough}/10000`,
+    actual(truth),
   ];
   return { scoreBp: DECISION_BP + findings + Math.floor((followThrough * FOLLOW_THROUGH_BP) / 10_000), notes };
 }

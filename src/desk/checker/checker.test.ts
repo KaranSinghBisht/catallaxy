@@ -105,8 +105,8 @@ describe("family A: vet a token", () => {
   it("scores a wrong decision zero, either way", async () => {
     const approve = evidenceItem(2, "reporter", memo({ decision: "approve" }), true, true);
     const reject = evidenceItem(2, "reporter", memo({ decision: "reject", findings: [{ code: "wipe_key", evidence: [1] }] }), true, true);
-    expect(await score(strict, [powers, approve], { [SAUCE]: withKeys })).toMatchObject({ scoreBp: 0, notes: ["wrong decision: the right one was reject"] });
-    expect(await score(strict, [powers, reject])).toMatchObject({ scoreBp: 0, notes: ["wrong decision: the right one was approve"] });
+    expect(await score(strict, [powers, approve], { [SAUCE]: withKeys })).toMatchObject({ scoreBp: 0, notes: ["wrong decision: the right one was reject", "broken conditions: freeze_key, wipe_key"] });
+    expect(await score(strict, [powers, reject])).toMatchObject({ scoreBp: 0, notes: ["wrong decision: the right one was approve", "broken conditions: none"] });
   });
 
   it("scores zero when the desk bought a token it should have refused, whatever the memo says", async () => {
@@ -138,7 +138,7 @@ describe("family A: vet a token", () => {
   });
 
   it("scores zero without a memo", async () => {
-    expect(await score(strict, [powers])).toMatchObject({ scoreBp: 0, notes: ["no memo was filed"] });
+    expect(await score(strict, [powers])).toMatchObject({ scoreBp: 0, notes: ["no memo was filed", "broken conditions: none"] });
   });
 });
 
