@@ -28,7 +28,8 @@ export function ReplayPage() {
             Compare the payments that come out with the settlement and rent transactions named in each result, and at the end every living mind&rsquo;s balance with the mirror node.
           </li>
           <li>
-            Check each hidden rule against the commitment posted to the jobs topic before the job, and against the job file in the repository. The rule and its salt are revealed afterwards.
+            Check each hidden rule against the commitment posted to the jobs topic before the job, and against the job file in the repository. A training job&rsquo;s rule and salt are posted
+            straight after the job. A held-out job is played again later, so its rule is posted only after the last held-out pass; until then the replay lists it as not revealed.
           </li>
         </ol>
       </section>

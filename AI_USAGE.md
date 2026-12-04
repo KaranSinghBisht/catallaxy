@@ -66,8 +66,9 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
 | `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all five tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
-| `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-2` is a scripted pipeline test |
+| `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-3` is a scripted pipeline test |
 | `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
+| `src/run/reveal.ts`, `src/run/reveals.ts` | Claude | Posts the held-out jobs' rules after the last held-out pass. What is owed is read from the jobs topic |
 | `src/registry/ens/`, `src/registry/queue.ts`, `spikes/06-ens.ts`, `docs/notes/ens.md` | Claude (an Opus 5.5 agent) | The ENSv2 registry on Sepolia through viem. Contract calls were checked against the ENS contracts' source and documentation; reads were run on Sepolia, writes only simulated |
 | `src/replay/`, `src/run/replay.ts` | Claude (an Opus 5.5 agent; run and checked by the main session) | Recomputes a run from public data only and compares it with the chain. It reuses the engine's functions; it adds a founding message to the jobs topic |
 | `src/run/` (train, heldout, model-check, retire, assemble, files, jobs, report) and its tests | Claude | The commands that play jobs on testnet, save a run's files and resume it |
