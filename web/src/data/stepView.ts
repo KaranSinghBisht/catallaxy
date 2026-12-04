@@ -24,7 +24,7 @@ export interface Bidder {
 /** Bidders by bid, highest first, then by ID so the order is stable. A mind with no bid comes last. */
 export function bidders(awake: readonly string[], bids: Readonly<Record<string, number>>): Bidder[] {
   const ids = [...new Set([...awake, ...Object.keys(bids)])];
-  return ids.map((mind) => ({ mind, bid: bids[mind] ?? null })).sort((a, b) => (b.bid ?? -1) - (a.bid ?? -1) || (a.mind < b.mind ? -1 : 1));
+  return ids.map((mind) => ({ mind, bid: Object.hasOwn(bids, mind) ? bids[mind] ?? null : null })).sort((a, b) => (b.bid ?? -1) - (a.bid ?? -1) || (a.mind < b.mind ? -1 : 1));
 }
 
 export function fromRecord(step: Step): StepView {

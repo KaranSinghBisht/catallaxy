@@ -1,7 +1,7 @@
 import { Amount, MindTag } from "../../components/common";
 import { formatHbar } from "../../lib/format";
 import type { StepView } from "../../data/stepView";
-import type { Evidence } from "../../data/schemas";
+import type { Evidence, JobRecord } from "../../data/schemas";
 import { EvidenceItem } from "./EvidenceItem";
 
 /**
@@ -11,14 +11,27 @@ import { EvidenceItem } from "./EvidenceItem";
 
 interface Props {
   readonly view: StepView;
+  readonly mode: JobRecord["mode"] | null;
   /** The scale of the bars, in tinybars. */
   readonly scale: number;
   readonly evidence: Evidence | null;
   readonly roleOf: (id: string) => string | null;
 }
 
-export function StepCard({ view, scale, evidence, roleOf }: Props) {
-  const winnerRole = roleOf(view.winner);
+function StepPayment({ view, roleOf, mode }: Pick<Props, "view" | "roleOf" | "mode">) {
+  return (
+    <p className="step__pay">
+      <MindTag id={view.winner} role={roleOf(view.winner)} />{" "}
+      {mode === "test" ? (
+        <>bids <Amount tinybars={view.amount} /> and acts once. Nothing is paid because held-out jobs are frozen.</>
+      ) : (
+        <>pays <Amount tinybars={view.amount} /> to {view.paidTo === "house" ? "the house (first step)" : <MindTag id={view.paidTo} role={roleOf(view.paidTo)} />}, then acts once.</>
+      )}
+    </p>
+  );
+}
+
+export function StepCard({ view, mode, scale, evidence, roleOf }: Props) {
   return (
     <li className="step rise" aria-label={`Step ${view.step}`}>
       <div className="step__head">
@@ -46,10 +59,7 @@ export function StepCard({ view, scale, evidence, roleOf }: Props) {
         })}
       </ol>
 
-      <p className="step__pay">
-        <MindTag id={view.winner} role={winnerRole} /> pays <Amount tinybars={view.amount} /> to {view.paidTo === "house" ? "the house (first step)" : <MindTag id={view.paidTo} role={roleOf(view.paidTo)} />}
-        , then acts once.
-      </p>
+      <StepPayment mode={mode} view={view} roleOf={roleOf} />
 
       {evidence === null ? (
         <p className="muted">

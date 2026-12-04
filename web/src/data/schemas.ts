@@ -161,6 +161,8 @@ export const summarySchema = z.object({
 export type Summary = z.infer<typeof summarySchema>;
 
 export const heldoutSummarySchema = z.object({
+  model: z.string().optional(),
+  agent: z.enum(["economy", "single"]).optional(),
   run: z.string(),
   label: z.string(),
   afterTrainingJobs: z.number().int().min(0),

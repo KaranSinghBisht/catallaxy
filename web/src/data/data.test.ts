@@ -45,6 +45,8 @@ describe("minds", () => {
 
   it("reads current wealth from the ledger", () => {
     expect(currentWealth(fixtureRun, "m01")).toBe(60_000_000);
+    expect(currentWealth(fixtureRun, "__proto__")).toBeNull();
+    expect(wealthHistory(fixtureRun.jobs, "__proto__")).toEqual([]);
     expect(currentWealth(fixtureRun, "m03")).toBeNull();
   });
 });

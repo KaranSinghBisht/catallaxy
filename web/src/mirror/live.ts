@@ -32,9 +32,9 @@ export interface LiveState {
 }
 
 export const emptyLive: LiveState = {
-  jobs: {},
+  jobs: Object.create(null),
   order: [],
-  roles: {},
+  roles: Object.create(null),
   cursors: { jobs: 0, steps: 0, lineage: 0 },
   ignored: 0,
   undecodable: 0,
@@ -69,9 +69,9 @@ function applyOne(job: LiveJob, message: LiveMessage): LiveJob {
 
 /** Folds one page of a topic into the state. Messages of other runs only move the cursor. */
 export function applyPage(state: LiveState, topic: TopicName, page: TopicPage, run: string): LiveState {
-  const jobs: Record<string, LiveJob> = { ...state.jobs };
+  const jobs: Record<string, LiveJob> = Object.assign(Object.create(null), state.jobs);
   const order = [...state.order];
-  const roles: Record<string, string> = { ...state.roles };
+  const roles: Record<string, string> = Object.assign(Object.create(null), state.roles);
   let ignored = state.ignored;
   let cursor = state.cursors[topic];
   for (const item of page.messages) {
@@ -87,11 +87,9 @@ export function applyPage(state: LiveState, topic: TopicName, page: TopicPage, r
     /** A seed birth belongs to no job. */
     const id = message.j;
     if (id === null) continue;
-    if (jobs[id] === undefined) {
-      jobs[id] = blank(id);
-      order.push(id);
-    }
-    jobs[id] = applyOne(jobs[id] ?? blank(id), message);
+    const previous = Object.hasOwn(jobs, id) ? jobs[id] : undefined;
+    if (previous === undefined) order.push(id);
+    jobs[id] = applyOne(previous ?? blank(id), message);
   }
   return { jobs, order, roles, cursors: { ...state.cursors, [topic]: cursor }, ignored, undecodable: state.undecodable + page.undecodable };
 }

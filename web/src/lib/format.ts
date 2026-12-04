@@ -7,6 +7,7 @@ export const MIRROR_BASES = {
   mainnet: "https://mainnet.mirrornode.hedera.com",
 } as const;
 
+const scoreFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, roundingMode: "floor" });
 const wholeFormat = new Intl.NumberFormat("en-US");
 
 /** "1.25", "0.11", "-0.4": whole HBAR with thousands separators, 2 to 8 decimals with trailing zeros trimmed. */
@@ -21,12 +22,12 @@ export function formatHbar(tinybars: number, options: { sign?: boolean } = {}): 
 
 /** Basis points as a score between 0 and 1: 9000 becomes "0.90". */
 export function formatScore(basisPoints: number): string {
-  return (basisPoints / 10_000).toFixed(2);
+  return formatMean(basisPoints / 10_000);
 }
 
 /** A score from 0 to 1 (a mean of runs) to two decimals. */
 export function formatMean(value: number): string {
-  return value.toFixed(2);
+  return scoreFormat.format(value);
 }
 
 export const PASS_BP = 6_000;

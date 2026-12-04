@@ -5,7 +5,7 @@ import { shortTransaction, transactionUrl } from "../../lib/format";
 
 /** The transfers that settled the job (and any rent charged after it), with HashScan links. */
 
-function TransferTable({ transfer, network }: { readonly transfer: PaidTransfer; readonly network: string }) {
+export function TransferTable({ transfer, network }: { readonly transfer: PaidTransfer; readonly network: string }) {
   const label = transfer.kind === "settlement" ? "Settlement" : "Rent";
   return (
     <div className="transfer">
@@ -28,8 +28,8 @@ function TransferTable({ transfer, network }: { readonly transfer: PaidTransfer;
             </tr>
           </thead>
           <tbody>
-            {transfer.legs.map((leg) => (
-              <tr key={leg.account}>
+            {transfer.legs.map((leg, index) => (
+              <tr key={`${leg.account}-${index}`}>
                 <td>
                   <MindTag id={leg.account} />
                 </td>

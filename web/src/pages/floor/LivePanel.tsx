@@ -36,7 +36,7 @@ function LiveJobView({ job }: { readonly job: LiveJob }) {
       {job.attempts.length > 1 ? <p className="muted">Replayed after a void attempt; the last attempt is shown.</p> : null}
       <ol className="steps">
         {views.map((view) => (
-          <StepCard key={view.step} view={view} scale={scale} roleOf={(id) => roleOf(id)} evidence={null} />
+          <StepCard key={view.step} view={view} mode={job.mode} scale={scale} roleOf={(id) => roleOf(id)} evidence={null} />
         ))}
       </ol>
       {job.result === null ? null : (
@@ -60,7 +60,7 @@ function LiveJobView({ job }: { readonly job: LiveJob }) {
 }
 
 export function LivePanel({ feed, publishedIds }: { readonly feed: LiveFeed; readonly publishedIds: ReadonlySet<string> }) {
-  const fresh = feed.state.order.map((id) => feed.state.jobs[id]).flatMap((job) => (job === undefined || publishedIds.has(job.id) ? [] : [job]));
+  const fresh = feed.state.order.map((id) => Object.hasOwn(feed.state.jobs, id) ? feed.state.jobs[id] : undefined).flatMap((job) => (job === undefined || publishedIds.has(job.id) ? [] : [job]));
   return (
     <section className="live" aria-labelledby="live-heading">
       <h2 id="live-heading">Live from the topics</h2>

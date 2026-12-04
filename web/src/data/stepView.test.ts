@@ -4,6 +4,7 @@ import { bidders, fromMessage, fromRecord, highestBid } from "./stepView";
 
 describe("step views", () => {
   it("orders bidders by bid, highest first, with ties by ID and mind without a bid last", () => {
+    expect(bidders(["__proto__"], {})).toEqual([{ mind: "__proto__", bid: null }]);
     expect(bidders(["m09", "m02"], { m02: 12, m01: 12, m03: 20 })).toEqual([
       { mind: "m03", bid: 20 },
       { mind: "m01", bid: 12 },

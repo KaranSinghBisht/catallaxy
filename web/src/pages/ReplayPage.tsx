@@ -10,7 +10,7 @@ export function ReplayPage() {
     <>
       <div className="page__head">
         <h1>Replay</h1>
-        <p className="lede">Nothing on this site has to be taken on trust. A run can be recomputed from public records.</p>
+        <p className="lede">Anyone can recompute a run's payments and balances from public records.</p>
       </div>
 
       <section className="card" aria-labelledby="replay-steps">

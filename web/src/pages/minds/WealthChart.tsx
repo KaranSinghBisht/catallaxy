@@ -22,8 +22,8 @@ export function WealthChart({ points }: { readonly points: readonly WealthPoint[
   return (
     <figure className="chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Wealth after each of ${points.length} jobs, from ${formatHbar(points[0]?.wealth ?? 0)} to ${formatHbar(points.at(-1)?.wealth ?? 0)} HBAR`}>
-        {ticks.map((tick) => (
-          <g key={tick}>
+        {ticks.map((tick, index) => (
+          <g key={`${tick}-${index}`}>
             <line x1={PAD.left} x2={W - PAD.right} y1={y(tick)} y2={y(tick)} className="chart__grid" />
             <text x={PAD.left - 8} y={y(tick) + 4} textAnchor="end" className="chart__label">
               {formatHbar(tick)}

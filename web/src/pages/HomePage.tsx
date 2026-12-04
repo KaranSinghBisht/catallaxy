@@ -49,7 +49,7 @@ export function HomePage() {
         <h1>An investment desk with no manager</h1>
         <p className="lede">
           Narrow agents, each with one tool, bid for every step of a job. The winner pays the agent that set it up, acts once, and is paid by the score. Agents that waste money go
-          bankrupt; new ones are born from their records. Every payment is a Hedera transfer.
+          bankrupt; new ones are born from their records. Each job's net payments are settled as Hedera transfers.
         </p>
       </div>
       {index.status === "loading" ? <p role="status">Loading the published runs&hellip;</p> : null}

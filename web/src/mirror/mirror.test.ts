@@ -85,6 +85,19 @@ describe("the live floor", () => {
     expect(state.cursors).toEqual({ jobs: 2, steps: 11, lineage: 0 });
   });
 
+  it("tracks jobs and roles named __proto__ across pages", () => {
+    const id = "__proto__";
+    const birth = { v: 1, t: "birth", run: "r1", id, a: "0.0.1", n: 1, r: "swap", g: 0, by: null, how: "seed", why: "seed", j: null };
+    let state = applyPage(emptyLive, "lineage", page([birth]), "r1");
+    state = applyPage(state, "steps", page([step(id, 1)]), "r1");
+    state = applyPage(state, "jobs", page([result(id)]), "r1");
+    expect(state.order).toEqual([id]);
+    expect(Object.keys(state.jobs)).toEqual([id]);
+    expect(state.jobs[id]?.attempts[0]?.[0]?.j).toBe(id);
+    expect(state.jobs[id]?.result?.s).toBe(9000);
+    expect(state.roles[id]).toBe("swap");
+  });
+
   it("skips other runs' messages but still moves the cursor past them", () => {
     const state = applyPage(emptyLive, "steps", page([step("x", 1, "old"), step("t01", 1)]), "r1");
     expect(state.order).toEqual(["t01"]);
