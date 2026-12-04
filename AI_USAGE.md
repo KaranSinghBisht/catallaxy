@@ -7,6 +7,9 @@ grows.
 
 - **Claude Code** (Anthropic), with the models Claude Fable 5.2, Claude Opus 5.5 and Claude Sonnet 5.5, for
   research, the design spec, planning and code.
+- **Codex CLI** (OpenAI), for applying one code review's list of fixes (Fri Dec 4, afternoon). Claude wrote the
+  brief from the reviewer's findings, read Codex's diff, ran both checks and added what it had missed. Those
+  commits say "Fixes applied with Codex" in their message.
 - **At run time** the desk's minds are calls to Claude Haiku 5.5 through the Anthropic API
   (`src/model/anthropic.ts`). Every prompt they are given is a file in `prompts/`; `prompts/README.md` says which
   parts are fixed and which part the economy rewrites.

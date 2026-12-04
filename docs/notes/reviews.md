@@ -31,3 +31,33 @@ cut-short job simulated: it reported the job, found the balances equal and carri
 
 **Not done:** there are still no tests of `HederaChain` against a fake of the Hedera SDK; it is exercised by the
 spikes and by every run's balance check.
+
+## Dashboard, publishing and baseline — Fri Dec 4, 2026, ~2:50 PM IST (fixes ~3:10 PM)
+
+A Claude Sonnet 5.5 agent that wrote none of it read `web/src`, `src/run/publish.ts`, `src/baseline/`,
+`src/run/baseline.ts` and the baseline's model call. It changed no files. It found no injection and no leaked
+secret: every untrusted string is rendered as text, the only links are built from checked Hedera IDs on a fixed
+host, and the publish whitelist leaves out the call log and `.env`.
+
+The fixes were applied with OpenAI's Codex CLI from a brief written from the findings, then read, checked and
+completed by the main Claude session (which added rows 1 and 9's reset, and the tests for them).
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | A held-out job's published notes named the conditions its token breaks, which is the hidden rule's answer, before the job is played again | `publish:traces` drops that line from held-out traces; the run's own files keep it |
+| 2 | The baseline's result was never published, so the Results page had no baseline row | Published as `heldout-baseline.json` with its traces, and listed in the index |
+| 3 | A scripted baseline or held-out pass (the expert that reads the rule) was not labelled, and could overwrite a real baseline | Held-out summaries carry `model` and `agent`; a scripted baseline is written to its own files; its row is tagged "scripted: a pipeline test, not a result" |
+| 4 | Step cards said "pays" on held-out jobs, where nothing is paid | Held-out steps say the mind bids and acts, and that nothing is paid |
+| 5 | Two paid commands at once each overwrote the other's day total, so the day cap could be passed | Each charge takes a lock, re-reads the file, adds its amount and replaces the file by rename. A corrupt file is reported by name |
+| 6 | Copy claimed more than is true: "every payment is a Hedera transfer"; "nothing has to be taken on trust"; a name lookup that is not connected | Reworded: each job's net payments are settled as transfers; payments and balances can be recomputed; the lookup is described as coming |
+| 7 | Publishing deleted the old data before checking the new | The new folder and index are built beside the old and swapped in only when every file has been read |
+| 8 | A score could round up across the pass line (0.5999 shown as 0.60) | Scores and means are cut to two decimals, never rounded up |
+| 9 | A page that failed to render left a blank screen | An error boundary shows the message as text; going to another page clears it |
+| 10 | A job or mind named `__proto__` in a topic message would stall live mode | Lookups keyed by names from the network use own properties only |
+| 11 | The whole deployment file was copied to the site | Only the network, house, desk and topic IDs are |
+| 12 | Duplicate list keys; bidirectional text could reorder a token name; the baseline's failed-step text differed from the engine's | Keys include the index; text blocks are isolated; one shared constant |
+
+**Not done:** live polling ignores a `Retry-After` header (it backs off to 60 s on its own); a job cut short
+still shows as "in progress" in live view; the error boundary and the text-block styling have been checked by
+tests only, not in a browser; a publish killed during the swap leaves a `.publishing` folder that the next
+publish refuses to overwrite.
