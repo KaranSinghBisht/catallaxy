@@ -40,6 +40,7 @@ it("describes settlement, replay and registry availability", () => {
   expect(indexHtml).toContain(settlement);
   expect(render(<HomePage />)).toContain(settlement.replace("'", "&#x27;"));
   expect(render(<ReplayPage />)).toContain("payments and balances from public records");
+  expect(render(<ReplayPage />)).toContain("npm run replay -- --run fixture</pre>");
   const resolve = render(<ResolvePage />);
   expect(resolve).toContain("Type one to read its account, role and status live from ENS (Sepolia).");
   expect(resolve).toContain("m02.spike06.catallaxy.eth");
@@ -64,4 +65,11 @@ it("names each mind under the run's ENS parent when the run was played with ENS"
   const resolve = renderToStaticMarkup(<MemoryRouter><RunProvider run={run}><ResolvePage /></RunProvider></MemoryRouter>);
   expect(resolve).toContain(`${id}.pilot.catallaxy.eth`);
   expect(resolve).not.toContain("this run was played without ENS");
+});
+
+it("names the job folders in the replay command when the run was played on kept ones", () => {
+  const run = { ...fixtureRun, jobDirs: ["jobs/sample-3/train", "jobs/sample-3/heldout"] };
+  const html = renderToStaticMarkup(<MemoryRouter><RunProvider run={run}><ReplayPage /></RunProvider></MemoryRouter>);
+  expect(html).toContain("npm run replay -- --run fixture --jobs jobs/sample-3/train --jobs jobs/sample-3/heldout");
+  expect(html).toContain("<code>jobs/sample-3/train</code> and <code>jobs/sample-3/heldout</code>");
 });

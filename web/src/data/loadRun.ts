@@ -36,6 +36,8 @@ export interface RunData {
   readonly heldout: readonly HeldoutSummary[];
   /** Files that could not be read or did not match their shape; the rest of the run still shows. */
   readonly problems: readonly string[];
+  /** The job folders the run was played on; empty means the defaults, jobs/train and jobs/heldout. */
+  readonly jobDirs: readonly string[];
 }
 
 export interface LoadOptions {
@@ -94,5 +96,6 @@ export async function loadRun(name: string, options: LoadOptions): Promise<RunDa
     summary: summaries.at(-1) ?? null,
     heldout,
     problems,
+    jobDirs: manifest.jobs ?? [],
   };
 }

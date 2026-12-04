@@ -57,6 +57,18 @@ describe("publishing a run", () => {
     expect(readIndex(join(options.out, "index.json"))).toEqual([{ name: "r1", network: "testnet", model: "scripted", jobsRun: 4, minds: 2, dead: 1, heldout: ["gen0"] }]);
   });
 
+  it("names the job folders a run was played on, when it was not played on the defaults", () => {
+    const options = setup(files);
+    publishRun({ ...options, jobs: ["jobs/sample-3/train", "jobs/sample-3/heldout"] });
+    const manifest = JSON.parse(readFileSync(join(options.out, "r1", "manifest.json"), "utf8")) as { jobs?: string[] };
+    expect(manifest.jobs).toEqual(["jobs/sample-3/train", "jobs/sample-3/heldout"]);
+    publishRun(options);
+    expect(JSON.parse(readFileSync(join(options.out, "r1", "manifest.json"), "utf8"))).not.toHaveProperty("jobs");
+    for (const bad of ["../secrets", "jobs", "jobs/../x", "/jobs/train", "jobs/train; rm"]) {
+      expect(() => publishRun({ ...options, jobs: [bad] })).toThrow(/is not a folder under jobs/);
+    }
+  });
+
   it.each([true, false])("publishes one baseline under held-out names (real baseline present: %s)", (real) => {
     const options = setup(withRuns({
       "state.json": state,

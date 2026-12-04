@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ExternalLink } from "../components/common";
 import { useRun } from "../context/RunContext";
 import { topicUrl } from "../lib/format";
@@ -65,7 +66,19 @@ export function ReplayPage() {
       <section className="card" aria-labelledby="replay-command">
         <h2 id="replay-command">Run it yourself</h2>
         <p>From a clone of the repository, with Node 22. It needs no keys and sends nothing: it only reads the mirror node.</p>
-        <pre className="text-block">{`npm ci\nnpm run replay -- --run ${run.name}`}</pre>
+        {run.jobDirs.length === 0 ? null : (
+          <p>
+            This run was played on job files that are kept apart from the current ones, so the command names them:{" "}
+            {run.jobDirs.map((dir, index) => (
+              <Fragment key={dir}>
+                {index === 0 ? "" : " and "}
+                <code>{dir}</code>
+              </Fragment>
+            ))}
+            .
+          </p>
+        )}
+        <pre className="text-block">{`npm ci\nnpm run replay -- --run ${run.name}${run.jobDirs.map((dir) => ` --jobs ${dir}`).join("")}`}</pre>
         <p>It prints one line per job and ends with either &ldquo;everything matches&rdquo; or a list of what differs, and exits with an error if anything does.</p>
       </section>
 

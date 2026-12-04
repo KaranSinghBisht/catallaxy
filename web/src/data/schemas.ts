@@ -23,11 +23,16 @@ export const indexEntrySchema = z.object({
 export const indexSchema = z.object({ format: z.literal(1), runs: z.array(indexEntrySchema) });
 export type IndexEntry = z.infer<typeof indexEntrySchema>;
 
+/** A job folder as the replay command takes it, such as jobs/sample-3/train. */
+export const JOB_DIR = /^jobs(?:\/[a-z0-9][a-z0-9_-]*)+$/;
+
 export const manifestSchema = z.object({
   format: z.literal(1),
   run: z.string().regex(RUN_NAME),
   network: networkSchema,
   files: z.array(z.string()),
+  /** The job folders the run was played on, when they are not jobs/train and jobs/heldout. */
+  jobs: z.array(z.string().regex(JOB_DIR)).optional(),
 });
 export type Manifest = z.infer<typeof manifestSchema>;
 

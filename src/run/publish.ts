@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -120,6 +120,21 @@ export interface PublishOptions {
   readonly deployments: string;
   /** Used when the run has no summary yet. */
   readonly network: IndexEntry["network"];
+  /**
+   * The job folders the run was played on, when they are not the defaults (jobs/train and
+   * jobs/heldout). The dashboard puts them in the replay command it shows.
+   */
+  readonly jobs?: readonly string[];
+}
+
+/** A folder under jobs/, written the way the replay command takes it. */
+export const JOB_DIR = /^jobs(?:\/[a-z0-9][a-z0-9_-]*)+$/;
+
+function jobFolders(dirs: readonly string[] | undefined): { jobs?: readonly string[] } {
+  if (dirs === undefined || dirs.length === 0) return {};
+  const bad = dirs.find((dir) => !JOB_DIR.test(dir));
+  if (bad !== undefined) throw new Error(`--jobs ${bad} is not a folder under jobs/ (for example jobs/sample-3/train)`);
+  return { jobs: dirs };
 }
 
 export interface Published {
@@ -240,7 +255,8 @@ export function publishRun(options: PublishOptions): Published {
     const network = summary?.network ?? options.network;
     const deployment = copyDeployment(options, network, next);
     const listed = deployment ? [...files, "deployment.json"].sort() : files;
-    writeFileSync(join(next, "manifest.json"), `${JSON.stringify({ format: 1, run: options.run, network, files: listed }, null, 2)}\n`);
+    const manifest = { format: 1, run: options.run, network, files: listed, ...jobFolders(options.jobs) };
+    writeFileSync(join(next, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
     const entry = buildEntry(options.run, next, files, network, summary?.model ?? null);
     const others = readIndex(join(options.out, "index.json")).filter((other) => other.name !== options.run);
@@ -263,12 +279,16 @@ function main(): void {
       out: { type: "string", default: "web/public/data" },
       deployments: { type: "string", default: "deployments" },
       network: { type: "string", default: "testnet" },
+      jobs: { type: "string", multiple: true },
     },
   });
   if (values.run === undefined) throw new Error("--run is required: the folder name under runs/");
   const network = networkSchema.safeParse(values.network);
   if (!network.success) throw new Error("--network is testnet or mainnet");
-  const result = publishRun({ run: values.run, from: values.from, out: values.out, deployments: values.deployments, network: network.data });
+  const missing = (values.jobs ?? []).find((dir) => statSync(dir, { throwIfNoEntry: false })?.isDirectory() !== true);
+  if (missing !== undefined) throw new Error(`--jobs ${missing} is not a folder`);
+  const jobs = values.jobs === undefined ? {} : { jobs: values.jobs };
+  const result = publishRun({ run: values.run, from: values.from, out: values.out, deployments: values.deployments, network: network.data, ...jobs });
   const say = (line: string): void => void process.stdout.write(`${line}\n`);
   say(`Published run ${values.run} (${result.entry.network}, model ${result.entry.model ?? "not recorded yet"}): ${result.copied} files to ${join(values.out, values.run)}.`);
   say(result.deployment ? "Included the deployment file." : `No deployments/${result.entry.network}.json found; live mode will be unavailable.`);
