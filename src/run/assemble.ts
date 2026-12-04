@@ -11,6 +11,7 @@ import type { DeskJob } from "../desk/types";
 import { JobWorlds } from "../desk/worlds";
 import type { EngineConfig } from "../engine/config";
 import { foundEconomy, refillRoles, type EconomyState, type SeedMind } from "../engine/economy";
+import { foundingMessage } from "../engine/messages";
 import { hbar } from "../engine/money";
 import type { ModelPort, Ports } from "../engine/ports";
 import { seededRng } from "../engine/rng";
@@ -137,7 +138,10 @@ export async function openEconomy(run: Run, files: RunFiles, config: EngineConfi
     return { state, resumed: true, cutShort };
   }
   const float = (await mirrorBalance(network, run.house.id.toString())) ?? 0;
-  const state = await foundEconomy(founders(run.prompts), float, config, run.ports);
+  const seeds = founders(run.prompts);
+  // Before the founders are born, so that a stranger can replay the run from the topics alone.
+  await run.chain.publish("jobs", foundingMessage(config, seeds, float));
+  const state = await foundEconomy(seeds, float, config, run.ports);
   files.saveState(state);
   return { state, resumed: false, cutShort: null };
 }

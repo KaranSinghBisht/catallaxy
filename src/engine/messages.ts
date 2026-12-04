@@ -1,3 +1,5 @@
+import { newbornId } from "./births";
+import type { EngineConfig } from "./config";
 import type { MindRecord } from "./ports";
 import { sha256Hex } from "./rng";
 import type { Mind, MindId, StepRecord } from "./types";
@@ -66,6 +68,36 @@ export function resultMessage(result: JobResult): Message {
     e: result.end,
     void: result.void,
     tx: result.transactions,
+  };
+}
+
+/** What a founder is beyond its birth message: whether it may close a job, and any bid it starts with. */
+export interface FoundingSeed {
+  readonly role: string;
+  readonly terminal: boolean;
+  readonly bid?: number | null;
+}
+
+/**
+ * Posted once, before the founders are born: what a stranger needs, beyond the other messages, to
+ * replay the run from the topics alone. `cfg` is the engine's whole configuration; `house` is the
+ * float the engine counts the house as holding; `term` and `bids` name the founders (m01, m02, …
+ * in order) that are terminal or start with a bid. Their births follow on the lineage topic.
+ */
+export function foundingMessage(config: EngineConfig, seeds: readonly FoundingSeed[], houseFloat: number): Message {
+  const ids = seeds.map((_, index) => newbornId(index + 1));
+  const bids: Record<MindId, number> = {};
+  for (const [index, seed] of seeds.entries()) {
+    if (seed.bid !== undefined && seed.bid !== null) bids[newbornId(index + 1)] = seed.bid;
+  }
+  return {
+    v: 1,
+    t: "found",
+    cfg: { ...config },
+    house: houseFloat,
+    seeds: seeds.length,
+    term: ids.filter((_, index) => seeds[index]?.terminal === true),
+    bids,
   };
 }
 

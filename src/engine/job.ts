@@ -71,7 +71,8 @@ async function takeAction(
   }
 }
 
-function isTerminalStep(step: number, config: EngineConfig): boolean {
+/** On the closing steps only terminal minds may bid. Exported for the replay. */
+export function isTerminalStep(step: number, config: EngineConfig): boolean {
   return step > config.maxSteps - config.terminalSteps;
 }
 
