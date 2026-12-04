@@ -20,6 +20,20 @@ describe("the memo", () => {
     expect(tag("reduce")).toContain('<span class="tag">reduce</span>');
   });
 
+  it("shows a placement's plan as a table of pools and shares, with the cited evidence", () => {
+    const allocation = [
+      { pool: "25280848-1b55-488e-b9af-925c8330e8de", pct: 70, evidence: [1] },
+      { pool: "cash", pct: 30, evidence: [] },
+    ];
+    const html = renderToStaticMarkup(<MemoView evidence={memoItem({ ...base, decision: "place", allocation })} />);
+    expect(html).toContain('<span class="tag">place</span>');
+    expect(html).toContain("Placement plan, 100% of the cash");
+    expect(html).toContain('title="25280848-1b55-488e-b9af-925c8330e8de">25280848…</td>');
+    expect(html).toContain('<td class="num mono">70%</td>');
+    expect(html).toContain("E1");
+    expect(html).not.toContain("No broken conditions reported.");
+  });
+
   it("reads memos written before answers existed", () => {
     const html = renderToStaticMarkup(<MemoView evidence={memoItem({ ...base, decision: "reject" })} />);
     expect(html).toContain('<span class="tag tag--bad">reject</span>');

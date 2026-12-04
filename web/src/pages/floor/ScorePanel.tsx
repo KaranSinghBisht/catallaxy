@@ -2,6 +2,7 @@ import { z } from "zod";
 import { Amount } from "../../components/common";
 import type { Evidence, JobRecord } from "../../data/schemas";
 import { formatScore, PASS_BP, prettyText } from "../../lib/format";
+import { allocationSchema, AllocationView } from "./AllocationView";
 
 /** The Reporter's memo and the checker's score. */
 
@@ -12,6 +13,8 @@ const memoSchema = z.object({
   tokens_out: z.string().nullable(),
   /** Only in memos that answer a question (family E); older traces have no such field. */
   answer_units: z.string().nullable().optional(),
+  /** Only in memos that place cash (family C). */
+  allocation: allocationSchema.nullable().optional(),
   text: z.string(),
 });
 
@@ -28,7 +31,7 @@ export function MemoView({ evidence }: { readonly evidence: Evidence }) {
       </div>
     );
   }
-  const { decision, findings, venue, tokens_out: tokensOut, answer_units: answer, text } = memo.data;
+  const { decision, findings, venue, tokens_out: tokensOut, answer_units: answer, allocation, text } = memo.data;
   return (
     <div className="memo">
       <h3>Memo (E{evidence.n})</h3>
@@ -48,8 +51,9 @@ export function MemoView({ evidence }: { readonly evidence: Evidence }) {
           </>
         )}
       </p>
+      {allocation === null || allocation === undefined ? null : <AllocationView allocation={allocation} />}
       {findings.length === 0 ? (
-        <p className="muted">No broken conditions reported.</p>
+        allocation === null || allocation === undefined ? <p className="muted">No broken conditions reported.</p> : null
       ) : (
         <ul className="memo__findings">
           {findings.map((finding) => (
