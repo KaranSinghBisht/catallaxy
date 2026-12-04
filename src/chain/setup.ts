@@ -5,11 +5,12 @@ import { createAccount } from "./accounts";
 import { newClient, type Network } from "./client";
 import { readDeployment, writeDeployment } from "./deployment";
 import { HederaChain } from "./hedera";
-import { evmAddressOf, houseKey } from "./keys";
+import type { Hex } from "./evm";
+import { deskKey, evmAddressOf, houseKey } from "./keys";
 import { mirrorAccount, waitForMirror } from "./mirror";
 import { createTopic } from "./topics";
 
-/** Finds or creates what the economy needs on a network: the house account and its three topics. */
+/** Finds or creates what the economy needs on a network: the house, its three topics and the desk account. */
 
 export interface House {
   readonly client: Client;
@@ -77,4 +78,30 @@ export async function connectChain(
     topics,
   });
   return { chain, house };
+}
+
+export interface Desk {
+  /** A client whose operator is the desk, so the desk pays for its own trades. */
+  readonly client: Client;
+  readonly id: AccountId;
+  readonly evmAddress: Hex;
+}
+
+/**
+ * Finds the desk account by its derived key, or has the house create it with `fundTinybars`.
+ * The desk holds the client's money for trades and accepts any token without a prior association.
+ */
+export async function connectDesk(env: HederaEnv, house: House, fundTinybars: number): Promise<Desk> {
+  const network: Network = env.HEDERA_NETWORK;
+  const key = deskKey(env.MIND_SEED);
+  const evmAddress = evmAddressOf(key) as Hex;
+  const existing = await mirrorAccount(network, evmAddress);
+  if (existing !== null && !existing.deleted) {
+    return { client: newClient(network, existing.account, key), id: AccountId.fromString(existing.account), evmAddress };
+  }
+  const made = await createAccount(house.client, key, fundTinybars, "Catallaxy desk (trading account)", { acceptAnyToken: true });
+  // Free contract calls go through the mirror node, which must have seen the new account first.
+  await waitForMirror(() => mirrorAccount(network, made.accountId.toString()));
+  writeDeployment({ ...readDeployment(network), desk: made.accountId.toString() });
+  return { client: newClient(network, made.accountId.toString(), key), id: made.accountId, evmAddress };
 }

@@ -7,8 +7,9 @@ grows.
 
 - **Claude Code** (Anthropic), with the models Claude Opus 5.5 and Claude Fable 5.2, for research, the design
   spec, planning and code.
-- **At run time** the desk's minds are calls to a Claude model through the Anthropic API (planned: Claude Haiku
-  5.5). Their prompts will live in `prompts/`.
+- **At run time** the desk's minds are calls to Claude Haiku 5.5 through the Anthropic API
+  (`src/model/anthropic.ts`). Every prompt they are given is a file in `prompts/`; `prompts/README.md` says which
+  parts are fixed and which part the economy rewrites.
 
 ## How the work is split
 
@@ -50,3 +51,8 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/model/standin.ts`, `src/sim/`, `src/run/simulate.ts` | Claude | Scripted minds and a simulated world; no model is called |
 | `src/chain/` (keys, client, mirror node, accounts, topics, EVM calls, the engine's chain port, setup), `src/desk/saucerswap.ts`, `spikes/` | Claude | Written against the Hedera SDK's type definitions and SaucerSwap's developer docs; each spike was run on testnet and its output is in `docs/notes/spikes.md` |
 | `docs/notes/simulation.md` | Claude | Tables are the command's output; the conclusions changed one spec parameter (logged in the spec's §1) |
+| `src/desk/` (facts, tools, guardrails, checker, scout, the V2 swap, the live trader) and its tests | Claude | The scoring rules are the spec's §3.3; `src/desk/testing.ts` holds a token recorded from testnet |
+| `prompts/` | Claude | The wake-up question and the two birth instructions follow the paper's; the wording is ours. The builder may edit them before the training run |
+| `src/model/` (Anthropic adapter, prompt builder, strict schemas, spend meter) and its tests | Claude | Written from Anthropic's SDK reference; tested against a stand-in client |
+| `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
+| `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |

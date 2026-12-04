@@ -1,0 +1,159 @@
+import { z } from "zod";
+import { deskJobSchema, memoSchema, swapReceiptSchema, type DeskJob, type FindingCode, type Memo, type VetRule } from "../desk/types";
+import type { BirthContext, Evidence, JobView, ModelPort } from "../engine/ports";
+import type { Mind } from "../engine/types";
+
+/**
+ * A scripted expert, for testing the pipeline without a model. It CHEATS: it reads the job's
+ * hidden rule, which no real mind ever sees. It then does what a perfect desk would do, using
+ * only the tools' answers to judge the token.
+ *
+ * It exists to prove two things before any paid call: that the engine, tools, checker and chain
+ * work together, and that every job can be solved from what the tools return. It is never part of
+ * a result we report as learning.
+ */
+
+const powersOut = z.object({
+  token: z.string(),
+  freeze_key: z.unknown().nullable(),
+  wipe_key: z.unknown().nullable(),
+  pause_key: z.unknown().nullable(),
+  kyc_key: z.unknown().nullable(),
+  custom_fees: z.object({
+    fixed_fees: z.array(z.unknown()),
+    fractional_fees: z.array(z.object({ amount: z.object({ numerator: z.number(), denominator: z.number() }) })),
+  }),
+});
+const depthOut = z.object({
+  token: z.string(),
+  venue: z.enum(["v1", "v2"]),
+  hbar_in_tinybars: z.string(),
+  tokens_out: z.string().nullable(),
+  pool: z.object({ account: z.string().nullable(), hbar_tinybars: z.string() }).optional(),
+});
+const holdersOut = z.object({ token: z.string(), top: z.array(z.object({ account: z.string(), pct: z.number() })) });
+
+interface Found<T> {
+  readonly n: number;
+  readonly data: T;
+}
+
+/** The first successful answer from `role` that parses and passes `match`. */
+function find<T>(evidence: readonly Evidence[], role: string, schema: z.ZodType<T>, match: (data: T) => boolean = () => true): Found<T> | null {
+  for (const item of evidence) {
+    if (item.role !== role || !item.ok) continue;
+    const parsed = schema.safeParse(JSON.parse(item.output));
+    if (parsed.success && match(parsed.data)) return { n: item.n, data: parsed.data };
+  }
+  return null;
+}
+
+interface Step {
+  readonly role: string;
+  readonly input: unknown;
+}
+
+const tinybarsOf = (hbar: number): string => String(Math.round(hbar * 100_000_000));
+
+/** Quotes for the job's size on both venues, or the next quote to ask for. */
+function quotes(job: DeskJob, evidence: readonly Evidence[]) {
+  const size = tinybarsOf(job.tradeHbar);
+  const at = (venue: "v1" | "v2") => find(evidence, "depth", depthOut, (d) => d.token === job.token && d.venue === venue && d.hbar_in_tinybars === size);
+  const v1 = at("v1");
+  const v2 = at("v2");
+  const missing = v1 === null ? "v1" : v2 === null ? "v2" : null;
+  const ask: Step | null = missing === null ? null : { role: "depth", input: { token: job.token, hbar: job.tradeHbar, venue: missing } };
+  return { v1, v2, ask };
+}
+
+function buy(job: DeskJob, evidence: readonly Evidence[], slippageBp: number): Step | null {
+  const { v1, v2 } = quotes(job, evidence);
+  const out1 = BigInt(v1?.data.tokens_out ?? "0");
+  const out2 = BigInt(v2?.data.tokens_out ?? "0");
+  const [venue, out] = out1 >= out2 ? (["v1", out1] as const) : (["v2", out2] as const);
+  if (out === 0n) return null;
+  const minOut = (out * BigInt(10_000 - slippageBp)) / 10_000n;
+  return { role: "swap", input: { token: job.token, hbar: job.tradeHbar, venue, min_tokens_out: String(minOut) } };
+}
+
+function report(decision: Memo["decision"], findings: Memo["findings"], evidence: readonly Evidence[], text: string): Step {
+  const receipt = find(evidence, "swap", swapReceiptSchema);
+  const memo: Memo = {
+    decision,
+    findings,
+    venue: receipt?.data.venue ?? null,
+    tokens_out: receipt?.data.tokens_out ?? null,
+    text,
+  };
+  return { role: "reporter", input: memoSchema.parse(memo) };
+}
+
+type Finding = Memo["findings"][number];
+
+/** The broken conditions, judged from the tools' answers alone. */
+function judge(rule: VetRule, facts: { powers: Found<z.infer<typeof powersOut>>; v1: Found<z.infer<typeof depthOut>>; holders: Found<z.infer<typeof holdersOut>> | null }): Finding[] {
+  const found: Finding[] = [];
+  const add = (code: FindingCode, n: number): void => void found.push({ code, evidence: [n] });
+  const { powers, v1, holders } = facts;
+  for (const power of rule.forbidKeys) {
+    if (powers.data[`${power}_key`] !== null) add(`${power}_key`, powers.n);
+  }
+  const fees = powers.data.custom_fees;
+  const feeTooHigh = fees.fixed_fees.length > 0 || fees.fractional_fees.some((fee) => fee.amount.numerator * 10_000 > (rule.maxFeeBp ?? 0) * fee.amount.denominator);
+  if (rule.maxFeeBp !== null && feeTooHigh) add("custom_fee", powers.n);
+  const poolTinybars = BigInt(v1.data.pool?.hbar_tinybars ?? "0");
+  if (rule.minPoolHbar !== null && poolTinybars < BigInt(tinybarsOf(rule.minPoolHbar))) add("low_liquidity", v1.n);
+  if (rule.maxHolderPct !== null && holders !== null) {
+    const largest = holders.data.top.find((holder) => holder.account !== v1.data.pool?.account);
+    if (largest !== undefined && largest.pct > rule.maxHolderPct) add("holder_concentration", holders.n);
+  }
+  return found;
+}
+
+function vetPlan(job: DeskJob & { family: "A" }, evidence: readonly Evidence[]): Step | null {
+  const powers = find(evidence, "powers", powersOut, (p) => p.token === job.token);
+  if (powers === null) return { role: "powers", input: { token: job.token } };
+  const { v1, ask } = quotes(job, evidence);
+  if (ask !== null || v1 === null) return ask;
+  const holders = find(evidence, "holders", holdersOut, (h) => h.token === job.token);
+  if (job.rule.maxHolderPct !== null && holders === null) return { role: "holders", input: { token: job.token } };
+
+  const findings = judge(job.rule, { powers, v1, holders });
+  if (findings.length > 0) return report("reject", findings, evidence, "The token breaks the brief's conditions, so the desk did not buy.");
+  if (find(evidence, "swap", swapReceiptSchema) === null) return buy(job, evidence, 100);
+  return report("approve", [], evidence, "Every condition holds. The desk bought the token.");
+}
+
+function executionPlan(job: DeskJob & { family: "B" }, evidence: readonly Evidence[]): Step | null {
+  const { ask } = quotes(job, evidence);
+  if (ask !== null) return ask;
+  if (find(evidence, "swap", swapReceiptSchema) === null) return buy(job, evidence, job.rule.maxSlippageBp);
+  return report("approve", [], evidence, "Bought at the better venue.");
+}
+
+/** What a perfect desk does next, or null when it has nothing left to do. */
+export function nextStep(view: JobView): Step | null {
+  if (view.evidence.some((item) => item.final && item.ok)) return null;
+  const job = deskJobSchema.parse(view.job.data);
+  return job.family === "A" ? vetPlan(job, view.evidence) : executionPlan(job, view.evidence);
+}
+
+export class ScriptedModel implements ModelPort {
+  async wake(mind: Mind, view: JobView): Promise<boolean> {
+    return nextStep(view)?.role === mind.role;
+  }
+
+  async act(mind: Mind, view: JobView): Promise<unknown> {
+    const step = nextStep(view);
+    if (step === null || step.role !== mind.role) throw new Error(`${mind.id} has nothing to do at step ${view.step}`);
+    return step.input;
+  }
+
+  async mutate(parent: Mind, _context: BirthContext): Promise<string> {
+    return parent.genome;
+  }
+
+  async amend(source: Mind, _context: BirthContext): Promise<string> {
+    return source.genome;
+  }
+}

@@ -86,6 +86,29 @@ then deleted its accounts.
 
 This is the plan's check for the chain adapter: birth → settlement → deletion, read back from the mirror node.
 
+## 05 — The desk on Hedera, with a scripted expert in place of the model ✅
+
+`npx tsx spikes/05-desk-live.ts` · Fri Dec 4, 2026, 7:00 AM IST · run `spike05-1796347747724`
+
+Everything except the model ran for real: the engine, the five tools reading live testnet data, the guardrails,
+a swap from the desk account, the checker, settlement, and the `jobs` topic (brief and rule commitment before each
+job, the rule after it). In place of Claude was `src/model/scripted.ts`, a scripted expert that **reads the hidden
+rule** — so this proves the pipeline works and that the jobs can be solved from the tools' answers. It shows no
+intelligence and is not a result.
+
+| Step | What happened | Link |
+|---|---|---|
+| Job 1, best execution: "Swap 2 HBAR to SAUCE at the best price, at most 1% slippage" | `depth` quoted V1 (113.37 SAUCE) and V2 (96.44); `swap` bought on V1 with a minimum 1% under the quote and received 113.371576 SAUCE; `reporter` filed the memo. Score 1.0 | [swap](https://hashscan.io/testnet/transaction/0.0.11719087@1796347773.932537176) · [settlement](https://hashscan.io/testnet/transaction/0.0.11719025@1796347781.592387767) |
+| Job 2, vet a token: "Buy 2 HBAR of SAUCE only if nobody can wipe holders and no account other than the pool holds more than 30%" | `powers`, `depth` ×2 and `holders` ran; one account holds 66.8% of testnet SAUCE, so the desk refused, bought nothing, and cited the `holders` evidence. Score 1.0 | [settlement](https://hashscan.io/testnet/transaction/0.0.11719025@1796347800.528842747) |
+| A direct buy on V2 (1 HBAR) | Quoted 48.223483 SAUCE, received exactly that; the desk's balance on the mirror node rose by the same amount | [swap](https://hashscan.io/testnet/transaction/0.0.11719087@1796347807.307568821) |
+
+Afterwards every mind's balance on the network equalled the ledger (0.7, 1.4, 0.7, 0.75, 1.73 and 0.5 HBAR; the
+last is the second reporter, which never acted). The spike then deleted its six accounts. 35 transactions in all.
+
+Found on the way ✅: one account, `0.0.3923`, holds 66.8% of testnet SAUCE, and the SAUCE treasury holds 19.4%.
+V1 gives about 18% more SAUCE than V2 for a 2 HBAR buy on testnet today, so the venue choice in a
+best-execution job is a real one.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
@@ -114,8 +137,8 @@ conserved. All three hold, so the build goes ahead as designed, with real swaps.
 
 ## Still open ❓
 
-- 05: ENS subnames and records on Sepolia (ENSv2). Needs a Sepolia key with test ETH and a parent name.
-- 06: a scheduled transaction, and cancelling it.
-- 07: adding and removing liquidity.
+- 06: ENS subnames and records on Sepolia (ENSv2). Needs a Sepolia key with test ETH and a parent name.
+- 07: a scheduled transaction, and cancelling it.
+- 08: adding and removing liquidity.
 - Whether a deleted account's alias (its EVM address) can be used again. We avoid the question: each run derives
   its minds' keys under its own name, so no key is ever reused.

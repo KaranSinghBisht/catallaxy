@@ -17,16 +17,17 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 
 ## Status
 
-**The economy runs on Hedera testnet with scripted minds. Model-backed minds and the desk's jobs come next.** This section is updated as parts land.
+**The whole pipeline runs on Hedera testnet with a scripted expert in place of the model. No model call has been made yet; the first real job waits on API access.** This section is updated as parts land.
 
 | Part | State |
 |---|---|
 | Engine: auction, payments, rewards, credit check, rollback, rent, births, settlement (`src/engine/`) | Built, with unit tests |
 | Simulation on stand-in minds (`npm run simulate`, [`docs/notes/simulation.md`](docs/notes/simulation.md)) | Done: the paper's parameters hold |
-| Hedera: accounts, multi-signer settlement, deletion with a sweep, topics (`src/chain/`) | Wired to the engine and run on testnet: after three scripted jobs every mind's balance matched the ledger to the tinybar ([`docs/notes/spikes.md`](docs/notes/spikes.md)) |
-| SaucerSwap swap from the desk account (`src/desk/saucerswap.ts`) | Proven on testnet, both ways; not yet a mind's tool |
-| The desk: tools, jobs, checker | Not started |
-| Model-backed minds | Not started |
+| Hedera: accounts, multi-signer settlement, deletion with a sweep, topics (`src/chain/`) | Wired to the engine and run on testnet: every mind's balance matched the ledger to the tinybar ([`docs/notes/spikes.md`](docs/notes/spikes.md)) |
+| The desk, layer 1 (`src/desk/`): five tools (`powers`, `depth`, `holders`, `swap`, `reporter`), guardrails in code, a checker in code for two job families | Built, with unit tests. Run on testnet with a scripted expert: a real swap on SaucerSwap V1 and on V2, and a token refused for a 66.8% holder (spike 05) |
+| Model-backed minds (`src/model/`, `prompts/`): Claude Haiku 5.5, one strict tool call per decision, spend caps | Built and tested against a stand-in client. **Not yet run against the real API** |
+| Job briefs (`jobs/`) | Not written yet; `npm run scout` profiles real tokens to write them from |
+| Training and held-out runs, results | Not started |
 | ENS registry | Not started |
 | Dashboard | Not started |
 
