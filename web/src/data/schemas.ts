@@ -43,6 +43,13 @@ export const deploymentSchema = z.object({
   topics: z.object({ jobs: z.string(), steps: z.string(), lineage: z.string() }),
   /** Where the run's minds are named, for a run played with ENS. */
   ens: z.object({ chain: z.literal("sepolia"), parent: z.string().min(1), registry: z.string().optional(), resolver: z.string().optional() }).optional(),
+  /** The ERC-8004 entries on Hedera testnet that `npm run identity` gave the run's minds. */
+  identity: z
+    .object({
+      registry: z.string(),
+      agents: z.record(z.string(), z.object({ agentId: z.string(), owner: z.string(), transfer: z.string(), ensRecord: z.string().nullable() })),
+    })
+    .optional(),
 });
 export type Deployment = z.infer<typeof deploymentSchema>;
 

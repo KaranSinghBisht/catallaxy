@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { z } from "zod";
+import { readPublishedIdentity } from "../identity/state";
 import { readRunEns } from "../registry/ens/run-note";
 
 /**
@@ -211,9 +212,11 @@ function copyDeployment(options: PublishOptions, network: string, target: string
   if (!existsSync(path)) return false;
   const parsed = deploymentSchema.safeParse(readJson(path));
   if (!parsed.success || parsed.data.network !== network) throw new Error(`${path} is not a readable ${network} deployment`);
-  // A run played with --ens also says where its minds are named, so the dashboard can resolve them.
+  // A run played with --ens also says where its minds are named, so the dashboard can resolve them,
+  // and a run whose minds were registered by `npm run identity` names their ERC-8004 entries.
   const ens = readRunEns(join(options.from, options.run));
-  const published = ens === null ? parsed.data : { ...parsed.data, ens };
+  const identity = readPublishedIdentity(join(options.from, options.run));
+  const published = { ...parsed.data, ...(ens === null ? {} : { ens }), ...(identity === null ? {} : { identity }) };
   writeFileSync(join(target, "deployment.json"), `${JSON.stringify(published, null, 2)}\n`);
   return true;
 }

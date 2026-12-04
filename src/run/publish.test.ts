@@ -155,6 +155,18 @@ describe("publishing a run", () => {
     expect(() => publishRun(options)).toThrow(/not a readable ENS note: not JSON/);
   });
 
+  it("adds the ERC-8004 agents a run's minds were handed, and only those", () => {
+    const done = { agentId: "301", owner: `0x${"a".repeat(40)}`, register: "r", uri: "u", transfer: "0.0.9@1.2", ensRecord: null };
+    const halfway = { ...done, agentId: "302", transfer: null, owner: null };
+    const identity = { registry: "eip155:296:0x8004A818BFB912233c491871b3d84c89A494BD9e", registrar: `0x${"b".repeat(40)}`, agents: { m1: done, m2: halfway } };
+    const options = setup({ ...files, "runs/r1/identity.json": identity });
+    publishRun(options);
+    const published = JSON.parse(readFileSync(join(options.out, "r1/deployment.json"), "utf8")).identity;
+    expect(published).toEqual({ registry: identity.registry, agents: { m1: { agentId: "301", owner: done.owner, transfer: "0.0.9@1.2", ensRecord: null } } });
+    put(options.from, "r1/identity.json", "{oops");
+    expect(() => publishRun(options)).toThrow(/not a readable identity file: not JSON/);
+  });
+
   it("preserves partial topic IDs from a deployment still being set up", () => {
     const options = setup(files);
     const partial = { network: "testnet", topics: { jobs: "0.0.1" } };

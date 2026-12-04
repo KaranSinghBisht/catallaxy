@@ -3,9 +3,32 @@ import { Amount, EmptyState, ExternalLink, MindTag, TableScroll } from "../../co
 import { useRun } from "../../context/RunContext";
 import { methodText } from "../../data/jobView";
 import { childrenOf, currentWealth, wealthHistory, type MindView } from "../../data/minds";
-import { accountUrl, formatHbar, formatScore } from "../../lib/format";
+import type { Deployment } from "../../data/schemas";
+import { accountUrl, formatHbar, formatScore, transactionUrl } from "../../lib/format";
 import { ensAppUrl, mindName } from "../../names/ens";
 import { WealthChart } from "./WealthChart";
+
+type Agent = NonNullable<Deployment["identity"]>["agents"][string];
+
+/** The mind's entry in ERC-8004's Identity Registry, which `npm run identity` gives a run's living minds. */
+function Identity({ agent }: { readonly agent: Agent | undefined }) {
+  if (agent === undefined) return <span className="muted">none: only minds alive when the run ended get one</span>;
+  return (
+    <>
+      <span className="mono">agent {agent.agentId}</span> in ERC-8004&rsquo;s Identity Registry on Hedera testnet, owned by this mind (
+      <ExternalLink href={transactionUrl("testnet", agent.transfer)}>handed over</ExternalLink>
+      {agent.ensRecord === null ? null : (
+        <>
+          {", "}
+          <ExternalLink href={`https://sepolia.etherscan.io/tx/${agent.ensRecord}`} site="Etherscan">
+            ENSIP-25 record on its name
+          </ExternalLink>
+        </>
+      )}
+      )
+    </>
+  );
+}
 
 function Relatives({ view, kids }: { readonly view: MindView; readonly kids: readonly MindView[] }) {
   return (
@@ -90,6 +113,12 @@ export function MindPage() {
           <div>
             <dt>Hedera account</dt>
             <dd className="mono">{account === null ? <span className="muted">not in this run&rsquo;s registry file</span> : <ExternalLink href={accountUrl(run.network, account)}>{account}</ExternalLink>}</dd>
+          </div>
+          <div>
+            <dt>ERC-8004 identity</dt>
+            <dd>
+              <Identity agent={run.deployment?.identity?.agents[mind.id]} />
+            </dd>
           </div>
           <div>
             <dt>ENS name</dt>
