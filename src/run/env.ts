@@ -64,8 +64,23 @@ export function parseEnv<S extends z.ZodType>(schema: S, source: Record<string, 
   throw new EnvError(`Check your .env file:\n  - ${problems.join("\n  - ")}`);
 }
 
-/** Loads `.env` from the working directory if it exists, then validates. */
+/**
+ * The env files to load, first to last: the file CATALLAXY_ENV names (the final run's `.env.mainnet`),
+ * then `.env`. A file never overrides a value already set, so the first file's values win, and the
+ * shell's win over both.
+ */
+export function envFiles(layer: string | undefined, path = ".env"): string[] {
+  const files: string[] = [];
+  if (layer !== undefined && layer.trim() !== "") {
+    if (!existsSync(layer)) throw new EnvError(`CATALLAXY_ENV names ${layer}, which does not exist`);
+    files.push(layer);
+  }
+  if (existsSync(path)) files.push(path);
+  return files;
+}
+
+/** Loads the env files (see `envFiles`), then validates. */
 export function loadEnv<S extends z.ZodType>(schema: S, path = ".env"): z.infer<S> {
-  if (existsSync(path)) process.loadEnvFile(path);
+  for (const file of envFiles(process.env.CATALLAXY_ENV, path)) process.loadEnvFile(file);
   return parseEnv(schema, process.env);
 }

@@ -48,6 +48,10 @@ export interface RunSetup {
   /** false: every trade is a dry run at the quote, whatever the job says. */
   readonly liveTrades: boolean;
   readonly settings?: Partial<ModelSettings>;
+  /** Set only by the final run's --real-money: lets the run trade on mainnet. */
+  readonly allowMainnet?: boolean;
+  /** What the house and the desk are created with if they do not exist yet, in tinybars. Default: test HBAR. */
+  readonly funding?: { readonly house: number; readonly desk: number };
 }
 
 export interface Run {
@@ -86,8 +90,9 @@ function worldsFor(setup: RunSetup, desk: Desk): JobWorlds {
     if (live && job.network !== network) throw new Error(`job ${job.id} is live on ${job.network} but this run is on ${network}`);
     const facts = new LiveFacts(job.network, job.snapshot);
     if (!live || !setup.liveTrades) return { facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), provider: new DryProvider(facts) };
-    const trader = new LiveTrader({ network, client: desk.client, trader: desk.evmAddress, facts });
-    const provider = job.family === "G" ? new LiveProvider({ network, client: desk.client, owner: desk.id, provider: desk.evmAddress }) : new DryProvider(facts);
+    const allowMainnet = setup.allowMainnet === true;
+    const trader = new LiveTrader({ network, client: desk.client, trader: desk.evmAddress, facts, allowMainnet });
+    const provider = job.family === "G" ? new LiveProvider({ network, client: desk.client, owner: desk.id, provider: desk.evmAddress, allowMainnet }) : new DryProvider(facts);
     return { facts, trader, provider, mover: openMover(job, (job.family === "F" ? liveMoves() : null) ?? dryScheduleOps(job)) };
   });
 }
@@ -133,9 +138,11 @@ async function registryFor(setup: RunSetup, log: EngineLog): Promise<{ registry:
 }
 
 export async function assembleRun(setup: RunSetup): Promise<Run> {
-  if (setup.env.HEDERA_NETWORK !== "testnet") throw new Error("this command runs on testnet; a mainnet run is started by the builder with its own command");
-  const { chain, house } = await connectChain(setup.env, setup.runName, HOUSE_FUND);
-  const desk = await connectDesk(setup.env, house, DESK_FUND);
+  if (setup.env.HEDERA_NETWORK === "mainnet" && setup.allowMainnet !== true) {
+    throw new Error("this command runs on testnet; on mainnet only the final run plays, started by the builder with npm run final -- --real-money");
+  }
+  const { chain, house } = await connectChain(setup.env, setup.runName, setup.funding?.house ?? HOUSE_FUND);
+  const desk = await connectDesk(setup.env, house, setup.funding?.desk ?? DESK_FUND);
   const limits: DeskLimits = { ...DEFAULT_LIMITS, allowTokens: [...new Set(setup.jobs.map((job) => job.token))] };
   const worlds = worldsFor(setup, desk);
   const tools = new DeskTools(worlds, limits);
@@ -188,8 +195,14 @@ export interface Opened {
   readonly cutShort: string | null;
 }
 
-/** Resumes the run from its state file, or founds the economy. */
-export async function openEconomy(run: Run, files: RunFiles, config: EngineConfig, network: HederaEnv["HEDERA_NETWORK"]): Promise<Opened> {
+/** Resumes the run from its state file, or founds the economy: with layer 1's founders, or with `seeds` carried from a trained run. */
+export async function openEconomy(
+  run: Run,
+  files: RunFiles,
+  config: EngineConfig,
+  network: HederaEnv["HEDERA_NETWORK"],
+  carried?: { readonly seeds: readonly SeedMind[]; readonly from: string },
+): Promise<Opened> {
   const saved = files.loadState();
   if (saved !== null) {
     for (const mind of saved.minds) await run.chain.restore(mind);
@@ -201,9 +214,9 @@ export async function openEconomy(run: Run, files: RunFiles, config: EngineConfi
     return { state, resumed: true, cutShort };
   }
   const float = (await mirrorBalance(network, run.house.id.toString())) ?? 0;
-  const seeds = founders(run.prompts);
+  const seeds = carried?.seeds ?? founders(run.prompts);
   // Before the founders are born, so that a stranger can replay the run from the topics alone.
-  await run.chain.publish("jobs", foundingMessage(config, seeds, float));
+  await run.chain.publish("jobs", foundingMessage(config, seeds, float, carried?.from));
   const state = await foundEconomy(seeds, float, config, run.ports);
   files.saveState(state);
   return { state, resumed: false, cutShort: null };

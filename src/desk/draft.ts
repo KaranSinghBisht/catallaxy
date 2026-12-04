@@ -59,8 +59,15 @@ export interface DraftPlan {
   /** Prefix of the job ids: "t" gives t01, t02, … */
   readonly prefix: string;
   readonly count: number;
-  /** true: testnet jobs are live (real swaps). false: every job is recorded at its scout's snapshot. */
+  /**
+   * true: jobs on `liveNetwork` are live (real swaps), for the families in `liveFamilies`. false: every
+   * job is recorded at its scout's snapshot. Depth questions and reviews are recorded either way.
+   */
   readonly live: boolean;
+  /** Default testnet. The final run's jobs are live on mainnet. */
+  readonly liveNetwork?: Network;
+  /** Default every family. */
+  readonly liveFamilies?: readonly DraftFamily[];
   /** The families in every block of jobs, in a random order within the block. Default: DEFAULT_PATTERN. */
   readonly pattern?: readonly DraftFamily[];
   /** Pool histories, which position reviews (family D) are drafted from. */
@@ -254,7 +261,7 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
       choices = [...reviewable.filter((candidate) => !used.has(candidate.profile.token)), ...reviewable.filter((candidate) => used.has(candidate.profile.token))];
     }
     const make = (asked: Slot) => (candidate: Candidate): DeskJob | null => {
-      const live = plan.live && candidate.network === "testnet";
+      const live = plan.live && candidate.network === (plan.liveNetwork ?? "testnet") && (plan.liveFamilies?.includes(asked.family) ?? true);
       const base = { id, token: candidate.profile.token, network: candidate.network, snapshot: live ? null : candidate.snapshot };
       if (asked.family === "A") return vetJob(candidate, asked, base, rng);
       if (asked.family === "F") return guardedJob(candidate.profile, { kind: asked.guard ?? "propose", target: asked.target, lead: asked.lead }, base, rng);

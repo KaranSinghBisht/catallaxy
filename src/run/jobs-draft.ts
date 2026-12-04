@@ -24,6 +24,14 @@ import { readPlaceMoments } from "./yields-file";
  * `npm run scout:history` first. Placements (family C) need `npm run scout:yields`; without its file
  * the blocks hold no placement. Held-out placements are at the newest moment, training's at the earlier ones. It refuses to write over job files that exist; pass --force to
  * redraft. Then run jobs:check.
+ *
+ * The final run's jobs (spec §12.1), for the builder to play on mainnet with a trained population:
+ *
+ *   npm run jobs:draft -- --final 10 --out jobs/final
+ *
+ * They use mainnet tokens only. Vetting, execution and liquidity jobs (A, B, G) are live: real swaps
+ * and real liquidity on mainnet. The rest are recorded at the scout's block or the newest yields
+ * moment, so they move no tokens. The default pattern is AABBGGCDEF.
  */
 
 function readCandidates(paths: readonly string[]): Candidate[] {
@@ -91,6 +99,33 @@ function table(title: string, jobs: readonly DeskJob[]): void {
   for (const job of jobs) say(`| ${job.id} | ${job.family} | ${job.network}, ${job.snapshot === null ? "live" : "recorded"} | ${job.brief} |`);
 }
 
+/** The final run's live families: the ones that trade. Guarded moves stay recorded: mainnet has no client account. */
+const FINAL_LIVE: readonly DraftFamily[] = ["A", "B", "G"];
+const FINAL_PATTERN = "AABBGGCDEF";
+
+interface FinalDraft {
+  readonly count: number;
+  readonly candidates: readonly Candidate[];
+  readonly histories: HistoryBook;
+  readonly moments: ReturnType<typeof readPlaceMoments>;
+  readonly pattern: string | undefined;
+  readonly out: string;
+  readonly force: boolean;
+  readonly seed: number;
+}
+
+function draftFinal(final: FinalDraft): void {
+  if (!Number.isInteger(final.count) || final.count < 1 || final.count > 30) throw new Error("--final takes a number of jobs from 1 to 30");
+  const mainnet = final.candidates.filter((candidate) => candidate.network === "mainnet");
+  if (mainnet.length === 0) throw new Error("no mainnet tokens were scouted: pass a mainnet scout file with --scout");
+  const pattern = patternOf(final.pattern ?? FINAL_PATTERN, final.moments.length > 0);
+  const plan = { prefix: "f", count: final.count, live: true, liveNetwork: "mainnet", liveFamilies: FINAL_LIVE, histories: final.histories, pattern, placements: final.moments.slice(0, 1) } as const;
+  const jobs = draftJobs(mainnet, plan, seededRng(final.seed));
+  writeJobs(final.out, jobs, final.force);
+  say(`Drafted ${jobs.length} jobs for the final run from ${mainnet.length} mainnet tokens; ${jobs.filter((job) => job.snapshot === null).length} of them live on mainnet.`);
+  table(`Final run: ${jobs.length} jobs`, jobs);
+}
+
 function main(): void {
   const { values } = parseArgs({
     options: {
@@ -103,11 +138,18 @@ function main(): void {
       force: { type: "boolean", default: false },
       yields: { type: "string", default: "jobs/yields-mainnet.json" },
       pattern: { type: "string" },
+      final: { type: "string" },
     },
   });
   const rng = seededRng(Number(values.seed));
   const candidates = readCandidates(values.scout.split(","));
   const histories = readHistories(values.scout.split(","));
+  if (values.final !== undefined) {
+    const moments = existsSync(values.yields) ? readPlaceMoments(values.yields) : [];
+    const out = values.out === "jobs" ? "jobs/final" : values.out;
+    draftFinal({ count: Number(values.final), candidates, histories, moments, pattern: values.pattern, out, force: values.force, seed: Number(values.seed) });
+    return;
+  }
   // Held-out tokens are set aside first, so no training job ever sees them.
   const testnet = shuffled(candidates.filter((candidate) => candidate.network === "testnet"), rng);
   const cut = Math.floor(testnet.length * Number(values["heldout-share"]));

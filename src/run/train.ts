@@ -2,7 +2,9 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { toEngineJob } from "../desk/worlds";
 import { engineConfig } from "../engine/config";
-import { trainJob, type EconomyState } from "../engine/economy";
+import { trainJob, type EconomyState, type SeedMind } from "../engine/economy";
+import type { EngineConfig } from "../engine/config";
+import type { DeskJob } from "../desk/types";
 import { StopRun } from "../engine/ports";
 import { seededRng } from "../engine/rng";
 import { requireProvider } from "../model/client";
@@ -101,6 +103,65 @@ async function agreeWithNetwork(run: Run, files: RunFiles, state: EconomyState, 
   return adjusted;
 }
 
+/** A run's jobs to play, and what the run needs around them. Shared by `train` and the final run. */
+export interface Session {
+  readonly name: string;
+  readonly network: "testnet" | "mainnet";
+  readonly model: "claude" | "scripted";
+  readonly run: Run;
+  readonly files: RunFiles;
+  readonly jobs: readonly DeskJob[];
+  readonly config: EngineConfig;
+  readonly seedHex: string;
+  readonly seed: number;
+  readonly limit: number | undefined;
+  readonly trustChain: boolean;
+  /** Before the economy is founded or resumed: makes sure the house can found it. */
+  readonly beforeFounding: () => Promise<string[]>;
+  /** Before the first job, with the jobs about to be played: tops up the float or checks it. */
+  readonly beforeJobs: (todo: readonly DeskJob[]) => Promise<string[]>;
+  /** The founders of a final run, copied from a trained run; layer 1's founders otherwise. */
+  readonly carried?: { readonly seeds: readonly SeedMind[]; readonly from: string };
+}
+
+/** Founds or resumes the economy, plays the jobs, and checks every balance against the ledger. */
+export async function playSession(session: Session): Promise<void> {
+  const { run, files, config, network } = session;
+  for (const line of await session.beforeFounding()) say(line);
+  const first = await openEconomy(run, files, config, network, session.carried);
+  const { resumed } = first;
+  say(`Run ${session.name} on ${network}: ${resumed ? `resumed after ${first.state.jobsRun} jobs` : "economy founded"}; ${first.state.minds.length} minds; house ${run.house.id.toString()}, desk ${run.desk.id.toString()}.`);
+  if (first.cutShort !== null) say(`Job ${first.cutShort} was cut short after it had settled. It counts as played; its record and any births that were still due are missing.`);
+  const opened = resumed ? await agreeWithNetwork(run, files, first.state, network, session.trustChain) : first.state;
+
+  const remaining = session.jobs.slice(opened.jobsRun);
+  const todo = session.limit === undefined ? remaining : remaining.slice(0, session.limit);
+  for (const line of await session.beforeJobs(todo)) say(line);
+  const { state, played } = await playAll(run, files, opened, todo, session.seedHex, config, session.seed);
+
+  const balances = await checkBalances(run, state, network);
+  const summary = {
+    run: session.name,
+    network,
+    model: session.model,
+    jobsPlayed: played.length,
+    jobsRunInAll: state.jobsRun,
+    meanScore: mean(played.map((job) => job.scoreBp)) / 10_000,
+    passed: played.filter((job) => job.scoreBp >= 6_000).length,
+    voided: played.filter((job) => job.void).length,
+    minds: state.minds.length,
+    dead: state.dead.length,
+    spend: run.meter === null ? null : { ...run.meter.totals, byKind: run.meter.byKind() },
+    balancesEqualLedger: balances.equal,
+    played,
+  };
+  files.saveSummary(`summary-after-${String(state.jobsRun).padStart(3, "0")}`, summary);
+  say(`\nPlayed ${played.length} jobs: mean score ${summary.meanScore.toFixed(2)}, ${summary.passed} passed (score ≥ 0.6), ${summary.voided} void. ${state.minds.length} minds alive, ${state.dead.length} dead.`);
+  if (run.meter !== null) say(`Model spend this run: ${formatUsd(run.meter.totals.nano)} over ${run.meter.totals.calls} calls; today ${formatUsd(run.meter.todayNano)}.`);
+  for (const line of balanceLines(balances)) say(line);
+  if (!balances.equal) process.exitCode = 1;
+}
+
 export async function train(argv: string[]): Promise<void> {
   const args = options(argv);
   const ens = args.ens ? loadEnv(ensEnvSchema) : undefined;
@@ -112,40 +173,22 @@ export async function train(argv: string[]): Promise<void> {
   const config = engineConfig({ maxPopulation: Number(args["max-minds"]) });
   const run = await assembleRun({ env, modelEnv, ens, runName: args.run, files, jobs, model: args.model, liveTrades: !args.dry, settings: { think: args.think } });
   try {
-    // The house must be able to found the economy; the desk is funded below, once the jobs to play are known.
-    for (const line of await ensureFloat(env, run, [], false)) say(line);
-    const first = await openEconomy(run, files, config, env.HEDERA_NETWORK);
-    const { resumed } = first;
-    say(`Run ${args.run} on ${env.HEDERA_NETWORK}: ${resumed ? `resumed after ${first.state.jobsRun} jobs` : "economy founded"}; ${first.state.minds.length} minds; house ${run.house.id.toString()}, desk ${run.desk.id.toString()}.`);
-    if (first.cutShort !== null) say(`Job ${first.cutShort} was cut short after it had settled. It counts as played; its record and any births that were still due are missing.`);
-    const opened = resumed ? await agreeWithNetwork(run, files, first.state, env.HEDERA_NETWORK, args["trust-chain"]) : first.state;
-
-    const remaining = jobs.slice(opened.jobsRun);
-    const todo = args.limit === undefined ? remaining : remaining.slice(0, Number(args.limit));
-    if (!args.dry) for (const line of await ensureFloat(env, run, todo, true)) say(line);
-    const { state, played } = await playAll(run, files, opened, todo, env.MIND_SEED, config, Number(args.seed));
-
-    const balances = await checkBalances(run, state, env.HEDERA_NETWORK);
-    const summary = {
-      run: args.run,
+    await playSession({
+      name: args.run,
       network: env.HEDERA_NETWORK,
       model: args.model,
-      jobsPlayed: played.length,
-      jobsRunInAll: state.jobsRun,
-      meanScore: mean(played.map((job) => job.scoreBp)) / 10_000,
-      passed: played.filter((job) => job.scoreBp >= 6_000).length,
-      voided: played.filter((job) => job.void).length,
-      minds: state.minds.length,
-      dead: state.dead.length,
-      spend: run.meter === null ? null : { ...run.meter.totals, byKind: run.meter.byKind() },
-      balancesEqualLedger: balances.equal,
-      played,
-    };
-    files.saveSummary(`summary-after-${String(state.jobsRun).padStart(3, "0")}`, summary);
-    say(`\nPlayed ${played.length} jobs: mean score ${summary.meanScore.toFixed(2)}, ${summary.passed} passed (score ≥ 0.6), ${summary.voided} void. ${state.minds.length} minds alive, ${state.dead.length} dead.`);
-    if (run.meter !== null) say(`Model spend this run: ${formatUsd(run.meter.totals.nano)} over ${run.meter.totals.calls} calls; today ${formatUsd(run.meter.todayNano)}.`);
-    for (const line of balanceLines(balances)) say(line);
-    if (!balances.equal) process.exitCode = 1;
+      run,
+      files,
+      jobs,
+      config,
+      seedHex: env.MIND_SEED,
+      seed: Number(args.seed),
+      limit: args.limit === undefined ? undefined : Number(args.limit),
+      trustChain: args["trust-chain"],
+      // The house must be able to found the economy; the desk is funded once the jobs to play are known.
+      beforeFounding: () => ensureFloat(env, run, [], false),
+      beforeJobs: async (todo) => (args.dry ? [] : ensureFloat(env, run, todo, true)),
+    });
   } finally {
     await run.close();
   }

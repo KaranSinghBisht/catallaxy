@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { EnvError, hederaEnvSchema, modelEnvSchema, parseEnv } from "./env";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { EnvError, envFiles, hederaEnvSchema, modelEnvSchema, parseEnv } from "./env";
 
 const SECRET = "ab".repeat(32);
 
@@ -43,5 +46,23 @@ describe("parseEnv", () => {
     const env = parseEnv(modelEnvSchema, {});
     expect(env.MAX_USD_PER_RUN).toBe(5);
     expect(env.MAX_USD_PER_DAY).toBe(10);
+  });
+});
+
+describe("envFiles", () => {
+  const dir = mkdtempSync(join(tmpdir(), "catallaxy-env-"));
+  const base = join(dir, ".env");
+  const layer = join(dir, ".env.mainnet");
+  writeFileSync(base, "HEDERA_NETWORK=testnet\n");
+  writeFileSync(layer, "HEDERA_NETWORK=mainnet\n");
+
+  it("loads the file CATALLAXY_ENV names before .env, so its values win", () => {
+    expect(envFiles(layer, base)).toEqual([layer, base]);
+    expect(envFiles(undefined, base)).toEqual([base]);
+    expect(envFiles("  ", base)).toEqual([base]);
+  });
+
+  it("refuses a CATALLAXY_ENV that names no file", () => {
+    expect(() => envFiles(join(dir, "missing"), base)).toThrow(EnvError);
   });
 });
