@@ -7,7 +7,8 @@ grows.
 
 - **Claude Code** (Anthropic), with the models Claude Fable 5.2, Claude Opus 5.5 and Claude Sonnet 5.5, for
   research, the design spec, planning and code.
-- **Codex CLI** (OpenAI), for applying one code review's list of fixes (Fri Dec 4, afternoon). Claude wrote the
+- **Codex CLI** (OpenAI), for applying one code review's list of fixes and for connecting the ENS registry to the
+  run commands (Fri Dec 4, afternoon). Claude wrote the
   brief from the reviewer's findings, read Codex's diff, ran both checks and added what it had missed. Those
   commits say "Fixes applied with Codex" in their message.
 - **At run time** the desk's minds are calls to Claude Haiku 5.5 through the Anthropic API
@@ -69,6 +70,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-3` is a scripted pipeline test |
 | `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
 | `src/run/reveal.ts`, `src/run/reveals.ts` | Claude | Posts the held-out jobs' rules after the last held-out pass. What is owed is read from the jobs topic |
+| `src/run/ens.ts`, `src/run/ens-check.ts`, `src/registry/both.ts` | Codex from Claude's brief; read, checked and corrected by Claude | Connects the ENS registry to the run commands behind `--ens`, and a read-only comparison of ENS with the run's file |
 | `src/registry/ens/`, `src/registry/queue.ts`, `spikes/06-ens.ts`, `docs/notes/ens.md` | Claude (an Opus 5.5 agent) | The ENSv2 registry on Sepolia through viem. Contract calls were checked against the ENS contracts' source and documentation; reads were run on Sepolia, writes only simulated |
 | `src/replay/`, `src/run/replay.ts` | Claude (an Opus 5.5 agent; run and checked by the main session) | Recomputes a run from public data only and compares it with the chain. It reuses the engine's functions; it adds a founding message to the jobs topic |
 | `src/run/` (train, heldout, model-check, retire, assemble, files, jobs, report) and its tests | Claude | The commands that play jobs on testnet, save a run's files and resume it |

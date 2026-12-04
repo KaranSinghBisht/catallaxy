@@ -32,8 +32,8 @@ import {
 
 /**
  * One-time setup for a parent name on Sepolia, safe to run again: everything that exists is
- * reused, and only what is missing is sent. It sends transactions, so only the builder runs it
- * (spikes/06-ens.ts), with the writer key that owns the .eth name.
+ * reused, and only what is missing is sent. Both the ENS spike and runs started with --ens can send
+ * setup transactions with the writer key that owns the .eth name.
  *
  * 1. The writer's PermissionedResolver: reused at its predicted address, else deployed.
  * 2. For each level of the parent, from the .eth name down: a UserRegistry as its subregistry.

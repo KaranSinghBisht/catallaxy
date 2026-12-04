@@ -1,0 +1,82 @@
+import { join } from "node:path";
+import { createPublicClient, createWalletClient, http, type Hex } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { sepolia } from "viem/chains";
+import { readDeployment, type Deployment } from "../chain/deployment";
+import type { EngineLog, RegistryPort } from "../engine/ports";
+import { BothRegistry } from "../registry/both";
+import type { EnsClient } from "../registry/ens/client";
+import { readEnsDeployment, writeEnsDeployment, type EnsDeployment } from "../registry/ens/deployment";
+import { layoutFor } from "../registry/ens/records";
+import { describeError } from "../registry/errors";
+import { EnsRegistry } from "../registry/ens/registry";
+import { ensureEnsSetup } from "../registry/ens/setup";
+import { ViemEnsClient } from "../registry/ens/viem-client";
+import type { EnsEnv, HederaEnv } from "./env";
+import { say } from "./report";
+
+interface RunEnsOptions {
+  readonly env: EnsEnv;
+  readonly runName: string;
+  readonly dir: string;
+  readonly network: HederaEnv["HEDERA_NETWORK"];
+  readonly file: RegistryPort;
+  readonly log: EngineLog;
+}
+
+interface EnsClients {
+  setup(parent: string): Promise<EnsDeployment>;
+  client(deployment: EnsDeployment): EnsClient;
+}
+
+function writerClients(env: EnsEnv, signal: AbortSignal): EnsClients {
+  const transport = http(env.SEPOLIA_RPC_URL, { fetchOptions: { signal } });
+  const publicClient = createPublicClient({ chain: sepolia, transport });
+  const key: Hex = `0x${env.ENS_WRITER_KEY.replace(/^0x/, "")}`;
+  let account;
+  try {
+    account = privateKeyToAccount(key);
+  } catch {
+    throw new Error("ENS_WRITER_KEY is not a valid signing key");
+  }
+  const walletClient = createWalletClient({ chain: sepolia, transport, account });
+  return {
+    setup: async (parent) => (await ensureEnsSetup({ publicClient, walletClient, parent, say })).deployment,
+    client: (deployment) => new ViemEnsClient({ publicClient, walletClient, signal, ...deployment }),
+  };
+}
+
+export function runLayout(parent: string, deployment: Deployment) {
+  const lineageTopic = deployment.topics.lineage;
+  if (lineageTopic === undefined) throw new Error("The Hedera deployment is missing its lineage topic");
+  return layoutFor({ parent, hederaNetwork: deployment.network, lineageTopic });
+}
+
+export async function openRunEns(options: RunEnsOptions, clientsFor = writerClients, deploymentPath?: string) {
+  const { env, dir, file, log } = options;
+  const parent = `${options.runName}.${env.ENS_PARENT_NAME}`;
+  const controller = new AbortController();
+  const clients = clientsFor(env, controller.signal);
+  const layout = runLayout(parent, readDeployment(options.network));
+  let deployment = readEnsDeployment(parent, deploymentPath);
+  if (deployment === null) {
+    try {
+      deployment = await clients.setup(parent);
+    } catch (error) {
+      // The reason is cut to one line with any URL removed: an RPC URL can hold an API key.
+      throw new Error(`ENS setup for ${parent} failed: ${describeError(error)}`);
+    }
+    writeEnsDeployment(deployment, deploymentPath);
+  }
+  const ens = new EnsRegistry({ client: clients.client(deployment), layout, log, queuePath: join(dir, "ens-queue.json") });
+  const registry = new BothRegistry(file, ens, log);
+  return {
+    registry,
+    close: async () => {
+      await ens.queue.drainAndStop(120_000);
+      controller.abort();
+      const { pending, failed } = ens.queue.status();
+      say(`ENS: ${ens.written} records written, ${pending} queued for the next start, ${failed + registry.rejected} failed.`);
+    },
+  };
+}

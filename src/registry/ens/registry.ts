@@ -48,6 +48,12 @@ export interface EnsRegistryOptions {
 
 export class EnsRegistry implements RegistryPort {
   readonly queue: DurableQueue<MindRecord>;
+  private recordsWritten = 0;
+
+  /** Mind updates confirmed during this invocation. Idempotent no-ops send no record transaction. */
+  get written(): number {
+    return this.recordsWritten;
+  }
 
   constructor(options: EnsRegistryOptions) {
     const { client, layout, log } = options;
@@ -59,7 +65,9 @@ export class EnsRegistry implements RegistryPort {
       log,
       describe: (record) => ({ mind: record.id, status: record.status }),
       send: async (record) => {
+        // A failure reaches the queue, which keeps only `describeError`'s safe one-line reason.
         const result = await syncMind(client, layout, record);
+        if (result.recordsTx !== null) this.recordsWritten += 1;
         log.info("ens: name up to date", { mind: record.id, ...result });
       },
     });

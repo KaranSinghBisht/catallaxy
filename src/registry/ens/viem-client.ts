@@ -38,6 +38,7 @@ export interface ViemEnsClientOptions {
   readonly logChunk?: bigint;
   /** How long to wait for a receipt. Default 3 minutes. */
   readonly receiptTimeoutMs?: number;
+  readonly signal?: AbortSignal;
 }
 
 export class ViemEnsClient implements EnsClient {
@@ -146,7 +147,7 @@ export class ViemEnsClient implements EnsClient {
   }
 
   private async confirm(hash: Hex, what: string): Promise<void> {
-    const receipt = await this.options.publicClient.waitForTransactionReceipt({ hash, timeout: this.options.receiptTimeoutMs ?? 180_000 });
+    const receipt = await this.options.publicClient.waitForTransactionReceipt({ hash, timeout: this.options.receiptTimeoutMs ?? 180_000, signal: this.options.signal });
     if (receipt.status !== "success") throw new Error(`${what} reverted in transaction ${hash}`);
   }
 }

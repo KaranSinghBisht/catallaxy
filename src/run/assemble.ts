@@ -13,14 +13,14 @@ import type { EngineConfig } from "../engine/config";
 import { foundEconomy, refillRoles, type EconomyState, type SeedMind } from "../engine/economy";
 import { foundingMessage } from "../engine/messages";
 import { hbar } from "../engine/money";
-import type { ModelPort, Ports } from "../engine/ports";
+import type { EngineLog, ModelPort, Ports, RegistryPort } from "../engine/ports";
 import { seededRng } from "../engine/rng";
 import { anthropicClient, AnthropicModel, type ModelSettings } from "../model/anthropic";
 import { loadPrompts, type PromptBook } from "../model/prompts";
 import { ScriptedModel } from "../model/scripted";
 import { daySpendFile, HAIKU_5_5, SpendMeter, usd } from "../model/spend";
 import { FileRegistry } from "../registry/file";
-import type { HederaEnv, ModelEnv } from "./env";
+import type { EnsEnv, HederaEnv, ModelEnv } from "./env";
 import type { RunFiles } from "./files";
 import { createLogger } from "./log";
 
@@ -29,6 +29,7 @@ import { createLogger } from "./log";
 export interface RunSetup {
   readonly env: HederaEnv;
   readonly modelEnv: ModelEnv;
+  readonly ens?: EnsEnv | undefined;
   /** Names the population: its keys, its accounts and its folder. */
   readonly runName: string;
   readonly files: RunFiles;
@@ -47,7 +48,7 @@ export interface Run {
   readonly desk: Desk;
   readonly prompts: PromptBook;
   readonly meter: SpendMeter | null;
-  close(): void;
+  close(): Promise<void>;
 }
 
 /** The test HBAR the house starts with if it has to be created, and the desk's float. */
@@ -95,6 +96,14 @@ function modelFor(setup: RunSetup, prompts: PromptBook, tools: DeskTools): { mod
   return { model, meter };
 }
 
+async function registryFor(setup: RunSetup, log: EngineLog): Promise<{ registry: RegistryPort; close?: () => Promise<void> }> {
+  const dir = setup.files.dir;
+  const file = new FileRegistry(`${dir}/registry.json`);
+  if (setup.ens === undefined) return { registry: file };
+  const { openRunEns } = await import("./ens");
+  return openRunEns({ env: setup.ens, runName: setup.runName, dir, network: setup.env.HEDERA_NETWORK, file, log });
+}
+
 export async function assembleRun(setup: RunSetup): Promise<Run> {
   if (setup.env.HEDERA_NETWORK !== "testnet") throw new Error("this command runs on testnet; a mainnet run is started by the builder with its own command");
   const { chain, house } = await connectChain(setup.env, setup.runName, HOUSE_FUND);
@@ -104,13 +113,22 @@ export async function assembleRun(setup: RunSetup): Promise<Run> {
   const tools = new DeskTools(worlds, limits);
   const prompts = loadPrompts(LAYER_1.map((tool) => tool.role));
   const { model, meter } = modelFor(setup, prompts, tools);
+  const log = createLogger("engine");
+  const closeClients = () => {
+    desk.client.close();
+    house.client.close();
+  };
+  const { registry, close } = await registryFor(setup, log).catch((error: unknown) => {
+    closeClients();
+    throw error;
+  });
   const ports: Ports = {
     model,
     tools,
     checker: new DeskChecker(worlds, limits),
     chain,
-    registry: new FileRegistry(`${setup.files.dir}/registry.json`),
-    log: createLogger("engine"),
+    registry,
+    log,
     checkpoint: async (state, jobId) => setup.files.saveCheckpoint(state, jobId),
   };
   return {
@@ -120,9 +138,12 @@ export async function assembleRun(setup: RunSetup): Promise<Run> {
     desk,
     prompts,
     meter,
-    close: () => {
-      desk.client.close();
-      house.client.close();
+    close: async () => {
+      try {
+        await close?.();
+      } finally {
+        closeClients();
+      }
     },
   };
 }
