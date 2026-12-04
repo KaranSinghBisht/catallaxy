@@ -13,6 +13,13 @@ describe("the memo", () => {
     expect(html).toContain('Answer: <span class="mono">87822742111</span> token units.');
   });
 
+  it("tags a review's verdict: keep good, exit bad, reduce neutral", () => {
+    const tag = (decision: string) => renderToStaticMarkup(<MemoView evidence={memoItem({ ...base, decision, answer_units: null })} />);
+    expect(tag("keep")).toContain('<span class="tag tag--good">keep</span>');
+    expect(tag("exit")).toContain('<span class="tag tag--bad">exit</span>');
+    expect(tag("reduce")).toContain('<span class="tag">reduce</span>');
+  });
+
   it("reads memos written before answers existed", () => {
     const html = renderToStaticMarkup(<MemoView evidence={memoItem({ ...base, decision: "reject" })} />);
     expect(html).toContain('<span class="tag tag--bad">reject</span>');

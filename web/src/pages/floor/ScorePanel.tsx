@@ -15,7 +15,8 @@ const memoSchema = z.object({
   text: z.string(),
 });
 
-const DECISION_TAG: Readonly<Record<string, string>> = { approve: "tag tag--good", reject: "tag tag--bad" };
+/** A position review's verdict reads like a vetting decision: keep is good news, exit bad; reduce stays neutral. */
+const DECISION_TAG: Readonly<Record<string, string>> = { approve: "tag tag--good", reject: "tag tag--bad", keep: "tag tag--good", exit: "tag tag--bad" };
 
 export function MemoView({ evidence }: { readonly evidence: Evidence }) {
   const memo = memoSchema.safeParse(evidence.input);
