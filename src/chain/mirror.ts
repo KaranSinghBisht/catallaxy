@@ -31,8 +31,8 @@ export async function mirrorGet(network: Network, path: string, attempts = 4): P
 }
 
 /**
- * POST to a mirror-node path (used for free contract calls). Throws with the node's own reason on
- * a revert (status 400). Retries on throttling, server errors and dropped connections.
+ * POST to a mirror-node path (used for free contract calls). Throws ContractRevert with the node's
+ * own reason on a revert (status 400). Retries on throttling, server errors and dropped connections.
  */
 export async function mirrorPost(network: Network, path: string, body: unknown, attempts = 4): Promise<unknown> {
   let last = "no response";
@@ -54,9 +54,15 @@ export async function mirrorPost(network: Network, path: string, body: unknown, 
     const detail = errorSchema.safeParse(parsed);
     const reason = detail.success ? detail.data._status.messages.map((m) => m.detail ?? m.message).join("; ") : "";
     last = `status ${response.status}${reason === "" ? "" : ` ${reason}`}`;
+    if (response.status === 400) throw new ContractRevert(`the call reverted${reason === "" ? "" : `: ${reason}`}`);
     if (response.status !== 429 && response.status < 500) break;
   }
   throw new ChainError(`mirror node call failed for ${path} (${last})`);
+}
+
+/** The node ran the call and the contract refused it (status 400). Any other failure is a ChainError. */
+export class ContractRevert extends ChainError {
+  override readonly name = "ContractRevert";
 }
 
 const errorSchema = z.object({

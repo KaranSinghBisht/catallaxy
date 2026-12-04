@@ -3,7 +3,8 @@ import { z } from "zod";
 import type { Network } from "../chain/client";
 import { longZeroAddress, readContract, type Hex } from "../chain/evm";
 import { mirrorGet } from "../chain/mirror";
-import { DEX, LiveFacts } from "./facts";
+import { DEX } from "./dex";
+import { LiveFacts } from "./facts";
 import { KEY_POWERS, type KeyPower, type Snapshot } from "./types";
 
 /**
@@ -38,7 +39,8 @@ function entityId(address: Hex): string | null {
  */
 export async function hbarPairedTokens(network: Network, sample: number, block: number, oldest = false): Promise<string[]> {
   const factory = longZeroAddress(DEX[network].v1Factory);
-  const whbar = longZeroAddress(DEX[network].whbar).toLowerCase();
+  // The oldest pairs were made against an older wrapped-HBAR token. They still tell us which tokens trade against HBAR.
+  const wrapped = new Set([DEX[network].whbar, ...DEX[network].legacyWhbar].map((id) => longZeroAddress(id).toLowerCase()));
   const read = (to: Hex, data: Hex): Promise<Hex> => readContract(network, { to, data, block });
   const total = Number(decodeFunctionResult({ abi: factoryAbi, functionName: "allPairsLength", data: await read(factory, encodeFunctionData({ abi: factoryAbi, functionName: "allPairsLength" })) }));
   const count = Math.min(sample, total);
@@ -48,7 +50,7 @@ export async function hbarPairedTokens(network: Network, sample: number, block: 
     const pair = decodeFunctionResult({ abi: factoryAbi, functionName: "allPairs", data: await read(factory, encodeFunctionData({ abi: factoryAbi, functionName: "allPairs", args: [index] })) });
     const token0 = decodeFunctionResult({ abi: pairAbi, functionName: "token0", data: await read(pair, encodeFunctionData({ abi: pairAbi, functionName: "token0" })) });
     const token1 = decodeFunctionResult({ abi: pairAbi, functionName: "token1", data: await read(pair, encodeFunctionData({ abi: pairAbi, functionName: "token1" })) });
-    const other = token0.toLowerCase() === whbar ? token1 : token1.toLowerCase() === whbar ? token0 : null;
+    const other = wrapped.has(token0.toLowerCase()) ? token1 : wrapped.has(token1.toLowerCase()) ? token0 : null;
     const id = other === null ? null : entityId(other);
     if (id !== null) tokens.add(id);
   }

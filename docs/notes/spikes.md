@@ -109,6 +109,28 @@ Found on the way ✅: one account, `0.0.3923`, holds 66.8% of testnet SAUCE, and
 V1 gives about 18% more SAUCE than V2 for a 2 HBAR buy on testnet today, so the venue choice in a
 best-execution job is a real one.
 
+## A finding: mainnet's V2 quoter cannot be read, so a V2 quote is the swap, simulated ✅
+
+Fri Dec 4, ~7:20 AM IST. Read-only probes; nothing was sent on either network.
+
+- **The problem.** On mainnet every call to SaucerSwap's QuoterV2 (`0.0.3949424`) through the public mirror node
+  comes back `429 "Invalid request"`, whatever the arguments. The public JSON-RPC relay (Hashio) says why:
+  `contract 0x…3c4370 is blacklisted`. Our reader had been treating any failed quote as "no pool at this venue", so
+  it would have told the minds that mainnet has no V2 pools. On testnet the quoter (`0.0.1390002`) answers.
+- **The fix.** A V2 quote is now the buy itself, run as a free simulation against the V2 router
+  (`multicall(exactInput, refundETH)`), on both networks. The wrapped-HBAR contract stands in as the payer (it
+  always holds HBAR) and the token's treasury as the receiver (it can always hold the token). On testnet this gives
+  96430575 SAUCE for 2 HBAR and the quoter gives 96430575: the same to the unit.
+- **Reads fail loudly now.** Only a contract revert means "no pool". Throttling, refusals and server errors are
+  errors, and the tool reports them as such.
+- **What it shows.** On mainnet the two venues are close and the better one changes (for 2 HBAR at 7:20 AM: SAUCE
+  V2 by 0.002%, USDC V2 by 0.5%, XSAUCE V1 by 0.05%), so choosing a venue there is a real decision. On testnet V1
+  is ahead by 7–18% on the tokens checked.
+- **Also found.** The oldest mainnet V1 pairs name an older wrapped-HBAR token (`0.0.1062664`). The token scout
+  now accepts it when listing pairs; the desk never trades through it.
+- Reads as of a past block work at least seven days back on both networks (token facts, holders, pool, V1 and V2
+  quotes), so recorded jobs stay replayable through judging.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.

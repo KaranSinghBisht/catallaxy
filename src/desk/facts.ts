@@ -1,22 +1,17 @@
-import { decodeFunctionResult, encodeFunctionData, encodePacked, parseAbi } from "viem";
+import { decodeFunctionResult, encodeFunctionData, parseAbi } from "viem";
 import { z } from "zod";
 import type { Network } from "../chain/client";
 import { longZeroAddress, readContract, type Hex } from "../chain/evm";
-import { mirrorGet } from "../chain/mirror";
+import { ContractRevert, mirrorGet } from "../chain/mirror";
+import { DEX, V2_FEES } from "./dex";
 import type { Snapshot, Venue } from "./types";
+import { amountOutOf, buyCallData } from "./v2-call";
 
 /**
  * The facts the desk's tools and the checker read, from the mirror node and by free contract
  * calls. With a snapshot, everything is read as of that moment, so a held-out job sees the same
  * world every time it is played.
  */
-
-export const DEX: Record<Network, { v1Factory: string; v1Router: string; v2Quoter: string; v2Router: string; whbar: string }> = {
-  testnet: { v1Factory: "0.0.9959", v1Router: "0.0.19264", v2Quoter: "0.0.1390002", v2Router: "0.0.1414040", whbar: "0.0.15058" },
-  mainnet: { v1Factory: "0.0.1062784", v1Router: "0.0.3045981", v2Quoter: "0.0.3949424", v2Router: "0.0.3949434", whbar: "0.0.1456986" },
-};
-/** SaucerSwap V2's fee tiers, in hundredths of a basis point. */
-export const V2_FEES = [500, 1500, 3000, 10000] as const;
 
 const key = z.object({ _type: z.string(), key: z.string() }).nullable();
 const fraction = z.object({ numerator: z.number(), denominator: z.number() });
@@ -70,7 +65,8 @@ export interface FactSource {
 const factoryAbi = parseAbi(["function getPair(address a, address b) view returns (address)"]);
 const pairAbi = parseAbi(["function getReserves() view returns (uint112 r0, uint112 r1, uint32 t)", "function token0() view returns (address)"]);
 const routerAbi = parseAbi(["function getAmountsOut(uint256 amountIn, address[] path) view returns (uint256[] amounts)"]);
-const quoterAbi = parseAbi(["function quoteExactInput(bytes path, uint256 amountIn) returns (uint256 amountOut, uint160[] a, uint32[] b, uint256 gasEstimate)"]);
+/** A deadline no simulated swap can miss (the year 2100), in Unix seconds. */
+const NO_DEADLINE = 4_102_444_800;
 const ZERO = "0x0000000000000000000000000000000000000000";
 const balancesSchema = z.object({ balances: z.array(z.object({ account: z.string(), balance: z.number() })) });
 const contractSchema = z.object({ contract_id: z.string() });
@@ -160,28 +156,44 @@ export class LiveFacts implements FactSource {
     try {
       const raw = await this.read(longZeroAddress(dex.v1Router), encodeFunctionData({ abi: routerAbi, functionName: "getAmountsOut", args: [tinybars, path] }));
       return decodeFunctionResult({ abi: routerAbi, functionName: "getAmountsOut", data: raw }).at(-1) ?? null;
-    } catch {
-      return null; // the router reverts when there is no pool or no liquidity
+    } catch (error) {
+      if (error instanceof ContractRevert) return null; // the router reverts when there is no pool or no liquidity
+      throw error;
     }
   }
 
-  /** The best quote over V2's fee tiers; a tier with no pool reverts and is skipped. */
   private async quoteV2(tokenId: string, tinybars: bigint): Promise<bigint | null> {
     const best = await this.bestV2(tokenId, tinybars);
     return best === null ? null : best.out;
   }
 
+  /**
+   * The best V2 quote over the fee tiers, and the tier that gives it. A quote is the swap itself,
+   * simulated on the mirror node: nothing is sent. (V2's own quoter cannot be used on mainnet: the
+   * public mirror node and relay refuse calls to it. On testnet the two agree to the unit.) The
+   * wrapped-HBAR contract stands in as the payer, because it always holds HBAR, and the token's
+   * treasury as the receiver, because it can always hold the token.
+   */
   async bestV2(tokenId: string, tinybars: bigint): Promise<{ out: bigint; fee: number } | null> {
+    const token = await this.token(tokenId);
+    if (token === null) return null;
     const dex = DEX[this.network];
     let best: { out: bigint; fee: number } | null = null;
     for (const fee of V2_FEES) {
-      const path = encodePacked(["address", "uint24", "address"], [longZeroAddress(dex.whbar), fee, longZeroAddress(tokenId)]);
+      const request = { network: this.network, tokenId, fee, amountIn: tinybars, minOut: 0n, trader: longZeroAddress(token.treasury_account_id), deadline: NO_DEADLINE };
       try {
-        const raw = await this.read(longZeroAddress(dex.v2Quoter), encodeFunctionData({ abi: quoterAbi, functionName: "quoteExactInput", args: [path, tinybars] }));
-        const out = decodeFunctionResult({ abi: quoterAbi, functionName: "quoteExactInput", data: raw })[0];
+        const returned = await readContract(this.network, {
+          to: longZeroAddress(dex.v2Router),
+          data: buyCallData(request),
+          from: longZeroAddress(dex.whbarContract),
+          value: Number(tinybars),
+          ...(this.snapshot === null ? {} : { block: this.snapshot.block }),
+        });
+        const out = amountOutOf(returned);
         if (best === null || out > best.out) best = { out, fee };
-      } catch {
-        continue; // no pool at this fee tier
+      } catch (error) {
+        if (error instanceof ContractRevert) continue; // no pool at this fee tier
+        throw error;
       }
     }
     return best;

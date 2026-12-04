@@ -3,7 +3,7 @@ import { AccountId, Client, Hbar, type PrivateKey } from "@hiero-ledger/sdk";
 export type Network = "testnet" | "mainnet";
 
 export class ChainError extends Error {
-  override readonly name = "ChainError";
+  override readonly name: string = "ChainError";
 }
 
 /** A client whose operator pays for every transaction it sends. Close it when done. */
