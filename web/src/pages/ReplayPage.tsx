@@ -1,8 +1,8 @@
-import { ExternalLink, Notice } from "../components/common";
+import { ExternalLink } from "../components/common";
 import { useRun } from "../context/RunContext";
 import { topicUrl } from "../lib/format";
 
-/** How anyone can recompute a run. The command is not written yet and is marked as such. */
+/** How anyone can recompute a run from public records, and what that does not cover. */
 export function ReplayPage() {
   const { run } = useRun();
   const topics = run.deployment?.topics ?? null;
@@ -16,13 +16,20 @@ export function ReplayPage() {
       <section className="card" aria-labelledby="replay-steps">
         <h2 id="replay-steps">What a replay does</h2>
         <ol className="steps-list">
-          <li>Read the run&rsquo;s trace files: every job&rsquo;s steps, the saved tool results, the memo and the checker&rsquo;s notes. They are the files this site shows.</li>
           <li>
-            Feed the recorded steps through the same auction, payment, reward and credit-check code. Ties between equal bids are decided by a hash of the job, the step and the mind, so the same
-            winners come out.
+            Read this run&rsquo;s messages from the three topics on the Hedera mirror node: every job&rsquo;s opening, every auction step with all its bids, every result, birth and death. No file
+            from this site or from the engine is needed.
           </li>
-          <li>Compare the payments and balances that come out with the settlement transfers on the ledger, and the steps with the messages on the topics.</li>
-          <li>Check each hidden rule against the commitment posted to the jobs topic before the job. The rule and its salt are revealed afterwards.</li>
+          <li>
+            Feed the published bids through the engine&rsquo;s own auction, payment, reward, credit-check, rent and birth code. Ties between equal bids are decided by a hash of the job, the step
+            and the mind, so the same winners come out.
+          </li>
+          <li>
+            Compare the payments that come out with the settlement and rent transactions named in each result, and at the end every living mind&rsquo;s balance with the mirror node.
+          </li>
+          <li>
+            Check each hidden rule against the commitment posted to the jobs topic before the job, and against the job file in the repository. The rule and its salt are revealed afterwards.
+          </li>
         </ol>
       </section>
 
@@ -54,10 +61,22 @@ export function ReplayPage() {
         </p>
       </section>
 
-      <Notice kind="todo" title="To be completed: the replay command">
-        <p>The command that recomputes a run is not written yet. When it is, it goes here:</p>
-        <pre className="text-block">{`<replay command: to be completed>`}</pre>
-      </Notice>
+      <section className="card" aria-labelledby="replay-command">
+        <h2 id="replay-command">Run it yourself</h2>
+        <p>From a clone of the repository, with Node 22. It needs no keys and sends nothing: it only reads the mirror node.</p>
+        <pre className="text-block">{`npm ci\nnpm run replay -- --run ${run.name}`}</pre>
+        <p>It prints one line per job and ends with either &ldquo;everything matches&rdquo; or a list of what differs, and exits with an error if anything does.</p>
+      </section>
+
+      <section className="card" aria-labelledby="replay-limits">
+        <h2 id="replay-limits">What a replay cannot check</h2>
+        <ul className="steps-list">
+          <li>The score. It is taken as published; the evidence behind it is in this site&rsquo;s trace files, and the checker that produced it is in the repository.</li>
+          <li>Which minds woke at a step. That is each model&rsquo;s own answer.</li>
+          <li>Whether a birth was due and which kind it was. Those draws use a seed that is not public; everything else about a birth is checked.</li>
+          <li>The job files must be the ones the run was played with. If they were edited afterwards, the replay reports the difference.</li>
+        </ul>
+      </section>
     </>
   );
 }

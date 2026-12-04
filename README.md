@@ -31,6 +31,7 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 | ENS registry | Not started |
 | Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay. It shows `sample-1`, a scripted pipeline test, until there is a real run. **Not deployed**; resolving ENS names waits on the registry |
 | Single-agent baseline (`npm run baseline`) | Built and tried on the 20 held-out jobs with the scripted expert. **Not yet run with the model** |
+| Replay from public data (`npm run replay -- --run <name>`) | Built. It recomputes a run from the three topics and the mirror node alone, with the engine's own code. The 9-job testnet sample matched: every settlement, all 12 balances, all 9 rule commitments. Deaths and void jobs are tested against the fake chain only |
 
 Run the checks with `npm install && npm run check`.
 

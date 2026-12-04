@@ -65,6 +65,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
 | `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-1` is a scripted pipeline test |
 | `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
+| `src/replay/`, `src/run/replay.ts` | Claude (an Opus 5.5 agent; run and checked by the main session) | Recomputes a run from public data only and compares it with the chain. It reuses the engine's functions; it adds a founding message to the jobs topic |
 | `src/run/` (train, heldout, model-check, retire, assemble, files, jobs, report) and its tests | Claude | The commands that play jobs on testnet, save a run's files and resume it |
 | `src/desk/dex.ts`, `src/desk/v2-call.ts` | Claude | Addresses from SaucerSwap's documentation; a V2 quote is the buy itself, simulated (see `docs/notes/spikes.md`) |
 | `src/desk/draft.ts`, `src/run/jobs-draft.ts`, `src/run/jobs-check.ts` | Claude | Draft job files from scouted tokens and work out each job's right answer |
