@@ -20,6 +20,15 @@ const HOUSE_FLOOR = hbar(60);
 const HOUSE_TARGET = hbar(200);
 
 /**
+ * Births, rewards and fees cost the house about 2.8 test HBAR a training job in run-1 (264.9 HBAR at
+ * the start, 95.5 at the end, 60 jobs), so the house must hold that much for the jobs left.
+ */
+const HOUSE_PER_JOB = hbar(3);
+
+/** What the house must hold before playing `jobCount` training jobs, in tinybars. */
+export const houseNeed = (jobCount: number): number => Math.max(HOUSE_FLOOR, jobCount * HOUSE_PER_JOB);
+
+/**
  * A guarded move's schedule and its cancel cost the desk about 0.24 HBAR on testnet (spike 07). The
  * move itself is the client's money and waits for the client, so the desk never needs its size.
  */
@@ -41,10 +50,15 @@ export function deskNeed(jobs: readonly DeskJob[]): number {
   return jobs.filter((job) => job.snapshot === null).reduce((sum, job) => sum + cost(job), 0);
 }
 
-/** What each account is short of, given what it holds. The house also has to hold what it passes on to the desk. */
-export function shortfalls(held: { house: number; desk: number }, need: number): { toHouse: number; toDesk: number } {
+/**
+ * What each account is short of, given what it holds, before `jobCount` training jobs. The house also
+ * has to hold what it passes on to the desk; when it is short it is filled to the larger of its
+ * usual target and what the jobs need.
+ */
+export function shortfalls(held: { house: number; desk: number }, need: number, jobCount = 0): { toHouse: number; toDesk: number } {
   const toDesk = Math.max(0, need - held.desk);
-  const toHouse = held.house >= HOUSE_FLOOR + toDesk ? 0 : HOUSE_TARGET + toDesk - held.house;
+  const floor = houseNeed(jobCount) + toDesk;
+  const toHouse = held.house >= floor ? 0 : Math.max(HOUSE_TARGET + toDesk, floor) - held.house;
   return { toHouse, toDesk };
 }
 
@@ -57,7 +71,7 @@ export async function ensureFloat(env: HederaEnv, accounts: { house: House; desk
     desk: (await mirrorBalance(network, desk.id.toString())) ?? 0,
   };
   const need = liveTrades ? deskNeed(jobs) : 0;
-  const { toHouse, toDesk } = shortfalls(held, need);
+  const { toHouse, toDesk } = shortfalls(held, need, liveTrades ? jobs.length : 0);
   const lines = [`Float: the house holds ${formatHbar(held.house)}, the desk ${formatHbar(held.desk)}; the live trades need ${formatHbar(need)}.`];
   if (toHouse > 0) {
     const funder = newClient(network, env.HEDERA_OPERATOR_ID, PrivateKey.fromStringECDSA(env.HEDERA_OPERATOR_KEY));

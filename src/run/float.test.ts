@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { DeskJob } from "../desk/types";
 import { hbar } from "../engine/money";
-import { deskNeed, shortfalls } from "./float";
+import { deskNeed, houseNeed, shortfalls } from "./float";
 
 const job = (id: string, tradeHbar: number, live: boolean): DeskJob => ({
   id,
@@ -42,5 +42,14 @@ describe("the float a run needs", () => {
     // The house would be left with less than its floor of 60 HBAR, so it is brought to 200 plus what it passes on.
     expect(shortfalls({ house: hbar(70), desk: hbar(10) }, hbar(110))).toEqual({ toHouse: hbar(200) + hbar(100) - hbar(70), toDesk: hbar(100) });
     expect(shortfalls({ house: hbar(20), desk: hbar(50) }, 0)).toEqual({ toHouse: hbar(180), toDesk: 0 });
+  });
+
+  it("asks the house to hold about 3 HBAR for each training job left", () => {
+    expect(houseNeed(0)).toBe(hbar(60));
+    expect(houseNeed(63)).toBe(hbar(189));
+    // Run-2's start: the house held 95.5 HBAR after run-1, enough for the old floor but not for 63 jobs.
+    expect(shortfalls({ house: hbar(95.5), desk: hbar(117) }, hbar(100), 63)).toEqual({ toHouse: hbar(200) - hbar(95.5), toDesk: 0 });
+    expect(shortfalls({ house: hbar(95.5), desk: hbar(117) }, hbar(100), 10)).toEqual({ toHouse: 0, toDesk: 0 });
+    expect(shortfalls({ house: hbar(10), desk: hbar(0) }, hbar(50), 80)).toEqual({ toHouse: hbar(240) + hbar(50) - hbar(10), toDesk: hbar(50) });
   });
 });
