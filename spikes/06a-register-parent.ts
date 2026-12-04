@@ -1,9 +1,11 @@
-import { concat, createPublicClient, createWalletClient, formatEther, formatUnits, getAddress, http, keccak256, parseAbi, toHex, zeroAddress, zeroHash, type Address, type Hex } from "viem";
+import { concat, createPublicClient, createWalletClient, formatEther, formatUnits, getAddress, keccak256, parseAbi, toHex, zeroAddress, zeroHash, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { z } from "zod";
 import { REGISTRY_ROLES, registryAbi, SEPOLIA_ENS } from "../src/registry/ens/contracts";
+import { isRpcUrlList } from "../src/registry/ens/rpc-urls";
 import { sepoliaTx } from "../src/registry/ens/setup";
+import { sepoliaTransport } from "../src/registry/ens/transport";
 import { loadEnv } from "../src/run/env";
 import { run, say } from "./lib";
 
@@ -43,7 +45,7 @@ const tokenAbi = parseAbi([
 ]);
 
 const envSchema = z.object({
-  SEPOLIA_RPC_URL: z.url().optional(),
+  SEPOLIA_RPC_URL: z.string().refine(isRpcUrlList, "must be a URL, or several separated by commas").optional(),
   ENS_WRITER_KEY: z.string().regex(/^(0x)?[0-9a-fA-F]{64}$/, "must be 64 hex characters"),
   ENS_PARENT_NAME: z.string().regex(/^[a-z0-9-]+\.eth$/, "must look like name.eth"),
 });
@@ -57,7 +59,7 @@ async function main(): Promise<void> {
   const account = privateKeyToAccount(key);
   const owner: Address = account.address;
   const label = env.ENS_PARENT_NAME.replace(/\.eth$/, "");
-  const transport = http(env.SEPOLIA_RPC_URL ?? PUBLIC_RPC);
+  const transport = sepoliaTransport(env.SEPOLIA_RPC_URL ?? PUBLIC_RPC);
   const client = createPublicClient({ chain: sepolia, transport });
   const wallet = createWalletClient({ account, chain: sepolia, transport });
   if ((await client.getChainId()) !== sepolia.id) throw new Error("the RPC is not a Sepolia endpoint");

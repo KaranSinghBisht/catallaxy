@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { createPublicClient, http } from "viem";
+import { createPublicClient } from "viem";
+import { sepoliaTransport } from "../registry/ens/transport";
 import { sepolia } from "viem/chains";
 import { z } from "zod";
 import { readDeployment } from "../chain/deployment";
@@ -69,7 +70,7 @@ export async function ensCheck(args: string[]): Promise<number> {
   const layout = runLayout(parent, readDeployment("testnet"));
   let population: Population;
   try {
-    const publicClient = createPublicClient({ chain: sepolia, transport: http(env.SEPOLIA_RPC_URL) });
+    const publicClient = createPublicClient({ chain: sepolia, transport: sepoliaTransport(env.SEPOLIA_RPC_URL) });
     population = await readPopulation(new ViemEnsClient({ publicClient, ...deployment }), layout);
   } catch (error) {
     throw new Error(`Cannot read the ENS population of ${parent}: ${describeError(error)}`);

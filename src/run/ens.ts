@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { createPublicClient, createWalletClient, http, type Hex } from "viem";
+import { createPublicClient, createWalletClient, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { readDeployment, type Deployment } from "../chain/deployment";
@@ -11,6 +11,7 @@ import { layoutFor } from "../registry/ens/records";
 import { describeError } from "../registry/errors";
 import { EnsRegistry } from "../registry/ens/registry";
 import { ensureEnsSetup } from "../registry/ens/setup";
+import { sepoliaTransport } from "../registry/ens/transport";
 import { ViemEnsClient } from "../registry/ens/viem-client";
 import type { EnsEnv, HederaEnv } from "./env";
 import { say } from "./report";
@@ -30,7 +31,7 @@ interface EnsClients {
 }
 
 function writerClients(env: EnsEnv, signal: AbortSignal): EnsClients {
-  const transport = http(env.SEPOLIA_RPC_URL, { fetchOptions: { signal } });
+  const transport = sepoliaTransport(env.SEPOLIA_RPC_URL, { fetchOptions: { signal } });
   const publicClient = createPublicClient({ chain: sepolia, transport });
   const key: Hex = `0x${env.ENS_WRITER_KEY.replace(/^0x/, "")}`;
   let account;

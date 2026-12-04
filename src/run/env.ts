@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { z } from "zod";
+import { isRpcUrlList } from "../registry/ens/rpc-urls";
 
 /**
  * Environment loading. Every command validates only the variables it needs.
@@ -27,7 +28,8 @@ export const modelEnvSchema = z.object({
 });
 
 export const ensEnvSchema = z.object({
-  SEPOLIA_RPC_URL: z.url("must be a URL"),
+  /** One endpoint, or several separated by commas that are tried in order (src/registry/ens/transport.ts). */
+  SEPOLIA_RPC_URL: z.string().refine(isRpcUrlList, "must be a URL, or several separated by commas"),
   ENS_WRITER_KEY: hexKey,
   ENS_PARENT_NAME: z.string().regex(/^[a-z0-9-]+\.eth$/, "must look like name.eth"),
 });

@@ -5,6 +5,7 @@ import { readDeployment, writeDeployment } from "../src/chain/deployment";
 import { deskKey, evmAddressOf, houseKey } from "../src/chain/keys";
 import { mirrorAccount, waitForMirror } from "../src/chain/mirror";
 import { hbar } from "../src/engine/money";
+import { describeError } from "../src/registry/errors";
 import { hederaEnvSchema, loadEnv, type HederaEnv } from "../src/run/env";
 
 /** Shared setup for the spikes. Spikes run on testnet only and print what they did, with links. */
@@ -75,10 +76,13 @@ export async function deskClient(env: HederaEnv, fundHbar = 25): Promise<{ clien
   }
 }
 
-/** Runs a spike and reports failure without a stack trace. */
+/**
+ * Runs a spike and reports failure in one line, without a stack trace. An RPC URL can hold an API
+ * key and viem puts the URL and the request in its messages, so `describeError` keeps the summary.
+ */
 export function run(name: string, main: () => Promise<void>): void {
   main().catch((error: unknown) => {
-    const message = error instanceof Error ? `${error.name}: ${error.message}` : "unknown error";
+    const message = error instanceof Error ? `${error.name}: ${describeError(error)}` : "unknown error";
     process.stderr.write(`${name} failed: ${message}\n`);
     process.exitCode = 1;
   });

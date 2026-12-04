@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { createPublicClient, createWalletClient, formatEther, getAddress, http, labelhash, zeroAddress, type Address, type PublicClient } from "viem";
+import { createPublicClient, createWalletClient, formatEther, getAddress, labelhash, zeroAddress, type Address, type PublicClient } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { z } from "zod";
@@ -15,6 +15,8 @@ import { EnsRegistry } from "../src/registry/ens/registry";
 import { readPopulation } from "../src/registry/ens/restore";
 import { ensApp, ensureEnsSetup, sepoliaAddress, sepoliaTx } from "../src/registry/ens/setup";
 import { ViemEnsClient } from "../src/registry/ens/viem-client";
+import { isRpcUrlList } from "../src/registry/ens/rpc-urls";
+import { sepoliaTransport } from "../src/registry/ens/transport";
 import { ensEnvSchema, loadEnv } from "../src/run/env";
 import { createLogger } from "../src/run/log";
 import { run, say } from "./lib";
@@ -41,7 +43,7 @@ import { run, say } from "./lib";
 const SPIKE_LABEL = "spike06";
 const PUBLIC_RPC = "https://ethereum-sepolia-rpc.publicnode.com";
 
-const dryRunEnv = z.object({ SEPOLIA_RPC_URL: z.url().optional(), ENS_PARENT_NAME: z.string().optional() });
+const dryRunEnv = z.object({ SEPOLIA_RPC_URL: z.string().refine(isRpcUrlList, "must be a URL, or several separated by commas").optional(), ENS_PARENT_NAME: z.string().optional() });
 
 function argument(name: string): string | undefined {
   const index = process.argv.indexOf(name);
@@ -61,7 +63,7 @@ async function checkDeployments(client: PublicClient): Promise<void> {
 
 async function dryRun(): Promise<void> {
   const env = loadEnv(dryRunEnv);
-  const client = createPublicClient({ chain: sepolia, transport: http(env.SEPOLIA_RPC_URL ?? PUBLIC_RPC) });
+  const client = createPublicClient({ chain: sepolia, transport: sepoliaTransport(env.SEPOLIA_RPC_URL ?? PUBLIC_RPC) });
   say(`Dry run, read-only. RPC: ${env.SEPOLIA_RPC_URL === undefined ? PUBLIC_RPC : "SEPOLIA_RPC_URL from .env"}.`);
   say("1. ENSv2 contracts on Sepolia:");
   await checkDeployments(client);
@@ -127,7 +129,7 @@ async function realRun(): Promise<void> {
   const env = loadEnv(ensEnvSchema);
   const key = (env.ENS_WRITER_KEY.startsWith("0x") ? env.ENS_WRITER_KEY : `0x${env.ENS_WRITER_KEY}`) as `0x${string}`;
   const account = privateKeyToAccount(key);
-  const transport = http(env.SEPOLIA_RPC_URL);
+  const transport = sepoliaTransport(env.SEPOLIA_RPC_URL);
   const publicClient = createPublicClient({ chain: sepolia, transport });
   const walletClient = createWalletClient({ account, chain: sepolia, transport });
   if ((await publicClient.getChainId()) !== sepolia.id) throw new Error("SEPOLIA_RPC_URL is not a Sepolia endpoint");

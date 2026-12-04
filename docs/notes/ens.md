@@ -53,7 +53,15 @@ were not committed. Each one used `createPublicClient` from viem 2.58.8 with onl
 - `sepolia.gateway.tenderly.co` answered every 20,000- and 50,000-block window used here.
 
 `scanBlocks` (`logs.ts`) halves a failing window down to 32 blocks before giving up. Restore still needs an RPC
-that keeps log history, so **use an Alchemy, Infura or Tenderly URL for `SEPOLIA_RPC_URL`.**
+that keeps log history.
+
+**Sat Dec 5, ~12:15 AM IST:** Tenderly's public gateway answered the first transaction (a mint) with HTTP 429, and
+nothing was sent. `SEPOLIA_RPC_URL` now takes several endpoints separated by commas, tried in order with viem's
+`fallback` transport (`src/registry/ens/transport.ts`): a request moves to the next endpoint only when one refuses
+it, and a revert is never sent elsewhere. The `.env` uses
+`https://ethereum-sepolia-rpc.publicnode.com,https://sepolia.gateway.tenderly.co`: publicnode sends, waits for
+receipts and gives nonces, all on one node; Tenderly answers the old-log queries publicnode has pruned. A single
+Alchemy, Infura or Tenderly-account URL also works.
 
 **Two UserRegistry implementations** ⚠️
 - The docs list `0x9BD8…366a`; ensjs 5.4.0 has `0x0822…a126`. Both have code, and both had proxies deployed in
