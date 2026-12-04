@@ -2,6 +2,7 @@ import type { Evidence, JobView } from "../engine/ports";
 import { testMind } from "../engine/testing";
 import type { Mind } from "../engine/types";
 import type { FactSource, Holder, PastPool, PoolFacts, TokenFacts } from "./facts";
+import type { FeedReading } from "./feeds";
 import { DEFAULT_LIMITS, type DeskLimits } from "./guardrails";
 import { dryScheduleOps, openMover } from "./mover";
 import { DryProvider } from "./provider";
@@ -63,7 +64,19 @@ export class FakeFacts implements FactSource {
     private readonly tokens: Readonly<Record<string, FakeToken>>,
     /** Yield figures by DeFiLlama pool ID; a pool missing here had none on the job's date. */
     private readonly yieldTable: Readonly<Record<string, PoolYield>> = {},
+    /** Chainlink feeds by pair, such as "HBAR/USD"; a pair missing here has no feed. */
+    private readonly feeds: Readonly<Record<string, FeedReading>> = {},
+    /** The job's moment, in Unix seconds. */
+    private readonly now = 1_796_400_000,
   ) {}
+
+  async feed(pair: string): Promise<FeedReading | null> {
+    return this.feeds[pair] ?? null;
+  }
+
+  async moment(): Promise<number> {
+    return this.now;
+  }
 
   async poolYields(pools: readonly YieldPool[]): Promise<PoolYield[]> {
     return pools.flatMap((listing) => {
@@ -160,11 +173,12 @@ export const TEST_LIMITS: DeskLimits = { ...DEFAULT_LIMITS, allowTokens: [SAUCE]
 export function fakeWorlds(
   tokens: Readonly<Record<string, FakeToken>> = { [SAUCE]: sauceToken },
   yieldTable: Readonly<Record<string, PoolYield>> = {},
+  feeds: Readonly<Record<string, FeedReading>> = {},
 ): {
   worlds: JobWorlds;
   facts: FakeFacts;
 } {
-  const facts = new FakeFacts(tokens, yieldTable);
+  const facts = new FakeFacts(tokens, yieldTable, feeds);
   return { worlds: new JobWorlds((job) => ({ facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), provider: new DryProvider(facts) })), facts };
 }
 

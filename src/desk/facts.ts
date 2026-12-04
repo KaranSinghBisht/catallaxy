@@ -7,6 +7,7 @@ import { DEX, V2_FEES } from "./dex";
 import type { Snapshot, Venue, YieldPool } from "./types";
 import { amountOutOf, buyCallData } from "./v2-call";
 import { blockAt, secondsOf } from "./when";
+import { readFeed, type FeedReading } from "./feeds";
 import { fetchChart, poolYieldsAt, type PoolYield, type YieldPoint } from "./yields";
 
 /**
@@ -66,6 +67,10 @@ export interface FactSource {
   poolAt(tokenId: string, seconds: number): Promise<PastPool>;
   /** Each listed pool's yield figures as of the snapshot (or now), leaving out pools with none then. */
   poolYields(pools: readonly YieldPool[]): Promise<PoolYield[]>;
+  /** A Chainlink feed on the job's network as of the snapshot (or now), or null if there is none (src/desk/feeds.ts). */
+  feed(pair: string): Promise<FeedReading | null>;
+  /** The job's moment in Unix seconds: the snapshot's, or the first time a live job asks. */
+  moment(): Promise<number>;
 }
 
 /** Pool histories, shared by every job of a process: each pool is fetched once in ten minutes. */
@@ -149,6 +154,14 @@ export class LiveFacts implements FactSource {
   poolYields(pools: readonly YieldPool[]): Promise<PoolYield[]> {
     const seconds = (this.snapshot === null ? null : secondsOf(this.snapshot.timestamp)) ?? Date.now() / 1000;
     return poolYieldsAt(pools, seconds, chartOf);
+  }
+
+  feed(pair: string): Promise<FeedReading | null> {
+    return this.once(`feed:${pair}`, () => readFeed(this.network, pair, this.snapshot === null ? null : this.snapshot.block));
+  }
+
+  moment(): Promise<number> {
+    return this.once("moment", async () => Math.floor((this.snapshot === null ? null : secondsOf(this.snapshot.timestamp)) ?? Date.now() / 1000));
   }
 
   poolAt(tokenId: string, seconds: number): Promise<PastPool> {
