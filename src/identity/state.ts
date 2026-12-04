@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import { AGENT_REGISTRY } from "./erc8004";
@@ -6,7 +6,9 @@ import { AGENT_REGISTRY } from "./erc8004";
 /**
  * A run's ERC-8004 identities, `runs/<run>/identity.json`: for each mind registered, its agent id
  * and the transaction of each step done. It is written after every step, so a stopped command
- * goes on from the next one and never registers a mind twice.
+ * goes on from the next one. The two steps that cannot be repeated, registering and handing over,
+ * save their transaction's ID before sending it, so a command stopped in between reads what became
+ * of it instead of registering the mind twice or failing on a handover already made.
  */
 
 const transaction = z.string().min(1).nullable();
@@ -16,8 +18,12 @@ const entrySchema = z.object({
   /** The address the agent was given to: the mind's alias. */
   owner: z.string().regex(/^0x[0-9a-f]{40}$/).nullable(),
   register: transaction,
+  /** A `register()` sent but not yet known to have gone through. */
+  registerSent: transaction.default(null),
   uri: transaction,
   transfer: transaction,
+  /** A transfer sent but not yet known to have gone through. */
+  transferSent: transaction.default(null),
   /** The Sepolia transaction that wrote the ENSIP-25 record on the mind's name. */
   ensRecord: transaction,
 });
@@ -34,7 +40,9 @@ export type IdentityState = z.infer<typeof stateSchema>;
 
 export const IDENTITY_FILE = "identity.json";
 
-export const emptyEntry: AgentEntry = { agentId: null, owner: null, register: null, uri: null, transfer: null, ensRecord: null };
+export const emptyEntry: AgentEntry = {
+  agentId: null, owner: null, register: null, registerSent: null, uri: null, transfer: null, transferSent: null, ensRecord: null,
+};
 
 function parseFile(path: string): IdentityState {
   let value: unknown;
@@ -84,7 +92,10 @@ export function readPublishedIdentity(dir: string): PublishedIdentity | null {
   return { registry: state.registry, agents };
 }
 
+/** Writes the file whole or not at all: a command killed mid-write leaves the last version. */
 export function writeIdentity(path: string, state: IdentityState): void {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `${JSON.stringify(state, null, 2)}\n`);
+  const partial = `${path}.partial`;
+  writeFileSync(partial, `${JSON.stringify(state, null, 2)}\n`);
+  renameSync(partial, path);
 }

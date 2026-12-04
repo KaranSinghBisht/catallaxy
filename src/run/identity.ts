@@ -5,10 +5,14 @@ import { PrivateKey, type Client } from "@hiero-ledger/sdk";
 import { z } from "zod";
 import { newClient } from "../chain/client";
 import type { Hex } from "../chain/evm";
-import { mirrorBalance } from "../chain/mirror";
+import { evmAddressOf, mindKey } from "../chain/keys";
+import { mirrorAccount, mirrorBalance } from "../chain/mirror";
 import { agentMind, finishMind, minds, stepsLeft, type IdentityPorts } from "../identity/agents";
 import { IDENTITY_REGISTRY } from "../identity/erc8004";
-import { actingAddress, registerAgent, setAgentUri, transferAgent } from "../identity/registry-client";
+import { checkOwner, runNetwork } from "../identity/owner";
+import {
+  actingAddress, newTransactionId, ownerOf, registerAgent, registeredAgent, setAgentUri, transferAgent, transferWentThrough,
+} from "../identity/registry-client";
 import { IDENTITY_FILE, readIdentity, writeIdentity, type IdentityState } from "../identity/state";
 import { readEnsDeployment } from "../registry/ens/deployment";
 import { readRunEns } from "../registry/ens/run-note";
@@ -24,8 +28,11 @@ import { say } from "./report";
  * work and sends nothing. Progress is kept in `runs/<run>/identity.json`.
  */
 
-/** Spike 09: 1.34 test HBAR to register one agent, set a 689-character URI and hand it over. */
-const HBAR_PER_MIND = 1.4;
+/**
+ * Spike 09 paid 1.34 test HBAR to register one agent, set a 689-character URI and hand it over. A
+ * mind's registration file is 830 to 1,130 characters and storing it is the dear part, so about 2.
+ */
+const HBAR_PER_MIND = 2;
 
 interface Options {
   readonly run: string;
@@ -46,16 +53,30 @@ function parse(args: string[]): Options {
   return { run: run.data, limit, ens: values.ens, send: values.send };
 }
 
-function livePorts(client: Client, registrar: Hex, path: string, writeText: IdentityPorts["writeText"]): IdentityPorts {
+interface Live {
+  readonly client: Client;
+  readonly payer: string;
+  readonly registrar: Hex;
+  readonly seed: string;
+  readonly path: string;
+}
+
+function livePorts(live: Live, writeText: IdentityPorts["writeText"]): IdentityPorts {
+  const { client, payer, registrar } = live;
   return {
     registry: {
-      register: () => registerAgent(client, registrar),
+      newTransaction: () => newTransactionId(payer),
+      register: async (transactionId) => (await registerAgent(client, registrar, transactionId)).agentId,
+      registered: registeredAgent,
       setUri: async (agentId, uri) => (await setAgentUri(client, registrar, agentId, uri)).transactionId,
-      transfer: async (agentId, to) => (await transferAgent(client, registrar, to, agentId)).transactionId,
+      ownerOf,
+      transfer: async (agentId, to, transactionId) => (await transferAgent(client, registrar, to, agentId, transactionId)).transactionId,
+      transferred: transferWentThrough,
     },
-    addressOf: actingAddress,
+    registrar,
+    ownerFor: async (mind) => checkOwner(await mirrorAccount("testnet", mind.account), evmAddressOf(mindKey(live.seed, mind.serial, mind.run)), mind.id),
     writeText,
-    save: (state) => writeIdentity(path, state),
+    save: (state) => writeIdentity(live.path, state),
   };
 }
 
@@ -77,6 +98,10 @@ function report(state: IdentityState, id: string): string {
 export async function identity(args: string[]): Promise<number> {
   const options = parse(args);
   const dir = join("runs", options.run);
+  const network = runNetwork(dir);
+  if (network !== "testnet") {
+    throw new Error(`${dir} ${network === null ? "has no training summary" : `was played on ${network}`}: only a testnet run's minds get identities in the registry on Hedera testnet`);
+  }
   const records = readRegistryFile(join(dir, "registry.json"));
   const note = readRunEns(dir);
   if (options.ens && note === null) throw new Error(`--ens needs a run played with --ens, and ${dir} has no ens.json`);
@@ -98,7 +123,7 @@ export async function identity(args: string[]): Promise<number> {
   const writeText = options.ens && note !== null ? await ensWriter(note.parent) : null;
   const client = newClient("testnet", env.HEDERA_OPERATOR_ID, PrivateKey.fromStringECDSA(env.HEDERA_OPERATOR_KEY));
   try {
-    const ports = livePorts(client, registrar, path, writeText);
+    const ports = livePorts({ client, payer: env.HEDERA_OPERATOR_ID, registrar, seed: env.MIND_SEED, path }, writeText);
     for (const record of todo) {
       state = await finishMind(agentMind(record, options.run, note?.parent ?? null), state, ports);
       say(report(state, record.id));

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { agentContext, agentRegistrationKey, interopAddress, REGISTRY_INTEROP } from "./ensip25";
 import { AGENT_REGISTRY, agentUri, readAgentUri, registrationFile, type AgentMind } from "./erc8004";
 
-const mind: AgentMind = { id: "m64", run: "run-2", role: "holders", generation: 3, account: "0.0.11720001", alive: true, ens: "m64.run-2.catallaxy.eth" };
+const mind: AgentMind = { id: "m64", serial: 64, run: "run-2", role: "holders", generation: 3, account: "0.0.11720001", alive: true, ens: "m64.run-2.catallaxy.eth" };
 
 describe("ERC-7930 interoperable addresses", () => {
   it("reproduce ENSIP-25's example for ERC-8004 on Ethereum mainnet", () => {

@@ -34,6 +34,8 @@ export const identityAbi = parseAbi([
 
 export interface AgentMind {
   readonly id: string;
+  /** The mind's serial in its run, from which its key is derived. */
+  readonly serial: number;
   readonly run: string;
   readonly role: string;
   readonly generation: number;

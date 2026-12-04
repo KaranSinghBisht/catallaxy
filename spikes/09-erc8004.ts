@@ -26,7 +26,7 @@ const hbars = (tinybars: number): string => (tinybars / 100_000_000).toFixed(4);
 
 /** The file for this test entry: it says plainly that it is a test, not one of the minds. */
 function spikeFile(agentId: bigint, owner: string): RegistrationFile {
-  const mind = { id: "spike09", run: "spike-09", role: "reporter", generation: 0, account: owner, alive: true, ens: null };
+  const mind = { id: "spike09", serial: 0, run: "spike-09", role: "reporter", generation: 0, account: owner, alive: true, ens: null };
   return {
     ...registrationFile(mind, Number(agentId)),
     name: "catallaxy spike 09",

@@ -61,3 +61,26 @@ completed by the main Claude session (which added rows 1 and 9's reset, and the 
 still shows as "in progress" in live view; the error boundary and the text-block styling have been checked by
 tests only, not in a browser; a publish killed during the swap leaves a `.publishing` folder that the next
 publish refuses to overwrite.
+
+## ERC-8004 identities and the float — Sat Dec 5, 2026, ~5:05 AM IST (fixes ~5:15 AM)
+
+A separate Claude code-review agent that wrote none of it read `git diff ce247cd..de4acfe`: `src/identity/`,
+`src/run/identity.ts`, `spikes/09-erc8004.ts`, the dashboard's identity row and `src/run/float.ts`. It changed no
+files. `npm run identity` had not yet been run on a run's minds, so nothing on chain was affected. The fixes were
+made by the main Claude session.
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | A mind could be registered twice: the agent id was saved only after a wait for the mirror node, so a lagging mirror, a failed record fetch or a Ctrl-C in that wait lost it, and the next start registered again | The id is saved as soon as the record arrives; the wait moved to the URI step, whose gas estimate needs it. The `register()` transaction's ID is saved before it is sent, and a later start reads what became of it from the mirror node (`/contracts/results/<id>`); it sends again only once the transaction can no longer reach the network (valid window plus a minute) |
+| 2 | A handover that went through but was not saved could never resume: the retry's gas estimate reverts, and that mind blocked every later one | The transfer's ID is saved before it is sent and looked up on a later start; otherwise the agent's owner is read first, and a transfer is sent only while the registrar still holds it |
+| 3 | The owner was whatever testnet's mirror node said for the account ID, looked up only after two paid steps. A mainnet run's account IDs belong to strangers on testnet, and a retired run's deleted accounts still read "alive" in its registry file | The command refuses a run whose newest training summary is not testnet. Before anything is paid, each mind's account must exist, must not be deleted, and must act as the address of the key the seed derives for that mind |
+| 4 | The identity file was not written atomically | Written to a temporary file, then renamed |
+| 5 | The cost estimate assumed a 689-character file; real ones are 830–1,130 | 2 test HBAR a mind |
+| 6 | The dashboard showed "none" in an identity row for runs never given identities | The row shows only for runs that were |
+
+**Checked live, read-only (~5:13 AM):** the new lookups read spike 09's register back as agent 283 and its
+handover as done; all 17 living minds of run-1 pass the owner check, and a bankrupt mind's deleted account is
+refused. The reviewer's open question is settled: the registry clears an agent's `agentWallet` when it changes
+hands (agents 280 and 283 read the zero address), so no entry names the funding account as a mind's wallet.
+
+**Not done:** dry runs get no per-job house top-up (older than this change).
