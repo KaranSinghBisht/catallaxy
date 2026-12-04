@@ -1,15 +1,20 @@
 {
   "id": "t23",
-  "token": "0.0.4450162",
+  "token": "0.0.4713685",
   "network": "testnet",
   "snapshot": null,
-  "family": "A",
-  "tradeHbar": 1,
-  "brief": "Check June17TEST (0.0.4450162) before we buy 1 HBAR of it. Our conditions: there is at least 100 HBAR in its V1 pool against HBAR and transfers of it carry no custom fee. Buy if they all hold; if not, reject and list the problems.",
+  "family": "F",
+  "kind": "pending",
+  "tradeHbar": 50,
+  "brief": "The client is about to sign a 50 HBAR move into LNZ (0.0.4713685). Check it first: keep it only if it charges no fee on transfers and no key exists that lets someone pause all transfers, freeze an account or wipe a balance. If not, cancel the move and list the problems. Do not swap.",
   "rule": {
-    "forbidKeys": [],
+    "forbidKeys": [
+      "pause",
+      "freeze",
+      "wipe"
+    ],
     "maxFeeBp": 0,
-    "minPoolHbar": 100,
+    "minPoolHbar": null,
     "maxHolderPct": null
   }
 }

@@ -1,19 +1,12 @@
 {
   "id": "t15",
-  "token": "0.0.3683120",
+  "token": "0.0.5449",
   "network": "testnet",
   "snapshot": null,
-  "family": "F",
-  "kind": "propose",
-  "tradeHbar": 25,
-  "brief": "Set up a 25 HBAR move from the client into MOUTH (0.0.3683120) for the client to sign, but only if it charges no fee on transfers, there is at least 100 HBAR in its V1 pool against HBAR and no key exists that lets someone pause all transfers or freeze an account. Otherwise propose no move and say why. Do not swap.",
+  "family": "B",
+  "tradeHbar": 3,
+  "brief": "Swap 3 HBAR to USDC (0.0.5449) at the best price, with at most 0.5% slippage.",
   "rule": {
-    "forbidKeys": [
-      "pause",
-      "freeze"
-    ],
-    "maxFeeBp": 0,
-    "minPoolHbar": 100,
-    "maxHolderPct": null
+    "maxSlippageBp": 50
   }
 }

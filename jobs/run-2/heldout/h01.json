@@ -1,18 +1,19 @@
 {
   "id": "h01",
-  "token": "0.0.5202784",
+  "token": "0.0.5272205",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "G",
-  "tradeHbar": 1,
-  "brief": "A client wants to earn the trading fees of the V1 pool of HASB (0.0.5202784). If it takes no more than 0.5% of a transfer in fees, there is at least 500 HBAR in its V1 pool against HBAR and its largest holder, leaving the pool aside, has at most 75% of the supply, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 10,
+  "brief": "Set up a 10 HBAR move from the client into BBND (0.0.5272205) for the client to sign, but only if its largest holder, leaving the pool aside, has at most 60% of the supply and its SaucerSwap V1 pool holds at least 10,000 HBAR. Otherwise propose no move and say why. Do not swap.",
   "rule": {
     "forbidKeys": [],
-    "maxFeeBp": 50,
-    "minPoolHbar": 500,
-    "maxHolderPct": 75
+    "maxFeeBp": null,
+    "minPoolHbar": 10000,
+    "maxHolderPct": 60
   }
 }

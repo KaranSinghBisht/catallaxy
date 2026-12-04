@@ -1,22 +1,22 @@
 {
   "id": "h17",
-  "token": "0.0.456858",
-  "network": "mainnet",
+  "token": "0.0.4739283",
+  "network": "testnet",
   "snapshot": {
-    "block": 103100009,
-    "timestamp": "1796349078.888876358"
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
   },
   "family": "G",
-  "tradeHbar": 1,
-  "brief": "A client wants to earn the trading fees of the V1 pool of USDC (0.0.456858). If the token has no wipe, pause or KYC key, there is at least 1,000,000 HBAR in its V1 pool against HBAR and any transfer fee is at most 0.5%, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+  "tradeHbar": 2,
+  "brief": "A client wants to earn the trading fees of the V1 pool of S_TEST (0.0.4739283). If it charges no fee on transfers and no key exists that lets someone demand KYC before an account can hold it, pause all transfers or freeze an account, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
     "forbidKeys": [
-      "wipe",
+      "kyc",
       "pause",
-      "kyc"
+      "freeze"
     ],
-    "maxFeeBp": 50,
-    "minPoolHbar": 1000000,
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
     "maxHolderPct": null
   }
 }

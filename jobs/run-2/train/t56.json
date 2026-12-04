@@ -1,15 +1,21 @@
 {
   "id": "t56",
-  "token": "0.0.8553422",
+  "token": "0.0.4385646",
   "network": "testnet",
-  "snapshot": null,
-  "family": "A",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "D",
   "tradeHbar": 1,
-  "brief": "Check TNL (0.0.8553422) before we buy 1 HBAR of it. Our conditions: transfers of it carry no custom fee and its SaucerSwap V1 pool holds at least 250 HBAR. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "Review our position of 560 TESTXSAUCE (0.0.4385646), bought on Nov 30, 2026 at 01:19 UTC: keep, reduce or exit? Reduce if the V1 pool has lost more than 15% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "position": {
+    "units": "560000000",
+    "since": "2026-11-30T01:19:00Z"
+  },
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 0,
-    "minPoolHbar": 250,
-    "maxHolderPct": null
+    "exitDropPct": null,
+    "reduceDrainPct": 15,
+    "reduceImpactPct": 10
   }
 }

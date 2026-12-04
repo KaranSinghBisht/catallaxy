@@ -1,21 +1,19 @@
 {
   "id": "t06",
-  "token": "0.0.4741910",
+  "token": "0.0.5035267",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "D",
+  "snapshot": null,
+  "family": "G",
   "tradeHbar": 1,
-  "brief": "Review our position of 21 WER (0.0.4741910), bought on Nov 25, 2026 at 01:19 UTC: keep, reduce or exit? Reduce if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
-  "position": {
-    "units": "21000",
-    "since": "2026-11-25T01:19:00Z"
-  },
+  "brief": "A client wants to earn the trading fees of the V1 pool of HPTSD (0.0.5035267). If it charges no fee on transfers and no key exists that lets someone wipe a balance, pause all transfers or freeze an account, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
-    "exitDropPct": null,
-    "reduceDrainPct": null,
-    "reduceImpactPct": 10
+    "forbidKeys": [
+      "wipe",
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

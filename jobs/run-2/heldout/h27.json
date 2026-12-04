@@ -1,21 +1,20 @@
 {
   "id": "h27",
-  "token": "0.0.5225644",
-  "network": "testnet",
+  "token": "0.0.784681",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
   "family": "G",
-  "tradeHbar": 1,
-  "brief": "Provide liquidity to the SaucerSwap V1 pool of BONACCI (0.0.5225644) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if no account other than that pool holds more than 25% of the supply, the token has no wipe or pause key and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise buy nothing and name what failed.",
+  "tradeHbar": 2,
+  "brief": "A client wants to earn the trading fees of the V1 pool of ETT (0.0.784681). If its largest holder, leaving the pool aside, has at most 40% of the supply, there is at least 250 HBAR in its V1 pool against HBAR and nobody is able to wipe a balance, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
     "forbidKeys": [
-      "wipe",
-      "pause"
+      "wipe"
     ],
     "maxFeeBp": null,
-    "minPoolHbar": 500,
-    "maxHolderPct": 25
+    "minPoolHbar": 250,
+    "maxHolderPct": 40
   }
 }

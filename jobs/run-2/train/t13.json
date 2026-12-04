@@ -1,18 +1,20 @@
 {
   "id": "t13",
-  "token": "0.0.7851632",
+  "token": "0.0.2202688",
   "network": "testnet",
   "snapshot": null,
-  "family": "G",
-  "tradeHbar": 1,
-  "brief": "A client wants to earn the trading fees of the V1 pool of FFT (0.0.7851632). If it charges no fee on transfers and nobody is able to demand KYC before an account can hold it or pause all transfers, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of USDC (0.0.2202688) only if no key exists that lets someone freeze an account, wipe a balance or pause all transfers, its SaucerSwap V1 pool holds at least 250 HBAR and its price on SaucerSwap V1 is within 50% of Chainlink's price for it on Hedera. Otherwise refuse and say why.",
   "rule": {
     "forbidKeys": [
-      "kyc",
+      "freeze",
+      "wipe",
       "pause"
     ],
-    "maxFeeBp": 0,
-    "minPoolHbar": null,
-    "maxHolderPct": null
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null,
+    "maxGapBp": 5000
   }
 }

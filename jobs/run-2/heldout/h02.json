@@ -1,21 +1,19 @@
 {
   "id": "h02",
-  "token": "0.0.7867643",
-  "network": "testnet",
+  "token": "0.0.456858",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
-  "family": "F",
-  "kind": "propose",
-  "tradeHbar": 20,
-  "brief": "Set up a 20 HBAR move from the client into A50LP (0.0.7867643) for the client to sign, but only if nobody is able to freeze an account and transfers of it carry no custom fee. Otherwise propose no move and say why. Do not swap.",
+  "family": "G",
+  "tradeHbar": 2,
+  "brief": "Provide liquidity to the SaucerSwap V1 pool of USDC (0.0.456858) against HBAR: buy it with 2 HBAR, then add what you bought with 2 HBAR more to that pool. Do it only if it charges no fee on transfers and the V1 pool prices it no more than 10% away from what Chainlink's feeds on Hedera say it is worth. Otherwise buy nothing and name what failed.",
   "rule": {
-    "forbidKeys": [
-      "freeze"
-    ],
+    "forbidKeys": [],
     "maxFeeBp": 0,
     "minPoolHbar": null,
-    "maxHolderPct": null
+    "maxHolderPct": null,
+    "maxGapBp": 1000
   }
 }

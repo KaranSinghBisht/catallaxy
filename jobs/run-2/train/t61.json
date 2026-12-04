@@ -1,15 +1,19 @@
 {
   "id": "t61",
-  "token": "0.0.8127005",
+  "token": "0.0.4829014",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "A client asks how deep the SaucerSwap V1 pool of H10X (0.0.8127005) is: the most of the token one sale for HBAR can take with an average price no more than 2% worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 40,
+  "brief": "The client wants 40 HBAR put into Y (0.0.4829014). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if the token has no pause or freeze key and any transfer fee is at most 1%. If any of that fails, propose nothing and name what failed. Do not swap.",
   "rule": {
-    "maxImpactBp": 200
+    "forbidKeys": [
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

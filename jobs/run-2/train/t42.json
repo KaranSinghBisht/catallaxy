@@ -1,18 +1,21 @@
 {
   "id": "t42",
-  "token": "0.0.4743640",
+  "token": "0.0.4360535",
   "network": "testnet",
-  "snapshot": null,
-  "family": "G",
+  "snapshot": {
+    "block": 43901436,
+    "timestamp": "1796349082.073210104"
+  },
+  "family": "D",
   "tradeHbar": 1,
-  "brief": "Provide liquidity to the SaucerSwap V1 pool of K3PR (0.0.4743640) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if nobody is able to freeze an account or demand KYC before an account can hold it and it charges no fee on transfers. Otherwise buy nothing and name what failed.",
+  "brief": "A client holds 1,800 HLQT (0.0.4360535), bought on Nov 7, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 3% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "position": {
+    "units": "180000000000",
+    "since": "2026-11-07T01:51:00Z"
+  },
   "rule": {
-    "forbidKeys": [
-      "freeze",
-      "kyc"
-    ],
-    "maxFeeBp": 0,
-    "minPoolHbar": null,
-    "maxHolderPct": null
+    "exitDropPct": 10,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 3
   }
 }

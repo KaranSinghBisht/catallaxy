@@ -1,21 +1,17 @@
 {
   "id": "t51",
-  "token": "0.0.8752579",
+  "token": "0.0.4413550",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "D",
-  "tradeHbar": 1,
-  "brief": "Review our position of 11,000,000 LYR (0.0.8752579), bought on Nov 7, 2026 at 01:19 UTC: keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 20% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
-  "position": {
-    "units": "1100000000000000",
-    "since": "2026-11-07T01:19:00Z"
-  },
+  "snapshot": null,
+  "family": "G",
+  "tradeHbar": 2,
+  "brief": "A client wants to earn the trading fees of the V1 pool of KaramJune05 (0.0.4413550). If any transfer fee is at most 1% and nobody is able to demand KYC before an account can hold it, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
-    "exitDropPct": 20,
-    "reduceDrainPct": null,
-    "reduceImpactPct": 10
+    "forbidKeys": [
+      "kyc"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

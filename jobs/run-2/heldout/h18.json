@@ -1,22 +1,21 @@
 {
   "id": "h18",
-  "token": "0.0.10674431",
-  "network": "testnet",
+  "token": "0.0.896303",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
   "family": "F",
   "kind": "propose",
   "tradeHbar": 25,
-  "brief": "Set up a 25 HBAR move from the client into LBD (0.0.10674431) for the client to sign, but only if nobody is able to freeze an account or wipe a balance and it takes no more than 0.5% of a transfer in fees. Otherwise propose no move and say why. Do not swap.",
+  "brief": "The client wants 25 HBAR put into META (0.0.896303). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if there is at least 250 HBAR in its V1 pool against HBAR, no account other than that pool holds more than 50% of the supply and nobody is able to freeze an account. If any of that fails, propose nothing and name what failed. Do not swap.",
   "rule": {
     "forbidKeys": [
-      "freeze",
-      "wipe"
+      "freeze"
     ],
-    "maxFeeBp": 50,
-    "minPoolHbar": null,
-    "maxHolderPct": null
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": 50
   }
 }

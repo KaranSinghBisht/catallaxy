@@ -1,21 +1,21 @@
 {
   "id": "h14",
-  "token": "0.0.5409077",
+  "token": "0.0.11593276",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "D",
-  "tradeHbar": 1,
-  "brief": "We hold 24,000 GGHF (0.0.5409077), bought on Nov 25, 2026 at 01:19 UTC. Keep, reduce or exit? Reduce if the V1 pool has lost more than 30% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
-  "position": {
-    "units": "2400000000000",
-    "since": "2026-11-25T01:19:00Z"
-  },
+  "family": "F",
+  "kind": "pending",
+  "tradeHbar": 25,
+  "brief": "The client is about to sign a 25 HBAR move into TFIX (0.0.11593276). Check it first: keep it only if no account other than that pool holds more than 75% of the supply, any transfer fee is at most 2% and the token has no KYC key. If not, cancel the move and list the problems. Do not swap.",
   "rule": {
-    "exitDropPct": null,
-    "reduceDrainPct": 30,
-    "reduceImpactPct": 10
+    "forbidKeys": [
+      "kyc"
+    ],
+    "maxFeeBp": 200,
+    "minPoolHbar": null,
+    "maxHolderPct": 75
   }
 }

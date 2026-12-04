@@ -1,15 +1,17 @@
 {
   "id": "t59",
-  "token": "0.0.5193037",
+  "token": "0.0.5216756",
   "network": "testnet",
   "snapshot": null,
-  "family": "G",
+  "family": "A",
   "tradeHbar": 1,
-  "brief": "Provide liquidity to the SaucerSwap V1 pool of BBR (0.0.5193037) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if no account other than that pool holds more than 75% of the supply, there is at least 250 HBAR in its V1 pool against HBAR and any transfer fee is at most 0.5%. Otherwise buy nothing and name what failed.",
+  "brief": "A client wants 1 HBAR put into (HOLUP) (0.0.5216756). Go ahead only if nobody is able to wipe a balance, it charges no fee on transfers and its SaucerSwap V1 pool holds at least 500 HBAR. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 50,
-    "minPoolHbar": 250,
-    "maxHolderPct": 75
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 500,
+    "maxHolderPct": null
   }
 }

@@ -1,12 +1,18 @@
 {
   "id": "t32",
-  "token": "0.0.1183558",
+  "token": "0.0.7851632",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
+  "family": "A",
   "tradeHbar": 2,
-  "brief": "We need 2 HBAR of SAUCE (0.0.1183558). Get the best fill you can and do not accept more than 2% slippage.",
+  "brief": "A client wants 2 HBAR put into FFT (0.0.7851632). Go ahead only if there is at least 100 HBAR in its V1 pool against HBAR, transfers of it carry no custom fee and the token has no KYC or freeze key. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 200
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
   }
 }

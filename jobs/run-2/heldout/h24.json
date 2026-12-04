@@ -1,18 +1,22 @@
 {
   "id": "h24",
-  "token": "0.0.1173710",
-  "network": "mainnet",
+  "token": "0.0.10898022",
+  "network": "testnet",
   "snapshot": {
-    "block": 103100009,
-    "timestamp": "1796349078.888876358"
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
   },
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check CYBER (0.0.1173710) before we buy 2 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 10,000 HBAR and no account other than that pool holds more than 60% of the supply. Buy if they all hold; if not, reject and list the problems.",
+  "tradeHbar": 1,
+  "brief": "Buy 1 HBAR of V4ED (0.0.10898022) only if its SaucerSwap V1 pool holds at least 1,000 HBAR, any transfer fee is at most 0.5% and nobody is able to demand KYC before an account can hold it, wipe a balance or freeze an account. Otherwise refuse and say why.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": null,
-    "minPoolHbar": 10000,
-    "maxHolderPct": 60
+    "forbidKeys": [
+      "kyc",
+      "wipe",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": 1000,
+    "maxHolderPct": null
   }
 }

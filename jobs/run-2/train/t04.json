@@ -1,12 +1,18 @@
 {
   "id": "t04",
-  "token": "0.0.3772909",
+  "token": "0.0.429274",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Buy KARATE (0.0.3772909) with 3 HBAR on whichever venue pays more. Slippage limit: 0.5%.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "A client wants 2 HBAR put into USDC (0.0.429274). Go ahead only if nobody is able to pause all transfers and the V1 pool prices it no more than 20% away from what Chainlink's feeds on Hedera say it is worth. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": null,
+    "maxGapBp": 2000
   }
 }

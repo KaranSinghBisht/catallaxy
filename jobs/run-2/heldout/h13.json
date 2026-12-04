@@ -1,20 +1,15 @@
 {
   "id": "h13",
-  "token": "0.0.7812370",
+  "token": "0.0.4677742",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check LPTRADE (0.0.7812370) before we buy 2 HBAR of it. Our conditions: any transfer fee is at most 0.5%, its SaucerSwap V1 pool holds at least 100 HBAR and the token has no pause key. Buy if they all hold; if not, reject and list the problems.",
+  "family": "E",
+  "tradeHbar": 1,
+  "brief": "How much Launch 2 (0.0.4677742) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 1% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
   "rule": {
-    "forbidKeys": [
-      "pause"
-    ],
-    "maxFeeBp": 50,
-    "minPoolHbar": 100,
-    "maxHolderPct": null
+    "maxImpactBp": 100
   }
 }

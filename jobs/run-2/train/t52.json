@@ -1,15 +1,19 @@
 {
   "id": "t52",
-  "token": "0.0.10860654",
+  "token": "0.0.4385110",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "Size a sale for us without making it: the largest amount of FURN (0.0.10860654) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 1% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "pending",
+  "tradeHbar": 25,
+  "brief": "A 25 HBAR move from the client into HST (0.0.4385110) is waiting for the client's signature. It may stand only if no key exists that lets someone freeze an account or pause all transfers and there is at least 2,500 HBAR in its V1 pool against HBAR. If any of that fails, cancel it and name what failed. Do not swap.",
   "rule": {
-    "maxImpactBp": 100
+    "forbidKeys": [
+      "freeze",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 2500,
+    "maxHolderPct": null
   }
 }

@@ -1,20 +1,18 @@
 {
   "id": "t29",
-  "token": "0.0.4713685",
+  "token": "0.0.4651949",
   "network": "testnet",
   "snapshot": null,
-  "family": "F",
-  "kind": "propose",
-  "tradeHbar": 40,
-  "brief": "The client wants 40 HBAR put into LNZ (0.0.4713685). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if the token has no pause, freeze or wipe key and it takes no more than 0.5% of a transfer in fees. If any of that fails, propose nothing and name what failed. Do not swap.",
+  "family": "G",
+  "tradeHbar": 1,
+  "brief": "A client wants to earn the trading fees of the V1 pool of BIGWHAM (0.0.4651949). If the token has no freeze or wipe key, it takes no more than 0.5% of a transfer in fees and there is at least 100 HBAR in its V1 pool against HBAR, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
     "forbidKeys": [
-      "pause",
       "freeze",
       "wipe"
     ],
     "maxFeeBp": 50,
-    "minPoolHbar": null,
+    "minPoolHbar": 100,
     "maxHolderPct": null
   }
 }

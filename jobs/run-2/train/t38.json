@@ -1,12 +1,18 @@
 {
   "id": "t38",
-  "token": "0.0.8499698",
+  "token": "0.0.4371412",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Swap 3 HBAR to TQF (0.0.8499698) at the best price, with at most 0.5% slippage.",
+  "family": "A",
+  "tradeHbar": 1,
+  "brief": "Check blah-I (0.0.4371412) before we buy 1 HBAR of it. Our conditions: it takes no more than 5% of a transfer in fees and nobody is able to demand KYC before an account can hold it or wipe a balance. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": 500,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

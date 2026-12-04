@@ -1,15 +1,17 @@
 {
   "id": "t43",
-  "token": "0.0.6248796",
+  "token": "0.0.11692495",
   "network": "testnet",
   "snapshot": null,
-  "family": "A",
-  "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of DEMO (0.0.6248796) only if there is at least 100 HBAR in its V1 pool against HBAR, any transfer fee is at most 0.5% and no account other than that pool holds more than 10% of the supply. Otherwise refuse and say why.",
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 40,
+  "brief": "The client wants 40 HBAR put into USDC (0.0.11692495). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if it takes no more than 0.5% of a transfer in fees, no account other than that pool holds more than 60% of the supply and its price on SaucerSwap V1 is within 20% of Chainlink's price for it on Hedera. If any of that fails, propose nothing and name what failed. Do not swap.",
   "rule": {
     "forbidKeys": [],
     "maxFeeBp": 50,
-    "minPoolHbar": 100,
-    "maxHolderPct": 10
+    "minPoolHbar": null,
+    "maxHolderPct": 60,
+    "maxGapBp": 2000
   }
 }

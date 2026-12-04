@@ -1,18 +1,17 @@
 {
   "id": "t12",
-  "token": "0.0.4626930",
+  "token": "0.0.8658827",
   "network": "testnet",
   "snapshot": null,
-  "family": "A",
+  "family": "G",
   "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of blah-II (0.0.4626930) only if transfers of it carry no custom fee and nobody is able to pause all transfers or wipe a balance. Otherwise refuse and say why.",
+  "brief": "A client wants to earn the trading fees of the V1 pool of PTST (0.0.8658827). If no key exists that lets someone pause all transfers, transfers of it carry no custom fee and there is at least 100 HBAR in its V1 pool against HBAR, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
     "forbidKeys": [
-      "pause",
-      "wipe"
+      "pause"
     ],
     "maxFeeBp": 0,
-    "minPoolHbar": null,
+    "minPoolHbar": 100,
     "maxHolderPct": null
   }
 }

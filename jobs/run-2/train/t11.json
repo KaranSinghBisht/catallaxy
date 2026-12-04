@@ -1,18 +1,21 @@
 {
   "id": "t11",
-  "token": "0.0.7881027",
+  "token": "0.0.8158579",
   "network": "testnet",
-  "snapshot": null,
-  "family": "F",
-  "kind": "pending",
-  "tradeHbar": 50,
-  "brief": "The client is about to sign a 50 HBAR move into B45LP (0.0.7881027). Check it first: keep it only if nobody is able to pause all transfers and there is at least 100 HBAR in its V1 pool against HBAR. If not, cancel the move and list the problems. Do not swap.",
+  "snapshot": {
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
+  },
+  "family": "D",
+  "tradeHbar": 1,
+  "brief": "Review our position of 5,100 devTBT (0.0.8158579), bought on Nov 25, 2026 at 01:19 UTC: keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 30% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "position": {
+    "units": "51000000",
+    "since": "2026-11-25T01:19:00Z"
+  },
   "rule": {
-    "forbidKeys": [
-      "pause"
-    ],
-    "maxFeeBp": null,
-    "minPoolHbar": 100,
-    "maxHolderPct": null
+    "exitDropPct": 10,
+    "reduceDrainPct": 30,
+    "reduceImpactPct": 1
   }
 }

@@ -1,17 +1,18 @@
 {
   "id": "t18",
-  "token": "0.0.10646401",
+  "token": "0.0.4450162",
   "network": "testnet",
   "snapshot": null,
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check sUSD (0.0.10646401) before we buy 2 HBAR of it. Our conditions: it charges no fee on transfers and nobody is able to freeze an account. Buy if they all hold; if not, reject and list the problems.",
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 10,
+  "brief": "Set up a 10 HBAR move from the client into June17TEST (0.0.4450162) for the client to sign, but only if its SaucerSwap V1 pool holds at least 250 HBAR and the token has no freeze key. Otherwise propose no move and say why. Do not swap.",
   "rule": {
     "forbidKeys": [
       "freeze"
     ],
-    "maxFeeBp": 0,
-    "minPoolHbar": null,
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
     "maxHolderPct": null
   }
 }

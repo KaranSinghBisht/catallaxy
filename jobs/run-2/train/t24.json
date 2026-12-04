@@ -1,15 +1,17 @@
 {
   "id": "t24",
-  "token": "0.0.4371412",
+  "token": "0.0.7961329",
   "network": "testnet",
   "snapshot": null,
-  "family": "G",
+  "family": "A",
   "tradeHbar": 1,
-  "brief": "Provide liquidity to the SaucerSwap V1 pool of blah-I (0.0.4371412) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if transfers of it carry no custom fee and there is at least 500 HBAR in its V1 pool against HBAR. Otherwise buy nothing and name what failed.",
+  "brief": "Buy 1 HBAR of A50LP (0.0.7961329) only if no account other than that pool holds more than 15% of the supply, no key exists that lets someone pause all transfers and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse and say why.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 0,
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
     "minPoolHbar": 500,
-    "maxHolderPct": null
+    "maxHolderPct": 15
   }
 }

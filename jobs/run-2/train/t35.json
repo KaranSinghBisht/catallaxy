@@ -1,15 +1,18 @@
 {
   "id": "t35",
-  "token": "0.0.4642794",
+  "token": "0.0.7749335",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "Size a sale for us without making it: the largest amount of Doos 2 (0.0.4642794) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 5% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 15,
+  "brief": "Set up a 15 HBAR move from the client into GAS7522 (0.0.7749335) for the client to sign, but only if the token has no wipe key and transfers of it carry no custom fee. Otherwise propose no move and say why. Do not swap.",
   "rule": {
-    "maxImpactBp": 500
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }
