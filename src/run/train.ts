@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { toEngineJob } from "../desk/worlds";
 import { engineConfig } from "../engine/config";
@@ -8,7 +9,7 @@ import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy, type Run } from "./assemble";
 import { ensureFloat } from "./float";
 import { openMessage, revealMessage, ruleSalt } from "./commit";
-import { hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
+import { ensEnvSchema, hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
 import { loadJobs } from "./jobs";
 import { balanceLines, checkBalances, jobLine, mean, say, withNetworkBalances } from "./report";
@@ -36,9 +37,11 @@ interface Played {
   readonly end: string;
 }
 
-function options() {
+function options(args: string[]) {
   const { values } = parseArgs({
+    args,
     options: {
+      ens: { type: "boolean", default: false },
       run: { type: "string" },
       jobs: { type: "string", default: "jobs/train" },
       limit: { type: "string" },
@@ -97,15 +100,16 @@ async function agreeWithNetwork(run: Run, files: RunFiles, state: EconomyState, 
   return adjusted;
 }
 
-async function main(): Promise<void> {
-  const args = options();
+export async function train(argv: string[]): Promise<void> {
+  const args = options(argv);
+  const ens = args.ens ? loadEnv(ensEnvSchema) : undefined;
   const env = loadEnv(hederaEnvSchema);
   const modelEnv = loadEnv(modelEnvSchema);
   if (args.model === "claude" && modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
   const jobs = loadJobs(args.jobs);
   const files = new RunFiles(`runs/${args.run}`);
   const config = engineConfig({ maxPopulation: Number(args["max-minds"]) });
-  const run = await assembleRun({ env, modelEnv, runName: args.run, files, jobs, model: args.model, liveTrades: !args.dry, settings: { think: args.think } });
+  const run = await assembleRun({ env, modelEnv, ens, runName: args.run, files, jobs, model: args.model, liveTrades: !args.dry, settings: { think: args.think } });
   try {
     // The house must be able to found the economy; the desk is funded below, once the jobs to play are known.
     for (const line of await ensureFloat(env, run, [], false)) say(line);
@@ -142,11 +146,13 @@ async function main(): Promise<void> {
     for (const line of balanceLines(balances)) say(line);
     if (!balances.equal) process.exitCode = 1;
   } finally {
-    run.close();
+    await run.close();
   }
 }
 
-main().catch((error: unknown) => {
-  process.stderr.write(`train failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
-  process.exitCode = 1;
-});
+if (fileURLToPath(import.meta.url) === process.argv[1]) {
+  train(process.argv.slice(2)).catch((error: unknown) => {
+    process.stderr.write(`train failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
+    process.exitCode = 1;
+  });
+}

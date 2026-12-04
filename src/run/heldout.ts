@@ -9,7 +9,7 @@ import { DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
 import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy } from "./assemble";
 import { openMessage, ruleSalt } from "./commit";
-import { hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
+import { ensEnvSchema, hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
 import { loadJobs } from "./jobs";
 import { jobLine, say } from "./report";
@@ -27,6 +27,7 @@ function parseOptions(args: string[]) {
   const { values } = parseArgs({
     args,
     options: {
+      ens: { type: "boolean", default: false },
       run: { type: "string" },
       jobs: { type: "string", default: "jobs/heldout" },
       label: { type: "string" },
@@ -44,13 +45,14 @@ function parseOptions(args: string[]) {
 
 export async function heldout(args: string[]): Promise<void> {
   const values = parseOptions(args);
+  const ens = values.ens ? loadEnv(ensEnvSchema) : undefined;
   const env = loadEnv(hederaEnvSchema);
   const modelEnv = loadEnv(modelEnvSchema);
   if (values.model === "claude" && modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
   const jobs = loadJobs(values.jobs);
   const files = new RunFiles(`runs/${values.run}`);
   const config = engineConfig();
-  const run = await assembleRun({ env, modelEnv, runName: values.run, files, jobs, model: values.model, liveTrades: false, settings: { think: values.think } });
+  const run = await assembleRun({ env, modelEnv, ens, runName: values.run, files, jobs, model: values.model, liveTrades: false, settings: { think: values.think } });
   try {
     const { state } = await openEconomy(run, files, config, env.HEDERA_NETWORK);
     say(`Held-out pass "${values.label}" for run ${values.run}: ${jobs.length} jobs × ${values.repeat}, after ${state.jobsRun} training jobs, ${state.minds.length} minds.`);
@@ -85,7 +87,7 @@ export async function heldout(args: string[]): Promise<void> {
     say(`\n${summary.completePasses} complete passes. Mean score ${summary.meanOfPasses.toFixed(3)} (lowest pass ${summary.lowestPass?.toFixed(3) ?? "–"}, highest ${summary.highestPass?.toFixed(3) ?? "–"}).`);
     if (run.meter !== null) say(`Model spend: ${formatUsd(run.meter.totals.nano)} over ${run.meter.totals.calls} calls.`);
   } finally {
-    run.close();
+    await run.close();
   }
 }
 

@@ -30,6 +30,8 @@ export const ensEnvSchema = z.object({
   ENS_PARENT_NAME: z.string().regex(/^[a-z0-9-]+\.eth$/, "must look like name.eth"),
 });
 
+export const ensReadEnvSchema = ensEnvSchema.omit({ ENS_WRITER_KEY: true });
+
 export type HederaEnv = z.infer<typeof hederaEnvSchema>;
 export type ModelEnv = z.infer<typeof modelEnvSchema>;
 export type EnsEnv = z.infer<typeof ensEnvSchema>;
