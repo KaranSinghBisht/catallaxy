@@ -26,11 +26,12 @@ export function stepMessage(jobId: string, mode: "train" | "test", record: StepR
   };
 }
 
-export function birthMessage(mind: Mind, reason: string, jobId: string | null): Message {
+export function birthMessage(mind: Mind, reason: string, jobId: string | null, account: string): Message {
   return {
     v: 1,
     t: "birth",
     id: mind.id,
+    a: account,
     n: mind.serial,
     r: mind.role,
     g: mind.generation,
@@ -68,9 +69,10 @@ export function resultMessage(result: JobResult): Message {
   };
 }
 
-export function recordOf(mind: Mind, status: MindRecord["status"]): MindRecord {
+export function recordOf(mind: Mind, status: MindRecord["status"], account: string): MindRecord {
   return {
     id: mind.id,
+    account,
     serial: mind.serial,
     role: mind.role,
     status,

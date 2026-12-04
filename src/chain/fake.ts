@@ -32,6 +32,11 @@ export class FakeChain implements ChainPort {
     return balance;
   }
 
+  accountOf(mind: MindId): string {
+    this.balanceOf(mind);
+    return `fake.${mind}`;
+  }
+
   async openAccount(mind: Mind, amount: number): Promise<void> {
     if (this.balances.has(mind.id)) throw new FakeChainError(`account exists: ${mind.id}`);
     const house = this.balanceOf(HOUSE);

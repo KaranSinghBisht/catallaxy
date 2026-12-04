@@ -18,7 +18,7 @@ import { anthropicClient, AnthropicModel, type ModelSettings } from "../model/an
 import { loadPrompts, type PromptBook } from "../model/prompts";
 import { ScriptedModel } from "../model/scripted";
 import { daySpendFile, HAIKU_5_5, SpendMeter, usd } from "../model/spend";
-import { FakeRegistry } from "../registry/fake";
+import { FileRegistry } from "../registry/file";
 import type { HederaEnv, ModelEnv } from "./env";
 import type { RunFiles } from "./files";
 import { createLogger } from "./log";
@@ -94,7 +94,7 @@ export async function assembleRun(setup: RunSetup): Promise<Run> {
     tools,
     checker: new DeskChecker(worlds, limits),
     chain,
-    registry: new FakeRegistry(),
+    registry: new FileRegistry(`${setup.files.dir}/registry.json`),
     log: createLogger("engine"),
     checkpoint: async (state, jobId) => setup.files.saveCheckpoint(state, jobId),
   };

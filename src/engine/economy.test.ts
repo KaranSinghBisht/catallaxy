@@ -87,7 +87,8 @@ describe("a failed job with a bankruptcy", () => {
     expect(balanceOf(state.ledger, "m02")).toBe(hbar(0.5));
     expect(chain.closed).toEqual(["m03"]);
     expect(chain.transfers).toEqual([]);
-    expect(registry.records.get("m03")?.status).toBe("bankrupt");
+    expect(registry.records.get("m03")).toMatchObject({ status: "bankrupt", account: "fake.m03" });
+    expect(chain.messages.lineage.find((message) => message.t === "birth" && message.id === "m04")).toMatchObject({ a: "fake.m04", by: "m03" });
 
     const refill = record.births.find((birth) => birth.reason === "role_refill");
     expect(refill?.mind).toMatchObject({ role: "reporter", parent: "m03", method: "amend", genome: "r+fix", bid: null });

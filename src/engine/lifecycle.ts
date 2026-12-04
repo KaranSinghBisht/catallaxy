@@ -54,8 +54,9 @@ export interface Cycle {
 
 /** The public record of a birth: the lineage message and the registry entry. */
 export async function announceBirth(mind: Mind, reason: string, jobId: string | null, ports: Ports): Promise<void> {
-  await ports.chain.publish("lineage", birthMessage(mind, reason, jobId));
-  await ports.registry.put(recordOf(mind, "alive"));
+  const account = ports.chain.accountOf(mind.id);
+  await ports.chain.publish("lineage", birthMessage(mind, reason, jobId, account));
+  await ports.registry.put(recordOf(mind, "alive", account));
 }
 
 /** The child's prompt. Without the model, a refill of a protected role copies its source; any other birth is skipped. */
@@ -105,11 +106,12 @@ export async function bear(
 async function bury(pop: Population, bankrupts: readonly Mind[], cause: DeathRecord["cause"], cycle: Cycle) {
   let next = pop;
   for (const mind of bankrupts) {
+    const account = cycle.ports.chain.accountOf(mind.id);
     await cycle.ports.chain.closeAccount(mind.id);
     next = { ...next, ledger: closeAccount(next.ledger, mind.id), minds: next.minds.filter((other) => other.id !== mind.id) };
     await cycle.save(next);
     await cycle.ports.chain.publish("lineage", deathMessage(mind.id, cause, cycle.jobId));
-    await cycle.ports.registry.put(recordOf(mind, "bankrupt"));
+    await cycle.ports.registry.put(recordOf(mind, "bankrupt", account));
   }
   return next;
 }

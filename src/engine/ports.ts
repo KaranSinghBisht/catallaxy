@@ -85,6 +85,8 @@ export interface ChainPort {
   openAccount(mind: Mind, amount: number): Promise<void>;
   /** Deletes the account; whatever it holds goes to the house. */
   closeAccount(mind: MindId): Promise<void>;
+  /** The living mind's public account on the chain, for example "0.0.1234". */
+  accountOf(mind: MindId): string;
   /** Executes the transfers and returns their transaction IDs. */
   settle(memo: string, transfers: readonly Transfer[]): Promise<readonly string[]>;
   publish(topic: Topic, message: Readonly<Record<string, unknown>>): Promise<void>;
@@ -92,6 +94,8 @@ export interface ChainPort {
 
 export interface MindRecord {
   readonly id: MindId;
+  /** The mind's account on the chain. It stays in the record after the account is deleted. */
+  readonly account: string;
   readonly serial: number;
   readonly role: string;
   readonly status: "alive" | "bankrupt";

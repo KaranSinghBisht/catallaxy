@@ -134,7 +134,7 @@ async function attemptJob(job: Job, pop: Population, ports: Ports, config: Engin
 async function publishNewBids(before: readonly Mind[], after: readonly Mind[], ports: Ports): Promise<void> {
   const hadBid = new Map(before.map((mind) => [mind.id, mind.bid !== null]));
   for (const mind of after) {
-    if (mind.bid !== null && hadBid.get(mind.id) === false) await ports.registry.put(recordOf(mind, "alive"));
+    if (mind.bid !== null && hadBid.get(mind.id) === false) await ports.registry.put(recordOf(mind, "alive", ports.chain.accountOf(mind.id)));
   }
 }
 

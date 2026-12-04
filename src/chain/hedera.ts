@@ -37,8 +37,8 @@ export class HederaChain implements ChainPort {
 
   constructor(private readonly options: HederaChainOptions) {}
 
-  accountOf(mind: MindId): AccountId {
-    return this.known(mind).accountId;
+  accountOf(mind: MindId): string {
+    return this.known(mind).accountId.toString();
   }
 
   /** After a restart: finds a living mind's account by the address its key derives. */
@@ -102,7 +102,8 @@ export class HederaChain implements ChainPort {
 
   async publish(topic: Topic, message: Readonly<Record<string, unknown>>): Promise<void> {
     const topicId = TopicId.fromString(this.options.topics[topic]);
-    const sent = await submitMessage(this.options.client, topicId, message, this.options.houseKey);
+    // Several runs write to the same topics, so every message says which run it belongs to.
+    const sent = await submitMessage(this.options.client, topicId, { ...message, run: this.options.run }, this.options.houseKey);
     this.note(`${topic} #${sent.sequence}`, sent.transactionId);
   }
 
