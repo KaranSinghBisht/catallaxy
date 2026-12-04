@@ -116,7 +116,7 @@ describe("a wasted step", () => {
     ]);
     const record = await playSolo(executionJob(), ports(chooser), config);
     expect(record.steps[0]).toMatchObject({ step: 1, role: null, ok: false, final: false });
-    expect(record.evidence[0]).toMatchObject({ n: 1, mind: "solo", role: "none", ok: false, final: false });
+    expect(record.evidence[0]).toMatchObject({ n: 1, mind: "solo", role: "none", output: "error: the action failed", ok: false, final: false });
     expect(record.end).toBe("final_answer");
     expect(record.evidence).toHaveLength(2);
   });

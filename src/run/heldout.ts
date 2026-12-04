@@ -1,15 +1,18 @@
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { summarise, type JobScore, type Pass } from "../baseline/passes";
 import { toEngineJob } from "../desk/worlds";
 import { engineConfig } from "../engine/config";
 import { testJob } from "../engine/economy";
 import { StopRun } from "../engine/ports";
+import { DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
 import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy } from "./assemble";
 import { openMessage, ruleSalt } from "./commit";
 import { hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
 import { loadJobs } from "./jobs";
-import { jobLine, mean, say } from "./report";
+import { jobLine, say } from "./report";
 
 /**
  * Plays the held-out jobs with everything frozen: minds act on their existing bids, no money
@@ -20,8 +23,9 @@ import { jobLine, mean, say } from "./report";
  * Run it before training (it founds the economy if needed) and again after, with another label.
  */
 
-async function main(): Promise<void> {
+function parseOptions(args: string[]) {
   const { values } = parseArgs({
+    args,
     options: {
       run: { type: "string" },
       jobs: { type: "string", default: "jobs/heldout" },
@@ -34,6 +38,12 @@ async function main(): Promise<void> {
   if (values.run === undefined || !/^[a-z0-9-]{1,30}$/.test(values.run)) throw new Error("--run is required: lowercase letters, digits and hyphens");
   if (values.label === undefined || !/^[a-z0-9]{1,8}$/.test(values.label)) throw new Error("--label is required: up to 8 lowercase letters or digits, for example gen0");
   if (values.model !== "claude" && values.model !== "scripted") throw new Error("--model is claude or scripted");
+  const model: "claude" | "scripted" = values.model;
+  return { ...values, run: values.run, label: values.label, model };
+}
+
+export async function heldout(args: string[]): Promise<void> {
+  const values = parseOptions(args);
   const env = loadEnv(hederaEnvSchema);
   const modelEnv = loadEnv(modelEnvSchema);
   if (values.model === "claude" && modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
@@ -44,10 +54,10 @@ async function main(): Promise<void> {
   try {
     const { state } = await openEconomy(run, files, config, env.HEDERA_NETWORK);
     say(`Held-out pass "${values.label}" for run ${values.run}: ${jobs.length} jobs × ${values.repeat}, after ${state.jobsRun} training jobs, ${state.minds.length} minds.`);
-    const passes: { repeat: number; scores: { id: string; family: string; scoreBp: number; end: string }[] }[] = [];
+    const passes: Pass[] = [];
     let stopped = false;
     for (let repeat = 1; repeat <= Number(values.repeat) && !stopped; repeat += 1) {
-      const scores: { id: string; family: string; scoreBp: number; end: string }[] = [];
+      const scores: JobScore[] = [];
       for (const job of jobs) {
         // Each pass gets its own job ids, so ties are broken afresh and the topics tell the passes apart.
         const played = { ...job, id: `${job.id}-${values.label}-r${repeat}` };
@@ -66,29 +76,22 @@ async function main(): Promise<void> {
       }
       passes.push({ repeat, scores });
     }
-    const complete = passes.filter((pass) => pass.scores.length === jobs.length);
-    const means = complete.map((pass) => mean(pass.scores.map((score) => score.scoreBp)) / 10_000);
-    const summary = {
-      run: values.run,
-      label: values.label,
-      afterTrainingJobs: state.jobsRun,
-      jobs: jobs.length,
-      completePasses: complete.length,
-      meanOfPasses: mean(means),
-      lowestPass: means.length === 0 ? null : Math.min(...means),
-      highestPass: means.length === 0 ? null : Math.max(...means),
-      spend: run.meter === null ? null : run.meter.totals,
-      passes,
-    };
+    const model = values.model === "scripted" ? "scripted" : DEFAULT_MODEL_SETTINGS.model;
+    const summary = summarise(passes, jobs.length,
+      { run: values.run, model, spend: run.meter?.totals ?? null },
+      { label: values.label, agent: "economy", afterTrainingJobs: state.jobsRun },
+    );
     files.saveSummary(`heldout-${values.label}`, summary);
-    say(`\n${complete.length} complete passes. Mean score ${summary.meanOfPasses.toFixed(3)} (lowest pass ${summary.lowestPass?.toFixed(3) ?? "–"}, highest ${summary.highestPass?.toFixed(3) ?? "–"}).`);
+    say(`\n${summary.completePasses} complete passes. Mean score ${summary.meanOfPasses.toFixed(3)} (lowest pass ${summary.lowestPass?.toFixed(3) ?? "–"}, highest ${summary.highestPass?.toFixed(3) ?? "–"}).`);
     if (run.meter !== null) say(`Model spend: ${formatUsd(run.meter.totals.nano)} over ${run.meter.totals.calls} calls.`);
   } finally {
     run.close();
   }
 }
 
-main().catch((error: unknown) => {
-  process.stderr.write(`heldout failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
-  process.exitCode = 1;
-});
+if (fileURLToPath(import.meta.url) === process.argv[1]) {
+  heldout(process.argv.slice(2)).catch((error: unknown) => {
+    process.stderr.write(`heldout failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
+    process.exitCode = 1;
+  });
+}

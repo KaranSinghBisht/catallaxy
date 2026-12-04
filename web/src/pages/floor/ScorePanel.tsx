@@ -77,8 +77,8 @@ export function ScorePanel({ record, memo }: { readonly record: JobRecord; reado
         <div>
           <h3>Checker&rsquo;s notes</h3>
           <ul>
-            {notes.map((note) => (
-              <li key={note}>{note}</li>
+            {notes.map((note, index) => (
+              <li key={`${note}-${index}`}>{note}</li>
             ))}
           </ul>
         </div>

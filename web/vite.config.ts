@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   build: { sourcemap: false, target: "es2022" },
   test: {
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
     environment: "node",
   },
 });

@@ -44,7 +44,7 @@ export function wealthHistory(jobs: RunData["jobs"], id: string): WealthPoint[] 
   const points: WealthPoint[] = [];
   let previous: number | null = null;
   for (const { record } of jobs) {
-    const wealth = record.wealth[id];
+    const wealth = Object.hasOwn(record.wealth, id) ? record.wealth[id] : undefined;
     if (wealth === undefined) {
       previous = null;
       continue;
@@ -81,5 +81,5 @@ export function rolePrices(views: readonly MindView[]): RolePrice[] {
 
 /** A living mind's current wealth: the state file's ledger, which is at least as new as any job file. */
 export function currentWealth(run: Pick<RunData, "state">, id: string): number | null {
-  return run.state.ledger[id] ?? null;
+  return Object.hasOwn(run.state.ledger, id) ? run.state.ledger[id] ?? null : null;
 }

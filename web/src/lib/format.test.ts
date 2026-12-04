@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountUrl, formatHbar, formatScore, plural, prettyText, shortTransaction, transactionUrl } from "./format";
+import { accountUrl, formatHbar, formatMean, formatScore, plural, prettyText, shortTransaction, transactionUrl } from "./format";
 
 describe("formatHbar", () => {
   it("shows tinybars as HBAR with at least two decimals and no trailing noise", () => {
@@ -18,6 +18,13 @@ describe("formatHbar", () => {
 });
 
 describe("scores", () => {
+  it.each([[5999, "0.59"], [6000, "0.60"], [9999, "0.99"], [2900, "0.29"]])("floors %i basis points and the corresponding mean", (bp, expected) => {
+    expect(formatScore(bp)).toBe(expected);
+    expect(formatMean(bp / 10_000)).toBe(expected);
+  });
+  it("keeps a mean just below a boundary below it", () => {
+    expect(formatMean(0.5999999999999999)).toBe("0.59");
+  });
   it("turns basis points into a score from 0 to 1", () => {
     expect(formatScore(10_000)).toBe("1.00");
     expect(formatScore(9_000)).toBe("0.90");

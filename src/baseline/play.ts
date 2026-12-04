@@ -1,6 +1,7 @@
 import type { DeskJob } from "../desk/types";
 import { toEngineJob } from "../desk/worlds";
 import type { EngineConfig } from "../engine/config";
+import { FAILED_ACTION_OUTPUT } from "../engine/job";
 import { StopRun, type CheckerPort, type EngineLog, type Evidence, type JobView, type ToolsPort, type Verdict } from "../engine/ports";
 import type { Mind } from "../engine/types";
 import type { Chooser } from "./chooser";
@@ -55,8 +56,7 @@ function offered(step: number, config: EngineConfig, roles: readonly string[]): 
 }
 
 function wasted(step: number, role: string | null, input: unknown, n: number): Evidence {
-  const output = JSON.stringify({ error: "the action failed" });
-  return { n, step, mind: SOLO, role: role ?? "none", input, output, ok: false, final: false };
+  return { n, step, mind: SOLO, role: role ?? "none", input, output: FAILED_ACTION_OUTPUT, ok: false, final: false };
 }
 
 /** One step. A failure other than StopRun wastes the step. */

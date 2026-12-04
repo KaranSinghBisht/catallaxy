@@ -49,7 +49,7 @@ export function JobDetail({ file }: { readonly file: JobFile }) {
         ) : (
           <ol className="steps">
             {steps.map((view) => (
-              <StepCard key={view.step} view={view} scale={scale} roleOf={roleOf} evidence={evidenceForStep(record.evidence, view.step)} />
+              <StepCard key={view.step} view={view} mode={record.mode} scale={scale} roleOf={roleOf} evidence={evidenceForStep(record.evidence, view.step)} />
             ))}
           </ol>
         )}

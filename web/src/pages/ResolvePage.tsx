@@ -69,7 +69,7 @@ export function ResolvePage() {
     <>
       <div className="page__head">
         <h1>Resolve a name</h1>
-        <p className="lede">Each mind is meant to have an ENS name. Type one to see its account, role and status.</p>
+        <p className="lede">Once the ENS registry is connected, you can look up a mind’s name to see its account, role and status.</p>
       </div>
       <form className="resolve-form" onSubmit={submit}>
         <label htmlFor="ens-name">ENS name</label>

@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { z } from "zod";
 
 /**
@@ -58,14 +58,14 @@ export class SpendMeter {
    * @param maxRunNano the cap for this run
    * @param maxDayNano the cap for the day, across runs
    * @param spentTodayNano what earlier runs spent today
-   * @param onCharge called after every charge with today's new total, to persist it
+   * @param onCharge persists this charge and returns the shared total for today
    */
   constructor(
     private readonly price: Price,
     private readonly maxRunNano: number,
     private readonly maxDayNano: number,
     private spentTodayNano = 0,
-    private readonly onCharge: (todayNano: number) => void = () => undefined,
+    private readonly onCharge?: (chargeNano: number) => number,
   ) {}
 
   /** Records one call's usage under a label such as "wake" or "act". */
@@ -79,8 +79,7 @@ export class SpendMeter {
     });
     this.run = add(this.run);
     this.kinds.set(kind, add(this.kinds.get(kind) ?? NOTHING));
-    this.spentTodayNano += nano;
-    this.onCharge(this.spentTodayNano);
+    this.spentTodayNano = this.onCharge?.(nano) ?? this.spentTodayNano + nano;
     return nano;
   }
 
@@ -106,18 +105,49 @@ export class SpendMeter {
 
 const daySchema = z.object({ day: z.string(), nano: z.number().int().min(0) });
 
-/** The day's spend in a small file, so the daily cap holds across runs. Days are UTC. */
-export function daySpendFile(path: string, now: Date = new Date()): { spentToday: number; save: (nano: number) => void } {
-  const day = now.toISOString().slice(0, 10);
-  let spentToday = 0;
-  if (existsSync(path)) {
-    const saved = daySchema.safeParse(JSON.parse(readFileSync(path, "utf8")));
-    if (!saved.success) throw new Error(`the spend file ${path} is not readable; fix or delete it`);
-    if (saved.data.day === day) spentToday = saved.data.nano;
+function readDay(path: string, day: string): number {
+  if (!existsSync(path)) return 0;
+  try {
+    const saved = daySchema.parse(JSON.parse(readFileSync(path, "utf8")));
+    return saved.day === day ? saved.nano : 0;
+  } catch (error) {
+    throw new Error(`the spend file ${path} is not readable; fix or delete it`, { cause: error });
   }
-  const save = (nano: number): void => {
+}
+
+/** mkdir is exclusive across processes. Only the holder may read, add and replace the file. */
+function lockDay(lock: string): void {
+  const until = Date.now() + 5_000;
+  const delay = new Int32Array(new SharedArrayBuffer(4));
+  for (;;) {
+    try {
+      mkdirSync(lock);
+      return;
+    } catch (error) {
+      if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error;
+      if (Date.now() >= until) throw new Error(`spend lock ${lock} is busy; if the writer stopped, remove its lock directory`);
+      Atomics.wait(delay, 0, 0, 10);
+    }
+  }
+}
+
+/** The day's spend in a small file, so the daily cap holds across runs. Days are UTC. */
+export function daySpendFile(path: string, now?: Date): { spentToday: number; save: (chargeNano: number) => number } {
+  const today = () => (now ?? new Date()).toISOString().slice(0, 10);
+  const save = (chargeNano: number): number => {
     mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, `${JSON.stringify({ day, nano })}\n`);
+    const lock = `${path}.lock`;
+    lockDay(lock);
+    try {
+      const day = today();
+      const nano = readDay(path, day) + chargeNano;
+      const temporary = join(lock, "next.json");
+      writeFileSync(temporary, `${JSON.stringify({ day, nano })}\n`);
+      renameSync(temporary, path);
+      return nano;
+    } finally {
+      rmSync(lock, { recursive: true });
+    }
   };
-  return { spentToday, save };
+  return { spentToday: readDay(path, today()), save };
 }

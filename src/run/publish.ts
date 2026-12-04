@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -18,6 +18,7 @@ const RUN_NAME = /^[a-z0-9-]{1,30}$/;
 
 /** Relative paths (with "/") that are published, in the shapes `RunFiles` writes. */
 const PUBLISHED: readonly RegExp[] = [
+  /^baseline(?:-scripted)?(?:\.json|-r\d+\/[A-Za-z0-9._-]+\.json)$/,
   /^state\.json$/,
   /^registry\.json$/,
   /^summary-after-\d+\.json$/,
@@ -81,15 +82,17 @@ function newestSummary(dir: string, files: readonly string[]): z.infer<typeof su
 }
 
 export function buildEntry(name: string, dir: string, files: readonly string[], network: IndexEntry["network"], model: string | null): IndexEntry {
-  const state = stateSchema.safeParse(files.includes("state.json") ? readJson(join(dir, "state.json")) : null);
+  const path = join(dir, "state.json");
+  const state = stateSchema.safeParse(readJson(path));
+  if (!state.success) throw new Error(`${path} is not a readable state`);
   const heldout = files.flatMap((file) => /^heldout-([a-z0-9]{1,8})\.json$/.exec(file)?.[1] ?? []);
   return {
     name,
     network,
     model,
-    jobsRun: state.success ? state.data.jobsRun : 0,
-    minds: state.success ? state.data.minds.length : 0,
-    dead: state.success ? state.data.dead.length : 0,
+    jobsRun: state.data.jobsRun,
+    minds: state.data.minds.length,
+    dead: state.data.dead.length,
     heldout,
   };
 }
@@ -125,21 +128,90 @@ export interface Published {
   readonly deployment: boolean;
 }
 
-function copyAll(source: string, target: string, files: readonly string[]): void {
-  for (const file of files) {
-    readJson(join(source, file));
+/** Map each public path to its source, taking traces only from the selected baseline. */
+function publicFiles(all: readonly string[]): Map<string, string> {
+  const files = new Map<string, string>();
+  const baseline = all.includes("baseline.json") ? "baseline" : all.includes("baseline-scripted.json") ? "baseline-scripted" : null;
+  for (const file of all.filter(isPublished)) {
+    if (file.startsWith("baseline")) {
+      if (baseline !== null && (file === `${baseline}.json` || file.startsWith(`${baseline}-r`))) {
+        files.set(`heldout-baseline${file.slice(baseline.length)}`, file);
+      }
+    } else if (baseline === null || !/^heldout-baseline(?:\.|-r)/.test(file)) {
+      files.set(file, file);
+    }
+  }
+  return files;
+}
+
+/** A held-out job's trace, as the economy saves it (`record.verdict`) or the baseline does (`verdict`). */
+const HELDOUT_TRACE = /^heldout-[a-z0-9]{1,8}-r\d+\//;
+const ANSWER_NOTE = /^broken conditions:/;
+const notesSchema = z.looseObject({ notes: z.array(z.string()) });
+const traceSchema = z.looseObject({ verdict: notesSchema.optional(), record: z.looseObject({ verdict: notesSchema.optional() }).optional() });
+
+/**
+ * The checker's notes name the conditions a token breaks, which is the hidden rule's answer. A
+ * held-out job is played again later, so its published trace keeps the score lines and drops that one.
+ */
+export function withoutAnswers(data: unknown): unknown {
+  const trace = traceSchema.safeParse(data);
+  if (!trace.success) return data;
+  const strip = (verdict: z.infer<typeof notesSchema>) => ({ ...verdict, notes: verdict.notes.filter((note) => !ANSWER_NOTE.test(note)) });
+  const { verdict, record } = trace.data;
+  return {
+    ...trace.data,
+    ...(verdict === undefined ? {} : { verdict: strip(verdict) }),
+    ...(record === undefined ? {} : { record: { ...record, ...(record.verdict === undefined ? {} : { verdict: strip(record.verdict) }) } }),
+  };
+}
+
+function copyAll(source: string, target: string, files: ReadonlyMap<string, string>): void {
+  for (const [file, original] of files) {
     mkdirSync(dirname(join(target, file)), { recursive: true });
-    copyFileSync(join(source, file), join(target, file));
+    const path = join(target, file);
+    copyFileSync(join(source, original), path);
+    const data = readJson(path);
+    if (HELDOUT_TRACE.test(file)) writeFileSync(path, `${JSON.stringify(withoutAnswers(data), null, 2)}\n`);
+    if (original === "baseline-scripted.json" && !z.object({ model: z.literal("scripted") }).safeParse(data).success) {
+      throw new Error(`${original} must identify its model as scripted`);
+    }
   }
 }
+
+const entity = z.string().regex(/^\d+\.\d+\.\d+$/);
+const deploymentSchema = z.object({
+  network: networkSchema,
+  house: entity.optional(),
+  desk: entity.optional(),
+  topics: z.object({ jobs: entity.optional(), steps: entity.optional(), lineage: entity.optional() }).default({}),
+});
 
 /** Copies a deployment file next to the run so the dashboard knows the topics. Returns whether there was one. */
 function copyDeployment(options: PublishOptions, network: string, target: string): boolean {
   const path = join(options.deployments, `${network}.json`);
   if (!existsSync(path)) return false;
-  readJson(path);
-  copyFileSync(path, join(target, "deployment.json"));
+  const parsed = deploymentSchema.safeParse(readJson(path));
+  if (!parsed.success || parsed.data.network !== network) throw new Error(`${path} is not a readable ${network} deployment`);
+  writeFileSync(join(target, "deployment.json"), `${JSON.stringify(parsed.data, null, 2)}\n`);
   return true;
+}
+
+/** Install the staged run and index together, restoring the previous folder if either rename fails. */
+function installRun(options: PublishOptions, stage: string): void {
+  const target = join(options.out, options.run);
+  const next = join(stage, "run");
+  const previous = join(stage, "previous");
+  const replacing = existsSync(target);
+  if (replacing) renameSync(target, previous);
+  try {
+    renameSync(next, target);
+    renameSync(join(stage, "index.json"), join(options.out, "index.json"));
+  } catch (error) {
+    if (!existsSync(next)) renameSync(target, next);
+    if (replacing) renameSync(previous, target);
+    throw error;
+  }
 }
 
 export function publishRun(options: PublishOptions): Published {
@@ -147,23 +219,36 @@ export function publishRun(options: PublishOptions): Published {
   const source = join(options.from, options.run);
   if (!existsSync(source)) throw new Error(`${source} does not exist`);
   const all = listFiles(source);
-  const files = all.filter(isPublished);
+  const sources = publicFiles(all);
+  const files = [...sources.keys()].sort();
   if (!files.includes("state.json")) throw new Error(`${source} has no state.json: nothing to publish yet`);
-  const summary = newestSummary(source, files);
-  const network = summary?.network ?? options.network;
+  mkdirSync(options.out, { recursive: true });
+  // A single staging directory also keeps two publishers from overwriting the same index.
+  const stage = join(options.out, ".publishing");
+  if (existsSync(stage)) throw new Error(`${stage} exists: another publish is running, or one was cut short. Look inside before deleting it`);
+  mkdirSync(stage);
+  let installed = false;
+  try {
+    const next = join(stage, "run");
+    mkdirSync(next);
+    copyAll(source, next, sources);
+    const summary = newestSummary(next, files);
+    const network = summary?.network ?? options.network;
+    const deployment = copyDeployment(options, network, next);
+    const listed = deployment ? [...files, "deployment.json"].sort() : files;
+    writeFileSync(join(next, "manifest.json"), `${JSON.stringify({ format: 1, run: options.run, network, files: listed }, null, 2)}\n`);
 
-  const target = join(options.out, options.run);
-  rmSync(target, { recursive: true, force: true });
-  mkdirSync(target, { recursive: true });
-  copyAll(source, target, files);
-  const deployment = copyDeployment(options, network, target);
-  const listed = deployment ? [...files, "deployment.json"].sort() : files;
-  writeFileSync(join(target, "manifest.json"), `${JSON.stringify({ format: 1, run: options.run, network, files: listed }, null, 2)}\n`);
-
-  const entry = buildEntry(options.run, source, files, network, summary?.model ?? null);
-  const indexPath = join(options.out, "index.json");
-  writeIndex(indexPath, [...readIndex(indexPath).filter((other) => other.name !== options.run), entry]);
-  return { entry, copied: files.length, skipped: all.filter((file) => !isPublished(file)), deployment };
+    const entry = buildEntry(options.run, next, files, network, summary?.model ?? null);
+    const others = readIndex(join(options.out, "index.json")).filter((other) => other.name !== options.run);
+    writeIndex(join(stage, "index.json"), [...others, entry]);
+    installRun(options, stage);
+    installed = true;
+    const copied = new Set(sources.values());
+    return { entry, copied: files.length, skipped: all.filter((file) => !copied.has(file)), deployment };
+  } finally {
+    // Keep the backup available if restoring it failed.
+    if (installed || !existsSync(join(stage, "previous"))) rmSync(stage, { recursive: true });
+  }
 }
 
 function main(): void {

@@ -42,6 +42,7 @@ export function HeldoutTable({ rows }: { readonly rows: readonly HeldoutRow[] })
               <tr key={summary.label}>
                 <th scope="row">
                   {row.title}
+                  {summary.model === "scripted" ? <span className="tag">scripted: a pipeline test, not a result</span> : null}
                   <div className="muted mono">{summary.label}</div>
                 </th>
                 <td className="num">{summary.completePasses === 0 ? "n/a" : formatMean(summary.meanOfPasses)}</td>
