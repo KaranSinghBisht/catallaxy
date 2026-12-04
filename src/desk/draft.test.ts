@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { seededRng } from "../engine/rng";
-import { draftJobs, draftVetRule, LEADS, usable, venueGapBp, vetBrief, type Candidate } from "./draft";
+import { capacityBrief, draftJobs, draftVetRule, LEADS, sellable, usable, venueGapBp, vetBrief, type Candidate, type DraftFamily } from "./draft";
 import type { TokenProfile } from "./scout";
 import { deskJobSchema, KEY_POWERS, type VetRule } from "./types";
 
 const SNAPSHOT = { block: 100, timestamp: "1796347156.183295012" };
+/** Layer 1's mix, which the tests of vetting and execution jobs were written for. */
+const AAB: readonly DraftFamily[] = ["A", "A", "B"];
 
 function profile(index: number, overrides: Partial<TokenProfile> = {}): TokenProfile {
   return {
@@ -97,8 +99,8 @@ describe("a drafted job set", () => {
     ...population(20).map((token) => ({ network: "mainnet" as const, snapshot: SNAPSHOT, profile: { ...token, token: `0.0.${Number(token.token.slice(4)) + 70_000}` } })),
   ];
 
-  it("is valid, mixes the families in every block of three and balances the answers", () => {
-    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true }, seededRng(1));
+  it("is valid, mixes the families in every block and balances the answers", () => {
+    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true, pattern: AAB }, seededRng(1));
     expect(jobs.map((job) => job.id)).toEqual(Array.from({ length: 30 }, (_, index) => `t${String(index + 1).padStart(2, "0")}`));
     for (const job of jobs) expect(() => deskJobSchema.parse(job)).not.toThrow();
     for (let block = 0; block < 10; block += 1) {
@@ -113,7 +115,7 @@ describe("a drafted job set", () => {
   });
 
   it("builds rejections around every kind of finding in turn", () => {
-    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true }, seededRng(1));
+    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true, pattern: AAB }, seededRng(1));
     const byToken = new Map(candidates.map((candidate) => [candidate.profile.token, candidate.profile]));
     const rejected = jobs.flatMap((job) => {
       const token = byToken.get(job.token);
@@ -135,7 +137,7 @@ describe("a drafted job set", () => {
     const extra = [close, apart].map((token) => ({ network: "testnet" as const, snapshot: SNAPSHOT, profile: token }));
     const all = [...extra, ...candidates];
     const byToken = new Map(all.map((candidate) => [candidate.profile.token, candidate.profile]));
-    const jobs = draftJobs(all, { prefix: "t", count: 30, live: true }, seededRng(4)).filter((job) => job.family === "B");
+    const jobs = draftJobs(all, { prefix: "t", count: 30, live: true, pattern: AAB }, seededRng(4)).filter((job) => job.family === "B");
     let onBoth = 0;
     for (const job of jobs) {
       const token = byToken.get(job.token);
@@ -153,7 +155,7 @@ describe("a drafted job set", () => {
     const plain = Array.from({ length: 40 }, (_, index) => profile(index, { poolHbar: 5_000 }));
     const dust = Array.from({ length: 6 }, (_, index) => profile(700 + index, { poolHbar: 3, quoteV1: "40", keys: ["wipe", "kyc"] }));
     const all = [...dust, ...plain].map((token) => ({ network: "testnet" as const, snapshot: SNAPSHOT, profile: token }));
-    const jobs = draftJobs(all, { prefix: "t", count: 30, live: true }, seededRng(2));
+    const jobs = draftJobs(all, { prefix: "t", count: 30, live: true, pattern: AAB }, seededRng(2));
     const onDust = jobs.filter((job) => dust.some((token) => token.token === job.token));
     // Only the dust tokens have a wipe or KYC key, so the rejections built around those keys must use them.
     expect(onDust.length).toBeGreaterThanOrEqual(2);
@@ -166,7 +168,7 @@ describe("a drafted job set", () => {
   });
 
   it("spreads execution jobs over tokens and never repeats a token with the same size", () => {
-    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true }, seededRng(1)).filter((job) => job.family === "B");
+    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true, pattern: AAB }, seededRng(1)).filter((job) => job.family === "B");
     const pairs = jobs.map((job) => `${job.token}:${job.tradeHbar}`);
     expect(new Set(pairs).size).toBe(pairs.length);
     expect(new Set(jobs.map((job) => job.token)).size).toBeGreaterThanOrEqual(6);
@@ -176,9 +178,10 @@ describe("a drafted job set", () => {
     expect(onV2).toBeLessThanOrEqual(6);
   });
 
-  it("makes testnet jobs live and mainnet jobs recorded, or everything recorded", () => {
+  it("makes testnet jobs live and mainnet jobs recorded, or everything recorded; a depth question is always recorded", () => {
     const live = draftJobs(candidates, { prefix: "t", count: 12, live: true }, seededRng(2));
-    for (const job of live) expect(job.snapshot === null).toBe(job.network === "testnet");
+    expect(live.some((job) => job.family === "E" && job.network === "testnet")).toBe(true);
+    for (const job of live) expect(job.snapshot === null).toBe(job.network === "testnet" && job.family !== "E");
     const recorded = draftJobs(candidates, { prefix: "h", count: 12, live: false }, seededRng(2));
     expect(recorded.every((job) => job.snapshot !== null)).toBe(true);
   });
@@ -190,5 +193,37 @@ describe("a drafted job set", () => {
     expect(usable(profile(1, { pool: null, poolHbar: 0 }))).toBe(false);
     expect(usable(profile(1, { pool: null, poolHbar: 0, quoteV1: null, quoteV2: "5000000" }))).toBe(true);
     expect(() => draftJobs([], { prefix: "t", count: 3, live: true }, seededRng(1))).toThrow("scout more tokens");
+  });
+
+  it("asks depth questions in every block of four, of sellable tokens, never the same question twice", () => {
+    const jobs = draftJobs(candidates, { prefix: "t", count: 40, live: true }, seededRng(3));
+    for (const job of jobs) expect(() => deskJobSchema.parse(job)).not.toThrow();
+    for (let block = 0; block < 10; block += 1) {
+      expect(jobs.slice(block * 4, block * 4 + 4).map((job) => job.family).sort()).toEqual(["A", "A", "B", "E"]);
+    }
+    const byToken = new Map(candidates.map((candidate) => [candidate.profile.token, candidate.profile]));
+    const asked = jobs.flatMap((job) => (job.family === "E" ? [job] : []));
+    expect(asked).toHaveLength(10);
+    for (const job of asked) {
+      const token = byToken.get(job.token);
+      expect(token !== undefined && sellable(token)).toBe(true);
+      expect([50, 100, 200, 300, 500]).toContain(job.rule.maxImpactBp);
+      expect(job.brief).toContain(job.token);
+      expect(job.brief).toContain(`${job.rule.maxImpactBp / 100}%`);
+      expect(job.brief).toContain("smallest units");
+    }
+    const questions = asked.map((job) => `${job.token}:${job.rule.maxImpactBp}`);
+    expect(new Set(questions).size).toBe(questions.length);
+  });
+
+  it("asks again about a used token, with another limit, when no fresh token can answer", () => {
+    const few = [profile(1), profile(2, { maxFractionalFeeBp: 100 })].map((token) => ({ network: "testnet" as const, snapshot: SNAPSHOT, profile: token }));
+    const jobs = draftJobs(few, { prefix: "t", count: 3, live: true, pattern: ["E"] }, seededRng(5));
+    expect(jobs.map((job) => job.token)).toEqual([profile(1).token, profile(1).token, profile(1).token]);
+    expect(new Set(jobs.map((job) => (job.family === "E" ? job.rule.maxImpactBp : 0))).size).toBe(3);
+    expect(sellable(profile(2, { maxFractionalFeeBp: 100 }))).toBe(false);
+    expect(sellable(profile(3, { poolHbar: 10 }))).toBe(false);
+    expect(sellable(profile(3, { pool: null, quoteV1: null, quoteV2: "5000000" }))).toBe(false);
+    expect(capacityBrief(profile(1), 200, seededRng(1))).toMatch(/^.*TKN1 \(0\.0\.5001\).*2%.*smallest units/);
   });
 });

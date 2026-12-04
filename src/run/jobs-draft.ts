@@ -11,10 +11,11 @@ import { say } from "./report";
 /**
  * Drafts the job files from scouted tokens, for the builder to read, edit and approve.
  *
- *   npm run jobs:draft -- --scout jobs/scout-testnet.json,jobs/scout-mainnet.json
+ *   npm run jobs:draft -- --scout jobs/scout-testnet.json,jobs/scout-testnet-v2.json,jobs/scout-mainnet.json
  *
- * Training jobs are live on testnet (real swaps). Held-out jobs are recorded: facts as of the
- * scout's block, trades as dry runs, on testnet and mainnet tokens that no training job uses.
+ * Training jobs are live on testnet (real swaps), except depth questions (family E), which are
+ * always asked of the scout's block. Held-out jobs are recorded: facts as of the scout's block,
+ * trades as dry runs, on testnet and mainnet tokens that no training job uses.
  * It refuses to write over job files that exist; pass --force to redraft. Then run jobs:check.
  */
 
@@ -53,7 +54,7 @@ function table(title: string, jobs: readonly DeskJob[]): void {
 function main(): void {
   const { values } = parseArgs({
     options: {
-      scout: { type: "string", default: "jobs/scout-testnet.json,jobs/scout-mainnet.json" },
+      scout: { type: "string", default: "jobs/scout-testnet.json,jobs/scout-testnet-v2.json,jobs/scout-mainnet.json" },
       train: { type: "string", default: "30" },
       heldout: { type: "string", default: "20" },
       "heldout-share": { type: "string", default: "0.35" },

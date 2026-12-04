@@ -210,27 +210,34 @@ export function executionBrief(profile: TokenProfile, tradeHbar: number, maxSlip
   );
 }
 
+export type DraftFamily = "A" | "B" | "E";
+/** Two vetting jobs, one execution job and one depth question in every block of four. */
+export const DEFAULT_PATTERN: readonly DraftFamily[] = ["A", "A", "B", "E"];
+
 export interface DraftPlan {
   /** Prefix of the job ids: "t" gives t01, t02, … */
   readonly prefix: string;
   readonly count: number;
   /** true: testnet jobs are live (real swaps). false: every job is recorded at its scout's snapshot. */
   readonly live: boolean;
+  /** The families in every block of jobs, in a random order within the block. Default: DEFAULT_PATTERN. */
+  readonly pattern?: readonly DraftFamily[];
 }
 
 interface Slot {
-  readonly family: "A" | "B";
+  readonly family: DraftFamily;
   readonly target: "approve" | "reject";
   /** The finding a rejection is built around. */
   readonly lead: FindingCode | null;
 }
 
-/** Two vetting jobs and one execution job in every block of three, in a random order; decisions alternate. */
-function slots(count: number, rng: Rng): Slot[] {
+/** The pattern's families in every block, in a random order within it; vetting decisions alternate. */
+function slots(count: number, pattern: readonly DraftFamily[], rng: Rng): Slot[] {
+  if (pattern.length === 0) throw new Error("the pattern of job families is empty");
   const out: Slot[] = [];
   let vets = 0;
   while (out.length < count) {
-    for (const family of shuffled(["A", "A", "B"] as const, rng)) {
+    for (const family of shuffled(pattern, rng)) {
       if (out.length === count) break;
       const reject = family === "A" && vets % 2 === 1;
       const lead = reject ? (LEADS[Math.floor(vets / 2) % LEADS.length] ?? null) : null;
@@ -280,6 +287,40 @@ function executionJob(candidate: Candidate, base: JobBase, taken: Set<string>, r
   return { ...base, family: "B", tradeHbar, brief: executionBrief(candidate.profile, tradeHbar, maxSlippageBp, rng), rule: { maxSlippageBp } };
 }
 
+/** Price-impact limits for depth questions, in basis points. */
+const IMPACT_STEPS = [50, 100, 200, 300, 500];
+
+/** A token whose V1 pool can answer a depth question: a real pool, no fee or KYC gate in the way, a quote above dust. */
+export function sellable(profile: TokenProfile): boolean {
+  const quote = profile.quoteV1 === null ? 0n : BigInt(profile.quoteV1);
+  return buyable(profile) && profile.pool !== null && profile.poolHbar >= MIN_POOL_HBAR && quote >= MIN_QUOTE_UNITS;
+}
+
+/** A depth question in words. Price impact is defined in the brief, so the question has one right answer. */
+export function capacityBrief(profile: TokenProfile, maxImpactBp: number, rng: Rng): string {
+  const name = `${profile.symbol} (${profile.token})`;
+  const limit = percent(maxImpactBp);
+  return pick(
+    [
+      `How much ${name} can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most ${limit} below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.`,
+      `Size a sale for us without making it: the largest amount of ${name} that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within ${limit} of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.`,
+      `A client asks how deep the SaucerSwap V1 pool of ${name} is: the most of the token one sale for HBAR can take with an average price no more than ${limit} worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.`,
+    ],
+    rng,
+  );
+}
+
+/** A depth question. `taken` keeps a token from being asked the same question twice. */
+function capacityJob(candidate: Candidate, base: JobBase, taken: Set<string>, rng: Rng): DeskJob | null {
+  if (!sellable(candidate.profile)) return null;
+  const maxImpactBp = shuffled(IMPACT_STEPS, rng).find((bp) => !taken.has(`${base.token}:E${bp}`));
+  if (maxImpactBp === undefined) return null;
+  taken.add(`${base.token}:E${maxImpactBp}`);
+  const brief = capacityBrief(candidate.profile, maxImpactBp, rng);
+  // Asked of the scout's block even among live jobs, so the answer cannot move while the desk works.
+  return { ...base, snapshot: candidate.snapshot, family: "E", tradeHbar: 1, brief, rule: { maxImpactBp } };
+}
+
 /** The first candidate that yields a job. */
 function firstJob(choices: readonly Candidate[], make: (candidate: Candidate) => DeskJob | null): DeskJob | null {
   for (const candidate of choices) {
@@ -294,7 +335,8 @@ function firstJob(choices: readonly Candidate[], make: (candidate: Candidate) =>
  * rejection is built around the next finding in `LEADS`. A rejection makes no trade, so it may use
  * a token the desk could not trade fairly; every other job needs a `usable` one. Execution jobs
  * alternate between a token that V2 quotes, where the venue is a real choice (these take turns,
- * each time with another size), and a fresh token that only V1 trades.
+ * each time with another size), and a fresh token that only V1 trades. A depth question takes a
+ * fresh token if one can answer it, or else asks again about a used one with another limit.
  */
 export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng: Rng): DeskJob[] {
   const all = shuffled(candidates, rng);
@@ -305,7 +347,7 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
   const taken = new Set<string>();
   const jobs: DeskJob[] = [];
   let executions = 0;
-  for (const [index, slot] of slots(plan.count, rng).entries()) {
+  for (const [index, slot] of slots(plan.count, plan.pattern ?? DEFAULT_PATTERN, rng).entries()) {
     const id = `${plan.prefix}${String(index + 1).padStart(2, "0")}`;
     const fresh = pool.filter((candidate) => !used.has(candidate.profile.token));
     let choices = slot.target === "reject" ? [...fresh, ...untradeable.filter((candidate) => !used.has(candidate.profile.token))] : fresh;
@@ -315,10 +357,12 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
       choices = executions % 2 === 0 ? [...inTurn, ...fresh] : [...fresh.filter((candidate) => candidate.profile.quoteV2 === null), ...inTurn];
       executions += 1;
     }
+    if (slot.family === "E") choices = [...fresh, ...pool.filter((candidate) => used.has(candidate.profile.token))];
     const make = (asked: Slot) => (candidate: Candidate): DeskJob | null => {
       const live = plan.live && candidate.network === "testnet";
       const base = { id, token: candidate.profile.token, network: candidate.network, snapshot: live ? null : candidate.snapshot };
-      return asked.family === "A" ? vetJob(candidate, asked, base, rng) : executionJob(candidate, base, taken, rng);
+      if (asked.family === "A") return vetJob(candidate, asked, base, rng);
+      return asked.family === "B" ? executionJob(candidate, base, taken, rng) : capacityJob(candidate, base, taken, rng);
     };
     // If no token left can break the lead condition, the rejection is built around whatever one can.
     const job = firstJob(choices, make(slot)) ?? (slot.lead === null ? null : firstJob(choices, make({ ...slot, lead: null })));
