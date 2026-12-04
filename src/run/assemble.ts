@@ -64,10 +64,24 @@ function worldsFor(setup: RunSetup, desk: Desk): JobWorlds {
   });
 }
 
+/** Worlds for recorded jobs only: facts read at the job's snapshot, every trade a dry run, no chain. */
+export function recordedWorlds(): JobWorlds {
+  return new JobWorlds((job) => {
+    if (job.snapshot === null) throw new Error(`job ${job.id} is live; only recorded jobs can be replayed`);
+    const facts = new LiveFacts(job.network, job.snapshot);
+    return { facts, trader: new DryTrader(facts) };
+  });
+}
+
+/** A meter with the run and day caps from the environment; the day's spend persists in a file. */
+export function spendMeterFor(modelEnv: ModelEnv): SpendMeter {
+  const day = daySpendFile(".catallaxy/spend.json");
+  return new SpendMeter(HAIKU_5_5, usd(modelEnv.MAX_USD_PER_RUN), usd(modelEnv.MAX_USD_PER_DAY), day.spentToday, day.save);
+}
+
 function modelFor(setup: RunSetup, prompts: PromptBook, tools: DeskTools): { model: ModelPort; meter: SpendMeter | null } {
   if (setup.model === "scripted") return { model: new ScriptedModel(), meter: null };
-  const day = daySpendFile(".catallaxy/spend.json");
-  const meter = new SpendMeter(HAIKU_5_5, usd(setup.modelEnv.MAX_USD_PER_RUN), usd(setup.modelEnv.MAX_USD_PER_DAY), day.spentToday, day.save);
+  const meter = spendMeterFor(setup.modelEnv);
   const model = new AnthropicModel({
     client: anthropicClient(setup.modelEnv.ANTHROPIC_API_KEY),
     meter,
