@@ -17,6 +17,7 @@ import { NEVER_EXPIRES, profileAbi, registryAbi, resolverAbi, STATUS } from "./c
 import { scanBlocks } from "./logs";
 import { dnsEncode, fullName, parentName } from "./names";
 import type { RecordKeys, RecordValues } from "./records";
+import { waitForBlock } from "./receipts";
 
 /**
  * The EnsClient on a real chain (Sepolia), through viem. Every write waits for its receipt and
@@ -147,7 +148,10 @@ export class ViemEnsClient implements EnsClient {
   }
 
   private async confirm(hash: Hex, what: string): Promise<void> {
-    const receipt = await this.options.publicClient.waitForTransactionReceipt({ hash, timeout: this.options.receiptTimeoutMs ?? 180_000, signal: this.options.signal });
+    const { publicClient } = this.options;
+    const receipt = await publicClient.waitForTransactionReceipt({ hash, timeout: this.options.receiptTimeoutMs ?? 180_000, signal: this.options.signal });
     if (receipt.status !== "success") throw new Error(`${what} reverted in transaction ${hash}`);
+    // The queue's next step reads what this one wrote.
+    await waitForBlock(() => publicClient.getBlockNumber({ cacheTime: 0 }), receipt.blockNumber);
   }
 }

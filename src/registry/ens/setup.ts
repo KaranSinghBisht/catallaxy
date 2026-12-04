@@ -2,13 +2,13 @@ import {
   encodeFunctionData,
   getAddress,
   labelhash,
-  parseAbiItem,
   zeroAddress,
   type Account,
   type Address,
   type Chain,
   type Hex,
   type PublicClient,
+  type TransactionReceipt,
   type Transport,
   type WalletClient,
 } from "viem";
@@ -16,6 +16,7 @@ import type { EnsDeployment } from "./deployment";
 import { scanBlocks } from "./logs";
 import { parentName } from "./names";
 import { predictProxyAddress, registrySalt, resolverSalt } from "./proxies";
+import { deployedProxies, proxyDeployedEvent, waitForBlock } from "./receipts";
 import {
   ALL_ROLES,
   factoryAbi,
@@ -68,7 +69,6 @@ interface Registry {
   readonly fromBlock: bigint;
 }
 
-const proxyDeployed = parseAbiItem("event ProxyDeployed(address indexed sender, address indexed proxyAddress, uint256 salt, address implementation)");
 
 export const sepoliaTx = (hash: string): string => `https://sepolia.etherscan.io/tx/${hash}`;
 export const sepoliaAddress = (address: string): string => `https://sepolia.etherscan.io/address/${address}`;
@@ -191,9 +191,11 @@ class Setup {
       chain: wallet.chain,
       account: wallet.account,
     });
-    const block = await this.confirm(what, hash);
-    if (!(await this.hasCode(expected))) throw new Error(`${what}: no contract at the predicted address ${expected}`);
-    return block;
+    const receipt = await this.confirm(what, hash);
+    // The receipt says where the factory put the proxy; a second read could reach a node a block behind.
+    const deployed = deployedProxies(receipt.logs);
+    if (!deployed.includes(getAddress(expected))) throw new Error(`${what}: the factory deployed ${deployed.join(", ") || "nothing"}, not the predicted ${expected}`);
+    return receipt.blockNumber;
   }
 
   /** The block in which the factory deployed `address`, found in its ProxyDeployed events. */
@@ -205,7 +207,7 @@ class Setup {
     await scanBlocks({ from: head > lookback ? head - lookback : 0n, to: head }, this.options.logChunk ?? 10_000n, "backward", async (piece) => {
       const logs = await publicClient.getLogs({
         address: SEPOLIA_ENS.verifiableFactory,
-        event: proxyDeployed,
+        event: proxyDeployedEvent,
         args: { proxyAddress: address },
         fromBlock: piece.from,
         toBlock: piece.to,
@@ -217,12 +219,15 @@ class Setup {
     return found.block;
   }
 
-  private async confirm(what: string, hash: Hex): Promise<bigint> {
-    const receipt = await this.options.publicClient.waitForTransactionReceipt({ hash, timeout: 180_000 });
+  private async confirm(what: string, hash: Hex): Promise<TransactionReceipt> {
+    const { publicClient } = this.options;
+    const receipt = await publicClient.waitForTransactionReceipt({ hash, timeout: 180_000 });
     if (receipt.status !== "success") throw new Error(`${what} reverted: ${sepoliaTx(hash)}`);
     this.sent.push({ what, hash });
     this.say(`- ${what}: ${sepoliaTx(hash)}`);
-    return receipt.blockNumber;
+    // The next step reads what this one wrote.
+    await waitForBlock(() => publicClient.getBlockNumber({ cacheTime: 0 }), receipt.blockNumber);
+    return receipt;
   }
 
   private async predict(salt: bigint): Promise<Address> {
