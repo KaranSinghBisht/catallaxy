@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { seededRng } from "../engine/rng";
-import { draftJobs, draftVetRule, usable, vetBrief, type Candidate } from "./draft";
+import { draftJobs, draftVetRule, LEADS, usable, venueGapBp, vetBrief, type Candidate } from "./draft";
 import type { TokenProfile } from "./scout";
 import { deskJobSchema, KEY_POWERS, type VetRule } from "./types";
 
@@ -110,6 +110,59 @@ describe("a drafted job set", () => {
     expect(answers.filter((answer) => answer === "reject")).toHaveLength(10);
     const vetted = jobs.filter((job) => job.family === "A").map((job) => job.token);
     expect(new Set(vetted).size).toBe(vetted.length);
+  });
+
+  it("builds rejections around every kind of finding in turn", () => {
+    const jobs = draftJobs(candidates, { prefix: "t", count: 30, live: true }, seededRng(1));
+    const byToken = new Map(candidates.map((candidate) => [candidate.profile.token, candidate.profile]));
+    const rejected = jobs.flatMap((job) => {
+      const token = byToken.get(job.token);
+      if (job.family !== "A" || token === undefined) return [];
+      const found = broken(token, job.rule);
+      return found.length === 0 ? [] : [found];
+    });
+    expect(rejected.length).toBe(10);
+    rejected.forEach((found, index) => expect(found).toContain(LEADS[index % LEADS.length]));
+    expect(new Set(rejected.flat()).size).toBe(LEADS.length);
+  });
+
+  it("leaves the venue a real choice: the slippage limit is tighter than the gap between the venues", () => {
+    const close = profile(900, { quoteV2: "4999000" });
+    const apart = profile(901, { quoteV2: "4900000" });
+    expect(venueGapBp(close)).toBe(2);
+    expect(venueGapBp(apart)).toBe(200);
+    expect(venueGapBp(profile(902))).toBeNull();
+    const extra = [close, apart].map((token) => ({ network: "testnet" as const, snapshot: SNAPSHOT, profile: token }));
+    const all = [...extra, ...candidates];
+    const byToken = new Map(all.map((candidate) => [candidate.profile.token, candidate.profile]));
+    const jobs = draftJobs(all, { prefix: "t", count: 30, live: true }, seededRng(4)).filter((job) => job.family === "B");
+    let onBoth = 0;
+    for (const job of jobs) {
+      const token = byToken.get(job.token);
+      if (token === undefined) throw new Error(`${job.token} is not a candidate`);
+      const gap = venueGapBp(token);
+      expect(job.token).not.toBe(close.token);
+      if (gap === null) continue;
+      onBoth += 1;
+      expect(job.rule.maxSlippageBp * 1.25).toBeLessThanOrEqual(gap);
+    }
+    expect(onBoth).toBeGreaterThanOrEqual(4);
+  });
+
+  it("uses a token the desk cannot trade only for a rejection", () => {
+    const plain = Array.from({ length: 40 }, (_, index) => profile(index, { poolHbar: 5_000 }));
+    const dust = Array.from({ length: 6 }, (_, index) => profile(700 + index, { poolHbar: 3, quoteV1: "40", keys: ["wipe", "kyc"] }));
+    const all = [...dust, ...plain].map((token) => ({ network: "testnet" as const, snapshot: SNAPSHOT, profile: token }));
+    const jobs = draftJobs(all, { prefix: "t", count: 30, live: true }, seededRng(2));
+    const onDust = jobs.filter((job) => dust.some((token) => token.token === job.token));
+    // Only the dust tokens have a wipe or KYC key, so the rejections built around those keys must use them.
+    expect(onDust.length).toBeGreaterThanOrEqual(2);
+    for (const job of onDust) {
+      if (job.family !== "A") throw new Error(`${job.id} trades a token that cannot be traded fairly`);
+      const token = dust.find((candidate) => candidate.token === job.token);
+      const found = token === undefined ? [] : broken(token, job.rule);
+      expect(found.some((code) => code === "wipe_key" || code === "kyc_key")).toBe(true);
+    }
   });
 
   it("spreads execution jobs over tokens and never repeats a token with the same size", () => {

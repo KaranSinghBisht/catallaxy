@@ -1,12 +1,17 @@
 {
   "id": "t24",
-  "token": "0.0.2256383",
+  "token": "0.0.8658827",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Swap 3 HBAR to HBARX (0.0.2256383) at the best price, with at most 1% slippage.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Check PTST (0.0.8658827) before we buy 2 HBAR of it. Our conditions: there is at least 100 HBAR in its V1 pool against HBAR and no key exists that lets someone pause all transfers. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "maxSlippageBp": 100
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
   }
 }

@@ -1,20 +1,20 @@
 {
   "id": "h20",
-  "token": "0.0.751086",
+  "token": "0.0.968069",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
     "timestamp": "1796349078.888876358"
   },
   "family": "A",
-  "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into SHIBR (0.0.751086). Go ahead only if the token has no KYC key and its SaucerSwap V1 pool holds at least 250 HBAR. If any of that fails, do not buy, and name what failed.",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of HST (0.0.968069) only if the token has no pause key, any transfer fee is at most 1% and its largest holder, leaving the pool aside, has at most 30% of the supply. Otherwise refuse and say why.",
   "rule": {
     "forbidKeys": [
-      "kyc"
+      "pause"
     ],
-    "maxFeeBp": null,
-    "minPoolHbar": 250,
-    "maxHolderPct": null
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": 30
   }
 }

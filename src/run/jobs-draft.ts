@@ -32,7 +32,7 @@ function readCandidates(paths: readonly string[]): Candidate[] {
     const { network, snapshot, profiles } = parsed.data;
     for (const profile of profiles) byToken.set(`${network}:${profile.token}`, { network, snapshot, profile });
   }
-  return [...byToken.values()].filter((candidate) => usable(candidate.profile));
+  return [...byToken.values()];
 }
 
 function writeJobs(dir: string, jobs: readonly DeskJob[], force: boolean): void {
@@ -72,7 +72,9 @@ function main(): void {
   const heldout = draftJobs(held, { prefix: "h", count: Number(values.heldout), live: false }, rng);
   writeJobs(join(values.out, "train"), train, values.force);
   writeJobs(join(values.out, "heldout"), heldout, values.force);
-  say(`Drafted from ${candidates.length} usable tokens (${testnet.length} on testnet, ${cut} of them set aside for held-out jobs; ${held.length - cut} on mainnet).`);
+  const tradeable = candidates.filter((candidate) => usable(candidate.profile)).length;
+  say(`Drafted from ${candidates.length} scouted tokens, ${tradeable} of them tradeable (${testnet.length} on testnet, ${cut} of them set aside for held-out jobs; ${held.length - cut} on mainnet).`);
+  say("A rejection makes no trade, so it may be about a token that is not tradeable; every other job uses a tradeable one.");
   table(`Training: ${train.length} jobs`, train);
   table(`Held-out: ${heldout.length} jobs`, heldout);
 }

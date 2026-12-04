@@ -1,12 +1,18 @@
 {
   "id": "t16",
-  "token": "0.0.8158579",
+  "token": "0.0.4739283",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Buy devTBT (0.0.8158579) with 3 HBAR on whichever venue pays more. Slippage limit: 1%.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "A client wants 2 HBAR put into S_TEST (0.0.4739283). Go ahead only if no key exists that lets someone freeze an account or demand KYC before an account can hold it and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 100
+    "forbidKeys": [
+      "freeze",
+      "kyc"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

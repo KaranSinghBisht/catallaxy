@@ -1,12 +1,18 @@
 {
   "id": "t13",
-  "token": "0.0.4360535",
+  "token": "0.0.4385110",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 1,
-  "brief": "Buy HLQT (0.0.4360535) with 1 HBAR on whichever venue pays more. Slippage limit: 2%.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of HST (0.0.4385110) only if no key exists that lets someone freeze an account or wipe a balance, there is at least 1,000 HBAR in its V1 pool against HBAR and it charges no fee on transfers. Otherwise refuse and say why.",
   "rule": {
-    "maxSlippageBp": 200
+    "forbidKeys": [
+      "freeze",
+      "wipe"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 1000,
+    "maxHolderPct": null
   }
 }

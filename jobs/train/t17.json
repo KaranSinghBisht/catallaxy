@@ -1,18 +1,15 @@
 {
   "id": "t17",
-  "token": "0.0.10860071",
+  "token": "0.0.10646401",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check FURN (0.0.10860071) before we buy 2 HBAR of it. Our conditions: nobody is able to pause all transfers or wipe a balance, any transfer fee is at most 1% and no account other than that pool holds more than 75% of the supply. Buy if they all hold; if not, reject and list the problems.",
+  "tradeHbar": 1,
+  "brief": "A client wants 1 HBAR put into sUSD (0.0.10646401). Go ahead only if no account other than that pool holds more than 60% of the supply and any transfer fee is at most 0.5%. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "forbidKeys": [
-      "pause",
-      "wipe"
-    ],
-    "maxFeeBp": 100,
+    "forbidKeys": [],
+    "maxFeeBp": 50,
     "minPoolHbar": null,
-    "maxHolderPct": 75
+    "maxHolderPct": 60
   }
 }

@@ -1,15 +1,20 @@
 {
   "id": "h18",
-  "token": "0.0.7749335",
+  "token": "0.0.7814397",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Buy GAS7522 (0.0.7749335) with 3 HBAR on whichever venue pays more. Slippage limit: 0.5%.",
+  "family": "A",
+  "tradeHbar": 1,
+  "brief": "Check FFT (0.0.7814397) before we buy 1 HBAR of it. Our conditions: there is at least 250 HBAR in its V1 pool against HBAR, its largest holder, leaving the pool aside, has at most 40% of the supply and the token has no freeze key. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": 40
   }
 }

@@ -1,19 +1,17 @@
 {
   "id": "t07",
-  "token": "0.0.4673403",
+  "token": "0.0.4741910",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of Test5 (0.0.4673403) only if nobody is able to wipe a balance, demand KYC before an account can hold it or freeze an account and its SaucerSwap V1 pool holds at least 100 HBAR. Otherwise refuse and say why.",
+  "tradeHbar": 2,
+  "brief": "Check WER (0.0.4741910) before we buy 2 HBAR of it. Our conditions: any transfer fee is at most 0.5% and no key exists that lets someone pause all transfers. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
     "forbidKeys": [
-      "wipe",
-      "kyc",
-      "freeze"
+      "pause"
     ],
-    "maxFeeBp": null,
-    "minPoolHbar": 100,
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
     "maxHolderPct": null
   }
 }

@@ -1,15 +1,19 @@
 {
   "id": "t30",
-  "token": "0.0.4741910",
+  "token": "0.0.4501155",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 2,
-  "brief": "Check WER (0.0.4741910) before we buy 2 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 100 HBAR, it takes no more than 0.5% of a transfer in fees and its largest holder, leaving the pool aside, has at most 75% of the supply. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "Check MQ (0.0.4501155) before we buy 2 HBAR of it. Our conditions: its largest holder, leaving the pool aside, has at most 60% of the supply and the token has no KYC, freeze or pause key. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 50,
-    "minPoolHbar": 100,
-    "maxHolderPct": 75
+    "forbidKeys": [
+      "kyc",
+      "freeze",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
   }
 }

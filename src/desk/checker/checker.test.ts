@@ -164,6 +164,23 @@ describe("family B: best execution", () => {
     expect((await score(job, evidence)).scoreBp).toBe(9_000);
   });
 
+  it("judges the minimum by the quote the desk was shown when the pool moved in its favour before the swap", async () => {
+    const seen = BigInt(best.tokens_out);
+    const moved = seen + seen / 50_000n;
+    const depthAnswer = { token: SAUCE, venue: "v1", hbar_in_tinybars: best.hbar_in_tinybars, tokens_out: String(seen) };
+    const fromSeen = receipt(job, "v1", { tokens_out: String(moved), quotes: { v1: String(moved), v2: best.quotes.v2 }, min_tokens_out: String((seen * 99n) / 100n) });
+    const reported = report(3, { venue: "v1", tokens_out: fromSeen.tokens_out });
+    expect((await score(job, [evidenceItem(1, "depth", depthAnswer), evidenceItem(2, "swap", fromSeen), reported])).scoreBp).toBe(10_000);
+    // Without that quote in the evidence, the same minimum is looser than the limit at the time of the swap.
+    expect((await score(job, [evidenceItem(2, "swap", fromSeen), reported])).scoreBp).toBe(9_000);
+    // A quote for another size or venue does not count.
+    const otherSize = { ...depthAnswer, hbar_in_tinybars: "1" };
+    expect((await score(job, [evidenceItem(1, "depth", otherSize), evidenceItem(2, "swap", fromSeen), reported])).scoreBp).toBe(9_000);
+    // A minimum looser than the limit against both quotes still loses the tenth.
+    const loose = { ...fromSeen, min_tokens_out: String((seen * 985n) / 1000n) };
+    expect((await score(job, [evidenceItem(1, "depth", depthAnswer), evidenceItem(2, "swap", loose), reported])).scoreBp).toBe(9_000);
+  });
+
   it("takes a tenth off for each wrong number in the memo", async () => {
     expect((await score(job, [evidenceItem(1, "swap", best), report(2, { venue: "v2", tokens_out: best.tokens_out })])).scoreBp).toBe(9_000);
     expect((await score(job, [evidenceItem(1, "swap", best), report(2, { venue: "v1", tokens_out: "1" })])).scoreBp).toBe(9_000);

@@ -1,6 +1,6 @@
 {
   "id": "h08",
-  "token": "0.0.540318",
+  "token": "0.0.785041",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
@@ -8,11 +8,14 @@
   },
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Check WMATIC[hts] (0.0.540318) before we buy 1 HBAR of it. Our conditions: no account other than that pool holds more than 10% of the supply and its SaucerSwap V1 pool holds at least 500 HBAR. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "Check TRAPE (0.0.785041) before we buy 1 HBAR of it. Our conditions: it takes no more than 1% of a transfer in fees and nobody is able to freeze an account or demand KYC before an account can hold it. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": null,
-    "minPoolHbar": 500,
-    "maxHolderPct": 10
+    "forbidKeys": [
+      "freeze",
+      "kyc"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

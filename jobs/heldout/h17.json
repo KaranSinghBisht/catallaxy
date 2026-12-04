@@ -1,21 +1,22 @@
 {
   "id": "h17",
-  "token": "0.0.7851632",
-  "network": "testnet",
+  "token": "0.0.1159074",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of FFT (0.0.7851632) only if the token has no pause or KYC key, transfers of it carry no custom fee and its SaucerSwap V1 pool holds at least 100 HBAR. Otherwise refuse and say why.",
+  "tradeHbar": 1,
+  "brief": "Check GRELF (0.0.1159074) before we buy 1 HBAR of it. Our conditions: there is at least 25,000 HBAR in its V1 pool against HBAR, any transfer fee is at most 0.5% and nobody is able to demand KYC before an account can hold it, wipe a balance or freeze an account. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
     "forbidKeys": [
-      "pause",
-      "kyc"
+      "kyc",
+      "wipe",
+      "freeze"
     ],
-    "maxFeeBp": 0,
-    "minPoolHbar": 100,
+    "maxFeeBp": 50,
+    "minPoolHbar": 25000,
     "maxHolderPct": null
   }
 }

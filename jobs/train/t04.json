@@ -1,19 +1,18 @@
 {
   "id": "t04",
-  "token": "0.0.7873879",
+  "token": "0.0.4384813",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into B45LP (0.0.7873879). Go ahead only if the token has no wipe, KYC or freeze key, there is at least 100 HBAR in its V1 pool against HBAR and any transfer fee is at most 1%. If any of that fails, do not buy, and name what failed.",
+  "brief": "A client wants 1 HBAR put into wrt5 (0.0.4384813). Go ahead only if nobody is able to pause all transfers or demand KYC before an account can hold it and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
   "rule": {
     "forbidKeys": [
-      "wipe",
-      "kyc",
-      "freeze"
+      "pause",
+      "kyc"
     ],
-    "maxFeeBp": 100,
-    "minPoolHbar": 100,
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
     "maxHolderPct": null
   }
 }

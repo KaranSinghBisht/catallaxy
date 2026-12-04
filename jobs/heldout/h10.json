@@ -1,18 +1,21 @@
 {
   "id": "h10",
-  "token": "0.0.786931",
-  "network": "mainnet",
+  "token": "0.0.10898022",
+  "network": "testnet",
   "snapshot": {
-    "block": 103100009,
-    "timestamp": "1796349078.888876358"
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
   },
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of HSUITE (0.0.786931) only if it charges no fee on transfers and its largest holder, leaving the pool aside, has at most 40% of the supply. Otherwise refuse and say why.",
+  "tradeHbar": 1,
+  "brief": "A client wants 1 HBAR put into V4ED (0.0.10898022). Go ahead only if there is at least 250 HBAR in its V1 pool against HBAR and the token has no pause or freeze key. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": 0,
-    "minPoolHbar": null,
-    "maxHolderPct": 40
+    "forbidKeys": [
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
   }
 }

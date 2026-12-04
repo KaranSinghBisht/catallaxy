@@ -1,12 +1,17 @@
 {
   "id": "t21",
-  "token": "0.0.3772909",
+  "token": "0.0.10672089",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 1,
-  "brief": "Swap 1 HBAR to KARATE (0.0.3772909) at the best price, with at most 2% slippage.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of ATTM (0.0.10672089) only if any transfer fee is at most 1% and no key exists that lets someone demand KYC before an account can hold it. Otherwise refuse and say why.",
   "rule": {
-    "maxSlippageBp": 200
+    "forbidKeys": [
+      "kyc"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

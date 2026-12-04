@@ -1,18 +1,17 @@
 {
   "id": "t14",
-  "token": "0.0.2231533",
+  "token": "0.0.4450162",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Check HBARX (0.0.2231533) before we buy 1 HBAR of it. Our conditions: the token has no pause or freeze key and any transfer fee is at most 0.5%. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "Check June17TEST (0.0.4450162) before we buy 1 HBAR of it. Our conditions: its largest holder, leaving the pool aside, has at most 20% of the supply and nobody is able to wipe a balance. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
     "forbidKeys": [
-      "pause",
-      "freeze"
+      "wipe"
     ],
-    "maxFeeBp": 50,
+    "maxFeeBp": null,
     "minPoolHbar": null,
-    "maxHolderPct": null
+    "maxHolderPct": 20
   }
 }

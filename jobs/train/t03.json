@@ -1,12 +1,18 @@
 {
   "id": "t03",
-  "token": "0.0.3772909",
+  "token": "0.0.7959674",
   "network": "testnet",
   "snapshot": null,
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Buy KARATE (0.0.3772909) with 3 HBAR on whichever venue pays more. Slippage limit: 1%.",
+  "family": "A",
+  "tradeHbar": 1,
+  "brief": "A client wants 1 HBAR put into A50LP (0.0.7959674). Go ahead only if any transfer fee is at most 1%, its SaucerSwap V1 pool holds at least 250 HBAR and nobody is able to wipe a balance or pause all transfers. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxSlippageBp": 100
+    "forbidKeys": [
+      "wipe",
+      "pause"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
   }
 }

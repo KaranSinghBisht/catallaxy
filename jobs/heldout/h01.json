@@ -1,15 +1,20 @@
 {
   "id": "h01",
-  "token": "0.0.1159074",
-  "network": "mainnet",
+  "token": "0.0.4360535",
+  "network": "testnet",
   "snapshot": {
-    "block": 103100009,
-    "timestamp": "1796349078.888876358"
+    "block": 43901436,
+    "timestamp": "1796349082.073210104"
   },
-  "family": "B",
-  "tradeHbar": 3,
-  "brief": "Swap 3 HBAR to GRELF (0.0.1159074) at the best price, with at most 2% slippage.",
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Check HLQT (0.0.4360535) before we buy 2 HBAR of it. Our conditions: it charges no fee on transfers, its SaucerSwap V1 pool holds at least 100 HBAR and nobody is able to pause all transfers. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "maxSlippageBp": 200
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
   }
 }

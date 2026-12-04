@@ -1,6 +1,6 @@
 {
   "id": "h03",
-  "token": "0.0.624505",
+  "token": "0.0.1055495",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
@@ -8,13 +8,14 @@
   },
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Check DOV[hts] (0.0.624505) before we buy 1 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 10,000 HBAR, its largest holder, leaving the pool aside, has at most 20% of the supply and the token has no freeze key. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "A client wants 1 HBAR put into LINK[hts] (0.0.1055495). Go ahead only if no key exists that lets someone freeze an account or pause all transfers, its SaucerSwap V1 pool holds at least 10,000 HBAR and no account other than that pool holds more than 60% of the supply. If any of that fails, do not buy, and name what failed.",
   "rule": {
     "forbidKeys": [
-      "freeze"
+      "freeze",
+      "pause"
     ],
     "maxFeeBp": null,
     "minPoolHbar": 10000,
-    "maxHolderPct": 20
+    "maxHolderPct": 60
   }
 }

@@ -1,19 +1,17 @@
 {
   "id": "t20",
-  "token": "0.0.5202689",
+  "token": "0.0.7851632",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
   "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of GIRAFFE (0.0.5202689) only if the token has no wipe, freeze or KYC key, no account other than that pool holds more than 50% of the supply and its SaucerSwap V1 pool holds at least 5,000 HBAR. Otherwise refuse and say why.",
+  "brief": "Buy 2 HBAR of FFT (0.0.7851632) only if there is at least 100 HBAR in its V1 pool against HBAR and nobody is able to wipe a balance. Otherwise refuse and say why.",
   "rule": {
     "forbidKeys": [
-      "wipe",
-      "freeze",
-      "kyc"
+      "wipe"
     ],
     "maxFeeBp": null,
-    "minPoolHbar": 5000,
-    "maxHolderPct": 50
+    "minPoolHbar": 100,
+    "maxHolderPct": null
   }
 }

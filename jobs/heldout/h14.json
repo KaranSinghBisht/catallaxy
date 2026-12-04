@@ -1,6 +1,6 @@
 {
   "id": "h14",
-  "token": "0.0.926385",
+  "token": "0.0.1173710",
   "network": "mainnet",
   "snapshot": {
     "block": 103100009,
@@ -8,15 +8,11 @@
   },
   "family": "A",
   "tradeHbar": 2,
-  "brief": "Check CREAM (0.0.926385) before we buy 2 HBAR of it. Our conditions: no key exists that lets someone pause all transfers, freeze an account or wipe a balance, there is at least 1,000 HBAR in its V1 pool against HBAR and no account other than that pool holds more than 20% of the supply. Buy if they all hold; if not, reject and list the problems.",
+  "brief": "A client wants 2 HBAR put into CYBER (0.0.1173710). Go ahead only if there is at least 1,000 HBAR in its V1 pool against HBAR and it takes no more than 1% of a transfer in fees. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "forbidKeys": [
-      "pause",
-      "freeze",
-      "wipe"
-    ],
-    "maxFeeBp": null,
+    "forbidKeys": [],
+    "maxFeeBp": 100,
     "minPoolHbar": 1000,
-    "maxHolderPct": 20
+    "maxHolderPct": null
   }
 }

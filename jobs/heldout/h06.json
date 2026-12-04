@@ -1,18 +1,20 @@
 {
   "id": "h06",
-  "token": "0.0.887176",
-  "network": "mainnet",
+  "token": "0.0.10674431",
+  "network": "testnet",
   "snapshot": {
-    "block": 103100009,
-    "timestamp": "1796349078.888876358"
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
   },
   "family": "A",
   "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of GoldCrab (0.0.887176) only if there is at least 5,000 HBAR in its V1 pool against HBAR and its largest holder, leaving the pool aside, has at most 75% of the supply. Otherwise refuse and say why.",
+  "brief": "Check LBD (0.0.10674431) before we buy 1 HBAR of it. Our conditions: nobody is able to pause all transfers and transfers of it carry no custom fee. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "forbidKeys": [],
-    "maxFeeBp": null,
-    "minPoolHbar": 5000,
-    "maxHolderPct": 75
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

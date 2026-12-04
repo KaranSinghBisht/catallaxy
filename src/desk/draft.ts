@@ -1,7 +1,7 @@
 import type { Network } from "../chain/client";
 import { pick, type Rng } from "../engine/rng";
 import type { TokenProfile } from "./scout";
-import { KEY_POWERS, type DeskJob, type KeyPower, type Snapshot, type VetRule } from "./types";
+import { KEY_POWERS, type DeskJob, type FindingCode, type KeyPower, type Snapshot, type VetRule } from "./types";
 
 /**
  * Drafts jobs from scouted tokens: picks a real token, sets a hidden rule whose answer is clear of
@@ -35,6 +35,26 @@ const HOLDER_MARGIN = 5;
 /** Below this many units for the scout's probe trade, rounding would decide the slippage check. */
 const MIN_QUOTE_UNITS = 10_000n;
 const MIN_POOL_HBAR = 50;
+
+/**
+ * The finding each rejection is built around, taken in turn, so that the Hedera-specific problems
+ * (keys over holders, custom fees) come up as often as thin pools and concentrated holders do.
+ */
+export const LEADS: readonly FindingCode[] = ["pause_key", "custom_fee", "freeze_key", "low_liquidity", "wipe_key", "holder_concentration", "kyc_key"];
+const LEAD_KIND: Record<FindingCode, Kind> = {
+  freeze_key: "keys",
+  wipe_key: "keys",
+  pause_key: "keys",
+  kyc_key: "keys",
+  custom_fee: "fee",
+  low_liquidity: "pool",
+  holder_concentration: "holder",
+};
+const LEAD_KEY: Partial<Record<FindingCode, KeyPower>> = { freeze_key: "freeze", wipe_key: "wipe", pause_key: "pause", kyc_key: "kyc" };
+
+const SLIPPAGE_STEPS = [10, 25, 50, 100, 200];
+/** Where both venues quote, the gap between them must be this many times the slippage limit. */
+const GAP_MARGIN = 1.25;
 
 export function shuffled<T>(items: readonly T[], rng: Rng): T[] {
   const out = [...items];
@@ -76,11 +96,12 @@ function passing(kind: Kind, profile: TokenProfile, rng: Rng): Part | null {
   return caps.length === 0 ? null : { maxHolderPct: pick(caps, rng) };
 }
 
-/** A condition of this kind that the token clearly breaks, or null if it cannot break one. */
-function failing(kind: Kind, profile: TokenProfile, rng: Rng): Part | null {
+/** A condition of this kind that the token clearly breaks, or null if it cannot. `must` names a key the condition has to forbid. */
+function failing(kind: Kind, profile: TokenProfile, rng: Rng, must?: KeyPower): Part | null {
   if (kind === "keys") {
-    if (profile.keys.length === 0) return null;
-    const held = shuffled(profile.keys, rng).slice(0, 1 + Math.floor(rng.next() * Math.min(2, profile.keys.length)));
+    if (profile.keys.length === 0 || (must !== undefined && !profile.keys.includes(must))) return null;
+    const others = shuffled(profile.keys.filter((power) => power !== must), rng);
+    const held = must === undefined ? others.slice(0, 1 + Math.floor(rng.next() * Math.min(2, others.length))) : [must, ...others.slice(0, Math.floor(rng.next() * 2))];
     const spare = KEY_POWERS.filter((power) => !profile.keys.includes(power));
     const extra: KeyPower[] = spare.length > 0 && rng.next() < 0.5 ? [pick(spare, rng)] : [];
     return { forbidKeys: shuffled([...held, ...extra], rng) };
@@ -103,19 +124,31 @@ export interface DraftedRule {
   readonly order: readonly Kind[];
 }
 
-/** A rule the token passes (approve) or breaks in one or two ways (reject), or null if it cannot. */
-export function draftVetRule(profile: TokenProfile, target: "approve" | "reject", rng: Rng): DraftedRule | null {
-  if (target === "approve" && !buyable(profile)) return null;
+/** The conditions a rejection breaks: the lead finding if one is asked for, and one or two in all. */
+function brokenParts(profile: TokenProfile, order: readonly Kind[], lead: FindingCode | null, rng: Rng): Map<Kind, Part> | null {
   const parts = new Map<Kind, Part>();
-  const order = shuffled(KINDS, rng);
-  if (target === "reject") {
-    const wanted = 1 + Math.floor(rng.next() * 2);
-    for (const kind of order) {
-      const part = parts.size < wanted ? failing(kind, profile, rng) : null;
-      if (part !== null) parts.set(kind, part);
-    }
-    if (parts.size === 0) return null;
+  if (lead !== null) {
+    const first = failing(LEAD_KIND[lead], profile, rng, LEAD_KEY[lead]);
+    if (first === null) return null;
+    parts.set(LEAD_KIND[lead], first);
   }
+  const wanted = 1 + Math.floor(rng.next() * 2);
+  for (const kind of order) {
+    const part = parts.size < wanted && !parts.has(kind) ? failing(kind, profile, rng) : null;
+    if (part !== null) parts.set(kind, part);
+  }
+  return parts.size === 0 ? null : parts;
+}
+
+/**
+ * A rule the token passes (approve) or breaks in one or two ways (reject), or null if it cannot.
+ * `lead` asks for a rejection that includes that finding.
+ */
+export function draftVetRule(profile: TokenProfile, target: "approve" | "reject", rng: Rng, lead: FindingCode | null = null): DraftedRule | null {
+  if (target === "approve" && !buyable(profile)) return null;
+  const order = shuffled(KINDS, rng);
+  const parts = target === "reject" ? brokenParts(profile, order, lead, rng) : new Map<Kind, Part>();
+  if (parts === null) return null;
   const size = Math.max(parts.size, 2 + Math.floor(rng.next() * 2));
   for (const kind of order) {
     const part = parts.size < size && !parts.has(kind) ? passing(kind, profile, rng) : null;
@@ -188,6 +221,8 @@ export interface DraftPlan {
 interface Slot {
   readonly family: "A" | "B";
   readonly target: "approve" | "reject";
+  /** The finding a rejection is built around. */
+  readonly lead: FindingCode | null;
 }
 
 /** Two vetting jobs and one execution job in every block of three, in a random order; decisions alternate. */
@@ -197,38 +232,75 @@ function slots(count: number, rng: Rng): Slot[] {
   while (out.length < count) {
     for (const family of shuffled(["A", "A", "B"] as const, rng)) {
       if (out.length === count) break;
-      out.push({ family, target: family === "A" && vets % 2 === 1 ? "reject" : "approve" });
+      const reject = family === "A" && vets % 2 === 1;
+      const lead = reject ? (LEADS[Math.floor(vets / 2) % LEADS.length] ?? null) : null;
+      out.push({ family, target: reject ? "reject" : "approve", lead });
       if (family === "A") vets += 1;
     }
   }
   return out;
 }
 
-function vetJob(candidate: Candidate, slot: Slot, base: Pick<DeskJob, "id" | "token" | "network" | "snapshot">, rng: Rng): DeskJob | null {
+type JobBase = Pick<DeskJob, "id" | "token" | "network" | "snapshot">;
+
+function vetJob(candidate: Candidate, slot: Slot, base: JobBase, rng: Rng): DeskJob | null {
   const tradeHbar = pick([1, 2], rng);
-  const drafted = draftVetRule(candidate.profile, slot.target, rng);
+  const drafted = draftVetRule(candidate.profile, slot.target, rng, slot.lead);
   if (drafted === null) return null;
   return { ...base, family: "A", tradeHbar, brief: vetBrief(candidate.profile, tradeHbar, drafted, rng), rule: drafted.rule };
 }
 
-/** `taken` holds the token-and-size pairs already used, so a token that comes round again gets another size. */
-function executionJob(candidate: Candidate, base: Pick<DeskJob, "id" | "token" | "network" | "snapshot">, taken: Set<string>, rng: Rng): DeskJob | null {
-  if (!buyable(candidate.profile)) return null;
-  const tradeHbar = shuffled([1, 2, 3], rng).find((size) => !taken.has(`${base.token}:${size}`));
-  if (tradeHbar === undefined) return null;
-  taken.add(`${base.token}:${tradeHbar}`);
-  const maxSlippageBp = pick([50, 100, 200], rng);
-  return { ...base, family: "B", tradeHbar, brief: executionBrief(candidate.profile, tradeHbar, maxSlippageBp, rng), rule: { maxSlippageBp } };
+/** How far apart the two venues' quotes are, in basis points of the better one; null if only one venue quotes. */
+export function venueGapBp(profile: TokenProfile): number | null {
+  if (profile.quoteV1 === null || profile.quoteV2 === null) return null;
+  const [v1, v2] = [BigInt(profile.quoteV1), BigInt(profile.quoteV2)];
+  const [best, other] = v1 >= v2 ? [v1, v2] : [v2, v1];
+  return best === 0n ? null : Number(((best - other) * 10_000n) / best);
 }
 
 /**
- * Drafts `plan.count` jobs. A vetting job takes a token no earlier job in the set used. Execution
- * jobs alternate between a token that V2 quotes, where the venue is a real choice (these take
- * turns, each time with another size), and a fresh token that only V1 trades.
+ * Slippage limits that keep the venue a real choice. The checker pays for a fill within the limit
+ * of the best quote, so where both venues quote, the limit has to be tighter than the gap between
+ * them, or the worse venue would score in full. Empty when the venues are too close to tell apart.
+ */
+function slippageLimits(profile: TokenProfile): number[] {
+  const gap = venueGapBp(profile);
+  if (gap === null) return [50, 100, 200];
+  return SLIPPAGE_STEPS.filter((limit) => limit * GAP_MARGIN <= gap).slice(-3);
+}
+
+/** `taken` holds the token-and-size pairs already used, so a token that comes round again gets another size. */
+function executionJob(candidate: Candidate, base: JobBase, taken: Set<string>, rng: Rng): DeskJob | null {
+  const limits = slippageLimits(candidate.profile);
+  if (!buyable(candidate.profile) || limits.length === 0) return null;
+  const tradeHbar = shuffled([1, 2, 3], rng).find((size) => !taken.has(`${base.token}:${size}`));
+  if (tradeHbar === undefined) return null;
+  taken.add(`${base.token}:${tradeHbar}`);
+  const maxSlippageBp = pick(limits, rng);
+  return { ...base, family: "B", tradeHbar, brief: executionBrief(candidate.profile, tradeHbar, maxSlippageBp, rng), rule: { maxSlippageBp } };
+}
+
+/** The first candidate that yields a job. */
+function firstJob(choices: readonly Candidate[], make: (candidate: Candidate) => DeskJob | null): DeskJob | null {
+  for (const candidate of choices) {
+    const job = make(candidate);
+    if (job !== null) return job;
+  }
+  return null;
+}
+
+/**
+ * Drafts `plan.count` jobs. A vetting job takes a token no earlier job in the set used, and each
+ * rejection is built around the next finding in `LEADS`. A rejection makes no trade, so it may use
+ * a token the desk could not trade fairly; every other job needs a `usable` one. Execution jobs
+ * alternate between a token that V2 quotes, where the venue is a real choice (these take turns,
+ * each time with another size), and a fresh token that only V1 trades.
  */
 export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng: Rng): DeskJob[] {
-  const pool = shuffled(candidates.filter((candidate) => usable(candidate.profile)), rng);
-  const onV2 = pool.filter((candidate) => candidate.profile.quoteV2 !== null && buyable(candidate.profile));
+  const all = shuffled(candidates, rng);
+  const pool = all.filter((candidate) => usable(candidate.profile));
+  const untradeable = all.filter((candidate) => !usable(candidate.profile));
+  const onV2 = pool.filter(({ profile }) => profile.quoteV2 !== null && buyable(profile) && slippageLimits(profile).length > 0);
   const used = new Set<string>();
   const taken = new Set<string>();
   const jobs: DeskJob[] = [];
@@ -236,20 +308,20 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
   for (const [index, slot] of slots(plan.count, rng).entries()) {
     const id = `${plan.prefix}${String(index + 1).padStart(2, "0")}`;
     const fresh = pool.filter((candidate) => !used.has(candidate.profile.token));
-    let choices = fresh;
+    let choices = slot.target === "reject" ? [...fresh, ...untradeable.filter((candidate) => !used.has(candidate.profile.token))] : fresh;
     if (slot.family === "B") {
       const turn = onV2.length === 0 ? 0 : Math.floor(executions / 2) % onV2.length;
       const inTurn = [...onV2.slice(turn), ...onV2.slice(0, turn)];
       choices = executions % 2 === 0 ? [...inTurn, ...fresh] : [...fresh.filter((candidate) => candidate.profile.quoteV2 === null), ...inTurn];
       executions += 1;
     }
-    let job: DeskJob | null = null;
-    for (const candidate of choices) {
+    const make = (asked: Slot) => (candidate: Candidate): DeskJob | null => {
       const live = plan.live && candidate.network === "testnet";
       const base = { id, token: candidate.profile.token, network: candidate.network, snapshot: live ? null : candidate.snapshot };
-      job = slot.family === "A" ? vetJob(candidate, slot, base, rng) : executionJob(candidate, base, taken, rng);
-      if (job !== null) break;
-    }
+      return asked.family === "A" ? vetJob(candidate, asked, base, rng) : executionJob(candidate, base, taken, rng);
+    };
+    // If no token left can break the lead condition, the rejection is built around whatever one can.
+    const job = firstJob(choices, make(slot)) ?? (slot.lead === null ? null : firstJob(choices, make({ ...slot, lead: null })));
     if (job === null) throw new Error(`no scouted token fits job ${id} (${slot.family}, ${slot.target}); scout more tokens`);
     used.add(job.token);
     jobs.push(job);
