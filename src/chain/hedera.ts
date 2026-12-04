@@ -49,9 +49,20 @@ export class HederaChain implements ChainPort {
     this.minds.set(mind.id, { accountId: AccountId.fromString(found.account), key });
   }
 
+  /**
+   * Creates the mind's account. If the last attempt was cut short after the account was made (it
+   * exists, alive, with exactly this funding and nothing else known about it), that account is used.
+   */
   async openAccount(mind: Mind, amount: number): Promise<void> {
     if (this.minds.has(mind.id)) throw new ChainError(`${mind.id} already has an account`);
     const key = mindKey(this.options.seed, mind.serial, this.options.run);
+    const existing = await mirrorAccount(this.options.network, evmAddressOf(key));
+    if (existing !== null && !existing.deleted) {
+      if (existing.balance.balance !== amount) throw new ChainError(`an account for ${mind.id} already exists with a different balance`);
+      this.minds.set(mind.id, { accountId: AccountId.fromString(existing.account), key });
+      this.note(`open ${mind.id}: found ${existing.account} from an earlier attempt`, "none");
+      return;
+    }
     const memo = `Catallaxy mind ${mind.id} (${mind.role}, generation ${mind.generation})`;
     const created = await createAccount(this.options.client, key, amount, memo);
     this.minds.set(mind.id, { accountId: created.accountId, key });
@@ -65,19 +76,26 @@ export class HederaChain implements ChainPort {
     this.note(`close ${mind}`, deleted.transactionId);
   }
 
+  /**
+   * Sends the transfers one after another. Every account is looked up before the first is sent, so
+   * an unknown account stops the settlement before any money moves. If a later transfer fails, the
+   * error says which ones went through, because they cannot be taken back.
+   */
   async settle(memo: string, transfers: readonly Transfer[]): Promise<readonly string[]> {
+    const prepared = transfers.map((legs) => ({
+      hbarLegs: legs.map((leg) => ({ accountId: leg.account === HOUSE ? this.options.house : this.known(leg.account).accountId, amount: leg.amount })),
+      signers: legs.filter((leg) => leg.account !== HOUSE && leg.amount < 0).map((leg) => this.known(leg.account).key),
+    }));
     const ids: string[] = [];
-    for (const legs of transfers) {
-      const hbarLegs = legs.map((leg) => ({
-        accountId: leg.account === HOUSE ? this.options.house : this.known(leg.account).accountId,
-        amount: leg.amount,
-      }));
-      const signers = legs
-        .filter((leg) => leg.account !== HOUSE && leg.amount < 0)
-        .map((leg) => this.known(leg.account).key);
-      const sent = await transferHbar(this.options.client, hbarLegs, signers, `catallaxy ${memo}`.slice(0, 100));
-      this.note(memo, sent.transactionId);
-      ids.push(sent.transactionId);
+    for (const { hbarLegs, signers } of prepared) {
+      try {
+        const sent = await transferHbar(this.options.client, hbarLegs, signers, `catallaxy ${memo}`.slice(0, 100));
+        this.note(memo, sent.transactionId);
+        ids.push(sent.transactionId);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : "unknown error";
+        throw new ChainError(`"${memo}": transfer ${ids.length + 1} of ${prepared.length} failed (${reason}); already sent: ${ids.join(", ") || "none"}`);
+      }
     }
     return ids;
   }

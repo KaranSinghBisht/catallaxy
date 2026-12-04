@@ -164,14 +164,15 @@ describe("spend and failures", () => {
     expect(requests).toHaveLength(1);
   });
 
-  it("stops the run when the API rejects the key or the request, and only spoils the action on a passing error", async () => {
+  it("stops the run when the API rejects the request or gives no answer, so no mind pays for an outage", async () => {
     const headers = new Headers();
     const denied = Anthropic.APIError.generate(401, { error: { type: "authentication_error", message: "invalid x-api-key" } }, "invalid x-api-key", headers);
     const malformed = Anthropic.APIError.generate(400, { error: { type: "invalid_request_error", message: "bad schema" } }, "bad schema", headers);
     const busy = Anthropic.APIError.generate(529, { error: { type: "overloaded_error", message: "overloaded" } }, "overloaded", headers);
-    const { model } = setup([denied, malformed, busy]);
+    const { model } = setup([denied, malformed, busy, busy]);
+    await expect(model.wake(mind("depth"), view)).rejects.toThrow("refused the request");
     await expect(model.wake(mind("depth"), view)).rejects.toThrow(StopRun);
+    await expect(model.wake(mind("depth"), view)).rejects.toThrow("the model API is unavailable: API error 529");
     await expect(model.wake(mind("depth"), view)).rejects.toThrow(StopRun);
-    await expect(model.wake(mind("depth"), view)).rejects.toThrow(ModelError);
   });
 });

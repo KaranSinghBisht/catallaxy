@@ -1,9 +1,10 @@
 import type { EngineConfig } from "./config";
 import { bankruptMinds } from "./credit";
 import { runJob, type JobRun } from "./job";
-import { applyDeltas, newLedger, openAccount } from "./ledger";
+import { applyDeltas, asOnChain, newLedger, openAccount } from "./ledger";
 import {
   announceBirth,
+  bear,
   birthRound,
   removeBankrupts,
   type BirthRecord,
@@ -17,7 +18,7 @@ import { chargeRent, rentDue } from "./rent";
 import { pathRewards, rewardSignal } from "./rewards";
 import type { Rng } from "./rng";
 import { netLegs, toTransfers, type Transfer } from "./settlement";
-import { newbornId } from "./births";
+import { newbornId, roleRefills } from "./births";
 import type { JobEnd, Ledger, Mind, MindId, StepRecord } from "./types";
 
 /** The economy across jobs: play, score, pay, check credit, settle, charge rent, bury and bear. */
@@ -86,8 +87,9 @@ export async function foundEconomy(
       method: "seed",
       terminal: seed.terminal,
     };
-    await announceBirth(mind, "seed", null, config.initialWealth, ports);
+    await ports.chain.openAccount(mind, config.initialWealth);
     ledger = openAccount(ledger, mind.id, config.initialWealth);
+    await announceBirth(mind, "seed", null, ports);
     minds.push(mind);
   }
   const initialRoles = [...new Set(minds.map((mind) => mind.role))];
@@ -150,9 +152,10 @@ async function settleDeaths(
   cycle: Cycle,
   tally: Tally,
 ): Promise<Population> {
-  const removed = await removeBankrupts(pop, bankrupts, cause, cycle);
+  // Listed before the burials, so that a checkpoint taken between two of them knows who has died.
   tally.dead.push(...bankrupts);
   tally.deaths.push(...bankrupts.map((mind) => ({ mind: mind.id, cause })));
+  const removed = await removeBankrupts(pop, bankrupts, cause, cycle);
   tally.births.push(...removed.births);
   return removed.pop;
 }
@@ -168,10 +171,13 @@ async function playTrials(job: Job, start: Population, base: CycleBase, tally: T
     const attempt = await attemptJob(job, pop, ports, config);
     const cycle: Cycle = { ...base, context: { job, evidence: attempt.run.evidence, verdict: attempt.verdict } };
     tally.transactions.push(...attempt.transactions);
-    await publishNewBids(pop.minds, attempt.run.minds, ports);
     const played = { ...pop, minds: attempt.run.minds, ledger: attempt.ledger };
+    // The job has settled (or is void): from here on it counts, whatever happens next.
+    const bankruptIds = attempt.bankrupts.map((mind) => mind.id);
+    await base.save({ ...played, ledger: asOnChain(attempt.ledger, bankruptIds, pop.ledger) });
+    await publishNewBids(pop.minds, attempt.run.minds, ports);
     pop = await settleDeaths(played, attempt.bankrupts, "job", cycle, tally);
-    if (attempt.bankrupts.length === 0 || replays + 1 >= config.maxTrials) return { pop, attempt, replays, cycle };
+    if (!attempt.isVoid || replays + 1 >= config.maxTrials) return { pop, attempt, replays, cycle };
     replays += 1;
   }
 }
@@ -185,21 +191,35 @@ async function collectRent(pop: Population, jobNumber: number, cycle: Cycle, tal
   const gone = new Set(bankrupts.map((mind) => mind.id));
   const payers = pop.minds.filter((mind) => !gone.has(mind.id)).map((mind) => mind.id);
   const rent = toTransfers(netLegs(pop.ledger, charged, payers));
-  if (rent.length > 0) tally.transactions.push(...(await ports.chain.settle(`rent after job ${jobNumber}`, rent)));
+  if (rent.length > 0) {
+    tally.transactions.push(...(await ports.chain.settle(`rent after job ${jobNumber}`, rent)));
+    await cycle.save({ ...pop, ledger: asOnChain(charged, [...gone], pop.ledger) });
+  }
   return { pop: await settleDeaths({ ...pop, ledger: charged }, bankrupts, "rent", cycle, tally), rent };
 }
 
-/** One training job and everything that follows it. Returns the new state; the old one is untouched. */
-export async function trainJob(
-  state: EconomyState,
-  job: Job,
-  ports: Ports,
-  config: EngineConfig,
-  rng: Rng,
-): Promise<{ state: EconomyState; record: JobRecord }> {
+export interface TrainedJob {
+  readonly state: EconomyState;
+  readonly record: JobRecord;
+  /** Why the run must stop now, if the model became unavailable after the job had settled; else null. */
+  readonly stopped: string | null;
+}
+
+/**
+ * One training job and everything that follows it. Returns the new state; the old one is untouched.
+ * An error before the settlement leaves nothing changed. After it, `ports.checkpoint` has been
+ * given a state to restart from.
+ */
+export async function trainJob(state: EconomyState, job: Job, ports: Ports, config: EngineConfig, rng: Rng): Promise<TrainedJob> {
   const number = state.jobsRun + 1;
   const tally: Tally = { births: [], deaths: [], dead: [], transactions: [] };
-  const base: CycleBase = { jobId: job.id, ports, config, rng, initialRoles: state.initialRoles };
+  const save = async (pop: Population): Promise<void> => {
+    if (ports.checkpoint === undefined) return;
+    const alive = new Set(pop.minds.map((mind) => mind.id));
+    const dead = [...state.dead, ...tally.dead.filter((mind) => !alive.has(mind.id))];
+    await ports.checkpoint({ ...state, minds: pop.minds, dead, ledger: pop.ledger, jobsRun: number, nextSerial: pop.nextSerial }, job.id);
+  };
+  const base: CycleBase = { jobId: job.id, ports, config, rng, initialRoles: state.initialRoles, halt: { reason: null }, save };
   const start: Population = { minds: state.minds, ledger: state.ledger, nextSerial: state.nextSerial };
 
   const { pop: played, attempt, replays, cycle } = await playTrials(job, start, base, tally);
@@ -235,7 +255,33 @@ export async function trainJob(
     jobsRun: number,
     nextSerial: pop.nextSerial,
   };
-  return { state: next, record };
+  return { state: next, record, stopped: base.halt.reason };
+}
+
+/**
+ * For a restart: a protected role with nobody alive is re-created as a copy of a dead mind of that
+ * role. A job cut short between a burial and its refill leaves such a gap, and the next job could
+ * not be finished without the role.
+ */
+export async function refillRoles(state: EconomyState, ports: Ports, config: EngineConfig, rng: Rng): Promise<EconomyState> {
+  let pop: Population = { minds: state.minds, ledger: state.ledger, nextSerial: state.nextSerial };
+  const stateOf = (now: Population): EconomyState => ({ ...state, minds: now.minds, ledger: now.ledger, nextSerial: now.nextSerial });
+  const cycle: Cycle = {
+    jobId: "restart",
+    ports,
+    config,
+    rng,
+    initialRoles: state.initialRoles,
+    // No job is at hand to learn from, so the model is not asked and each child copies its source.
+    context: { job: { id: "restart", brief: "" }, evidence: [], verdict: { scoreBp: 0, notes: [] } },
+    halt: { reason: "restart" },
+    save: async (now) => ports.checkpoint?.(stateOf(now), "restart"),
+  };
+  for (const order of roleRefills(state.dead, pop.minds, state.initialRoles, config, rng)) {
+    const born = await bear(pop, order, cycle);
+    if (born !== null) pop = born.pop;
+  }
+  return stateOf(pop);
 }
 
 /** A test job: everything frozen. Minds act on their existing bids and no money moves. */

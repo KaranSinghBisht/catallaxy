@@ -10,7 +10,7 @@ import { openMessage, revealMessage, ruleSalt } from "./commit";
 import { hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
 import { loadJobs } from "./jobs";
-import { balanceLines, checkBalances, jobLine, mean, say } from "./report";
+import { balanceLines, checkBalances, jobLine, mean, say, withNetworkBalances } from "./report";
 
 /**
  * Plays training jobs on Hedera testnet: real accounts, real settlement, real swaps.
@@ -20,6 +20,10 @@ import { balanceLines, checkBalances, jobLine, mean, say } from "./report";
  *
  * A run is resumed from runs/<run>/state.json if it exists. --model scripted uses the expert that
  * reads the hidden rule (pipeline tests only). --dry makes every trade a dry run.
+ *
+ * Stopping is safe at any moment: the state on file always matches the network. If the saved
+ * ledger and the network ever disagree at a start, the command stops; --trust-chain takes the
+ * network's balances and records the adjustment.
  */
 
 interface Played {
@@ -41,6 +45,7 @@ function options() {
       dry: { type: "boolean", default: false },
       think: { type: "boolean", default: false },
       "max-minds": { type: "string", default: "24" },
+      "trust-chain": { type: "boolean", default: false },
       seed: { type: "string", default: "1" },
     },
   });
@@ -62,8 +67,13 @@ async function playAll(run: Run, files: RunFiles, start: EconomyState, todo: Ret
       const { record } = next;
       files.saveJob("train", `${String(record.number).padStart(3, "0")}-${job.id}`, { job: { ...job, rule: undefined }, rule: job.rule, salt, record });
       files.saveState(state);
+      files.finishJob();
       played.push({ number: record.number, id: job.id, family: job.family, scoreBp: record.verdict.scoreBp, void: record.void, end: record.end });
       say(jobLine(job, record, state.minds.length, run.meter));
+      if (next.stopped !== null) {
+        say(`Stopped after job ${job.id}: ${next.stopped}. The job is complete; births that needed the model were skipped.`);
+        break;
+      }
     } catch (error) {
       if (!(error instanceof StopRun)) throw error;
       say(`Stopped before job ${job.id}: ${error.message}`);
@@ -71,6 +81,19 @@ async function playAll(run: Run, files: RunFiles, start: EconomyState, todo: Ret
     }
   }
   return { state, played };
+}
+
+/** At a restart the saved ledger must equal the network. If it does not, stop, or take the network's figures when told to. */
+async function agreeWithNetwork(run: Run, files: RunFiles, state: EconomyState, network: "testnet" | "mainnet", trustChain: boolean): Promise<EconomyState> {
+  const check = await checkBalances(run, state, network);
+  for (const line of balanceLines(check)) say(line);
+  if (check.equal) return state;
+  if (!trustChain) throw new Error("the saved ledger and the network disagree (see above). Rerun with --trust-chain to take the network's balances, or start a new run");
+  const adjusted = withNetworkBalances(state, check.rows);
+  files.saveSummary(`adjustment-after-${String(state.jobsRun).padStart(3, "0")}`, { reason: "--trust-chain", rows: check.rows.filter((row) => row.network !== row.ledger) });
+  files.saveState(adjusted);
+  say("Took the network's balances; the adjustment is on file.");
+  return adjusted;
 }
 
 async function main(): Promise<void> {
@@ -83,9 +106,11 @@ async function main(): Promise<void> {
   const config = engineConfig({ maxPopulation: Number(args["max-minds"]) });
   const run = await assembleRun({ env, modelEnv, runName: args.run, files, jobs, model: args.model, liveTrades: !args.dry, settings: { think: args.think } });
   try {
-    const { state: opened, resumed } = await openEconomy(run, files, config, env.HEDERA_NETWORK);
-    say(`Run ${args.run} on ${env.HEDERA_NETWORK}: ${resumed ? `resumed after ${opened.jobsRun} jobs` : "economy founded"}; ${opened.minds.length} minds; house ${run.house.id.toString()}, desk ${run.desk.id.toString()}.`);
-    if (resumed) for (const line of balanceLines(await checkBalances(run, opened, env.HEDERA_NETWORK))) say(line);
+    const first = await openEconomy(run, files, config, env.HEDERA_NETWORK);
+    const { resumed } = first;
+    say(`Run ${args.run} on ${env.HEDERA_NETWORK}: ${resumed ? `resumed after ${first.state.jobsRun} jobs` : "economy founded"}; ${first.state.minds.length} minds; house ${run.house.id.toString()}, desk ${run.desk.id.toString()}.`);
+    if (first.cutShort !== null) say(`Job ${first.cutShort} was cut short after it had settled. It counts as played; its record and any births that were still due are missing.`);
+    const opened = resumed ? await agreeWithNetwork(run, files, first.state, env.HEDERA_NETWORK, args["trust-chain"]) : first.state;
 
     const remaining = jobs.slice(opened.jobsRun);
     const todo = args.limit === undefined ? remaining : remaining.slice(0, Number(args.limit));

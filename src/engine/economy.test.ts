@@ -3,10 +3,10 @@ import { FakeChain } from "../chain/fake";
 import { FakeRegistry } from "../registry/fake";
 import { silentLogger } from "../run/log";
 import { engineConfig } from "./config";
-import { foundEconomy, testJob, trainJob, type EconomyState, type SeedMind } from "./economy";
-import { balanceOf, totalMoney } from "./ledger";
+import { foundEconomy, refillRoles, testJob, trainJob, type EconomyState, type SeedMind } from "./economy";
+import { asOnChain, balanceOf, totalMoney } from "./ledger";
 import { hbar } from "./money";
-import type { JobView, Ports } from "./ports";
+import { StopRun, type JobView, type Ports } from "./ports";
 import { seededRng } from "./rng";
 import { HOUSE, type Mind } from "./types";
 
@@ -187,5 +187,113 @@ describe("rent", () => {
     expect(deaths).toEqual([0, 0, 3]);
     expect(state.minds).toEqual([]);
     expect(balanceOf(state.ledger, HOUSE)).toBe(FLOAT);
+  });
+});
+
+describe("a job cut short after it has settled", () => {
+  /** Ports that record every checkpoint next to the chain's balances at that moment. */
+  function watched(scoreBp: number) {
+    const { ports, chain, registry } = scripted(workedWake, scoreBp);
+    const seen: { state: EconomyState; job: string; chain: Record<string, number> }[] = [];
+    const watching: Ports = {
+      ...ports,
+      checkpoint: async (state, job) => void seen.push({ state, job, chain: Object.fromEntries(chain.balances) }),
+    };
+    return { ports: watching, chain, registry, seen };
+  }
+
+  it("is finished without the model when a spend cap trips during the births", async () => {
+    const config = engineConfig({ ...quiet, birthInterval: 1, birthsPerInterval: 2 });
+    const { ports, chain } = watched(0);
+    const capped: Ports = {
+      ...ports,
+      model: { ...ports.model, mutate: async () => Promise.reject(new StopRun("cap reached")), amend: async () => Promise.reject(new StopRun("cap reached")) },
+    };
+    const founded = await foundEconomy(seeds, FLOAT, config, capped);
+    const { state, record, stopped } = await trainJob(founded, { id: "job-1", brief: "b" }, capped, config, seededRng(5));
+
+    expect(stopped).toBe("cap reached");
+    expect(record.void).toBe(true);
+    // The protected role is refilled with a copy; the births that need the model are skipped.
+    expect(record.births.map((birth) => [birth.reason, birth.mind.genome])).toEqual([["role_refill", "r"]]);
+    expect(state.jobsRun).toBe(1);
+    expect(chain.messages.jobs.at(-1)).toMatchObject({ t: "result", j: "job-1" });
+    expectChainMatchesLedger(chain, state);
+  });
+
+  it("hands over a state that matches the chain after every write, and counts the job", async () => {
+    const config = engineConfig(quiet);
+    const { ports, seen } = watched(0);
+    const founded = await foundEconomy(seeds, FLOAT, config, ports);
+    await trainJob(founded, { id: "job-1", brief: "b" }, ports, config, seededRng(5));
+
+    // The void job itself, the burial of m03, and the refill of its role.
+    expect(seen).toHaveLength(3);
+    for (const point of seen) {
+      expect(point.chain).toEqual({ ...point.state.ledger });
+      expect(point.state.jobsRun).toBe(1);
+      expect(point.job).toBe("job-1");
+    }
+    expect(seen.map((point) => point.state.minds.map((mind) => mind.id))).toEqual([["m01", "m02", "m03"], ["m01", "m02"], ["m01", "m02", "m04"]]);
+    expect(seen.map((point) => point.state.dead.map((mind) => mind.id))).toEqual([[], ["m03"], ["m03"]]);
+  });
+
+  it("checkpoints a paid job once, after its settlement", async () => {
+    const config = engineConfig(quiet);
+    const { ports, seen } = watched(9_800);
+    const founded = await foundEconomy(seeds, FLOAT, config, ports);
+    const { state } = await trainJob(founded, { id: "job-1", brief: "b" }, ports, config, seededRng(1));
+    expect(seen).toHaveLength(1);
+    expect(seen[0]?.chain).toEqual({ ...state.ledger });
+  });
+
+  it("can restart from the last checkpoint when a later write fails, and gets its lost role back", async () => {
+    const config = engineConfig(quiet);
+    const { ports, chain, registry, seen } = watched(0);
+    const founded = await foundEconomy(seeds, FLOAT, config, ports);
+    const failing: Ports = {
+      ...ports,
+      registry: { put: async (record) => (record.status === "bankrupt" ? Promise.reject(new Error("registry down")) : registry.put(record)) },
+    };
+    await expect(trainJob(founded, { id: "job-1", brief: "b" }, failing, config, seededRng(5))).rejects.toThrow("registry down");
+
+    const saved = seen.at(-1)?.state;
+    if (saved === undefined) throw new Error("no checkpoint was taken");
+    expect(saved.minds.map((mind) => mind.role)).toEqual(["powers", "depth"]);
+    expectChainMatchesLedger(chain, saved);
+
+    const healed = await refillRoles(saved, ports, config, seededRng(5));
+    expect(healed.minds.at(-1)).toMatchObject({ id: "m04", role: "reporter", genome: "r", parent: "m03", method: "amend" });
+    expectChainMatchesLedger(chain, healed);
+    const { state, record } = await trainJob(healed, { id: "job-2", brief: "b" }, ports, config, seededRng(6));
+    expect(record.number).toBe(2);
+    expectChainMatchesLedger(chain, state);
+  });
+
+  it("does not replay a job that stands", async () => {
+    const config = engineConfig({ ...quiet, rollback: false, maxTrials: 3 });
+    const { ports } = scripted(workedWake, 0);
+    const founded = await foundEconomy(seeds, FLOAT, config, ports);
+    const { record } = await trainJob(founded, { id: "job-1", brief: "b" }, ports, config, seededRng(5));
+    expect(record.void).toBe(false);
+    expect(record.replays).toBe(0);
+  });
+
+  it("replays a void job while trials remain", async () => {
+    const config = engineConfig({ ...quiet, maxTrials: 2 });
+    const { ports, chain } = scripted(workedWake, 0);
+    const founded = await foundEconomy(seeds, FLOAT, config, ports);
+    const { state, record } = await trainJob(founded, { id: "job-1", brief: "b" }, ports, config, seededRng(5));
+    expect(record.replays).toBe(1);
+    expectChainMatchesLedger(chain, state);
+  });
+});
+
+describe("the ledger as the chain holds it", () => {
+  it("leaves an unsettled account at its earlier balance and moves the difference to the house", () => {
+    const earlier = { house: 1_000, m01: 50, m02: 50 };
+    const charged = { house: 1_020, m01: 40, m02: 40 };
+    expect(asOnChain(charged, ["m02"], earlier)).toEqual({ house: 1_010, m01: 40, m02: 50 });
+    expect(totalMoney(asOnChain(charged, ["m02"], earlier))).toBe(totalMoney(earlier));
   });
 });

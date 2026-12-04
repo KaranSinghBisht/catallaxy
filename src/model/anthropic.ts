@@ -97,7 +97,7 @@ const writeTool: Anthropic.Tool = {
   input_schema: strictSchema(strategySchema),
 };
 
-/** Errors that will repeat on every call, so the run must stop. */
+/** Errors that will repeat on every call until a person changes something. */
 function isFatal(error: unknown): boolean {
   return (
     error instanceof Anthropic.AuthenticationError ||
@@ -135,7 +135,11 @@ export class AnthropicModel implements ModelPort {
     return systemPrompt(this.deps.prompts, mind, this.deps.toolFor(mind.role).description);
   }
 
-  /** One metered call. Stops the run at a spend cap or on an error that every call would hit. */
+  /**
+   * One metered call. Stops the run at a spend cap and whenever the API gives no answer, even after
+   * the client's own retries: a mind must never pay for an outage. Only an answer that came back
+   * and cannot be used (see ModelError) spoils the one action.
+   */
   private ask(kind: CallTrace["kind"], body: ModelRequest): Promise<ModelReply> {
     return this.limit(async () => {
       const cap = this.deps.meter.capReached();
@@ -144,8 +148,7 @@ export class AnthropicModel implements ModelPort {
       try {
         reply = await this.deps.client.create(body);
       } catch (error) {
-        if (isFatal(error)) throw new StopRun(`the model API refused the request: ${describe(error)}`);
-        throw new ModelError(describe(error));
+        throw new StopRun(`the model API ${isFatal(error) ? "refused the request" : "is unavailable"}: ${describe(error)}`);
       }
       this.deps.meter.charge(kind, reply.usage);
       if (reply.stop_reason === "refusal") throw new ModelError("the model declined to answer");

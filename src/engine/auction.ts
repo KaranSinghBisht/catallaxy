@@ -63,7 +63,10 @@ export function pickWinner(jobId: string, step: number, bids: Readonly<Record<Mi
   const entries = Object.entries(bids);
   const top = Math.max(...entries.map(([, bid]) => bid));
   const tied = entries.filter(([, bid]) => bid === top).map(([id]) => id);
-  const ordered = [...tied].sort((a, b) => tieBreakKey(jobId, step, a).localeCompare(tieBreakKey(jobId, step, b)));
+  const keys = new Map(tied.map((id) => [id, tieBreakKey(jobId, step, id)]));
+  const keyOf = (id: MindId): string => keys.get(id) ?? "";
+  // Plain code-unit order, which is the same on every machine (a locale-aware comparison need not be).
+  const ordered = [...tied].sort((a, b) => (keyOf(a) < keyOf(b) ? -1 : keyOf(a) > keyOf(b) ? 1 : 0));
   const winner = ordered[0];
   if (winner === undefined) throw new Error("an auction needs at least one bidder");
   return winner;

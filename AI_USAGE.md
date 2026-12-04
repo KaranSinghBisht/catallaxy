@@ -19,6 +19,8 @@ grows.
   runs anything that spends money or publishes, and records the demo video in their own voice.
 - Commits that Claude wrote or co-wrote carry a `Co-Authored-By: Claude` trailer, so the history shows it commit
   by commit.
+- Code that handles money is read by a second Claude agent that did not write it. Its findings and the fixes are
+  in `docs/notes/reviews.md`.
 - This is a spec-driven workflow. The spec (`docs/specs/`), the plan (`docs/plans/`) and the prompts (`prompts/`)
   are in the repo.
 
@@ -56,3 +58,8 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/model/` (Anthropic adapter, prompt builder, strict schemas, spend meter) and its tests | Claude | Written from Anthropic's SDK reference; tested against a stand-in client |
 | `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
+| `src/run/` (train, heldout, model-check, retire, assemble, files, jobs, report) and its tests | Claude | The commands that play jobs on testnet, save a run's files and resume it |
+| `src/desk/dex.ts`, `src/desk/v2-call.ts` | Claude | Addresses from SaucerSwap's documentation; a V2 quote is the buy itself, simulated (see `docs/notes/spikes.md`) |
+| `src/desk/draft.ts`, `src/run/jobs-draft.ts`, `src/run/jobs-check.ts` | Claude | Draft job files from scouted tokens and work out each job's right answer |
+| `jobs/scout-*.json` | Output of `npm run scout` | Facts about real tokens, read from the mirror node at one block |
+| `jobs/train/`, `jobs/heldout/` | Drafted by `npm run jobs:draft` (Claude's code), then edited and approved by the builder | Each file is a brief and its hidden rule. The drafter picks the token and the thresholds and writes the brief from sentence patterns |

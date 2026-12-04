@@ -4,6 +4,7 @@ import type { DeskJob } from "../desk/types";
 import type { EconomyState, JobRecord } from "../engine/economy";
 import { balanceOf } from "../engine/ledger";
 import { formatHbar } from "../engine/money";
+import { HOUSE } from "../engine/types";
 import { formatUsd, type SpendMeter } from "../model/spend";
 import type { Run } from "./assemble";
 
@@ -48,6 +49,17 @@ export function balanceLines(check: { equal: boolean; rows: BalanceCheck[] }): s
     `Balances: ${differing.length} of ${check.rows.length} minds differ from the ledger:`,
     ...differing.map((row) => `  ${row.mind} ${row.account}: ledger ${formatHbar(row.ledger)}, network ${row.network === null ? "unknown" : formatHbar(row.network)}`),
   ];
+}
+
+/** Takes the network's balance for every mind that differs, and moves the difference to the house's figure. */
+export function withNetworkBalances(state: EconomyState, rows: readonly BalanceCheck[]): EconomyState {
+  const ledger: Record<string, number> = { ...state.ledger };
+  for (const row of rows) {
+    if (row.network === null || row.network === row.ledger) continue;
+    ledger[row.mind] = row.network;
+    ledger[HOUSE] = (ledger[HOUSE] ?? 0) - (row.network - row.ledger);
+  }
+  return { ...state, ledger };
 }
 
 export function mean(values: readonly number[]): number {

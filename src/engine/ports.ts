@@ -1,3 +1,4 @@
+import type { EconomyState } from "./economy";
 import type { Transfer } from "./settlement";
 import type { BirthMethod, Mind, MindId } from "./types";
 
@@ -120,6 +121,12 @@ export interface Ports {
   readonly chain: ChainPort;
   readonly registry: RegistryPort;
   readonly log: EngineLog;
+  /**
+   * Called during a training job after every chain write that moved money or accounts, with a
+   * state that matches the chain at that moment and already counts the job. A caller that saves
+   * it can restart from there if the job is cut short. The job's births and record may be missing.
+   */
+  readonly checkpoint?: (state: EconomyState, jobId: string) => Promise<void>;
 }
 
 /**

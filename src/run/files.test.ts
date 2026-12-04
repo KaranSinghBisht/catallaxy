@@ -29,6 +29,22 @@ describe("a run's files", () => {
     expect(card).toMatchObject({ alive: false, genome: "Old." });
   });
 
+  it("notes a job as unfinished at a checkpoint, and forgets the note when the job is finished", () => {
+    const files = new RunFiles(scratch());
+    files.saveCheckpoint(state, "t05");
+    expect(files.loadState()).toEqual(state);
+    files.finishJob();
+    expect(files.takeUnfinished()).toBeNull();
+  });
+
+  it("reports a job that was cut short once, and keeps the note on file", () => {
+    const files = new RunFiles(scratch());
+    files.saveCheckpoint(state, "t05");
+    expect(files.takeUnfinished()).toBe("t05");
+    expect(files.takeUnfinished()).toBeNull();
+    expect(JSON.parse(readFileSync(join(files.dir, "cut-short-t05.json"), "utf8"))).toMatchObject({ job: "t05", jobsRun: 4 });
+  });
+
   it("refuses a state file it cannot read", () => {
     const files = new RunFiles(scratch());
     writeFileSync(join(files.dir, "state.json"), '{"minds":"none"}');

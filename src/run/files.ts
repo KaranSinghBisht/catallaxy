@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import type { EconomyState, JobRecord } from "../engine/economy";
@@ -29,6 +29,9 @@ const stateSchema = z.object({
   initialRoles: z.array(z.string()),
 });
 
+const UNFINISHED = "unfinished.json";
+const unfinishedSchema = z.object({ job: z.string(), jobsRun: z.number().int().min(0), at: z.string() });
+
 export class RunFiles {
   constructor(readonly dir: string) {}
 
@@ -49,6 +52,30 @@ export class RunFiles {
   saveState(state: EconomyState): void {
     this.write("state.json", state);
     for (const mind of [...state.minds, ...state.dead]) this.saveMind(mind, state.minds.includes(mind));
+  }
+
+  /**
+   * During a job, after the chain has moved: saves a state that matches the chain and notes the
+   * job as unfinished. `finishJob` removes the note. A note still there at the next start means
+   * the job was cut short: it counts as played, but its record and some births are missing.
+   */
+  saveCheckpoint(state: EconomyState, jobId: string): void {
+    this.saveState(state);
+    this.write(UNFINISHED, { job: jobId, jobsRun: state.jobsRun, at: new Date().toISOString() });
+  }
+
+  finishJob(): void {
+    rmSync(join(this.dir, UNFINISHED), { force: true });
+  }
+
+  /** The job an earlier start left unfinished, or null. The note is kept as `cut-short-<job>.json`. */
+  takeUnfinished(): string | null {
+    const path = join(this.dir, UNFINISHED);
+    if (!existsSync(path)) return null;
+    const note = unfinishedSchema.safeParse(JSON.parse(readFileSync(path, "utf8")));
+    if (!note.success) throw new Error(`${path} is not readable`);
+    renameSync(path, join(this.dir, `cut-short-${note.data.job}.json`));
+    return note.data.job;
   }
 
   /** A mind's public card, with its whole strategy. */

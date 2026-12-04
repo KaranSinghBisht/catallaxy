@@ -69,6 +69,19 @@ export function closeAccount(ledger: Ledger, account: AccountKey): Ledger {
   return { ...rest, [HOUSE]: balanceOf(ledger, HOUSE) + balance };
 }
 
+/**
+ * The ledger as the chain holds it when a settlement left some accounts out: those accounts keep
+ * their earlier balance and the house carries the difference, until their accounts are swept.
+ */
+export function asOnChain(ledger: Ledger, leftOut: readonly AccountKey[], earlier: Ledger): Ledger {
+  let next = ledger;
+  for (const account of leftOut) {
+    const change = balanceOf(ledger, account) - balanceOf(earlier, account);
+    next = credit(credit(next, account, -change), HOUSE, change);
+  }
+  return next;
+}
+
 export function totalMoney(ledger: Ledger): number {
   return Object.values(ledger).reduce((a, b) => a + b, 0);
 }

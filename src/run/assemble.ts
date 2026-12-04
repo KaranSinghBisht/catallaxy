@@ -10,9 +10,10 @@ import { DryTrader } from "../desk/trader";
 import type { DeskJob } from "../desk/types";
 import { JobWorlds } from "../desk/worlds";
 import type { EngineConfig } from "../engine/config";
-import { foundEconomy, type EconomyState, type SeedMind } from "../engine/economy";
+import { foundEconomy, refillRoles, type EconomyState, type SeedMind } from "../engine/economy";
 import { hbar } from "../engine/money";
 import type { ModelPort, Ports } from "../engine/ports";
+import { seededRng } from "../engine/rng";
 import { anthropicClient, AnthropicModel, type ModelSettings } from "../model/anthropic";
 import { loadPrompts, type PromptBook } from "../model/prompts";
 import { ScriptedModel } from "../model/scripted";
@@ -88,7 +89,15 @@ export async function assembleRun(setup: RunSetup): Promise<Run> {
   const tools = new DeskTools(worlds, limits);
   const prompts = loadPrompts(LAYER_1.map((tool) => tool.role));
   const { model, meter } = modelFor(setup, prompts, tools);
-  const ports: Ports = { model, tools, checker: new DeskChecker(worlds, limits), chain, registry: new FakeRegistry(), log: createLogger("engine") };
+  const ports: Ports = {
+    model,
+    tools,
+    checker: new DeskChecker(worlds, limits),
+    chain,
+    registry: new FakeRegistry(),
+    log: createLogger("engine"),
+    checkpoint: async (state, jobId) => setup.files.saveCheckpoint(state, jobId),
+  };
   return {
     ports,
     chain,
@@ -108,15 +117,27 @@ export function founders(prompts: PromptBook): SeedMind[] {
   return [...LAYER_1.map((tool) => tool.role), "reporter"].map((role) => ({ role, genome: prompts.generation0, terminal: role === "reporter" }));
 }
 
+export interface Opened {
+  readonly state: EconomyState;
+  readonly resumed: boolean;
+  /** A job that an earlier start cut short after it had settled, or null. */
+  readonly cutShort: string | null;
+}
+
 /** Resumes the run from its state file, or founds the economy. */
-export async function openEconomy(run: Run, files: RunFiles, config: EngineConfig, network: HederaEnv["HEDERA_NETWORK"]): Promise<{ state: EconomyState; resumed: boolean }> {
+export async function openEconomy(run: Run, files: RunFiles, config: EngineConfig, network: HederaEnv["HEDERA_NETWORK"]): Promise<Opened> {
   const saved = files.loadState();
   if (saved !== null) {
     for (const mind of saved.minds) await run.chain.restore(mind);
-    return { state: saved, resumed: true };
+    const cutShort = files.takeUnfinished();
+    // A job cut short between a burial and its refill leaves a needed role empty.
+    const state = cutShort === null ? saved : await refillRoles(saved, run.ports, config, seededRng(saved.jobsRun));
+    files.saveState(state);
+    files.finishJob();
+    return { state, resumed: true, cutShort };
   }
   const float = (await mirrorBalance(network, run.house.id.toString())) ?? 0;
   const state = await foundEconomy(founders(run.prompts), float, config, run.ports);
   files.saveState(state);
-  return { state, resumed: false };
+  return { state, resumed: false, cutShort: null };
 }
