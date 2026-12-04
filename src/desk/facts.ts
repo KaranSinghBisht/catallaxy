@@ -4,9 +4,10 @@ import type { Network } from "../chain/client";
 import { longZeroAddress, readContract, type Hex } from "../chain/evm";
 import { ContractRevert, mirrorGet } from "../chain/mirror";
 import { DEX, V2_FEES } from "./dex";
-import type { Snapshot, Venue } from "./types";
+import type { Snapshot, Venue, YieldPool } from "./types";
 import { amountOutOf, buyCallData } from "./v2-call";
-import { blockAt } from "./when";
+import { blockAt, secondsOf } from "./when";
+import { fetchChart, poolYieldsAt, type PoolYield, type YieldPoint } from "./yields";
 
 /**
  * The facts the desk's tools and the checker read, from the mirror node and by free contract
@@ -63,6 +64,20 @@ export interface FactSource {
   quote(venue: Venue, tokenId: string, tinybars: bigint): Promise<bigint | null>;
   /** The V1 pool as it was in the last block that started at or before `seconds` (Unix time). */
   poolAt(tokenId: string, seconds: number): Promise<PastPool>;
+  /** Each listed pool's yield figures as of the snapshot (or now), leaving out pools with none then. */
+  poolYields(pools: readonly YieldPool[]): Promise<PoolYield[]>;
+}
+
+/** Pool histories, shared by every job of a process: each pool is fetched once in ten minutes. */
+const CHART_TTL_MS = 10 * 60_000;
+const charts = new Map<string, { readonly at: number; readonly points: Promise<YieldPoint[]> }>();
+function chartOf(pool: string): Promise<YieldPoint[]> {
+  const hit = charts.get(pool);
+  if (hit !== undefined && Date.now() - hit.at < CHART_TTL_MS) return hit.points;
+  const points = fetchChart(pool);
+  charts.set(pool, { at: Date.now(), points });
+  points.catch(() => charts.delete(pool));
+  return points;
 }
 
 export interface PastPool {
@@ -129,6 +144,11 @@ export class LiveFacts implements FactSource {
           pct: Number((BigInt(row.balance) * 10_000n) / supply) / 100,
         }));
     });
+  }
+
+  poolYields(pools: readonly YieldPool[]): Promise<PoolYield[]> {
+    const seconds = (this.snapshot === null ? null : secondsOf(this.snapshot.timestamp)) ?? Date.now() / 1000;
+    return poolYieldsAt(pools, seconds, chartOf);
   }
 
   poolAt(tokenId: string, seconds: number): Promise<PastPool> {

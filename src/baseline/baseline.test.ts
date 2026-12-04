@@ -48,7 +48,7 @@ function claude(answers: (ModelReply | Error)[], meter = new SpendMeter(HAIKU_5_
   return { chooser: new ClaudeChooser(model, system), requests };
 }
 
-const memo = { decision: "approve", findings: [], venue: null, tokens_out: null, answer_units: null, text: "done" };
+const memo = { decision: "approve", findings: [], venue: null, tokens_out: null, answer_units: null, allocation: null, text: "done" };
 const depthCall = (venue: string) => toolUse("depth", { token: SAUCE, hbar: 2, venue });
 const swapCall = toolUse("swap", { token: SAUCE, hbar: 2, venue: "v1", min_tokens_out: "112300000" });
 

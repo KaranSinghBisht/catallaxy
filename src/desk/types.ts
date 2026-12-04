@@ -64,6 +64,36 @@ export const reviewRuleSchema = z
   .refine((rule) => rule.exitDropPct !== null || rule.reduceDrainPct !== null || rule.reduceImpactPct !== null, "a review needs at least one condition");
 export type ReviewRule = z.infer<typeof reviewRuleSchema>;
 
+/** A pool DeFiLlama tracks on Hedera, as listed in a placement job. Its yield is read for the job's date. */
+export const yieldPoolSchema = z.object({
+  /** DeFiLlama's pool ID. */
+  pool: z.string().regex(/^[A-Za-z0-9-]{8,80}$/),
+  project: z.string().min(1).max(40),
+  symbol: z.string().min(1).max(40),
+  /** The pool's tokens as Hedera IDs (WHBAR stands for HBAR). */
+  tokens: z.array(tokenId).min(1).max(4),
+  /** "multi": the pool holds two tokens, so it carries impermanent loss. */
+  exposure: z.enum(["single", "multi"]),
+});
+export type YieldPool = z.infer<typeof yieldPoolSchema>;
+
+/** Family C's hidden rule: which pools the brief allows and how the cash may be split. `null` = not a condition. */
+export const placeRuleSchema = z.object({
+  /** The least a pool must hold, in US dollars, on the job's date. */
+  minTvlUsd: z.number().int().min(1).nullable(),
+  /** No pool with a token whose issuer can freeze holders. */
+  noFreeze: z.boolean(),
+  /** Count only the yield paid in fees or interest, not in reward tokens. */
+  feesOnly: z.boolean(),
+  /** Single-token pools only: no impermanent loss. */
+  singleOnly: z.boolean(),
+  /** The most that may go into one pool, in whole percent. */
+  maxPoolPct: z.number().int().min(10).max(100).nullable(),
+  /** The least that must stay as cash, in whole percent. */
+  minCashPct: z.number().int().min(1).max(90).nullable(),
+});
+export type PlaceRule = z.infer<typeof placeRuleSchema>;
+
 /** A held position: how many of the token's smallest units, and when it was bought (ISO 8601 in UTC, to the second). */
 export const positionSchema = z.object({
   units: z.string().regex(/^\d+$/),
@@ -90,6 +120,11 @@ export const deskJobSchema = z.discriminatedUnion("family", [
   z.object({ ...jobBase, family: z.literal("E"), rule: capacityRuleSchema }),
   /** A review of a held position: keep, reduce or exit. Always recorded at a block, and never a trade. */
   z.object({ ...jobBase, family: z.literal("D"), position: positionSchema, rule: reviewRuleSchema }),
+  /**
+   * Where to place cash for yield, among the pools listed. Always recorded at a block, and never a trade:
+   * the answer is a plan. `token` is WHBAR, standing for the HBAR being placed.
+   */
+  z.object({ ...jobBase, family: z.literal("C"), cashHbar: z.number().int().positive().max(1_000_000), pools: z.array(yieldPoolSchema).min(1).max(25), rule: placeRuleSchema }),
 ]);
 export type DeskJob = z.infer<typeof deskJobSchema>;
 
@@ -97,12 +132,21 @@ export const VENUES = ["v1", "v2"] as const;
 export type Venue = (typeof VENUES)[number];
 
 /** The Reporter's structured answer. Field names are part of the tool's schema, so they stay in snake case. */
+/** One part of a placement: a pool by its DeFiLlama ID, or "cash" for what stays unplaced. */
+export const allocationSchema = z.object({
+  pool: z.string().regex(/^(?:cash|[A-Za-z0-9-]{8,80})$/).describe('A pool\'s DeFiLlama ID as the yields tool shows it, or "cash"'),
+  pct: z.number().int().min(0).max(100).describe("Whole percent of the cash; a part at 0% is ignored"),
+  evidence: z.array(z.number().int().positive()).max(8).describe("Numbers of the evidence items that show this pool's yield"),
+});
+export type AllocationPart = z.infer<typeof allocationSchema>;
+
 export const memoSchema = z.object({
   decision: z
-    .enum(["approve", "reject", "report", "keep", "reduce", "exit"])
+    .enum(["approve", "reject", "report", "keep", "reduce", "exit", "place"])
     .describe(
       "approve: the brief's conditions hold and the job was carried out. reject: they do not. report: the brief asks a question, answer_units answers it, and nothing is traded. " +
-        "keep, reduce or exit: the verdict on a held position the brief asks you to review; nothing is traded.",
+        "keep, reduce or exit: the verdict on a held position the brief asks you to review; nothing is traded. " +
+        "place: the brief asks where to put cash for yield, allocation gives the plan, and nothing is traded.",
     ),
   findings: z
     .array(
@@ -125,9 +169,18 @@ export const memoSchema = z.object({
     .regex(/^\d+$/)
     .nullable()
     .describe("For a brief that asks how many tokens: the answer in the token's smallest units, digits only; otherwise null"),
+  allocation: z
+    .array(allocationSchema)
+    .min(1)
+    .max(10)
+    .nullable()
+    .describe("For a brief that asks where to place cash: the split in whole percent, adding up to 100; otherwise null"),
   text: z.string().max(1_500).describe("The memo for the client, at most 1,500 characters"),
 });
 export type Memo = z.infer<typeof memoSchema>;
+
+/** A memo as a trace stores it. Memos filed before `allocation` existed have none. */
+export const storedMemoSchema = memoSchema.extend({ allocation: memoSchema.shape.allocation.default(null) });
 
 /** What the `swap` tool writes after a trade. The checker reads it; a mind cannot write one. */
 const digits = z.string().regex(/^\d+$/);

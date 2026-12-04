@@ -13,7 +13,7 @@ const truth = reviewTruth(
   { hbar: 700_000_000_000n, token: 583_333_333n },
 );
 const shown = [evidenceItem(1, "history", { token: SAUCE, price_drop_pct: 40, hbar_drain_pct: 30 })];
-const memo = (decision: Memo["decision"], findings: Memo["findings"] = []): Memo => ({ decision, findings, venue: null, tokens_out: null, answer_units: null, text: "t" });
+const memo = (decision: Memo["decision"], findings: Memo["findings"] = []): Memo => ({ decision, findings, venue: null, tokens_out: null, answer_units: null, allocation: null, text: "t" });
 const review = (over: Partial<ReviewCase>): ReviewCase => ({ token: SAUCE, truth, memo: null, trade: null, evidence: shown, ...over });
 const both: Memo["findings"] = [
   { code: "price_drop", evidence: [1] },

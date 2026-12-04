@@ -1,9 +1,10 @@
 import type { CheckerPort, Evidence, Job, Verdict } from "../../engine/ports";
 import { hbar } from "../../engine/money";
 import type { DeskLimits } from "../guardrails";
-import { memoSchema, type Memo } from "../types";
+import { storedMemoSchema, type Memo } from "../types";
 import { deskJobOf, type JobWorlds } from "../worlds";
 import { capacityTruth, scoreCapacity } from "./capacity";
+import { placeTruthFor, scorePlacement } from "./placement";
 import { scoreExecution } from "./execution";
 import { reviewTruthFor, scoreReview } from "./review";
 import { tradeSummary } from "./trade";
@@ -13,7 +14,7 @@ import { scoreVet } from "./vet";
 /** The memo the `reporter` tool accepted, or null if the job ended without one. */
 export function memoOf(evidence: readonly Evidence[]): Memo | null {
   const filed = evidence.find((item) => item.final && item.ok);
-  return filed === undefined ? null : memoSchema.parse(JSON.parse(filed.output));
+  return filed === undefined ? null : storedMemoSchema.parse(JSON.parse(filed.output));
 }
 
 /** The desk's checker. It is code: it reads the hidden rule, the facts and the tools' own records. */
@@ -34,6 +35,10 @@ export class DeskChecker implements CheckerPort {
     if (deskJob.family === "D") {
       const truth = await reviewTruthFor(deskJob, this.worlds.forJob(deskJob).facts);
       return scoreReview({ token: deskJob.token, truth, memo, trade, evidence });
+    }
+    if (deskJob.family === "C") {
+      const truth = await placeTruthFor(deskJob, this.worlds.forJob(deskJob).facts);
+      return scorePlacement({ truth, memo, trade, evidence });
     }
     if (deskJob.family === "E") {
       const truth = await capacityTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);

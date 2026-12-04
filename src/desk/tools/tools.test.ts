@@ -130,7 +130,7 @@ describe("swap", () => {
 });
 
 describe("reporter", () => {
-  const memo = { decision: "reject", findings: [{ code: "wipe_key", evidence: [1] }], venue: null, tokens_out: null, answer_units: null, text: "It can be wiped." };
+  const memo = { decision: "reject", findings: [{ code: "wipe_key", evidence: [1] }], venue: null, tokens_out: null, answer_units: null, allocation: null, text: "It can be wiped." };
 
   it("files the memo and ends the job", async () => {
     const result = await desk().run("reporter", memo, vetJob(), [evidenceItem(1, "powers", { token: SAUCE })]);

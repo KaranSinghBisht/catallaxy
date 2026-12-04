@@ -11,7 +11,7 @@ const VECTORS = [
 ];
 
 const memo = (answer: string | null, decision: Memo["decision"] = "report"): Memo => ({
-  decision, findings: [], venue: null, tokens_out: null, answer_units: answer, text: "Capacity at the job's block.",
+  decision, findings: [], venue: null, tokens_out: null, answer_units: answer, allocation: null, text: "Capacity at the job's block.",
 });
 
 describe("sell capacity on SaucerSwap V1", () => {

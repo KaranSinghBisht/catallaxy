@@ -4,9 +4,10 @@ import type { Mind } from "../engine/types";
 import type { FactSource, Holder, PastPool, PoolFacts, TokenFacts } from "./facts";
 import { DEFAULT_LIMITS, type DeskLimits } from "./guardrails";
 import { DryTrader } from "./trader";
-import type { DeskJob, ReviewRule, Venue, VetRule } from "./types";
+import type { DeskJob, ReviewRule, Venue, VetRule, YieldPool } from "./types";
 import { consensusOf } from "./when";
 import { JobWorlds, toEngineJob } from "./worlds";
+import type { PoolYield } from "./yields";
 
 /** Test helpers for the desk: a token recorded from testnet, and facts held in memory. */
 
@@ -56,7 +57,18 @@ export class FakeFacts implements FactSource {
   /** Every quote asked for, in order. */
   readonly quoted: Venue[] = [];
 
-  constructor(private readonly tokens: Readonly<Record<string, FakeToken>>) {}
+  constructor(
+    private readonly tokens: Readonly<Record<string, FakeToken>>,
+    /** Yield figures by DeFiLlama pool ID; a pool missing here had none on the job's date. */
+    private readonly yieldTable: Readonly<Record<string, PoolYield>> = {},
+  ) {}
+
+  async poolYields(pools: readonly YieldPool[]): Promise<PoolYield[]> {
+    return pools.flatMap((listing) => {
+      const row = this.yieldTable[listing.pool];
+      return row === undefined ? [] : [row];
+    });
+  }
 
   async token(tokenId: string): Promise<TokenFacts | null> {
     return this.tokens[tokenId]?.facts ?? null;
@@ -143,11 +155,14 @@ export function reviewJob(rule: Partial<ReviewRule> = {}, units = "500000000"): 
 export const TEST_LIMITS: DeskLimits = { ...DEFAULT_LIMITS, allowTokens: [SAUCE] };
 
 /** Worlds over in-memory facts, with dry-run trades. */
-export function fakeWorlds(tokens: Readonly<Record<string, FakeToken>> = { [SAUCE]: sauceToken }): {
+export function fakeWorlds(
+  tokens: Readonly<Record<string, FakeToken>> = { [SAUCE]: sauceToken },
+  yieldTable: Readonly<Record<string, PoolYield>> = {},
+): {
   worlds: JobWorlds;
   facts: FakeFacts;
 } {
-  const facts = new FakeFacts(tokens);
+  const facts = new FakeFacts(tokens, yieldTable);
   return { worlds: new JobWorlds(() => ({ facts, trader: new DryTrader(facts) })), facts };
 }
 
