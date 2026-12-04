@@ -15,6 +15,15 @@ export interface LiveMoverDeps {
   readonly deskAccount: string;
 }
 
+/**
+ * The memo with the time it was sent. The network refuses a schedule identical to one it already holds,
+ * deleted or not, so a move proposed again after a cancel, or a job played again after a restart, needs
+ * a memo of its own. At most 100 bytes.
+ */
+export function stampedMemo(memo: string, now: Date): string {
+  return `${memo.slice(0, 88)} @${Math.floor(now.getTime() / 1000)}`;
+}
+
 /** The network's refusal as a reason a mind may read; anything else is ours to fix and is thrown as it is. */
 function refused(error: unknown, what: string): never {
   if (error instanceof ReceiptStatusError || error instanceof PrecheckStatusError) {
@@ -30,7 +39,8 @@ export function liveScheduleOps(deps: LiveMoverDeps): ScheduleOps {
   return {
     async create(tinybars, memo) {
       try {
-        const made = await schedulePayment(deps.client, { from, to, tinybars: Number(tinybars), memo, expiresInSeconds: MOVE_LIFETIME_SECONDS }, deps.adminKey);
+        const payment = { from, to, tinybars: Number(tinybars), memo: stampedMemo(memo, new Date()), expiresInSeconds: MOVE_LIFETIME_SECONDS };
+        const made = await schedulePayment(deps.client, payment, deps.adminKey);
         return { schedule: made.scheduleId, transaction: made.transactionId };
       } catch (error) {
         return refused(error, "the move was not scheduled");

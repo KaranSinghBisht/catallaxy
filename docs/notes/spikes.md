@@ -186,6 +186,14 @@ that needed only the desk's signature would run the moment the desk scheduled it
 from the client's account, never a swap by the desk. The desk pays for the schedule and holds the admin key, so it can cancel a move but cannot approve it.
 A live run reads the client's account from `deployments/testnet.json`; recorded jobs and dry runs schedule nothing.
 
+**07b — the same through the `schedule` tool** (Sat Dec 5, ~3:25 AM IST, `npx tsx spikes/07b-schedule-tool.ts`). The
+tool ran on testnet through the code a live run uses (`src/desk/live-mover.ts`), with the funding account paying and
+receiving in place of the desk, and the desk's key as admin. A pending-move job opened with schedule `0.0.11735272`;
+`show` listed it as waiting and `cancel` deleted it. A propose job proposed `0.0.11735276` (20 HBAR), showed it and
+cancelled its own proposal. The mirror node showed both deleted and never executed. A live schedule's memo now ends
+with the time it was sent (`… @1796420504`): the network refuses a schedule identical to one it already holds, so
+without it a move proposed again after a cancel, or a job played again after a restart, would be refused.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
