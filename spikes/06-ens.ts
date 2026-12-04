@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { createPublicClient, createWalletClient, formatEther, getAddress, http, labelhash, zeroAddress, type Address, type PublicClient } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
@@ -33,7 +34,8 @@ import { run, say } from "./lib";
  *   4. reads the population back from the chain alone and compares it;
  *   5. resolves both names through the Universal Resolver, as the ENS app and viem do.
  * The two test minds carry the project's own testnet accounts (the house and the desk), so no
- * record points at anyone else's account.
+ * record points at anyone else's account. Running it again is safe: names that exist are reused
+ * and only records that differ are rewritten.
  */
 
 const SPIKE_LABEL = "spike06";
@@ -167,7 +169,7 @@ async function readBack(publicClient: PublicClient, deployment: EnsDeployment, l
   const population = await readPopulation(reader, layout);
   for (const record of population.records) say(`   ${JSON.stringify(record)}`);
   for (const skipped of population.skipped) say(`   skipped ${skipped.name}: ${skipped.reason}`);
-  const same = JSON.stringify(population.records) === JSON.stringify(expected);
+  const same = isDeepStrictEqual(population.records, expected);
   say(`   ${same ? "matches what was written" : "DOES NOT MATCH what was written"}`);
 
   say("5. Through the Universal Resolver (what the ENS app and viem read):");
