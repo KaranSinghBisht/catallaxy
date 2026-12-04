@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { draftJobs, shuffled, usable, type Candidate, type DraftFamily } from "../desk/draft";
+import { DRAFT_FAMILIES, draftJobs, shuffled, usable, type Candidate, type DraftFamily } from "../desk/draft";
 import { historyKey, type HistoryBook } from "../desk/draft-review";
 import { pctOf, priceDrop, reservesOf } from "../desk/review";
 import type { TokenProfile } from "../desk/scout";
@@ -62,8 +62,19 @@ function splitMainnet(mainnet: readonly Candidate[], book: HistoryBook): { forTr
   return { forTraining, heldOut: mainnet.filter((candidate) => !training.has(candidate.profile.token)) };
 }
 
-/** With placements, each block holds one more job: two vetting jobs and one of each other family. */
-const WITH_PLACEMENTS: readonly DraftFamily[] = ["A", "A", "B", "C", "D", "E"];
+/** Each block holds two vetting jobs and one of each other family; placements (C) need the yields file. */
+const WITH_PLACEMENTS: readonly DraftFamily[] = ["A", "A", "B", "C", "D", "E", "F"];
+const WITHOUT_PLACEMENTS: readonly DraftFamily[] = ["A", "A", "B", "D", "E", "F"];
+
+/** The families in every block: `--pattern` as letters (such as AABCDEF), or the default for the files there are. */
+function patternOf(text: string | undefined, placements: boolean): readonly DraftFamily[] {
+  if (text === undefined) return placements ? WITH_PLACEMENTS : WITHOUT_PLACEMENTS;
+  const letters = [...text.toUpperCase()];
+  const families = letters.filter((letter): letter is DraftFamily => (DRAFT_FAMILIES as readonly string[]).includes(letter));
+  if (letters.length === 0 || families.length !== letters.length) throw new Error("--pattern takes family letters from A to F, such as AABCDEF");
+  if (families.includes("C") && !placements) throw new Error("--pattern asks for placements (C) but there is no yields file: run npm run scout:yields");
+  return families;
+}
 
 function writeJobs(dir: string, jobs: readonly DeskJob[], force: boolean): void {
   if (existsSync(dir) && readdirSync(dir).some((name) => name.endsWith(".json")) && !force) {
@@ -91,6 +102,7 @@ function main(): void {
       out: { type: "string", default: "jobs" },
       force: { type: "boolean", default: false },
       yields: { type: "string", default: "jobs/yields-mainnet.json" },
+      pattern: { type: "string" },
     },
   });
   const rng = seededRng(Number(values.seed));
@@ -102,9 +114,9 @@ function main(): void {
   const { forTraining, heldOut } = splitMainnet(candidates.filter((candidate) => candidate.network === "mainnet"), histories);
   const held = [...testnet.slice(0, cut), ...heldOut];
   const moments = existsSync(values.yields) ? readPlaceMoments(values.yields) : [];
-  const pattern = moments.length > 0 ? WITH_PLACEMENTS : undefined;
-  const placing = { pattern, trainingMoments: moments.slice(1), heldOutMoments: moments.slice(0, 1) };
-  const shape = pattern === undefined ? {} : { pattern };
+  const pattern = patternOf(values.pattern, moments.length > 0);
+  const placing = { trainingMoments: moments.slice(1), heldOutMoments: moments.slice(0, 1) };
+  const shape = { pattern };
   const train = draftJobs(testnet.slice(cut), { prefix: "t", count: Number(values.train), live: true, histories, reviewExtra: forTraining, ...shape, placements: placing.trainingMoments }, rng);
   const heldout = draftJobs(held, { prefix: "h", count: Number(values.heldout), live: false, histories, ...shape, placements: placing.heldOutMoments }, rng);
   writeJobs(join(values.out, "train"), train, values.force);
