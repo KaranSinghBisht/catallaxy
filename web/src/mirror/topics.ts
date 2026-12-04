@@ -66,7 +66,8 @@ const NEXT_PATH = /^\/api\/v1\/topics\/\d+\.\d+\.\d+\/messages\?/;
 export async function readTopic(options: ReadOptions): Promise<TopicPage> {
   if (!isAccountId(options.topic)) throw new DataError(`"${options.topic}" is not a topic ID`);
   const maxPages = options.maxPages ?? 20;
-  const first = `/api/v1/topics/${options.topic}/messages?limit=${PAGE_SIZE}&order=asc&sequencenumber=gt:${options.after}`;
+  // The mirror node refuses a sequence number of 0 ("gt:0" answers 400), so ask from the next one.
+  const first = `/api/v1/topics/${options.topic}/messages?limit=${PAGE_SIZE}&order=asc&sequencenumber=gte:${options.after + 1}`;
   const init: RequestInit = options.signal === undefined ? {} : { signal: options.signal };
   const messages: TopicMessage[] = [];
   let undecodable = 0;

@@ -77,7 +77,7 @@ export function applyPage(state: LiveState, topic: TopicName, page: TopicPage, r
   for (const item of page.messages) {
     cursor = Math.max(cursor, item.sequence);
     const parsed = parseMessage(item.body, run);
-    if (parsed.kind === "other-run") continue;
+    if (parsed.kind === "other-run" || parsed.kind === "unused") continue;
     if (parsed.kind === "ignored") {
       ignored += 1;
       continue;

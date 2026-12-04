@@ -1,0 +1,198 @@
+{
+  "job": {
+    "id": "t08",
+    "brief": "Buy USDC (0.0.5449) with 3 HBAR on whichever venue pays more. Slippage limit: 0.5%.",
+    "token": "0.0.5449",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "2d8662073bab6b1320280918c474044a",
+  "record": {
+    "jobId": "t08",
+    "number": 8,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "7505c1f84fddd180d9bd063a6e08eb1b1be1e1fb83312339d11ff3b45e54cf23",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 12000000,
+        "actionHash": "7e75cb402c7124ce7d452f614e5280c00085d308daf92c20a2d28a47a4e7ab6c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m04"
+        ],
+        "bids": {
+          "m04": 11000000
+        },
+        "winner": "m04",
+        "paidTo": "m09",
+        "amount": 11000000,
+        "actionHash": "0e4dd5b4b153b85144817e34d43d8f89f3eba3c45805bec19edba5b96ecb07fc",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m05": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m05",
+        "paidTo": "m04",
+        "amount": 11000000,
+        "actionHash": "f98e48d760f99d32645176e0f5303dbbbbce4e64204116129827988dab112bd8",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m09",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5449",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5449\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"7509270\",\"pool\":{\"account\":\"0.0.2661044\",\"hbar_tinybars\":\"12856610437625\",\"token_units\":\"322788397043\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5449",
+          "hbar": 3,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.5449\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"6884121\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m04",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5449",
+          "hbar": 3,
+          "venue": "v1",
+          "min_tokens_out": "7471723"
+        },
+        "output": "{\"token\":\"0.0.5449\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"7471723\",\"tokens_out\":\"7509386\",\"quotes\":{\"v1\":\"7509386\",\"v2\":\"6884121\"},\"transaction\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m05",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "7509386",
+          "text": "Bought at the better venue."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"7509386\",\"text\":\"Bought at the better venue.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m05",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 0/1000",
+        "memo numbers 2000/2000",
+        "received 7509386 against a best quote of 7509386"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m04",
+          "amount": 20000000
+        },
+        {
+          "account": "m05",
+          "amount": 49000000
+        },
+        {
+          "account": "m09",
+          "amount": 39000000
+        },
+        {
+          "account": "house",
+          "amount": -108000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796374830.847662202"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 12072626218,
+      "m01": 151000000,
+      "m02": 311000000,
+      "m03": 70000000,
+      "m04": 180000000,
+      "m05": 340000000,
+      "m06": 232000000,
+      "m07": 50000000,
+      "m08": 69000000,
+      "m09": 128000000,
+      "m10": 50000000
+    }
+  }
+}

@@ -77,15 +77,23 @@ export type ResultMsg = z.infer<typeof resultMessage>;
 export type BirthMsg = z.infer<typeof birthMessage>;
 export type DeathMsg = z.infer<typeof deathMessage>;
 
-export type ParsedMessage = { readonly kind: "mine"; readonly message: LiveMessage } | { readonly kind: "other-run" } | { readonly kind: "ignored" };
+export type ParsedMessage =
+  | { readonly kind: "mine"; readonly message: LiveMessage }
+  | { readonly kind: "other-run" }
+  | { readonly kind: "unused" }
+  | { readonly kind: "ignored" };
+
+/** Message types the engine writes that the floor does not show: a job's revealed rule, and a run's founding. */
+const UNUSED_TYPES = new Set(["rule", "found"]);
 
 /**
  * Sorts a decoded body: a message of this run, a message of another run (the topics are shared),
- * or one this dashboard has no use for (the revealed rules, or a format it does not know).
+ * a known message the floor has no use for, or a format this dashboard does not know.
  */
 export function parseMessage(body: unknown, run: string): ParsedMessage {
-  const owner = z.object({ run: z.string() }).safeParse(body);
+  const owner = z.object({ run: z.string(), t: z.string().optional() }).safeParse(body);
   if (!owner.success || owner.data.run !== run) return { kind: "other-run" };
   const parsed = topicMessageSchema.safeParse(body);
-  return parsed.success ? { kind: "mine", message: parsed.data } : { kind: "ignored" };
+  if (parsed.success) return { kind: "mine", message: parsed.data };
+  return owner.data.t !== undefined && UNUSED_TYPES.has(owner.data.t) ? { kind: "unused" } : { kind: "ignored" };
 }

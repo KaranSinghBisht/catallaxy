@@ -38,7 +38,7 @@ describe("reading a topic", () => {
     expect(result.messages.map((message) => message.sequence)).toEqual([1, 3]);
     expect(result.undecodable).toBe(1);
     expect(result.complete).toBe(true);
-    expect(calls[0]).toBe("https://m.example/api/v1/topics/0.0.2/messages?limit=100&order=asc&sequencenumber=gt:0");
+    expect(calls[0]).toBe("https://m.example/api/v1/topics/0.0.2/messages?limit=100&order=asc&sequencenumber=gte:1");
   });
 
   it("does not follow a next link that points anywhere else, and reports an unfinished read", async () => {
@@ -65,7 +65,8 @@ describe("sorting messages", () => {
     expect(parseMessage("text", "r1").kind).toBe("other-run");
   });
   it("sets aside messages of this run it does not use", () => {
-    expect(parseMessage({ v: 1, t: "rule", run: "r1", j: "t01", rule: {}, salt: "x" }, "r1").kind).toBe("ignored");
+    expect(parseMessage({ v: 1, t: "rule", run: "r1", j: "t01", rule: {}, salt: "x" }, "r1").kind).toBe("unused");
+    expect(parseMessage({ v: 1, t: "something-new", run: "r1" }, "r1").kind).toBe("ignored");
     expect(parseMessage({ ...step("t01", 1), s: "one" }, "r1").kind).toBe("ignored");
   });
 });
@@ -107,7 +108,8 @@ describe("the live floor", () => {
   });
 
   it("counts messages it could not use and bodies it could not read", () => {
-    const state = applyPage(emptyLive, "jobs", { ...page([{ v: 1, t: "rule", run: "r1" }]), undecodable: 2 }, "r1");
+    const state = applyPage(emptyLive, "jobs", { ...page([{ v: 1, t: "rule", run: "r1" }, { v: 1, t: "something-new", run: "r1" }]), undecodable: 2 }, "r1");
+    // A revealed rule is a known message the floor does not show; only the unknown format is counted.
     expect(state).toMatchObject({ ignored: 1, undecodable: 2 });
   });
 });
