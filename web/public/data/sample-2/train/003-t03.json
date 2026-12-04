@@ -1,0 +1,237 @@
+{
+  "job": {
+    "id": "t03",
+    "brief": "A client wants 1 HBAR put into A50LP (0.0.7959674). Go ahead only if any transfer fee is at most 1%, its SaucerSwap V1 pool holds at least 250 HBAR and nobody is able to wipe a balance or pause all transfers. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.7959674",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "wipe",
+      "pause"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
+  },
+  "salt": "509e7b7b2dd6980019d1c4e2ac742039",
+  "record": {
+    "jobId": "t03",
+    "number": 3,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01"
+        ],
+        "bids": {
+          "m01": 11000000
+        },
+        "winner": "m01",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "34196e9069fa07ffff3390609627cde6e703ad5a01e1e4559456fd9f817cf1a2",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 11000000
+        },
+        "winner": "m02",
+        "paidTo": "m01",
+        "amount": 11000000,
+        "actionHash": "13f5a7c2ed891db85cf84a4371c38d0838e47e3151a3c328f90f669c7024d905",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 11000000
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 11000000,
+        "actionHash": "63f365f8375135a91c05e2520cd8d3ca31781ec9aa16baf84297a733cb320f62",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m05",
+          "m06"
+        ],
+        "bids": {
+          "m05": 11000000,
+          "m06": 11000000
+        },
+        "winner": "m05",
+        "paidTo": "m02",
+        "amount": 11000000,
+        "actionHash": "9b1873e6244576c08756de86a7595741424ed20553c50893cedd7bf8324d5ae8",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7959674"
+        },
+        "output": "{\"token\":\"0.0.7959674\",\"name\":\"A50LP Test\",\"symbol\":\"A50LP\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7959608\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b8e8e503\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b8e8e503\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b8e8e503\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7959674",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7959674\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"961758913614\",\"pool\":{\"account\":\"0.0.7959677\",\"hbar_tinybars\":\"9210466070\",\"token_units\":\"89810784403724\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7959674",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.7959674\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m05",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "pause_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "low_liquidity",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "text": "The token breaks the brief's conditions, so the desk did not buy."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"pause_key\",\"evidence\":[1]},{\"code\":\"low_liquidity\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"text\":\"The token breaks the brief's conditions, so the desk did not buy.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m05",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "broken conditions: pause_key, low_liquidity"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 25000000
+        },
+        {
+          "account": "m02",
+          "amount": 50000000
+        },
+        {
+          "account": "m05",
+          "amount": 64000000
+        },
+        {
+          "account": "house",
+          "amount": -139000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796376170.523561838"
+    ],
+    "deaths": [],
+    "births": [
+      {
+        "mind": {
+          "id": "m07",
+          "serial": 7,
+          "role": "holders",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m03",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m08",
+          "serial": 8,
+          "role": "holders",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m03",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 19916519276,
+      "m01": 95000000,
+      "m02": 190000000,
+      "m03": 50000000,
+      "m04": 95000000,
+      "m05": 114000000,
+      "m06": 173000000,
+      "m07": 50000000,
+      "m08": 50000000
+    }
+  }
+}

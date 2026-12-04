@@ -1,17 +1,17 @@
 {
   "job": {
     "id": "t05",
-    "brief": "Buy 2 HBAR of FURN (0.0.10860654) only if there is at least 250 HBAR in its V1 pool against HBAR and no account other than that pool holds more than 60% of the supply. Otherwise refuse and say why.",
-    "token": "0.0.10860654",
-    "tradeHbar": 2,
+    "brief": "A client wants 1 HBAR put into MOUTH (0.0.3683120). Go ahead only if any transfer fee is at most 1% and its largest holder, leaving the pool aside, has at most 60% of the supply. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.3683120",
+    "tradeHbar": 1,
     "network": "testnet",
     "snapshot": null,
     "family": "A"
   },
   "rule": {
     "forbidKeys": [],
-    "maxFeeBp": null,
-    "minPoolHbar": 250,
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
     "maxHolderPct": 60
   },
   "salt": "41295afedd7ab0636fcea03a3bc6acd1",
@@ -32,7 +32,7 @@
         "winner": "m01",
         "paidTo": "house",
         "amount": 11000000,
-        "actionHash": "96609bd9c79427c75b3fb9e8f64d46a39081bf1da60dbf1c9474e479b18b6c1a",
+        "actionHash": "b27899afe3bef2c0b4896d1938c9e8c526e8a5511129ccadd4f7b99a73be5c50",
         "final": false
       },
       {
@@ -46,7 +46,7 @@
         "winner": "m02",
         "paidTo": "m01",
         "amount": 11000000,
-        "actionHash": "ec86ae2d66ba749074be88c6d2e28a886dc7ed81c9301ea7bb4bd04e09fa70ac",
+        "actionHash": "1b51fc8e0f2ee9db5c746e4bee7cfe4663d1244d140cdbaf39ab8e680d5f2293",
         "final": false
       },
       {
@@ -60,7 +60,7 @@
         "winner": "m02",
         "paidTo": "m02",
         "amount": 11000000,
-        "actionHash": "1ee9b0736221c5358575c8485a7f8bae541ff1f27e4acfa9430a0f02b37d04d4",
+        "actionHash": "50222c475b3b0aa69920d94e07477447e9911158ee439ee7525159097588a296",
         "final": false
       },
       {
@@ -72,13 +72,13 @@
         ],
         "bids": {
           "m03": 11000000,
-          "m07": 12000000,
-          "m08": 12000000
+          "m07": 11000000,
+          "m08": 11000000
         },
-        "winner": "m08",
+        "winner": "m03",
         "paidTo": "m02",
-        "amount": 12000000,
-        "actionHash": "8798e90d5af84a55577be4b24e148ac429bf0e41af40f1d73c5a54e5a2913791",
+        "amount": 11000000,
+        "actionHash": "6b4ce9275029a85813da8d1133728ff854f6df3a9c68b3dea74f2136ebbe65cd",
         "final": false
       },
       {
@@ -92,9 +92,9 @@
           "m06": 11000000
         },
         "winner": "m05",
-        "paidTo": "m08",
+        "paidTo": "m03",
         "amount": 11000000,
-        "actionHash": "c7d565b2fe09720d53d611cbc67ac9d1c873c05241c3b05ea97945a27ac7f440",
+        "actionHash": "be17f2a618b2703d595b7f1a49397390d668d469f50ded7c466a11f09175c9d7",
         "final": true
       }
     ],
@@ -105,9 +105,9 @@
         "mind": "m01",
         "role": "powers",
         "input": {
-          "token": "0.0.10860654"
+          "token": "0.0.3683120"
         },
-        "output": "{\"token\":\"0.0.10860654\",\"name\":\"Furnace Demo\",\"symbol\":\"FURN\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"88019100214962\",\"treasury_account_id\":\"0.0.10860653\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518edf09605\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "output": "{\"token\":\"0.0.3683120\",\"name\":\"MOUTH\",\"symbol\":\"MOUTH\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"10000000000000000\",\"treasury_account_id\":\"0.0.1860\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":4,\"denominator\":100},\"collector_account_id\":\"0.0.3683113\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":125,\"denominator\":10000},\"collector_account_id\":\"0.0.3683114\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":25,\"denominator\":10000},\"collector_account_id\":\"0.0.3683115\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":25,\"denominator\":10000},\"collector_account_id\":\"0.0.3683116\",\"net_of_transfers\":false},{\"amount\":{\"numerator\":25,\"denominator\":10000},\"collector_account_id\":\"0.0.3683118\",\"net_of_transfers\":false}]}}",
         "ok": true,
         "final": false
       },
@@ -117,11 +117,11 @@
         "mind": "m02",
         "role": "depth",
         "input": {
-          "token": "0.0.10860654",
-          "hbar": 2,
+          "token": "0.0.3683120",
+          "hbar": 1,
           "venue": "v1"
         },
-        "output": "{\"token\":\"0.0.10860654\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"334804486768\",\"pool\":{\"account\":\"0.0.10860656\",\"hbar_tinybars\":\"15345063005\",\"token_units\":\"26100080032469\"}}",
+        "output": "{\"token\":\"0.0.3683120\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"35966135\",\"pool\":{\"account\":\"0.0.3687643\",\"hbar_tinybars\":\"16636845540\",\"token_units\":\"6037601472\"}}",
         "ok": true,
         "final": false
       },
@@ -131,23 +131,23 @@
         "mind": "m02",
         "role": "depth",
         "input": {
-          "token": "0.0.10860654",
-          "hbar": 2,
+          "token": "0.0.3683120",
+          "hbar": 1,
           "venue": "v2"
         },
-        "output": "{\"token\":\"0.0.10860654\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+        "output": "{\"token\":\"0.0.3683120\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
         "ok": true,
         "final": false
       },
       {
         "n": 4,
         "step": 4,
-        "mind": "m08",
+        "mind": "m03",
         "role": "holders",
         "input": {
-          "token": "0.0.10860654"
+          "token": "0.0.3683120"
         },
-        "output": "{\"token\":\"0.0.10860654\",\"total_supply\":\"88019100214962\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.10855086\",\"balance\":\"61919020182493\",\"pct\":70.34},{\"account\":\"0.0.10860656\",\"balance\":\"26100080032469\",\"pct\":29.65}]}",
+        "output": "{\"token\":\"0.0.3683120\",\"total_supply\":\"10000000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.1860\",\"balance\":\"9996133672537944\",\"pct\":99.96}]}",
         "ok": true,
         "final": false
       },
@@ -160,9 +160,9 @@
           "decision": "reject",
           "findings": [
             {
-              "code": "low_liquidity",
+              "code": "custom_fee",
               "evidence": [
-                2
+                1
               ]
             },
             {
@@ -176,7 +176,7 @@
           "tokens_out": null,
           "text": "The token breaks the brief's conditions, so the desk did not buy."
         },
-        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[2]},{\"code\":\"holder_concentration\",\"evidence\":[4]}],\"venue\":null,\"tokens_out\":null,\"text\":\"The token breaks the brief's conditions, so the desk did not buy.\"}",
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[4]}],\"venue\":null,\"tokens_out\":null,\"text\":\"The token breaks the brief's conditions, so the desk did not buy.\"}",
         "ok": true,
         "final": true
       }
@@ -188,7 +188,7 @@
         "decision right (reject)",
         "findings 2000/2000",
         "citations 10000/10000",
-        "broken conditions: low_liquidity, holder_concentration"
+        "broken conditions: custom_fee, holder_concentration"
       ]
     },
     "signal": 100000000,
@@ -202,15 +202,15 @@
         },
         {
           "account": "m02",
-          "amount": 41000000
+          "amount": 40000000
+        },
+        {
+          "account": "m03",
+          "amount": 20000000
         },
         {
           "account": "m05",
           "amount": 59000000
-        },
-        {
-          "account": "m08",
-          "amount": 19000000
         },
         {
           "account": "house",
@@ -220,20 +220,20 @@
     ],
     "rent": [],
     "transactions": [
-      "0.0.11719025@1796374761.940495267"
+      "0.0.11719025@1796376221.526253494"
     ],
     "deaths": [],
     "births": [],
     "wealth": {
-      "house": 12558626218,
-      "m01": 130000000,
-      "m02": 261000000,
+      "house": 19638519276,
+      "m01": 135000000,
+      "m02": 270000000,
       "m03": 70000000,
       "m04": 115000000,
-      "m05": 232000000,
-      "m06": 168000000,
+      "m05": 173000000,
+      "m06": 232000000,
       "m07": 50000000,
-      "m08": 69000000
+      "m08": 50000000
     }
   }
 }

@@ -29,9 +29,9 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 | Job briefs (`jobs/`) | Drafted by `npm run jobs:draft` from scouted tokens: 30 training jobs (live on testnet) and 20 held-out jobs (recorded, testnet and mainnet). **Not yet edited or approved by the builder**; `npm run jobs:check` works out each answer |
 | Training and held-out runs, results | Commands built (`npm run train`, `heldout`, `model:check`) and tried on testnet with a scripted expert in place of the model. **No run with real minds yet** |
 | ENS registry | Not started |
-| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay. It shows `sample-1`, a scripted pipeline test, until there is a real run. **Not deployed**; resolving ENS names waits on the registry |
+| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay. It shows `sample-2`, a scripted pipeline test, until there is a real run. **Not deployed**; resolving ENS names waits on the registry |
 | Single-agent baseline (`npm run baseline`) | Built and tried on the 20 held-out jobs with the scripted expert. **Not yet run with the model** |
-| Replay from public data (`npm run replay -- --run <name>`) | Built. It recomputes a run from the three topics and the mirror node alone, with the engine's own code. The 9-job testnet sample matched: every settlement, all 12 balances, all 9 rule commitments. Deaths and void jobs are tested against the fake chain only |
+| Replay from public data (`npm run replay -- --run <name>`) | Built. It recomputes a run from the three topics and the mirror node alone, with the engine's own code. The 9-job testnet sample (`sample-2`, a scripted pipeline test) matched: every settlement, all 12 balances, all 9 rule commitments. Deaths and void jobs are tested against the fake chain only |
 
 Run the checks with `npm install && npm run check`.
 

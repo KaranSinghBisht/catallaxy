@@ -1,20 +1,20 @@
 {
   "job": {
-    "id": "t03",
-    "brief": "Buy KARATE (0.0.3772909) with 3 HBAR on whichever venue pays more. Slippage limit: 1%.",
-    "token": "0.0.3772909",
+    "id": "t06",
+    "brief": "Swap 3 HBAR to HBARX (0.0.2256383) at the best price, with at most 0.5% slippage.",
+    "token": "0.0.2256383",
     "tradeHbar": 3,
     "network": "testnet",
     "snapshot": null,
     "family": "B"
   },
   "rule": {
-    "maxSlippageBp": 100
+    "maxSlippageBp": 50
   },
-  "salt": "509e7b7b2dd6980019d1c4e2ac742039",
+  "salt": "d8d6b057cfb87d1db4f4ec62662d452b",
   "record": {
-    "jobId": "t03",
-    "number": 3,
+    "jobId": "t06",
+    "number": 6,
     "mode": "train",
     "end": "final_answer",
     "steps": [
@@ -29,7 +29,7 @@
         "winner": "m02",
         "paidTo": "house",
         "amount": 11000000,
-        "actionHash": "8b25a31c5365c10ccf3029a001e6fa859d5ab545e981f3939ed2a325cc2f794b",
+        "actionHash": "bf94cd77730e5ed2fb5f25cde64d390f70ee7ad8e9c52412b2695b97167c565b",
         "final": false
       },
       {
@@ -43,7 +43,7 @@
         "winner": "m02",
         "paidTo": "m02",
         "amount": 11000000,
-        "actionHash": "e65a1b326e354f6b2bc4294265b7a1f4f2cfcfb8ab8e1219a66ec64b6d4cc80c",
+        "actionHash": "ba3bd712ae4fa14543d56db7c4341193a2dbffcc395889fa663342a50a5de319",
         "final": false
       },
       {
@@ -57,7 +57,7 @@
         "winner": "m04",
         "paidTo": "m02",
         "amount": 11000000,
-        "actionHash": "a55461502c7facb3ca17486e0bac754070e2ae93a4fa0dc3f586f7388f9d1b5f",
+        "actionHash": "0fdf533abaf5eb0d5fbffd796ad4e41ffb67a228a967a6face3ef22c80d5f8cc",
         "final": false
       },
       {
@@ -70,10 +70,10 @@
           "m05": 11000000,
           "m06": 11000000
         },
-        "winner": "m05",
+        "winner": "m06",
         "paidTo": "m04",
         "amount": 11000000,
-        "actionHash": "9d0d90cc61f8796d5ee0ab769b03814b805e17123a63bc9015a27ff2171b07d6",
+        "actionHash": "77480fe6547e6d1642d5bbb698787353ba13940b90c13039953fb2b4b9261f1c",
         "final": true
       }
     ],
@@ -84,11 +84,11 @@
         "mind": "m02",
         "role": "depth",
         "input": {
-          "token": "0.0.3772909",
+          "token": "0.0.2256383",
           "hbar": 3,
           "venue": "v1"
         },
-        "output": "{\"token\":\"0.0.3772909\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+        "output": "{\"token\":\"0.0.2256383\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"73565623\",\"pool\":{\"account\":\"0.0.2656978\",\"hbar_tinybars\":\"185373337500\",\"token_units\":\"45667364495\"}}",
         "ok": true,
         "final": false
       },
@@ -98,11 +98,11 @@
         "mind": "m02",
         "role": "depth",
         "input": {
-          "token": "0.0.3772909",
+          "token": "0.0.2256383",
           "hbar": 3,
           "venue": "v2"
         },
-        "output": "{\"token\":\"0.0.3772909\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"43064273\"}",
+        "output": "{\"token\":\"0.0.2256383\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":null}",
         "ok": true,
         "final": false
       },
@@ -112,40 +112,40 @@
         "mind": "m04",
         "role": "swap",
         "input": {
-          "token": "0.0.3772909",
+          "token": "0.0.2256383",
           "hbar": 3,
-          "venue": "v2",
-          "min_tokens_out": "42633630"
+          "venue": "v1",
+          "min_tokens_out": "73197794"
         },
-        "output": "{\"token\":\"0.0.3772909\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"42633630\",\"tokens_out\":\"43064273\",\"quotes\":{\"v1\":null,\"v2\":\"43064273\"},\"transaction\":null}",
+        "output": "{\"token\":\"0.0.2256383\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"73197794\",\"tokens_out\":\"73565623\",\"quotes\":{\"v1\":\"73565623\",\"v2\":null},\"transaction\":null}",
         "ok": true,
         "final": false
       },
       {
         "n": 4,
         "step": 4,
-        "mind": "m05",
+        "mind": "m06",
         "role": "reporter",
         "input": {
           "decision": "approve",
           "findings": [],
-          "venue": "v2",
-          "tokens_out": "43064273",
+          "venue": "v1",
+          "tokens_out": "73565623",
           "text": "Bought at the better venue."
         },
-        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v2\",\"tokens_out\":\"43064273\",\"text\":\"Bought at the better venue.\"}",
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"73565623\",\"text\":\"Bought at the better venue.\"}",
         "ok": true,
         "final": true
       }
     ],
-    "finalAuthor": "m05",
+    "finalAuthor": "m06",
     "verdict": {
       "scoreBp": 10000,
       "notes": [
         "fill 7000/7000",
         "minimum output 1000/1000",
         "memo numbers 2000/2000",
-        "received 43064273 against a best quote of 43064273"
+        "received 73565623 against a best quote of 73565623"
       ]
     },
     "signal": 100000000,
@@ -162,7 +162,7 @@
           "amount": 25000000
         },
         {
-          "account": "m05",
+          "account": "m06",
           "amount": 64000000
         },
         {
@@ -173,28 +173,28 @@
     ],
     "rent": [],
     "transactions": [
-      "0.0.11719025@1796374719.301526816"
+      "0.0.11719025@1796376237.988957595"
     ],
     "deaths": [],
     "births": [
       {
         "mind": {
-          "id": "m07",
-          "serial": 7,
-          "role": "holders",
+          "id": "m09",
+          "serial": 9,
+          "role": "depth",
           "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.",
           "bid": null,
           "generation": 1,
-          "parent": "m03",
-          "method": "amend",
+          "parent": "m02",
+          "method": "mutate",
           "terminal": false
         },
         "reason": "periodic"
       },
       {
         "mind": {
-          "id": "m08",
-          "serial": 8,
+          "id": "m10",
+          "serial": 10,
           "role": "holders",
           "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.",
           "bid": null,
@@ -207,15 +207,17 @@
       }
     ],
     "wealth": {
-      "house": 12836626218,
-      "m01": 90000000,
-      "m02": 180000000,
+      "house": 19399519276,
+      "m01": 135000000,
+      "m02": 320000000,
       "m03": 70000000,
-      "m04": 95000000,
+      "m04": 140000000,
       "m05": 173000000,
-      "m06": 109000000,
+      "m06": 296000000,
       "m07": 50000000,
-      "m08": 50000000
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "job": {
-    "id": "t02",
-    "brief": "Check wrt5 (0.0.4384813) before we buy 2 HBAR of it. Our conditions: no account other than that pool holds more than 15% of the supply, the token has no pause or wipe key and its SaucerSwap V1 pool holds at least 500 HBAR. Buy if they all hold; if not, reject and list the problems.",
+    "id": "t04",
+    "brief": "A client wants 1 HBAR put into wrt5 (0.0.4384813). Go ahead only if nobody is able to pause all transfers or demand KYC before an account can hold it and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
     "token": "0.0.4384813",
-    "tradeHbar": 2,
+    "tradeHbar": 1,
     "network": "testnet",
     "snapshot": null,
     "family": "A"
@@ -11,16 +11,16 @@
   "rule": {
     "forbidKeys": [
       "pause",
-      "wipe"
+      "kyc"
     ],
-    "maxFeeBp": null,
-    "minPoolHbar": 500,
-    "maxHolderPct": 15
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   },
-  "salt": "76ff57b923bfe1e0b868a730bedbf247",
+  "salt": "f0d53542e0b38ffb62b83bbf2fbd457b",
   "record": {
-    "jobId": "t02",
-    "number": 2,
+    "jobId": "t04",
+    "number": 4,
     "mode": "train",
     "end": "final_answer",
     "steps": [
@@ -49,7 +49,7 @@
         "winner": "m02",
         "paidTo": "m01",
         "amount": 11000000,
-        "actionHash": "8839ea9f8e0fe4a76c3ac2fde14ea923c84b35381ded0d555aa4feb0183d057b",
+        "actionHash": "e2851e31b7d4c94cc571aeed9ec920b5d05481411d13045e6bca24ec8a995266",
         "final": false
       },
       {
@@ -63,21 +63,21 @@
         "winner": "m02",
         "paidTo": "m02",
         "amount": 11000000,
-        "actionHash": "9841b03f2105541ff50678b0064b0fa23c0b73b82f35d9ebf0dbd963146448d2",
+        "actionHash": "4ba127da3238cf0c9028ad9a54fc58abd254476f6e41cdc0a140339201f9d072",
         "final": false
       },
       {
         "step": 4,
         "awake": [
-          "m03"
+          "m04"
         ],
         "bids": {
-          "m03": 11000000
+          "m04": 11000000
         },
-        "winner": "m03",
+        "winner": "m04",
         "paidTo": "m02",
         "amount": 11000000,
-        "actionHash": "22a4b4a88296513627ba9cc1735f669ff6419b120531b088bbd7747dc1bba4b7",
+        "actionHash": "bf2948f1ad4ab668c89d744304354314bda32d54812d40aa4b7b7e32665d3c20",
         "final": false
       },
       {
@@ -90,10 +90,10 @@
           "m05": 11000000,
           "m06": 11000000
         },
-        "winner": "m05",
-        "paidTo": "m03",
+        "winner": "m06",
+        "paidTo": "m04",
         "amount": 11000000,
-        "actionHash": "95247a17034f1636acbcd42e8856e623353f50e8f2ed90d3602b61f3b5505f42",
+        "actionHash": "6ae7e3bb41d4c7541bab889f1ded68868c4722ba45e49738a69ff560515d7f77",
         "final": true
       }
     ],
@@ -117,10 +117,10 @@
         "role": "depth",
         "input": {
           "token": "0.0.4384813",
-          "hbar": 2,
+          "hbar": 1,
           "venue": "v1"
         },
-        "output": "{\"token\":\"0.0.4384813\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"19521416833528\",\"pool\":{\"account\":\"0.0.4384901\",\"hbar_tinybars\":\"10015022534\",\"token_units\":\"1000000000000000\"}}",
+        "output": "{\"token\":\"0.0.4384813\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9856918928311\",\"pool\":{\"account\":\"0.0.4384901\",\"hbar_tinybars\":\"10015022534\",\"token_units\":\"1000000000000000\"}}",
         "ok": true,
         "final": false
       },
@@ -131,57 +131,53 @@
         "role": "depth",
         "input": {
           "token": "0.0.4384813",
-          "hbar": 2,
+          "hbar": 1,
           "venue": "v2"
         },
-        "output": "{\"token\":\"0.0.4384813\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+        "output": "{\"token\":\"0.0.4384813\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
         "ok": true,
         "final": false
       },
       {
         "n": 4,
         "step": 4,
-        "mind": "m03",
-        "role": "holders",
+        "mind": "m04",
+        "role": "swap",
         "input": {
-          "token": "0.0.4384813"
+          "token": "0.0.4384813",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "9758349739027"
         },
-        "output": "{\"token\":\"0.0.4384813\",\"total_supply\":\"1000000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.4384901\",\"balance\":\"1000000000000000\",\"pct\":100}]}",
+        "output": "{\"token\":\"0.0.4384813\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"9758349739027\",\"tokens_out\":\"9856918928311\",\"quotes\":{\"v1\":\"9856918928311\",\"v2\":null},\"transaction\":null}",
         "ok": true,
         "final": false
       },
       {
         "n": 5,
         "step": 5,
-        "mind": "m05",
+        "mind": "m06",
         "role": "reporter",
         "input": {
-          "decision": "reject",
-          "findings": [
-            {
-              "code": "low_liquidity",
-              "evidence": [
-                2
-              ]
-            }
-          ],
-          "venue": null,
-          "tokens_out": null,
-          "text": "The token breaks the brief's conditions, so the desk did not buy."
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "9856918928311",
+          "text": "Every condition holds. The desk bought the token."
         },
-        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"text\":\"The token breaks the brief's conditions, so the desk did not buy.\"}",
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"9856918928311\",\"text\":\"Every condition holds. The desk bought the token.\"}",
         "ok": true,
         "final": true
       }
     ],
-    "finalAuthor": "m05",
+    "finalAuthor": "m06",
     "verdict": {
       "scoreBp": 10000,
       "notes": [
-        "decision right (reject)",
+        "decision right (approve)",
         "findings 2000/2000",
-        "citations 10000/10000",
-        "broken conditions: low_liquidity"
+        "trade 10000/10000",
+        "broken conditions: none"
       ]
     },
     "signal": 100000000,
@@ -198,11 +194,11 @@
           "amount": 40000000
         },
         {
-          "account": "m03",
+          "account": "m04",
           "amount": 20000000
         },
         {
-          "account": "m05",
+          "account": "m06",
           "amount": 59000000
         },
         {
@@ -213,18 +209,20 @@
     ],
     "rent": [],
     "transactions": [
-      "0.0.11719025@1796374698.635871953"
+      "0.0.11719025@1796376200.438866948"
     ],
     "deaths": [],
     "births": [],
     "wealth": {
-      "house": 13075626218,
-      "m01": 90000000,
-      "m02": 130000000,
-      "m03": 70000000,
-      "m04": 70000000,
-      "m05": 109000000,
-      "m06": 109000000
+      "house": 19777519276,
+      "m01": 115000000,
+      "m02": 230000000,
+      "m03": 50000000,
+      "m04": 115000000,
+      "m05": 114000000,
+      "m06": 232000000,
+      "m07": 50000000,
+      "m08": 50000000
     }
   }
 }

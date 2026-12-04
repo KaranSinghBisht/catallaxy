@@ -1,8 +1,8 @@
 {
   "job": {
     "id": "t01",
-    "brief": "Check sUSD (0.0.10646401) before we buy 2 HBAR of it. Our conditions: transfers of it carry no custom fee and the token has no pause key. Buy if they all hold; if not, reject and list the problems.",
-    "token": "0.0.10646401",
+    "brief": "Buy 2 HBAR of B45LP (0.0.7873879) only if it charges no fee on transfers, its SaucerSwap V1 pool holds at least 100 HBAR and no key exists that lets someone wipe a balance, demand KYC before an account can hold it or freeze an account. Otherwise refuse and say why.",
+    "token": "0.0.7873879",
     "tradeHbar": 2,
     "network": "testnet",
     "snapshot": null,
@@ -10,10 +10,12 @@
   },
   "rule": {
     "forbidKeys": [
-      "pause"
+      "wipe",
+      "kyc",
+      "freeze"
     ],
     "maxFeeBp": 0,
-    "minPoolHbar": null,
+    "minPoolHbar": 100,
     "maxHolderPct": null
   },
   "salt": "85d6a490cf5359d843e2e48f214ba210",
@@ -34,7 +36,7 @@
         "winner": "m01",
         "paidTo": "house",
         "amount": 11000000,
-        "actionHash": "986d652b0a17e5a10cfeb7a1091daffa901412ecac96079141a41753873b7da8",
+        "actionHash": "f63e0570c86c9006e67177dc5b29180614e4caa9ad388690533ed23af56a8d33",
         "final": false
       },
       {
@@ -48,7 +50,7 @@
         "winner": "m02",
         "paidTo": "m01",
         "amount": 11000000,
-        "actionHash": "26e885a40fa7c4952a3f9611b52dd20598eb7ce4fe95e943e93efb80ce12ed57",
+        "actionHash": "c04b1dba3effab1d9d64bb433d209a01a65a812beeb8b17298c100dd2a257ae4",
         "final": false
       },
       {
@@ -62,7 +64,7 @@
         "winner": "m02",
         "paidTo": "m02",
         "amount": 11000000,
-        "actionHash": "d2fda487f8eaf863554060eeb6cd1b13ca3ffb537b3d49a14cbe1b427afee11e",
+        "actionHash": "4ce5ae02861be10a7a729e658e821c9ebc5a0b41898044f98072c8b2c9fed1b0",
         "final": false
       },
       {
@@ -76,7 +78,7 @@
         "winner": "m04",
         "paidTo": "m02",
         "amount": 11000000,
-        "actionHash": "5d9c536951dd253e3ac5534ea93ccd5ed3f86c83a717158da4f829b058294a48",
+        "actionHash": "8c2c479ea0610f9f3280e0437f9aff41c24df874a1a215f8e2bf2ea4f67020b4",
         "final": false
       },
       {
@@ -92,7 +94,7 @@
         "winner": "m06",
         "paidTo": "m04",
         "amount": 11000000,
-        "actionHash": "b2538f6f1d7436d260c08ee6f871766d08fcff980409ded8e5ab90ebf15816c9",
+        "actionHash": "4468296c37b8f7be8b6867306168370221f097350b753ca11297eeb22f871ec8",
         "final": true
       }
     ],
@@ -103,9 +105,9 @@
         "mind": "m01",
         "role": "powers",
         "input": {
-          "token": "0.0.10646401"
+          "token": "0.0.7873879"
         },
-        "output": "{\"token\":\"0.0.10646401\",\"name\":\"Sanad Demo USD (test only)\",\"symbol\":\"sUSD\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000\",\"treasury_account_id\":\"0.0.9570295\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"02bb26805d557808…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"02bb26805d557808…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "output": "{\"token\":\"0.0.7873879\",\"name\":\"B45LP Test\",\"symbol\":\"B45LP\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7873846\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b6cae003\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b6cae003\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b6cae003\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
         "ok": true,
         "final": false
       },
@@ -115,11 +117,11 @@
         "mind": "m02",
         "role": "depth",
         "input": {
-          "token": "0.0.10646401",
+          "token": "0.0.7873879",
           "hbar": 2,
           "venue": "v1"
         },
-        "output": "{\"token\":\"0.0.10646401\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"18488905\",\"pool\":{\"account\":\"0.0.10646574\",\"hbar_tinybars\":\"10369749360\",\"token_units\":\"980000000\"}}",
+        "output": "{\"token\":\"0.0.7873879\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"449323599992\",\"pool\":{\"account\":\"0.0.7873881\",\"hbar_tinybars\":\"19770617155\",\"token_units\":\"45000000000000\"}}",
         "ok": true,
         "final": false
       },
@@ -129,11 +131,11 @@
         "mind": "m02",
         "role": "depth",
         "input": {
-          "token": "0.0.10646401",
+          "token": "0.0.7873879",
           "hbar": 2,
           "venue": "v2"
         },
-        "output": "{\"token\":\"0.0.10646401\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+        "output": "{\"token\":\"0.0.7873879\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
         "ok": true,
         "final": false
       },
@@ -143,12 +145,12 @@
         "mind": "m04",
         "role": "swap",
         "input": {
-          "token": "0.0.10646401",
+          "token": "0.0.7873879",
           "hbar": 2,
           "venue": "v1",
-          "min_tokens_out": "18304015"
+          "min_tokens_out": "444830363992"
         },
-        "output": "{\"token\":\"0.0.10646401\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"18304015\",\"tokens_out\":\"18488905\",\"quotes\":{\"v1\":\"18488905\",\"v2\":null},\"transaction\":null}",
+        "output": "{\"token\":\"0.0.7873879\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"444830363992\",\"tokens_out\":\"449323599992\",\"quotes\":{\"v1\":\"449323599992\",\"v2\":null},\"transaction\":null}",
         "ok": true,
         "final": false
       },
@@ -161,10 +163,10 @@
           "decision": "approve",
           "findings": [],
           "venue": "v1",
-          "tokens_out": "18488905",
+          "tokens_out": "449323599992",
           "text": "Every condition holds. The desk bought the token."
         },
-        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"18488905\",\"text\":\"Every condition holds. The desk bought the token.\"}",
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"449323599992\",\"text\":\"Every condition holds. The desk bought the token.\"}",
         "ok": true,
         "final": true
       }
@@ -208,12 +210,12 @@
     ],
     "rent": [],
     "transactions": [
-      "0.0.11719025@1796374679.066776919"
+      "0.0.11719025@1796376135.455206975"
     ],
     "deaths": [],
     "births": [],
     "wealth": {
-      "house": 13214626218,
+      "house": 20294519276,
       "m01": 70000000,
       "m02": 90000000,
       "m03": 50000000,
