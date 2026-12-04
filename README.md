@@ -273,6 +273,11 @@ For anything on chain, copy `.env.example` to `.env` (git ignores it) and fill i
 Then `npm run model:check` (three calls, under a cent), and a run as below. The dashboard is
 `npm run web:dev`.
 
+**Deploying the dashboard.** It is a static site with no server: `npm --prefix web ci && npm --prefix web run build`
+writes `web/dist`, which works from any static host and under any path (hash routing, relative links). On GitHub,
+[`.github/workflows/dashboard.yml`](.github/workflows/dashboard.yml) tests, builds and publishes it to GitHub Pages on
+every push to `main` that changes `web/`, once Pages is set to "GitHub Actions" in the repository's settings.
+
 ## Running it
 
 ### The order of a run
