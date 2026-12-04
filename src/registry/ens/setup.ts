@@ -113,13 +113,14 @@ class Setup {
     const existing = await this.options.publicClient.readContract({ address: holder, abi: registryAbi, functionName: "getSubregistry", args: [label] });
     if (existing !== zeroAddress) return this.reuseRegistry(name, existing, holder, label);
 
+    const how = await this.howToAttach(holder, label, name);
     const salt = registrySalt(name);
     const address = await this.predict(salt);
     const data = encodeFunctionData({ abi: registryInitAbi, functionName: "initialize", args: [[{ account: this.writer, roleBitmap: ALL_ROLES }]] });
     const fromBlock = (await this.hasCode(address))
       ? await this.deploymentBlock(address)
       : await this.deploy(`deploy the subname registry for ${name}`, SEPOLIA_ENS.userRegistryImpl, salt, data, address);
-    await this.attach(holder, label, name, address, resolver);
+    await this.attach(how, holder, label, name, address, resolver);
     await this.setCanonicalParent(address, holder, label);
     return { address, fromBlock };
   }
@@ -133,22 +134,35 @@ class Setup {
     return { address, fromBlock: await this.deploymentBlock(address) };
   }
 
-  /** Points `name` at `registry`: setSubregistry if the writer holds the name, else register it. */
-  private async attach(holder: Address, label: string, name: string, registry: Address, resolver: Address): Promise<void> {
-    const { publicClient, walletClient: wallet } = this.options;
+  /**
+   * Read-only, before anything is deployed: a registered name the writer controls gets
+   * setSubregistry; a free label under one of our registries gets registered. Anything else stops
+   * here, so no registry is deployed for a name it could never be attached to.
+   */
+  private async howToAttach(holder: Address, label: string, name: string): Promise<"setSubregistry" | "register"> {
+    const { publicClient } = this.options;
     const id = BigInt(labelhash(label));
     const status = await publicClient.readContract({ address: holder, abi: registryAbi, functionName: "getStatus", args: [id] });
     if (status === STATUS.registered) {
       const allowed = await publicClient.readContract({ address: holder, abi: registryAbi, functionName: "hasRoles", args: [id, REGISTRY_ROLES.setSubregistry, this.writer] });
       if (!allowed) throw new Error(`${this.writer} may not change the subregistry of ${name}; the writer must own ${name}`);
-      const hash = await wallet.writeContract({ address: holder, abi: registryAbi, functionName: "setSubregistry", args: [id, registry], chain: wallet.chain, account: wallet.account });
-      await this.confirm(`attach the registry to ${name}`, hash);
-      return;
+      return "setSubregistry";
     }
     if (getAddress(holder) === getAddress(SEPOLIA_ENS.ethRegistry)) {
       throw new Error(`${name} is not registered. Register it first at ${ensApp(name)} with the writer ${this.writer} as owner`);
     }
     if (status === STATUS.reserved) throw new Error(`${name} is reserved in its parent's registry`);
+    return "register";
+  }
+
+  private async attach(how: "setSubregistry" | "register", holder: Address, label: string, name: string, registry: Address, resolver: Address): Promise<void> {
+    const wallet = this.options.walletClient;
+    if (how === "setSubregistry") {
+      const args = [BigInt(labelhash(label)), registry] as const;
+      const hash = await wallet.writeContract({ address: holder, abi: registryAbi, functionName: "setSubregistry", args, chain: wallet.chain, account: wallet.account });
+      await this.confirm(`attach the registry to ${name}`, hash);
+      return;
+    }
     const args = [label, this.writer, registry, resolver, 0n, NEVER_EXPIRES] as const;
     const hash = await wallet.writeContract({ address: holder, abi: registryAbi, functionName: "register", args, chain: wallet.chain, account: wallet.account });
     await this.confirm(`register ${name} with its own subname registry`, hash);
