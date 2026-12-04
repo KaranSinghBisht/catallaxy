@@ -117,6 +117,8 @@ const writeTool: Anthropic.Tool = {
   input_schema: strictSchema(strategySchema),
 };
 
+const toolUses = (reply: ModelReply) => reply.content.flatMap((block) => (block.type === "tool_use" ? [block] : []));
+
 /** Errors that will repeat on every call until a person changes something. */
 function isFatal(error: unknown): boolean {
   return (
@@ -158,9 +160,10 @@ export class AnthropicModel implements ModelPort {
   /**
    * One metered call. Stops the run at a spend cap and whenever the API gives no answer, even after
    * the client's own retries: a mind must never pay for an outage. Only an answer that came back
-   * and cannot be used (see ModelError) spoils the one action.
+   * and cannot be used (see ModelError) spoils the one action. With `keepWholeCalls`, a reply cut
+   * off by the output cap is kept if a whole tool call came before the cut.
    */
-  private ask(kind: CallTrace["kind"], body: ModelRequest): Promise<ModelReply> {
+  private ask(kind: CallTrace["kind"], body: ModelRequest, keepWholeCalls = false): Promise<ModelReply> {
     return this.limit(async () => {
       const cap = this.deps.meter.capReached();
       if (cap !== null) throw new StopRun(`the model spend cap for the ${cap} is reached`);
@@ -172,7 +175,8 @@ export class AnthropicModel implements ModelPort {
       }
       this.deps.meter.charge(kind, reply.usage);
       if (reply.stop_reason === "refusal") throw new ModelError("the model declined to answer");
-      if (reply.stop_reason === "max_tokens") throw new ModelError(`the answer was cut off (${glimpse(reply)})`);
+      const whole = reply.stop_reason === "max_tokens" && keepWholeCalls && toolUses(reply).length > 1;
+      if (reply.stop_reason === "max_tokens" && !whole) throw new ModelError(`the answer was cut off (${glimpse(reply)})`);
       return reply;
     });
   }
@@ -234,7 +238,9 @@ export class AnthropicModel implements ModelPort {
 
   /**
    * One step of the baseline agent: the same model, effort and output cap as a mind's action, all of
-   * `call.roles` offered, and exactly one tool call required. Returns the tool's name and input.
+   * `call.roles` offered, and one tool call played. Returns the tool's name and input. A reply with
+   * several calls plays its first, as a mind's reply is read: through OpenRouter the request's
+   * `disable_parallel_tool_use` does not hold, and a step lost to it would handicap the baseline.
    */
   async choose(call: SoloCall): Promise<{ role: string; input: unknown }> {
     const reply = await this.ask("act", {
@@ -246,11 +252,13 @@ export class AnthropicModel implements ModelPort {
       messages: [{ role: "user", content: call.turn }],
       tools: call.roles.map((role) => this.toolOf(role)),
       tool_choice: { type: "any", disable_parallel_tool_use: true },
-    });
-    const uses = reply.content.flatMap((block) => (block.type === "tool_use" ? [block] : []));
-    const [use] = uses;
-    if (uses.length !== 1 || use === undefined) throw new ModelError(`the model made ${uses.length} tool calls, not one`);
+    }, true);
+    const uses = toolUses(reply);
+    // A reply cut off by the output cap ends in a call that may be unfinished; the calls before it are whole.
+    const [use] = reply.stop_reason === "max_tokens" ? uses.slice(0, -1) : uses;
+    if (use === undefined) throw new ModelError("the model made no tool call");
     if (!call.roles.includes(use.name)) throw new ModelError("the model called a tool that was not offered");
+    if (uses.length > 1) this.deps.log.warn("several tool calls; the first is played", { job: call.job, step: call.step, calls: uses.length, cut: reply.stop_reason === "max_tokens", played: use.name });
     this.deps.trace?.({
       kind: "act",
       mind: "solo",
