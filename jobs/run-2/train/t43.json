@@ -1,17 +1,15 @@
 {
   "id": "t43",
-  "token": "0.0.4829014",
+  "token": "0.0.6248796",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check Y (0.0.4829014) before we buy 2 HBAR of it. Our conditions: the token has no wipe key and any transfer fee is at most 0.5%. Buy if they all hold; if not, reject and list the problems.",
+  "tradeHbar": 1,
+  "brief": "Buy 1 HBAR of DEMO (0.0.6248796) only if there is at least 100 HBAR in its V1 pool against HBAR, any transfer fee is at most 0.5% and no account other than that pool holds more than 10% of the supply. Otherwise refuse and say why.",
   "rule": {
-    "forbidKeys": [
-      "wipe"
-    ],
+    "forbidKeys": [],
     "maxFeeBp": 50,
-    "minPoolHbar": null,
-    "maxHolderPct": null
+    "minPoolHbar": 100,
+    "maxHolderPct": 10
   }
 }

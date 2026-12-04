@@ -1,22 +1,21 @@
 {
   "id": "h09",
-  "token": "0.0.10898022",
-  "network": "testnet",
+  "token": "0.0.1055495",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check V4ED (0.0.10898022) before we buy 2 HBAR of it. Our conditions: no account other than that pool holds more than 20% of the supply and no key exists that lets someone wipe a balance, demand KYC before an account can hold it or freeze an account. Buy if they all hold; if not, reject and list the problems.",
+  "family": "F",
+  "kind": "pending",
+  "tradeHbar": 25,
+  "brief": "The client is about to sign a 25 HBAR move into LINK[hts] (0.0.1055495). Check it first: keep it only if nobody is able to pause all transfers and no account other than that pool holds more than 75% of the supply. If not, cancel the move and list the problems. Do not swap.",
   "rule": {
     "forbidKeys": [
-      "wipe",
-      "kyc",
-      "freeze"
+      "pause"
     ],
     "maxFeeBp": null,
     "minPoolHbar": null,
-    "maxHolderPct": 20
+    "maxHolderPct": 75
   }
 }

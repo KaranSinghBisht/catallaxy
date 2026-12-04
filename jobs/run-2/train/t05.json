@@ -2,14 +2,17 @@
   "id": "t05",
   "token": "0.0.2256383",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "A client asks how deep the SaucerSwap V1 pool of HBARX (0.0.2256383) is: the most of the token one sale for HBAR can take with an average price no more than 5% worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 20,
+  "brief": "Set up a 20 HBAR move from the client into HBARX (0.0.2256383) for the client to sign, but only if it takes no more than 1% of a transfer in fees, nobody is able to wipe a balance and its SaucerSwap V1 pool holds at least 1,000 HBAR. Otherwise propose no move and say why. Do not swap.",
   "rule": {
-    "maxImpactBp": 500
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": 1000,
+    "maxHolderPct": null
   }
 }

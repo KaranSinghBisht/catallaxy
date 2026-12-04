@@ -1,15 +1,22 @@
 {
   "id": "h18",
-  "token": "0.0.5449",
+  "token": "0.0.10674431",
   "network": "testnet",
   "snapshot": {
-    "block": 43901436,
-    "timestamp": "1796349082.073210104"
+    "block": 43900492,
+    "timestamp": "1796347156.183295012"
   },
-  "family": "B",
-  "tradeHbar": 2,
-  "brief": "Buy USDC (0.0.5449) with 2 HBAR on whichever venue pays more. Slippage limit: 1%.",
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 25,
+  "brief": "Set up a 25 HBAR move from the client into LBD (0.0.10674431) for the client to sign, but only if nobody is able to freeze an account or wipe a balance and it takes no more than 0.5% of a transfer in fees. Otherwise propose no move and say why. Do not swap.",
   "rule": {
-    "maxSlippageBp": 100
+    "forbidKeys": [
+      "freeze",
+      "wipe"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

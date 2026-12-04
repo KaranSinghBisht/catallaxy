@@ -4,14 +4,16 @@
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 1,
-  "brief": "A client wants 1 HBAR put into BBND (0.0.5272205). Go ahead only if transfers of it carry no custom fee and nobody is able to freeze an account. If any of that fails, do not buy, and name what failed.",
+  "tradeHbar": 2,
+  "brief": "Check BBND (0.0.5272205) before we buy 2 HBAR of it. Our conditions: no key exists that lets someone pause all transfers, wipe a balance or demand KYC before an account can hold it, its SaucerSwap V1 pool holds at least 5,000 HBAR and its largest holder, leaving the pool aside, has at most 50% of the supply. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
     "forbidKeys": [
-      "freeze"
+      "pause",
+      "wipe",
+      "kyc"
     ],
-    "maxFeeBp": 0,
-    "minPoolHbar": null,
-    "maxHolderPct": null
+    "maxFeeBp": null,
+    "minPoolHbar": 5000,
+    "maxHolderPct": 50
   }
 }

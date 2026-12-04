@@ -1,15 +1,21 @@
 {
   "id": "h27",
-  "token": "0.0.7814397",
+  "token": "0.0.5225644",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "E",
+  "family": "G",
   "tradeHbar": 1,
-  "brief": "Size a sale for us without making it: the largest amount of FFT (0.0.7814397) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 0.5% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+  "brief": "Provide liquidity to the SaucerSwap V1 pool of BONACCI (0.0.5225644) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if no account other than that pool holds more than 25% of the supply, the token has no wipe or pause key and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise buy nothing and name what failed.",
   "rule": {
-    "maxImpactBp": 50
+    "forbidKeys": [
+      "wipe",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 500,
+    "maxHolderPct": 25
   }
 }

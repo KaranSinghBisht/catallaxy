@@ -1,7 +1,7 @@
 {
   "id": "h26",
   "family": "C",
-  "brief": "Find the best yield for 300 HBAR among the pools on the desk's list. Nothing the issuer can freeze: no pool holding a token with a freeze key. Give the split in whole percent, by pool ID. Do not trade.",
+  "brief": "Find the best yield for 200 HBAR among the pools on the desk's list. Skip any pool with less than $250,000 locked. Nothing the issuer can freeze: no pool holding a token with a freeze key. Reward tokens do not count: judge pools by their fee yield alone. Put at most 50% in a single pool. Answer with the split in whole percent; keep any rest as cash. Do not trade.",
   "token": "0.0.1456986",
   "tradeHbar": 1,
   "network": "mainnet",
@@ -9,7 +9,7 @@
     "block": 103100009,
     "timestamp": "1796349078.888876358"
   },
-  "cashHbar": 300,
+  "cashHbar": 200,
   "pools": [
     {
       "pool": "0bf189d7-d9b5-5df8-8575-44cb99510556",
@@ -190,11 +190,11 @@
     }
   ],
   "rule": {
-    "minTvlUsd": null,
+    "minTvlUsd": 250000,
     "noFreeze": true,
-    "feesOnly": false,
+    "feesOnly": true,
     "singleOnly": false,
-    "maxPoolPct": null,
+    "maxPoolPct": 50,
     "minCashPct": null
   }
 }

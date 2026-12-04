@@ -1,20 +1,18 @@
 {
   "id": "h01",
-  "token": "0.0.7812370",
+  "token": "0.0.5202784",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "A",
-  "tradeHbar": 2,
-  "brief": "Check LPTRADE (0.0.7812370) before we buy 2 HBAR of it. Our conditions: no key exists that lets someone wipe a balance and there is at least 100 HBAR in its V1 pool against HBAR. Buy if they all hold; if not, reject and list the problems.",
+  "family": "G",
+  "tradeHbar": 1,
+  "brief": "A client wants to earn the trading fees of the V1 pool of HASB (0.0.5202784). If it takes no more than 0.5% of a transfer in fees, there is at least 500 HBAR in its V1 pool against HBAR and its largest holder, leaving the pool aside, has at most 75% of the supply, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
-    "forbidKeys": [
-      "wipe"
-    ],
-    "maxFeeBp": null,
-    "minPoolHbar": 100,
-    "maxHolderPct": null
+    "forbidKeys": [],
+    "maxFeeBp": 50,
+    "minPoolHbar": 500,
+    "maxHolderPct": 75
   }
 }

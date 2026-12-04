@@ -1,15 +1,19 @@
 {
   "id": "t15",
-  "token": "0.0.4739283",
+  "token": "0.0.3683120",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "How much S_TEST (0.0.4739283) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 25,
+  "brief": "Set up a 25 HBAR move from the client into MOUTH (0.0.3683120) for the client to sign, but only if it charges no fee on transfers, there is at least 100 HBAR in its V1 pool against HBAR and no key exists that lets someone pause all transfers or freeze an account. Otherwise propose no move and say why. Do not swap.",
   "rule": {
-    "maxImpactBp": 300
+    "forbidKeys": [
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
   }
 }

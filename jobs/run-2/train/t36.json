@@ -1,15 +1,19 @@
 {
   "id": "t36",
-  "token": "0.0.8499698",
+  "token": "0.0.5768866",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "Size a sale for us without making it: the largest amount of TQF (0.0.8499698) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 3% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "pending",
+  "tradeHbar": 50,
+  "brief": "A 50 HBAR move from the client into TIOT qa (0.0.5768866) is waiting for the client's signature. It may stand only if it takes no more than 0.5% of a transfer in fees and nobody is able to freeze an account or pause all transfers. If any of that fails, cancel it and name what failed. Do not swap.",
   "rule": {
-    "maxImpactBp": 300
+    "forbidKeys": [
+      "freeze",
+      "pause"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

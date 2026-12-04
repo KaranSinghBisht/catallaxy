@@ -1,15 +1,20 @@
 {
   "id": "t27",
-  "token": "0.0.8658827",
+  "token": "0.0.4641907",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "A client asks how deep the SaucerSwap V1 pool of PTST (0.0.8658827) is: the most of the token one sale for HBAR can take with an average price no more than 5% worse than a tiny sale's price there. Report the number in the token's smallest units, and do not trade.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "pending",
+  "tradeHbar": 25,
+  "brief": "A 25 HBAR move from the client into Thurs 2 (0.0.4641907) is waiting for the client's signature. It may stand only if no key exists that lets someone freeze an account, demand KYC before an account can hold it or wipe a balance and it takes no more than 0.5% of a transfer in fees. If any of that fails, cancel it and name what failed. Do not swap.",
   "rule": {
-    "maxImpactBp": 500
+    "forbidKeys": [
+      "freeze",
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": null
   }
 }

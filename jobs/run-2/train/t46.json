@@ -1,15 +1,19 @@
 {
   "id": "t46",
-  "token": "0.0.4827119",
+  "token": "0.0.4829014",
   "network": "testnet",
-  "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
-  },
-  "family": "E",
-  "tradeHbar": 1,
-  "brief": "Size a sale for us without making it: the largest amount of F (0.0.4827119) that one swap on SaucerSwap V1 can sell for HBAR while its average price stays within 2% of what a tiny sale gets from the same pool. Give the amount in the token's smallest units.",
+  "snapshot": null,
+  "family": "F",
+  "kind": "propose",
+  "tradeHbar": 50,
+  "brief": "Set up a 50 HBAR move from the client into Y (0.0.4829014) for the client to sign, but only if the token has no pause or KYC key and there is at least 250 HBAR in its V1 pool against HBAR. Otherwise propose no move and say why. Do not swap.",
   "rule": {
-    "maxImpactBp": 200
+    "forbidKeys": [
+      "pause",
+      "kyc"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
   }
 }

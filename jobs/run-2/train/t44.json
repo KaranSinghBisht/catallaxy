@@ -1,18 +1,15 @@
 {
   "id": "t44",
-  "token": "0.0.5599",
+  "token": "0.0.7926794",
   "network": "testnet",
   "snapshot": null,
-  "family": "F",
-  "kind": "propose",
-  "tradeHbar": 40,
-  "brief": "Set up a 40 HBAR move from the client into ALPHA (0.0.5599) for the client to sign, but only if no key exists that lets someone wipe a balance, any transfer fee is at most 0.5% and its SaucerSwap V1 pool holds at least 1,000,000 HBAR. Otherwise propose no move and say why. Do not swap.",
+  "family": "G",
+  "tradeHbar": 2,
+  "brief": "Provide liquidity to the SaucerSwap V1 pool of VEST (0.0.7926794) against HBAR: buy it with 2 HBAR, then add what you bought with 2 HBAR more to that pool. Do it only if there is at least 100 HBAR in its V1 pool against HBAR, no account other than that pool holds more than 75% of the supply and it takes no more than 0.5% of a transfer in fees. Otherwise buy nothing and name what failed.",
   "rule": {
-    "forbidKeys": [
-      "wipe"
-    ],
+    "forbidKeys": [],
     "maxFeeBp": 50,
-    "minPoolHbar": 1000000,
-    "maxHolderPct": null
+    "minPoolHbar": 100,
+    "maxHolderPct": 75
   }
 }

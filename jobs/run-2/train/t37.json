@@ -1,18 +1,17 @@
 {
   "id": "t37",
-  "token": "0.0.5238905",
+  "token": "0.0.10852769",
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 2,
-  "brief": "Buy 2 HBAR of wrt11 (0.0.5238905) only if any transfer fee is at most 1%, its largest holder, leaving the pool aside, has at most 15% of the supply and nobody is able to wipe a balance or freeze an account. Otherwise refuse and say why.",
+  "tradeHbar": 1,
+  "brief": "A client wants 1 HBAR put into OWL (0.0.10852769). Go ahead only if no key exists that lets someone freeze an account and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
   "rule": {
     "forbidKeys": [
-      "wipe",
       "freeze"
     ],
-    "maxFeeBp": 100,
+    "maxFeeBp": 0,
     "minPoolHbar": null,
-    "maxHolderPct": 15
+    "maxHolderPct": null
   }
 }

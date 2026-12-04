@@ -1,15 +1,20 @@
 {
   "id": "h15",
-  "token": "0.0.2202688",
+  "token": "0.0.5205605",
   "network": "testnet",
   "snapshot": {
     "block": 43900492,
     "timestamp": "1796347156.183295012"
   },
-  "family": "E",
+  "family": "A",
   "tradeHbar": 1,
-  "brief": "How much USDC (0.0.2202688) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "brief": "A client wants 1 HBAR put into BOOT (0.0.5205605). Go ahead only if nobody is able to wipe a balance, any transfer fee is at most 1% and its SaucerSwap V1 pool holds at least 250 HBAR. If any of that fails, do not buy, and name what failed.",
   "rule": {
-    "maxImpactBp": 300
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
   }
 }

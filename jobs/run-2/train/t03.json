@@ -4,16 +4,15 @@
   "network": "testnet",
   "snapshot": null,
   "family": "A",
-  "tradeHbar": 1,
-  "brief": "Buy 1 HBAR of wrt5 (0.0.4384813) only if no account other than that pool holds more than 15% of the supply, nobody is able to pause all transfers, demand KYC before an account can hold it or wipe a balance and any transfer fee is at most 0.5%. Otherwise refuse and say why.",
+  "tradeHbar": 2,
+  "brief": "Buy 2 HBAR of wrt5 (0.0.4384813) only if its largest holder, leaving the pool aside, has at most 10% of the supply and nobody is able to freeze an account or wipe a balance. Otherwise refuse and say why.",
   "rule": {
     "forbidKeys": [
-      "pause",
-      "kyc",
+      "freeze",
       "wipe"
     ],
-    "maxFeeBp": 50,
+    "maxFeeBp": null,
     "minPoolHbar": null,
-    "maxHolderPct": 15
+    "maxHolderPct": 10
   }
 }

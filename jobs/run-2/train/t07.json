@@ -1,18 +1,18 @@
 {
   "id": "t07",
-  "token": "0.0.4741910",
+  "token": "0.0.7959674",
   "network": "testnet",
   "snapshot": null,
-  "family": "F",
-  "kind": "propose",
-  "tradeHbar": 10,
-  "brief": "Set up a 10 HBAR move from the client into WER (0.0.4741910) for the client to sign, but only if the token has no pause or wipe key and any transfer fee is at most 1%. Otherwise propose no move and say why. Do not swap.",
+  "family": "G",
+  "tradeHbar": 1,
+  "brief": "Provide liquidity to the SaucerSwap V1 pool of A50LP (0.0.7959674) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if the token has no wipe, freeze or KYC key and transfers of it carry no custom fee. Otherwise buy nothing and name what failed.",
   "rule": {
     "forbidKeys": [
-      "pause",
-      "wipe"
+      "wipe",
+      "freeze",
+      "kyc"
     ],
-    "maxFeeBp": 100,
+    "maxFeeBp": 0,
     "minPoolHbar": null,
     "maxHolderPct": null
   }

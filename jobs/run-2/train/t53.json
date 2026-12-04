@@ -3,17 +3,15 @@
   "token": "0.0.5198005",
   "network": "testnet",
   "snapshot": null,
-  "family": "F",
-  "kind": "pending",
-  "tradeHbar": 15,
-  "brief": "A 15 HBAR move from the client into BBR (0.0.5198005) is waiting for the client's signature. It may stand only if no account other than that pool holds more than 50% of the supply, any transfer fee is at most 0.5% and no key exists that lets someone pause all transfers or freeze an account. If any of that fails, cancel it and name what failed. Do not swap.",
+  "family": "G",
+  "tradeHbar": 2,
+  "brief": "A client wants to earn the trading fees of the V1 pool of BBR (0.0.5198005). If any transfer fee is at most 1%, the token has no freeze key and there is at least 1,000 HBAR in its V1 pool against HBAR, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
     "forbidKeys": [
-      "pause",
       "freeze"
     ],
-    "maxFeeBp": 50,
-    "minPoolHbar": null,
-    "maxHolderPct": 50
+    "maxFeeBp": 100,
+    "minPoolHbar": 1000,
+    "maxHolderPct": null
   }
 }

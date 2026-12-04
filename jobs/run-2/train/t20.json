@@ -1,18 +1,17 @@
 {
   "id": "t20",
-  "token": "0.0.4450162",
+  "token": "0.0.4690875",
   "network": "testnet",
   "snapshot": null,
-  "family": "F",
-  "kind": "propose",
-  "tradeHbar": 40,
-  "brief": "Set up a 40 HBAR move from the client into June17TEST (0.0.4450162) for the client to sign, but only if there is at least 1,000 HBAR in its V1 pool against HBAR, nobody is able to demand KYC before an account can hold it and it takes no more than 1% of a transfer in fees. Otherwise propose no move and say why. Do not swap.",
+  "family": "G",
+  "tradeHbar": 2,
+  "brief": "A client wants to earn the trading fees of the V1 pool of WAAAAAAAAA (0.0.4690875). If no account other than that pool holds more than 75% of the supply and the token has no pause key, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
   "rule": {
     "forbidKeys": [
-      "kyc"
+      "pause"
     ],
-    "maxFeeBp": 100,
-    "minPoolHbar": 1000,
-    "maxHolderPct": null
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 75
   }
 }

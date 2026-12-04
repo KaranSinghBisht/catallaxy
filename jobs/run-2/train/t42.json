@@ -1,17 +1,17 @@
 {
   "id": "t42",
-  "token": "0.0.5768866",
+  "token": "0.0.4743640",
   "network": "testnet",
   "snapshot": null,
-  "family": "F",
-  "kind": "pending",
-  "tradeHbar": 40,
-  "brief": "The client is about to sign a 40 HBAR move into TIOT qa (0.0.5768866). Check it first: keep it only if it takes no more than 1% of a transfer in fees and nobody is able to freeze an account. If not, cancel the move and list the problems. Do not swap.",
+  "family": "G",
+  "tradeHbar": 1,
+  "brief": "Provide liquidity to the SaucerSwap V1 pool of K3PR (0.0.4743640) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if nobody is able to freeze an account or demand KYC before an account can hold it and it charges no fee on transfers. Otherwise buy nothing and name what failed.",
   "rule": {
     "forbidKeys": [
-      "freeze"
+      "freeze",
+      "kyc"
     ],
-    "maxFeeBp": 100,
+    "maxFeeBp": 0,
     "minPoolHbar": null,
     "maxHolderPct": null
   }

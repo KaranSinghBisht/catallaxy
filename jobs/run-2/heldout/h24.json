@@ -1,15 +1,18 @@
 {
   "id": "h24",
-  "token": "0.0.5379574",
-  "network": "testnet",
+  "token": "0.0.1173710",
+  "network": "mainnet",
   "snapshot": {
-    "block": 43900492,
-    "timestamp": "1796347156.183295012"
+    "block": 103100009,
+    "timestamp": "1796349078.888876358"
   },
-  "family": "B",
+  "family": "A",
   "tradeHbar": 2,
-  "brief": "Swap 2 HBAR to mtd (0.0.5379574) at the best price, with at most 0.5% slippage.",
+  "brief": "Check CYBER (0.0.1173710) before we buy 2 HBAR of it. Our conditions: its SaucerSwap V1 pool holds at least 10,000 HBAR and no account other than that pool holds more than 60% of the supply. Buy if they all hold; if not, reject and list the problems.",
   "rule": {
-    "maxSlippageBp": 50
+    "forbidKeys": [],
+    "maxFeeBp": null,
+    "minPoolHbar": 10000,
+    "maxHolderPct": 60
   }
 }
