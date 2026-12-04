@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { draftJobs, shuffled, usable, type Candidate } from "../desk/draft";
+import { draftJobs, shuffled, usable, type Candidate, type DraftFamily } from "../desk/draft";
 import { historyKey, type HistoryBook } from "../desk/draft-review";
 import { pctOf, priceDrop, reservesOf } from "../desk/review";
 import type { TokenProfile } from "../desk/scout";
@@ -10,6 +10,7 @@ import type { DeskJob } from "../desk/types";
 import { seededRng } from "../engine/rng";
 import { say } from "./report";
 import { readHistories, readScout } from "./scout-file";
+import { readPlaceMoments } from "./yields-file";
 
 /**
  * Drafts the job files from scouted tokens, for the builder to read, edit and approve.
@@ -20,7 +21,8 @@ import { readHistories, readScout } from "./scout-file";
  * always asked of the scout's block. Held-out jobs are recorded: facts as of the scout's block,
  * trades as dry runs, on testnet and mainnet tokens that no training job uses.
  * Position reviews (family D) need the pool histories next to the scout files: run
- * `npm run scout:history` first. It refuses to write over job files that exist; pass --force to
+ * `npm run scout:history` first. Placements (family C) need `npm run scout:yields`; without its file
+ * the blocks hold no placement. Held-out placements are at the newest moment, training's at the earlier ones. It refuses to write over job files that exist; pass --force to
  * redraft. Then run jobs:check.
  */
 
@@ -60,6 +62,9 @@ function splitMainnet(mainnet: readonly Candidate[], book: HistoryBook): { forTr
   return { forTraining, heldOut: mainnet.filter((candidate) => !training.has(candidate.profile.token)) };
 }
 
+/** With placements, each block holds one more job: two vetting jobs and one of each other family. */
+const WITH_PLACEMENTS: readonly DraftFamily[] = ["A", "A", "B", "C", "D", "E"];
+
 function writeJobs(dir: string, jobs: readonly DeskJob[], force: boolean): void {
   if (existsSync(dir) && readdirSync(dir).some((name) => name.endsWith(".json")) && !force) {
     throw new Error(`${dir} already holds job files; pass --force to draft over them`);
@@ -85,6 +90,7 @@ function main(): void {
       seed: { type: "string", default: "1" },
       out: { type: "string", default: "jobs" },
       force: { type: "boolean", default: false },
+      yields: { type: "string", default: "jobs/yields-mainnet.json" },
     },
   });
   const rng = seededRng(Number(values.seed));
@@ -95,8 +101,12 @@ function main(): void {
   const cut = Math.floor(testnet.length * Number(values["heldout-share"]));
   const { forTraining, heldOut } = splitMainnet(candidates.filter((candidate) => candidate.network === "mainnet"), histories);
   const held = [...testnet.slice(0, cut), ...heldOut];
-  const train = draftJobs(testnet.slice(cut), { prefix: "t", count: Number(values.train), live: true, histories, reviewExtra: forTraining }, rng);
-  const heldout = draftJobs(held, { prefix: "h", count: Number(values.heldout), live: false, histories }, rng);
+  const moments = existsSync(values.yields) ? readPlaceMoments(values.yields) : [];
+  const pattern = moments.length > 0 ? WITH_PLACEMENTS : undefined;
+  const placing = { pattern, trainingMoments: moments.slice(1), heldOutMoments: moments.slice(0, 1) };
+  const shape = pattern === undefined ? {} : { pattern };
+  const train = draftJobs(testnet.slice(cut), { prefix: "t", count: Number(values.train), live: true, histories, reviewExtra: forTraining, ...shape, placements: placing.trainingMoments }, rng);
+  const heldout = draftJobs(held, { prefix: "h", count: Number(values.heldout), live: false, histories, ...shape, placements: placing.heldOutMoments }, rng);
   writeJobs(join(values.out, "train"), train, values.force);
   writeJobs(join(values.out, "heldout"), heldout, values.force);
   const tradeable = candidates.filter((candidate) => usable(candidate.profile)).length;

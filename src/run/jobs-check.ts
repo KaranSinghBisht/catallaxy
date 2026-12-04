@@ -1,5 +1,7 @@
 import { parseArgs } from "node:util";
 import { capacityTruth } from "../desk/checker/capacity";
+import { placeTruthFor, type PlaceTruth } from "../desk/checker/placement";
+import { describePlan, freezeChecks, pctText } from "../desk/place";
 import { reviewTruthFor } from "../desk/checker/review";
 import { vetTruth } from "../desk/checker/truth";
 import { LiveFacts } from "../desk/facts";
@@ -89,8 +91,33 @@ async function checkReview(job: DeskJob & { family: "D" }, facts: LiveFacts): Pr
   return { job, answer: `${truth.decision} (${flags}; price −${priceDropPct}%, HBAR −${hbarDrainPct}%, impact ${impactPct}%)`, warnings };
 }
 
+/** The most freeze-key checks a placement may need: a job has 8 steps, and the yields and the memo take two. */
+const MAX_FREEZE_CHECKS = 5;
+/** How close a pool's TVL may come to the brief's floor before a slightly different reading could flip it. */
+const TVL_MARGIN = 0.02;
+
+function tvlWarnings(truth: PlaceTruth, floor: number | null): string[] {
+  if (floor === null) return [];
+  return truth.candidates
+    .filter((candidate) => Math.abs(candidate.figures.tvlUsd - floor) < floor * TVL_MARGIN)
+    .map((candidate) => `${candidate.listing.symbol} holds ${Math.round(candidate.figures.tvlUsd)} USD, within 2% of the brief's ${floor}`);
+}
+
+async function checkPlacement(job: DeskJob & { family: "C" }, facts: LiveFacts): Promise<Row> {
+  const truth = await placeTruthFor(job, facts);
+  const warnings = tvlWarnings(truth, job.rule.minTvlUsd);
+  if (truth.best.yieldPct <= 0) warnings.push("no pool the brief allows earns anything, so the answer is all cash");
+  const checks = freezeChecks(truth.candidates, job.rule);
+  if (checks.length > MAX_FREEZE_CHECKS) warnings.push(`the best plan needs ${checks.length} freeze-key checks, more than ${MAX_FREEZE_CHECKS}`);
+  const missing = job.pools.length - truth.candidates.length;
+  if (missing > 0) warnings.push(`${missing} listed pools have no figures on the job's date`);
+  const plan = describePlan(truth.best.parts, truth.candidates);
+  return { job, answer: `place (${plan}; ${pctText(truth.best.yieldPct)}% a year; ${checks.length} freeze checks)`, warnings };
+}
+
 function check(job: DeskJob, facts: LiveFacts): Promise<Row> {
   if (job.family === "A") return checkVet(job, facts);
+  if (job.family === "C") return checkPlacement(job, facts);
   if (job.family === "D") return checkReview(job, facts);
   return job.family === "B" ? checkExecution(job, facts) : checkCapacity(job, facts);
 }

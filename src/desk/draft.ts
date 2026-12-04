@@ -1,5 +1,6 @@
 import type { Network } from "../chain/client";
 import { pick, shuffled, type Rng } from "../engine/rng";
+import { draftPlacement, type PlaceMoment } from "./draft-place";
 import { reviewJob, type HistoryBook } from "./draft-review";
 import type { ReviewDecision } from "./review";
 import type { TokenProfile } from "./scout";
@@ -205,7 +206,7 @@ export function executionBrief(profile: TokenProfile, tradeHbar: number, maxSlip
   );
 }
 
-export type DraftFamily = "A" | "B" | "D" | "E";
+export type DraftFamily = "A" | "B" | "C" | "D" | "E";
 /** Two vetting jobs, one execution job, one position review and one depth question in every block of five. */
 export const DEFAULT_PATTERN: readonly DraftFamily[] = ["A", "A", "B", "D", "E"];
 /** Review verdicts take turns, so each is a third of the reviews. */
@@ -223,6 +224,8 @@ export interface DraftPlan {
   readonly histories?: HistoryBook;
   /** More candidates for position reviews only (recorded jobs), after the plan's own. */
   readonly reviewExtra?: readonly Candidate[];
+  /** The recorded moments placements (family C) are drafted at. */
+  readonly placements?: readonly PlaceMoment[];
 }
 
 interface Slot {
@@ -353,10 +356,17 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
   const extra = shuffled(plan.reviewExtra ?? [], rng);
   const used = new Set<string>();
   const taken = new Set<string>();
+  const placed = new Set<string>();
   const jobs: DeskJob[] = [];
   let executions = 0;
   for (const [index, slot] of slots(plan.count, plan.pattern ?? DEFAULT_PATTERN, rng).entries()) {
     const id = `${plan.prefix}${String(index + 1).padStart(2, "0")}`;
+    if (slot.family === "C") {
+      const placement = draftPlacement(plan.placements ?? [], id, placed, rng);
+      if (placement === null) throw new Error(`no recorded moment fits job ${id} (C); run npm run scout:yields`);
+      jobs.push(placement);
+      continue;
+    }
     const fresh = pool.filter((candidate) => !used.has(candidate.profile.token));
     let choices = slot.target === "reject" ? [...fresh, ...untradeable.filter((candidate) => !used.has(candidate.profile.token))] : fresh;
     if (slot.family === "B") {
