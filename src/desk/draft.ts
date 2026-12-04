@@ -6,7 +6,7 @@ import { draftPlacement, type PlaceMoment } from "./draft-place";
 import { reviewJob, type HistoryBook } from "./draft-review";
 import type { ReviewDecision } from "./review";
 import type { TokenProfile } from "./scout";
-import { buyable, draftVetRule, LEADS, MIN_POOL_HBAR, MIN_QUOTE_UNITS, percent, usable, vetBrief } from "./draft-vet";
+import { buyable, draftVetRule, LEADS, MIN_POOL_HBAR, MIN_QUOTE_UNITS, ORACLE_LEAD, percent, usable, vetBrief } from "./draft-vet";
 import type { DeskJob, FindingCode, Snapshot } from "./types";
 
 export { draftVetRule, LEADS, usable, vetBrief };
@@ -81,7 +81,7 @@ export interface DraftPlan {
 interface Slot {
   readonly family: DraftFamily;
   readonly target: "approve" | "reject";
-  /** The finding a rejection is built around. */
+  /** The finding a rejection is built around, or the condition an approval holds. */
   readonly lead: FindingCode | null;
   /** The verdict a position review is built around. */
   readonly review: ReviewDecision | null;
@@ -100,11 +100,30 @@ const GUARD_TURNS: readonly { kind: GuardKind; target: "approve" | "reject" }[] 
   { kind: "pending", target: "approve" },
 ];
 
-/** A guarded move's slot; its rejections are built around the findings in `LEADS`, in turn. */
-function guardSlot(guards: number): Slot {
+/**
+ * The condition each vetting job is built around. Families A, F and G share it, so that between
+ * them their rejections take every finding in `LEADS` in turn; every third approval asks for the
+ * oracle's condition, held, so that a check against Chainlink is not itself a sign to reject.
+ */
+class LeadCycle {
+  private rejections = 0;
+  private approvals = 0;
+
+  next(target: "approve" | "reject"): FindingCode | null {
+    if (target === "reject") {
+      const lead = LEADS[this.rejections % LEADS.length] ?? null;
+      this.rejections += 1;
+      return lead;
+    }
+    this.approvals += 1;
+    return this.approvals % 3 === 2 ? ORACLE_LEAD : null;
+  }
+}
+
+/** A guarded move's slot, in the four turns of `GUARD_TURNS`. */
+function guardSlot(guards: number, leads: LeadCycle): Slot {
   const turn = GUARD_TURNS[guards % GUARD_TURNS.length] ?? { kind: "propose", target: "approve" };
-  const lead = turn.target === "reject" ? (LEADS[Math.floor(guards / 2) % LEADS.length] ?? null) : null;
-  return { family: "F", target: turn.target, lead, review: null, guard: turn.kind };
+  return { family: "F", target: turn.target, lead: leads.next(turn.target), review: null, guard: turn.kind };
 }
 
 /** The pattern's families in every block, in a random order within it; vetting decisions alternate. */
@@ -115,18 +134,20 @@ function slots(count: number, pattern: readonly DraftFamily[], rng: Rng): Slot[]
   let provides = 0;
   let reviews = 0;
   let guards = 0;
+  const leads = new LeadCycle();
   while (out.length < count) {
     for (const family of shuffled(pattern, rng)) {
       if (out.length === count) break;
       if (family === "F") {
-        out.push(guardSlot(guards));
+        out.push(guardSlot(guards, leads));
         guards += 1;
         continue;
       }
       // Vetting decisions alternate within each family that vets: A on its own, G (liquidity) on its own.
       const turn = family === "A" ? vets : family === "G" ? provides : 0;
-      const reject = (family === "A" || family === "G") && turn % 2 === 1;
-      const lead = reject ? (LEADS[Math.floor(turn / 2) % LEADS.length] ?? null) : null;
+      const vetting = family === "A" || family === "G";
+      const reject = vetting && turn % 2 === 1;
+      const lead = vetting ? leads.next(reject ? "reject" : "approve") : null;
       const review = family === "D" ? (REVIEW_TURNS[reviews % REVIEW_TURNS.length] ?? null) : null;
       out.push({ family, target: reject ? "reject" : "approve", lead, review, guard: null });
       if (family === "A") vets += 1;
@@ -269,7 +290,7 @@ export function draftJobs(candidates: readonly Candidate[], plan: DraftPlan, rng
       if (asked.family === "D") return reviewJob(candidate, base, taken, asked.review ?? "keep", plan.histories ?? new Map(), rng);
       return asked.family === "B" ? executionJob(candidate, base, taken, rng) : capacityJob(candidate, base, taken, rng);
     };
-    // If no token left can break the lead condition, the rejection is built around whatever one can.
+    // If no token left fits the lead condition, the job is built around whatever one can.
     const job = firstJob(choices, make(slot)) ?? (slot.lead === null ? null : firstJob(choices, make({ ...slot, lead: null })));
     if (job === null) throw new Error(`no scouted token fits job ${id} (${slot.family}, ${slot.review ?? slot.target}); scout more tokens`);
     used.add(job.token);

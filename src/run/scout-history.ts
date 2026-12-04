@@ -3,7 +3,7 @@ import { parseArgs } from "node:util";
 import { sellable } from "../desk/draft";
 import { pastTimes, poolHistory, type PoolHistory } from "../desk/pool-history";
 import { say } from "./report";
-import { historyPathFor, readScout } from "./scout-file";
+import { DEFAULT_SCOUTS, historyPathFor, readScout } from "./scout-file";
 
 /**
  * For every token a scout found with a usable V1 pool, reads that pool at the scout's block and at
@@ -33,7 +33,7 @@ async function scoutHistory(path: string): Promise<void> {
 
 async function main(): Promise<void> {
   const { values } = parseArgs({
-    options: { scout: { type: "string", default: "jobs/scout-testnet.json,jobs/scout-testnet-v2.json,jobs/scout-mainnet.json" } },
+    options: { scout: { type: "string", default: DEFAULT_SCOUTS } },
   });
   for (const path of values.scout.split(",")) await scoutHistory(path);
 }

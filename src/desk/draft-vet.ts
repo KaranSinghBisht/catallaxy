@@ -31,9 +31,13 @@ export const MIN_POOL_HBAR = 50;
 
 /**
  * The finding each rejection is built around, taken in turn, so that the Hedera-specific problems
- * (keys over holders, custom fees) come up as often as thin pools and concentrated holders do.
+ * (keys over holders, custom fees) and a pool Chainlink disagrees with come up as often as thin
+ * pools and concentrated holders do.
  */
-export const LEADS: readonly FindingCode[] = ["pause_key", "custom_fee", "freeze_key", "low_liquidity", "feed_gap", "wipe_key", "holder_concentration", "kyc_key"];
+export const LEADS: readonly FindingCode[] = ["pause_key", "feed_gap", "custom_fee", "freeze_key", "low_liquidity", "wipe_key", "holder_concentration", "kyc_key"];
+
+/** The condition some approvals are built around, so that a check against the oracle does not give the answer away. */
+export const ORACLE_LEAD: FindingCode = "feed_gap";
 const LEAD_KIND: Record<FindingCode, Kind> = {
   freeze_key: "keys",
   wipe_key: "keys",
@@ -137,14 +141,25 @@ function brokenParts(profile: TokenProfile, order: readonly Kind[], lead: Findin
   return parts.size === 0 ? null : parts;
 }
 
+/** An approval's first condition: the lead's, which the token passes, when one is asked for. */
+function heldParts(profile: TokenProfile, lead: FindingCode | null, rng: Rng): Map<Kind, Part> | null {
+  const parts = new Map<Kind, Part>();
+  if (lead === null) return parts;
+  const first = passing(LEAD_KIND[lead], profile, rng);
+  if (first === null) return null;
+  parts.set(LEAD_KIND[lead], first);
+  return parts;
+}
+
 /**
  * A rule the token passes (approve) or breaks in one or two ways (reject), or null if it cannot.
- * `lead` asks for a rejection that includes that finding.
+ * `lead` asks for a rejection that includes that finding, or an approval whose rule includes that
+ * condition, held.
  */
 export function draftVetRule(profile: TokenProfile, target: "approve" | "reject", rng: Rng, lead: FindingCode | null = null): DraftedRule | null {
   if (target === "approve" && !buyable(profile)) return null;
   const order = shuffled(KINDS, rng);
-  const parts = target === "reject" ? brokenParts(profile, order, lead, rng) : new Map<Kind, Part>();
+  const parts = target === "reject" ? brokenParts(profile, order, lead, rng) : heldParts(profile, lead, rng);
   if (parts === null) return null;
   const size = Math.max(parts.size, 2 + Math.floor(rng.next() * 2));
   for (const kind of order) {

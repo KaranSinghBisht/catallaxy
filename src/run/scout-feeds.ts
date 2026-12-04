@@ -5,7 +5,7 @@ import { feedCheck, feedPairFor } from "../desk/feeds";
 import type { ScoutedFeed } from "../desk/scout";
 import { feedKey, FEEDS_FILE } from "./feeds-file";
 import { say } from "./report";
-import { readScout } from "./scout-file";
+import { DEFAULT_SCOUTS, readScout } from "./scout-file";
 
 /**
  * Reads Chainlink's price of every scouted token a feed covers, against its V1 pool, at its scout's
@@ -17,7 +17,7 @@ import { readScout } from "./scout-file";
 async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
-      scout: { type: "string", default: "jobs/scout-testnet.json,jobs/scout-testnet-v2.json,jobs/scout-mainnet.json" },
+      scout: { type: "string", default: DEFAULT_SCOUTS },
       out: { type: "string", default: FEEDS_FILE },
     },
   });

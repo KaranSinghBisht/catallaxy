@@ -5,6 +5,12 @@ import type { TokenProfile } from "../desk/scout";
 import { snapshotSchema } from "../desk/types";
 
 /** A scout's output file (`npm run scout`): its network, its block and the tokens it profiled. */
+/**
+ * The scouts the drafter reads by default. The last is one token read later: Circle's testnet USDC,
+ * whose V1 pool Chainlink's feed vouches for, so that a live job can pass an oracle condition.
+ */
+export const DEFAULT_SCOUTS = "jobs/scout-testnet.json,jobs/scout-testnet-v2.json,jobs/scout-mainnet.json,jobs/scout-testnet-oracle.json";
+
 export const scoutSchema = z.object({
   network: z.enum(["testnet", "mainnet"]),
   snapshot: snapshotSchema,

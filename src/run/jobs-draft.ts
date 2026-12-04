@@ -9,7 +9,7 @@ import type { TokenProfile } from "../desk/scout";
 import type { DeskJob } from "../desk/types";
 import { seededRng } from "../engine/rng";
 import { say } from "./report";
-import { readHistories, readScout } from "./scout-file";
+import { DEFAULT_SCOUTS, readHistories, readScout } from "./scout-file";
 import { readPlaceMoments } from "./yields-file";
 import { feedKey, FEEDS_FILE, readFeedBook, type FeedBook } from "./feeds-file";
 
@@ -134,7 +134,7 @@ function draftFinal(final: FinalDraft): void {
 function main(): void {
   const { values } = parseArgs({
     options: {
-      scout: { type: "string", default: "jobs/scout-testnet.json,jobs/scout-testnet-v2.json,jobs/scout-mainnet.json" },
+      scout: { type: "string", default: DEFAULT_SCOUTS },
       train: { type: "string", default: "30" },
       heldout: { type: "string", default: "20" },
       "heldout-share": { type: "string", default: "0.35" },

@@ -97,6 +97,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/desk/provider.ts`, `src/desk/live-provider.ts`, `src/desk/tools/liquidity.ts`, `src/desk/checker/provide.ts`, `src/desk/draft-provide.ts`, `prompts/roles/liquidity.md` | Claude | Family G, provide liquidity: the `liquidity` role, its limits, its score and its drafted briefs |
 | `src/desk/feeds.ts`, `src/desk/tools/feed.ts`, `prompts/roles/feed.md`, the oracle conditions in `src/desk/checker/truth.ts` and `src/desk/draft-vet.ts` | Claude | The `feed` analyst: Chainlink's feeds on Hedera against a token's V1 pool, and the vetting rule's price-gap and feed-age conditions |
 | `src/run/scout-feeds.ts`, `src/run/feeds-file.ts` | Claude | `npm run scout:feeds`: Chainlink's view of every scouted token a feed covers, at its scout's block, for the drafter |
+| `jobs/scout-testnet-oracle.json` | Output of `npm run scout -- --network testnet --tokens 0.0.429274` | Circle's testnet USDC, whose V1 pool Chainlink's feed vouches for |
 | `jobs/feeds-scouted.json` | Output of `npm run scout:feeds` | Each covered token's feed, its V1 pool's gap from it and the feeds' age |
 | `src/chain/evm.ts` (retry) | Claude | Contract calls tried again when the mirror node's simulation fails by chance with a "Safe … failed" reason |
 | `src/run/final.ts`, `src/run/final-plan.ts`, `jobs:draft --final`, `CATALLAXY_ENV` in `src/run/env.ts` | Claude | The mainnet final run's command: a trained population as founders, a budget the builder caps, mainnet only with `--real-money`; the builder starts it |
