@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DeskChecker } from "../desk/checker/index";
-import { executionJob, fakeWorlds, SAUCE, TEST_LIMITS, vetJob } from "../desk/testing";
+import { fakeWorlds, SAUCE, TEST_LIMITS, vetJob } from "../desk/testing";
 import { DeskTools, DESK_TOOLS } from "../desk/tools/index";
 import type { DeskJob } from "../desk/types";
 import { engineConfig } from "../engine/config";
@@ -152,7 +152,7 @@ describe("a wasted step", () => {
       reply([{ type: "text", text: "hm" }], "end_turn"),
       reply([toolUse("reporter", memo)]),
     ]);
-    const record = await playSolo(executionJob(), ports(chooser), config);
+    const record = await playSolo(vetJob(), ports(chooser), config);
     expect(record.steps[0]).toMatchObject({ step: 1, role: null, ok: false, final: false });
     expect(record.evidence[0]).toMatchObject({ n: 1, mind: "solo", role: "none", output: "error: the action failed", ok: false, final: false });
     expect(record.end).toBe("final_answer");
@@ -171,7 +171,7 @@ describe("a stop", () => {
   it("is raised when the model gives no answer, and ends the command with complete passes kept", async () => {
     const outage = new Error("down");
     const { chooser } = claude([reply([toolUse("reporter", memo)]), outage]);
-    const jobs: DeskJob[] = [{ ...executionJob(), id: "a" }, { ...executionJob(), id: "b" }];
+    const jobs: DeskJob[] = [{ ...vetJob(), id: "a" }, { ...vetJob(), id: "b" }];
     const { worlds } = fakeWorlds();
     const solo: SoloPorts = { ...ports(chooser), checker: new DeskChecker(worlds, TEST_LIMITS) };
     const stops: string[] = [];

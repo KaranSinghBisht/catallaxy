@@ -99,6 +99,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/run/scout-feeds.ts`, `src/run/feeds-file.ts` | Claude | `npm run scout:feeds`: Chainlink's view of every scouted token a feed covers, at its scout's block, for the drafter |
 | `jobs/scout-testnet-oracle.json` | Output of `npm run scout -- --network testnet --tokens 0.0.429274` | Circle's testnet USDC, whose V1 pool Chainlink's feed vouches for |
 | `jobs/feeds-scouted.json` | Output of `npm run scout:feeds` | Each covered token's feed, its V1 pool's gap from it and the feeds' age |
+| `src/desk/tools/memo-contract.ts` | Claude | The memo each job family takes, checked by the reporter's tool (from run-1's held-out passes) |
 | `src/chain/evm.ts` (retry) | Claude | Contract calls tried again when the mirror node's simulation fails by chance with a "Safe … failed" reason |
 | `src/run/final.ts`, `src/run/final-plan.ts`, `jobs:draft --final`, `CATALLAXY_ENV` in `src/run/env.ts` | Claude | The mainnet final run's command: a trained population as founders, a budget the builder caps, mainnet only with `--real-money`; the builder starts it |
 | `jobs/pilot/train/` | A frozen copy of `jobs/train` as drafted at ~12:45 AM on Sat Dec 5 | The jobs the first pilot played, kept so it can be replayed ([`docs/notes/pilots.md`](docs/notes/pilots.md)) |
