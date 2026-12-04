@@ -1,0 +1,74 @@
+import { Link } from "react-router-dom";
+import { EmptyState, Notice } from "../components/common";
+import { Shell } from "../components/Shell";
+import { dataBase, loadIndex } from "../data/loadRun";
+import type { IndexEntry } from "../data/schemas";
+import { useAsync } from "../hooks/useAsync";
+import { SCRIPTED_LABEL } from "../data/results";
+import { plural } from "../lib/format";
+
+function RunCard({ entry }: { readonly entry: IndexEntry }) {
+  return (
+    <li className="card rise">
+      <div className="card__head">
+        <h2>
+          <Link to={`/${entry.name}/floor`}>{entry.name}</Link>
+        </h2>
+        <span className="tag">{entry.network}</span>
+      </div>
+      {entry.model === "scripted" ? <Notice kind="scripted">{SCRIPTED_LABEL}</Notice> : null}
+      <dl className="facts">
+        <div>
+          <dt>Training jobs</dt>
+          <dd className="mono">{entry.jobsRun}</dd>
+        </div>
+        <div>
+          <dt>Minds</dt>
+          <dd className="mono">
+            {entry.minds} alive, {entry.dead} bankrupt
+          </dd>
+        </div>
+        <div>
+          <dt>Model</dt>
+          <dd className="mono">{entry.model ?? "not recorded yet"}</dd>
+        </div>
+        <div>
+          <dt>Held-out passes</dt>
+          <dd className="mono">{entry.heldout.length === 0 ? "none yet" : plural(entry.heldout.length, "label")}</dd>
+        </div>
+      </dl>
+    </li>
+  );
+}
+
+export function HomePage() {
+  const index = useAsync("index", () => loadIndex({ base: dataBase() }));
+  return (
+    <Shell run={null}>
+      <div className="page__head">
+        <h1>An investment desk with no manager</h1>
+        <p className="lede">
+          Narrow agents, each with one tool, bid for every step of a job. The winner pays the agent that set it up, acts once, and is paid by the score. Agents that waste money go
+          bankrupt; new ones are born from their records. Every payment is a Hedera transfer.
+        </p>
+      </div>
+      {index.status === "loading" ? <p role="status">Loading the published runs&hellip;</p> : null}
+      {index.status === "error" ? (
+        <Notice kind="problem" title="The list of runs could not be read">
+          <p>{index.message}</p>
+          <p>
+            Publish a run with <code>npm run publish:traces -- --run &lt;name&gt;</code> and reload.
+          </p>
+        </Notice>
+      ) : null}
+      {index.status === "ready" && index.value.length === 0 ? <EmptyState>No run has been published yet.</EmptyState> : null}
+      {index.status === "ready" && index.value.length > 0 ? (
+        <ul className="run-list" aria-label="Published runs">
+          {index.value.map((entry) => (
+            <RunCard key={entry.name} entry={entry} />
+          ))}
+        </ul>
+      ) : null}
+    </Shell>
+  );
+}

@@ -1,10 +1,10 @@
-import type { Evidence, JobRecord, Step, Transfer } from "./schemas";
+import type { Evidence, JobRecord, Transfer } from "./schemas";
 
 /** Small helpers that arrange one job record for the Floor page. */
 
 /** The evidence produced by a step's winner, if the step produced any. */
-export function evidenceForStep(evidence: readonly Evidence[], step: Step): Evidence | null {
-  return evidence.find((item) => item.step === step.step) ?? null;
+export function evidenceForStep(evidence: readonly Evidence[], step: number): Evidence | null {
+  return evidence.find((item) => item.step === step) ?? null;
 }
 
 export interface PaidTransfer {

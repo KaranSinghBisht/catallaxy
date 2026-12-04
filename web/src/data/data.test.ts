@@ -76,7 +76,8 @@ describe("a job as it is shown", () => {
     const record = first?.record;
     expect(record).toBeDefined();
     if (record === undefined) return;
-    expect(evidenceForStep(record.evidence, record.steps[0]!)?.role).toBe("powers");
+    expect(evidenceForStep(record.evidence, 1)?.role).toBe("powers");
+    expect(evidenceForStep(record.evidence, 9)).toBeNull();
   });
 
   it("pairs transaction IDs with transfers only when the counts agree", () => {
