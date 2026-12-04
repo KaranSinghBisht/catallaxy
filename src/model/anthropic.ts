@@ -1,0 +1,246 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
+import { StopRun, type BirthContext, type EngineLog, type JobView, type ModelPort } from "../engine/ports";
+import type { Mind } from "../engine/types";
+import { limiter } from "./limit";
+import { actTurn, amendTurn, mutateTurn, systemPrompt, wakeTurn, type PromptBook } from "./prompts";
+import { strictSchema } from "./schema";
+import type { SpendMeter } from "./spend";
+
+/**
+ * The minds' model: Claude through the Anthropic SDK. Each call asks for exactly one tool call
+ * with a strict schema, so an answer is always machine-readable or a failure.
+ */
+
+export interface ModelSettings {
+  readonly model: string;
+  readonly effort: "low" | "medium" | "high";
+  /** Let a mind think before it calls its tool. Off by default: minds are meant to be weak. */
+  readonly think: boolean;
+  /** Let the writer of a new strategy think first. */
+  readonly birthThink: boolean;
+  readonly wakeMaxTokens: number;
+  readonly actMaxTokens: number;
+  readonly birthMaxTokens: number;
+  /** The most characters a strategy may have (about 120 words is 800). */
+  readonly maxStrategyChars: number;
+  /** Calls in flight at once. */
+  readonly concurrency: number;
+}
+
+export const DEFAULT_MODEL_SETTINGS: ModelSettings = {
+  model: "claude-haiku-5-5",
+  effort: "low",
+  think: false,
+  birthThink: true,
+  wakeMaxTokens: 64,
+  actMaxTokens: 800,
+  birthMaxTokens: 2_000,
+  maxStrategyChars: 1_500,
+  concurrency: 8,
+};
+
+export type ModelRequest = Anthropic.MessageCreateParamsNonStreaming;
+export type ModelReply = Pick<Anthropic.Message, "content" | "stop_reason" | "usage">;
+
+/** The one SDK call this adapter makes, so tests can stand in for it. */
+export interface MessagesClient {
+  create(body: ModelRequest): Promise<ModelReply>;
+}
+
+/** What a role's tool looks like to the model. */
+export interface ToolCard {
+  readonly description: string;
+  readonly input: z.ZodType;
+}
+
+/** A call that failed in a way that spoils one action, not the run. */
+export class ModelError extends Error {
+  override readonly name = "ModelError";
+}
+
+export interface CallTrace {
+  readonly kind: "wake" | "act" | "mutate" | "amend";
+  readonly mind: string;
+  readonly job: string | null;
+  readonly step: number | null;
+  readonly answer: unknown;
+  readonly inputTokens: number;
+  readonly outputTokens: number;
+}
+
+export interface AnthropicModelDeps {
+  readonly client: MessagesClient;
+  readonly meter: SpendMeter;
+  readonly prompts: PromptBook;
+  readonly toolFor: (role: string) => ToolCard;
+  readonly log: EngineLog;
+  readonly settings?: Partial<ModelSettings>;
+  /** Receives every answer, for the trace files. */
+  readonly trace?: (entry: CallTrace) => void;
+}
+
+const DECIDE = "decide";
+const WRITE = "write_strategy";
+const decideSchema = z.object({ act: z.boolean() });
+const strategySchema = z.object({ strategy: z.string() });
+const decideTool: Anthropic.Tool = {
+  name: DECIDE,
+  description: "Say whether you should act at this step.",
+  strict: true,
+  input_schema: strictSchema(decideSchema),
+};
+const writeTool: Anthropic.Tool = {
+  name: WRITE,
+  description: "Hand in the member's full new strategy.",
+  strict: true,
+  input_schema: strictSchema(strategySchema),
+};
+
+/** Errors that will repeat on every call, so the run must stop. */
+function isFatal(error: unknown): boolean {
+  return (
+    error instanceof Anthropic.AuthenticationError ||
+    error instanceof Anthropic.PermissionDeniedError ||
+    error instanceof Anthropic.BadRequestError ||
+    error instanceof Anthropic.NotFoundError
+  );
+}
+
+function describe(error: unknown): string {
+  if (error instanceof Anthropic.APIError) return `API error ${error.status ?? "?"}: ${error.message.slice(0, 300)}`;
+  return error instanceof Error ? error.name : "unknown error";
+}
+
+export class AnthropicModel implements ModelPort {
+  private readonly settings: ModelSettings;
+  private readonly limit: <T>(task: () => Promise<T>) => Promise<T>;
+  private readonly cards = new Map<string, Anthropic.Tool>();
+
+  constructor(private readonly deps: AnthropicModelDeps) {
+    this.settings = { ...DEFAULT_MODEL_SETTINGS, ...deps.settings };
+    this.limit = limiter(this.settings.concurrency);
+  }
+
+  private toolOf(role: string): Anthropic.Tool {
+    const known = this.cards.get(role);
+    if (known !== undefined) return known;
+    const card = this.deps.toolFor(role);
+    const tool: Anthropic.Tool = { name: role, description: card.description, strict: true, input_schema: strictSchema(card.input) };
+    this.cards.set(role, tool);
+    return tool;
+  }
+
+  private system(mind: Mind): string {
+    return systemPrompt(this.deps.prompts, mind, this.deps.toolFor(mind.role).description);
+  }
+
+  /** One metered call. Stops the run at a spend cap or on an error that every call would hit. */
+  private ask(kind: CallTrace["kind"], body: ModelRequest): Promise<ModelReply> {
+    return this.limit(async () => {
+      const cap = this.deps.meter.capReached();
+      if (cap !== null) throw new StopRun(`the model spend cap for the ${cap} is reached`);
+      let reply: ModelReply;
+      try {
+        reply = await this.deps.client.create(body);
+      } catch (error) {
+        if (isFatal(error)) throw new StopRun(`the model API refused the request: ${describe(error)}`);
+        throw new ModelError(describe(error));
+      }
+      this.deps.meter.charge(kind, reply.usage);
+      if (reply.stop_reason === "refusal") throw new ModelError("the model declined to answer");
+      if (reply.stop_reason === "max_tokens") throw new ModelError("the answer was cut off");
+      return reply;
+    });
+  }
+
+  /** The input of the one tool call asked for, checked against `schema`. */
+  private answer<T>(reply: ModelReply, tool: string, schema: z.ZodType<T>): T {
+    const call = reply.content.find((block) => block.type === "tool_use" && block.name === tool);
+    if (call === undefined || call.type !== "tool_use") throw new ModelError(`the model did not call ${tool}`);
+    const parsed = schema.safeParse(call.input);
+    if (!parsed.success) throw new ModelError(`the model's ${tool} call did not parse`);
+    return parsed.data;
+  }
+
+  private note(kind: CallTrace["kind"], mind: Mind, view: JobView | null, reply: ModelReply, answer: unknown): void {
+    this.deps.trace?.({
+      kind,
+      mind: mind.id,
+      job: view?.job.id ?? null,
+      step: view?.step ?? null,
+      answer,
+      inputTokens: reply.usage.input_tokens,
+      outputTokens: reply.usage.output_tokens,
+    });
+  }
+
+  async wake(mind: Mind, view: JobView): Promise<boolean> {
+    const reply = await this.ask("wake", {
+      model: this.settings.model,
+      max_tokens: this.settings.wakeMaxTokens,
+      thinking: { type: "disabled" },
+      output_config: { effort: this.settings.effort },
+      system: this.system(mind),
+      messages: [{ role: "user", content: wakeTurn(this.deps.prompts, mind, view) }],
+      tools: [decideTool],
+      tool_choice: { type: "tool", name: DECIDE },
+    });
+    const { act } = this.answer(reply, DECIDE, decideSchema);
+    this.note("wake", mind, view, reply, act);
+    return act;
+  }
+
+  /** The input for the mind's tool. The tool checks it; this only makes sure there is one call. */
+  async act(mind: Mind, view: JobView): Promise<unknown> {
+    const thinking = this.settings.think;
+    const reply = await this.ask("act", {
+      model: this.settings.model,
+      max_tokens: this.settings.actMaxTokens,
+      thinking: thinking ? { type: "adaptive" } : { type: "disabled" },
+      output_config: { effort: this.settings.effort },
+      system: this.system(mind),
+      messages: [{ role: "user", content: actTurn(this.deps.prompts, mind, view) }],
+      tools: [this.toolOf(mind.role)],
+      tool_choice: thinking ? { type: "auto" } : { type: "tool", name: mind.role },
+    });
+    const input = this.answer(reply, mind.role, z.unknown());
+    this.note("act", mind, view, reply, input);
+    return input;
+  }
+
+  private async write(kind: "mutate" | "amend", mind: Mind, instructions: string, material: string): Promise<string> {
+    const thinking = this.settings.birthThink;
+    const reply = await this.ask(kind, {
+      model: this.settings.model,
+      max_tokens: this.settings.birthMaxTokens,
+      thinking: thinking ? { type: "adaptive" } : { type: "disabled" },
+      output_config: { effort: thinking ? "medium" : this.settings.effort },
+      system: instructions,
+      messages: [{ role: "user", content: material }],
+      tools: [writeTool],
+      tool_choice: thinking ? { type: "auto" } : { type: "tool", name: WRITE },
+    });
+    const strategy = this.answer(reply, WRITE, strategySchema).strategy.trim();
+    if (strategy === "") throw new ModelError("the new strategy is empty");
+    if (strategy.length > this.settings.maxStrategyChars) throw new ModelError("the new strategy is too long");
+    this.note(kind, mind, null, reply, strategy);
+    return strategy;
+  }
+
+  mutate(parent: Mind, _context: BirthContext): Promise<string> {
+    const tool = this.deps.toolFor(parent.role).description;
+    return this.write("mutate", parent, this.deps.prompts.mutate, mutateTurn(parent, tool));
+  }
+
+  amend(source: Mind, context: BirthContext): Promise<string> {
+    const tool = this.deps.toolFor(source.role).description;
+    return this.write("amend", source, this.deps.prompts.amend, amendTurn(source, tool, context));
+  }
+}
+
+/** The real client. Credentials come from the environment; the SDK retries rate limits and server errors. */
+export function anthropicClient(apiKey: string | undefined, maxRetries = 6): MessagesClient {
+  const client = new Anthropic({ ...(apiKey === undefined ? {} : { apiKey }), maxRetries });
+  return { create: (body) => client.messages.create(body) };
+}
