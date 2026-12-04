@@ -228,6 +228,41 @@ one from before the swap: the mirror node's latest state trails consensus by a f
 99,701,308 tinybars against the 99,698,693 planned from it, well inside the 2% the minimums allow, which is what
 they are for.
 
+## 09 — An ERC-8004 identity on Hedera testnet, owned by the account it stands for ✅
+
+Sat Dec 5, 4:35–4:42 AM IST, `npx tsx spikes/09-erc8004.ts`. The funding account registered and paid. The desk's
+testnet client account (spike 07) stood in for a mind, since run-1 was using the house and the minds. The code is
+`src/identity/`.
+
+- **The registry.** ERC-8004's Identity Registry is deployed on Hedera testnet at
+  `0x8004A818BFB912233c491871b3d84c89A494BD9e` (contract `0.0.7919997` on the mirror node). It is a 131-byte proxy
+  whose ERC-721 name is "AgentIdentity" (symbol AGENT), and its recent logs show others registering.
+- **Agent 283.** The funding account made three calls:
+  - `register()` (`0.0.10455530@1796425882.221623943`, 0.1956 HBAR);
+  - `setAgentURI` with the registration file as a 689-character base64 data URI (`…@1796425888.257645905`, 1.0256 HBAR);
+  - `transferFrom` to the client's alias `0x88ab…8de5` (`…@1796425890.312400598`, 0.1162 HBAR).
+
+  The client then set a new URI itself, signing with its own key (`0.0.11734921@1796425894.555852794`, 0.3386
+  HBAR). The mirror node showed the client's alias as the owner and the client's URI.
+- **The first attempt: agent 280.** The gas estimate for `setAgentURI` reverted because it was made right after
+  `register()`, before the mirror node had seen the new agent. `registerAgent` now waits until the mirror node shows
+  the registrar holding it.
+
+  The resumed attempt then sent agent 280 to the client's long-zero address `0x…b30f89`
+  (`…@1796425566.068431064`). Hedera calls a contract as an account's alias when the account has one: the registry
+  recorded the funding account's alias `0x92d2…e96d` as the owner of what it registered. The client can therefore
+  never act as `0x…b30f89`, and agent 280 is stuck. Every mind has an alias (`setECDSAKeyWithAlias`), so the identity
+  command sends each agent to the address the mirror node gives the mind.
+
+**What it settled.**
+- A mind can own its ERC-8004 identity and change it with its own key. Registering one costs about 1.34 test HBAR,
+  most of it for storing the URI.
+- `npm run identity -- --run <name>` registers a run's living minds this way after the run.
+- With `--ens` it also writes the ENSIP-25 record `agent-registration[<registry>][<agentId>]` = "1" on each mind's
+  name. The `<registry>` part is the registry's ERC-7930 address
+  `0x00010000020128148004a818bfb912233c491871b3d84c89a494bd9e`: chain 296 written in the fewest bytes, as CAIP-350's
+  eip155 profile requires, and the same encoder reproduces ENSIP-25's own example for Ethereum mainnet.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
@@ -249,6 +284,10 @@ Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR 
 | Sign a schedule (the payment then runs) | 0.0235 | $0.0012 |
 | Add liquidity to a V1 pool, HBAR and SAUCE (954k gas used, 1.11M limit) | 1.7275 | $0.082 |
 | Take liquidity out of a V1 pool (2.37M gas used, 2.76M limit) | 4.2873 | $0.204 |
+| ERC-8004 `register()` | 0.1956 | $0.0097 |
+| ERC-8004 `setAgentURI`, a new URI of 689 characters | 1.0256 | $0.051 |
+| ERC-8004 `transferFrom` | 0.1162 | $0.0057 |
+| ERC-8004 `setAgentURI` by the owner, over an existing URI | 0.3386 | $0.017 |
 
 **What this means for a run.** A birth costs the house about 1.5 HBAR on testnet: 1.01 in fees plus the 0.5
 starting wealth. The simulation expects about 47 births and 33 deaths in 30 jobs, so a 30-job training run needs
