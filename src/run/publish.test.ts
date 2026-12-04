@@ -26,9 +26,9 @@ const withRuns = (files: Record<string, unknown>): Record<string, unknown> =>
 
 describe("which files are published", () => {
   it("takes the files the dashboard reads and leaves the call log and restart notes", () => {
-    for (const path of ["state.json", "registry.json", "summary-after-012.json", "heldout-gen0.json", "minds/m01.json", "train/001-t01.json", "heldout-gen0-r2/t1-exec.json"])
+    for (const path of ["state.json", "registry.json", "summary-after-012.json", "heldout-gen0.json", "baseline.json", "baseline-scripted.json", "baseline-r1/a.json", "baseline-scripted-r2/a.json", "minds/m01.json", "train/001-t01.json", "heldout-gen0-r2/t1-exec.json"])
       expect(isPublished(path), path).toBe(true);
-    for (const path of ["calls.jsonl", "unfinished.json", "state.retired.json", "../state.json", "train/a/b.json", ".env", "notes.txt"])
+    for (const path of ["calls.jsonl", "unfinished.json", "state.retired.json", "../state.json", "train/a/b.json", ".env", "notes.txt", "baseline-r1/a/b.json", "baseline-scripted.txt"])
       expect(isPublished(path), path).toBe(false);
   });
 });
@@ -57,6 +57,25 @@ describe("publishing a run", () => {
     expect(readIndex(join(options.out, "index.json"))).toEqual([{ name: "r1", network: "testnet", model: "scripted", jobsRun: 4, minds: 2, dead: 1, heldout: ["gen0"] }]);
   });
 
+  it.each([true, false])("publishes one baseline under held-out names (real baseline present: %s)", (real) => {
+    const options = setup(withRuns({
+      "state.json": state,
+      "baseline-scripted.json": { model: "scripted" },
+      "baseline-scripted-r1/job.json": { model: "scripted" },
+      "baseline-r2/orphan.json": {},
+      ...(real ? { "baseline.json": { model: "claude" }, "baseline-r1/job.json": { model: "claude" } } : {}),
+    }));
+    publishRun(options);
+    const read = (name: string) => JSON.parse(readFileSync(join(options.out, "r1", name), "utf8"));
+    const model = real ? "claude" : "scripted";
+    expect(read("heldout-baseline.json")).toEqual({ model });
+    expect(read("heldout-baseline-r1/job.json")).toEqual({ model });
+    expect(read("manifest.json").files).toEqual([
+      "deployment.json", "heldout-baseline-r1/job.json", ...(real ? ["heldout-baseline-r2/orphan.json"] : []), "heldout-baseline.json", "state.json",
+    ]);
+    expect(readIndex(join(options.out, "index.json"))[0]?.heldout).toEqual(["baseline"]);
+  });
+
   it("replaces a run's earlier files and entry, and keeps other runs", () => {
     const options = setup(files);
     publishRun({ ...options, run: "r1" });
@@ -83,8 +102,69 @@ describe("publishing a run", () => {
     expect(() => publishRun(setup(withRuns({ "state.json": state, "train/001-t01.json": "{broken" })))).toThrow(/not valid JSON/);
   });
 
+  it.each(["trace", "deployment", "state", "index", "scripted label"])("preserves the published data after a bad %s", (bad) => {
+    const options = setup(files);
+    publishRun(options);
+    const run = join(options.out, "r1");
+    const source = join(options.from, "r1");
+    put(source, "train/new.json", {});
+    if (bad === "trace") put(source, "train/zzz.json", "{");
+    if (bad === "state") put(source, "state.json", {});
+    if (bad === "deployment") put(options.deployments, "testnet.json", { network: "testnet", topics: [] });
+    if (bad === "index") put(options.out, "index.json", "{");
+    if (bad === "scripted label") put(source, "baseline-scripted.json", { model: "claude" });
+    const index = readFileSync(join(options.out, "index.json"), "utf8");
+    const manifest = readFileSync(join(run, "manifest.json"), "utf8");
+    expect(() => publishRun(options)).toThrow();
+    expect(readFileSync(join(options.out, "index.json"), "utf8")).toBe(index);
+    expect(readFileSync(join(run, "manifest.json"), "utf8")).toBe(manifest);
+    expect(existsSync(join(run, "train/new.json"))).toBe(false);
+    expect(existsSync(join(options.out, ".publishing"))).toBe(false);
+  });
+
+  it("publishes only the dashboard deployment fields", () => {
+    const options = setup(files);
+    const topics = { jobs: "0.0.1", steps: "0.0.2", lineage: "0.0.3" };
+    const publicData = { network: "testnet", house: "0.0.4", desk: "0.0.5", topics };
+    put(options.deployments, "testnet.json", { ...publicData, internal: "private", topics: { ...topics, internal: "private" } });
+    publishRun(options);
+    expect(JSON.parse(readFileSync(join(options.out, "r1/deployment.json"), "utf8"))).toEqual(publicData);
+  });
+
+  it("preserves partial topic IDs from a deployment still being set up", () => {
+    const options = setup(files);
+    const partial = { network: "testnet", topics: { jobs: "0.0.1" } };
+    put(options.deployments, "testnet.json", partial);
+    publishRun(options);
+    expect(JSON.parse(readFileSync(join(options.out, "r1/deployment.json"), "utf8"))).toEqual(partial);
+  });
+
   it("publishes without a deployment file and says so", () => {
     const options = setup(withRuns({ "state.json": state }));
     expect(publishRun({ ...options, deployments: join(options.out, "none") }).deployment).toBe(false);
+  });
+
+  it("drops the answer line from a held-out job's notes and keeps it for a training job", () => {
+    const notes = ["decision right (reject)", "findings 2000/2000", "broken conditions: pause_key, low_liquidity"];
+    const options = setup(withRuns({
+      "state.json": state,
+      "heldout-gen0-r1/h01.json": { job: { id: "h01" }, record: { end: "final_answer", verdict: { scoreBp: 9000, notes } } },
+      "baseline-r1/h01.json": { brief: "b", end: "final_answer", verdict: { scoreBp: 9000, notes } },
+      "baseline.json": { model: "claude" },
+      "train/001-t01.json": { record: { verdict: { scoreBp: 9000, notes } } },
+    }));
+    publishRun(options);
+    const read = (path: string): unknown => JSON.parse(readFileSync(join(options.out, "r1", path), "utf8"));
+    const kept = notes.slice(0, 2);
+    expect(read("heldout-gen0-r1/h01.json")).toEqual({ job: { id: "h01" }, record: { end: "final_answer", verdict: { scoreBp: 9000, notes: kept } } });
+    expect(read("heldout-baseline-r1/h01.json")).toEqual({ brief: "b", end: "final_answer", verdict: { scoreBp: 9000, notes: kept } });
+    expect(read("train/001-t01.json")).toEqual({ record: { verdict: { scoreBp: 9000, notes } } });
+  });
+
+  it("refuses to publish over a staging folder left by another publish", () => {
+    const options = setup(withRuns({ "state.json": state }));
+    mkdirSync(join(options.out, ".publishing"), { recursive: true });
+    expect(() => publishRun(options)).toThrow(/another publish is running/);
+    expect(existsSync(join(options.out, ".publishing"))).toBe(true);
   });
 });
