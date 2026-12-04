@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type { Evidence, ToolResult } from "../../engine/ports";
 import type { FactSource } from "../facts";
 import type { DeskLimits } from "../guardrails";
+import type { Mover } from "../mover";
 import type { Trader } from "../trader";
 import type { DeskJob } from "../types";
 
@@ -10,6 +11,7 @@ export interface DeskContext {
   readonly job: DeskJob;
   readonly facts: FactSource;
   readonly trader: Trader;
+  readonly mover: Mover;
   readonly limits: DeskLimits;
   readonly evidence: readonly Evidence[];
 }

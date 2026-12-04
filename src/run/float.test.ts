@@ -20,6 +20,11 @@ describe("the float a run needs", () => {
     expect(deskNeed([])).toBe(0);
   });
 
+  it("counts only the schedule fees for a live guarded move: the move is the client's money", () => {
+    const guarded: DeskJob = { ...job("f", 40, true), family: "F", kind: "pending", rule: { forbidKeys: [], maxFeeBp: null, minPoolHbar: 100, maxHolderPct: null } } as DeskJob;
+    expect(deskNeed([guarded, job("b", 3, true)])).toBe(hbar(1) + hbar(3) + hbar(2));
+  });
+
   it("sends nothing when both accounts hold enough", () => {
     expect(shortfalls({ house: hbar(150), desk: hbar(40) }, hbar(30))).toEqual({ toHouse: 0, toDesk: 0 });
   });

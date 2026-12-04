@@ -125,6 +125,14 @@ export const deskJobSchema = z.discriminatedUnion("family", [
    * the answer is a plan. `token` is WHBAR, standing for the HBAR being placed.
    */
   z.object({ ...jobBase, family: z.literal("C"), cashHbar: z.number().int().positive().max(1_000_000), pools: z.array(yieldPoolSchema).min(1).max(25), rule: placeRuleSchema }),
+  /**
+   * A guarded move: `tradeHbar` is more than the desk may move without the client's signature. `propose`:
+   * if the token passes the rule, approve and propose the move as a payment from the client that waits
+   * for the client's signature; if not, reject and propose nothing. `pending`: such a payment is waiting
+   * when the job starts; approve and let it stand if the token passes the rule, reject and cancel it if
+   * not. Never a swap.
+   */
+  z.object({ ...jobBase, family: z.literal("F"), kind: z.enum(["propose", "pending"]), rule: vetRuleSchema }),
 ]);
 export type DeskJob = z.infer<typeof deskJobSchema>;
 
@@ -144,7 +152,9 @@ export const memoSchema = z.object({
   decision: z
     .enum(["approve", "reject", "report", "keep", "reduce", "exit", "place"])
     .describe(
-      "approve: the brief's conditions hold and the job was carried out. reject: they do not. report: the brief asks a question, answer_units answers it, and nothing is traded. " +
+      "approve: the brief's conditions hold and the job was carried out: the trade made, or a move for the client to sign proposed or left to stand. " +
+        "reject: they do not: nothing bought, no move proposed, or the waiting move cancelled. " +
+        "report: the brief asks a question, answer_units answers it, and nothing is traded. " +
         "keep, reduce or exit: the verdict on a held position the brief asks you to review; nothing is traded. " +
         "place: the brief asks where to put cash for yield, allocation gives the plan, and nothing is traded.",
     ),

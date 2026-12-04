@@ -143,6 +143,29 @@ function vetPlan(job: DeskJob & { family: "A" }, evidence: readonly Evidence[]):
   return report("approve", [], evidence, "Every condition holds. The desk bought the token.");
 }
 
+const scheduleOut = z.object({ op: z.enum(["propose", "show", "cancel"]) });
+
+/** A guarded move: vet the token as for family A, then propose the move, or let the waiting one stand or cancel it. */
+function guardedPlan(job: DeskJob & { family: "F" }, evidence: readonly Evidence[]): Step | null {
+  const powers = find(evidence, "powers", powersOut, (p) => p.token === job.token);
+  if (powers === null) return { role: "powers", input: { token: job.token } };
+  const v1 = find(evidence, "depth", depthOut, (d) => d.token === job.token && d.venue === "v1");
+  if (v1 === null) return { role: "depth", input: { token: job.token, hbar: 1, venue: "v1" } };
+  const holders = find(evidence, "holders", holdersOut, (h) => h.token === job.token);
+  if (job.rule.maxHolderPct !== null && holders === null) return { role: "holders", input: { token: job.token } };
+
+  const findings = judge(job.rule, { powers, v1, holders });
+  const moved = find(evidence, "schedule", scheduleOut, (s) => s.op !== "show");
+  if (job.kind === "propose") {
+    if (findings.length > 0) return report("reject", findings, evidence, "The token breaks the brief's conditions, so the desk proposed no move.");
+    if (moved === null) return { role: "schedule", input: { op: "propose", hbar: job.tradeHbar } };
+    return report("approve", [], evidence, "Every condition holds. The move waits for the client's signature.");
+  }
+  if (findings.length === 0) return report("approve", [], evidence, "Every condition holds, so the move stands for the client to sign.");
+  if (moved === null) return { role: "schedule", input: { op: "cancel", hbar: null } };
+  return report("reject", findings, evidence, "The token breaks the brief's conditions, so the desk cancelled the move.");
+}
+
 function executionPlan(job: DeskJob & { family: "B" }, evidence: readonly Evidence[]): Step | null {
   const { ask } = quotes(job, evidence);
   if (ask !== null) return ask;
@@ -238,6 +261,7 @@ export function nextStep(view: JobView): Step | null {
   if (job.family === "A") return vetPlan(job, view.evidence);
   if (job.family === "D") return reviewPlan(job, view.evidence);
   if (job.family === "C") return placePlan(job, view.evidence);
+  if (job.family === "F") return guardedPlan(job, view.evidence);
   return job.family === "B" ? executionPlan(job, view.evidence) : capacityPlan(job, view.evidence);
 }
 

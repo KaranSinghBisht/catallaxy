@@ -9,6 +9,7 @@ import { yields } from "./yields";
 import { holders } from "./holders";
 import { powers } from "./powers";
 import { reporter } from "./reporter";
+import { schedule } from "./schedule";
 import { swap } from "./swap";
 import type { DeskTool } from "./tool";
 
@@ -17,7 +18,7 @@ import type { DeskTool } from "./tool";
  * and the role that closes the job (reporter). Layer 2 adds the calculator (calc), price history (history) and
  * yields (yields).
  */
-export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, calc, history, yields, reporter];
+export const DESK_TOOLS: readonly DeskTool[] = [powers, depth, holders, swap, schedule, calc, history, yields, reporter];
 
 /** The engine's tools port for the desk: a mind's role names its one tool. */
 export class DeskTools implements ToolsPort {

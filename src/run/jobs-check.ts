@@ -5,7 +5,7 @@ import { describePlan, freezeChecks, pctText } from "../desk/place";
 import { reviewTruthFor } from "../desk/checker/review";
 import { vetTruth } from "../desk/checker/truth";
 import { LiveFacts } from "../desk/facts";
-import type { DeskJob } from "../desk/types";
+import type { DeskJob, VetRule } from "../desk/types";
 import { hbar } from "../engine/money";
 import { loadJobs } from "./jobs";
 import { say } from "./report";
@@ -23,19 +23,25 @@ interface Row {
   readonly warnings: string[];
 }
 
-async function checkVet(job: DeskJob & { family: "A" }, facts: LiveFacts): Promise<Row> {
+/** A vetting rule's numbers that sit close to the token's own, so a small change would flip the answer. */
+async function nearLimits(tokenId: string, rule: VetRule, facts: LiveFacts): Promise<string[]> {
   const warnings: string[] = [];
+  const pool = await facts.pool(tokenId);
+  const poolHbar = Number(BigInt(pool.hbarTinybars) / 100_000_000n);
+  if (rule.minPoolHbar !== null && Math.abs(poolHbar - rule.minPoolHbar) < rule.minPoolHbar * 0.2) {
+    warnings.push(`the pool holds ${poolHbar} HBAR, close to the limit of ${rule.minPoolHbar}`);
+  }
+  if (rule.maxHolderPct !== null) {
+    const largest = (await facts.holders(tokenId)).find((holder) => holder.account !== pool.pool)?.pct ?? 0;
+    if (Math.abs(largest - rule.maxHolderPct) < 3) warnings.push(`the largest holder has ${largest}%, close to the limit of ${rule.maxHolderPct}%`);
+  }
+  return warnings;
+}
+
+async function checkVet(job: DeskJob & { family: "A" }, facts: LiveFacts): Promise<Row> {
   const truth = await vetTruth(job.token, job.rule, facts);
   const token = await facts.token(job.token);
-  const pool = await facts.pool(job.token);
-  const poolHbar = Number(BigInt(pool.hbarTinybars) / 100_000_000n);
-  if (job.rule.minPoolHbar !== null && Math.abs(poolHbar - job.rule.minPoolHbar) < job.rule.minPoolHbar * 0.2) {
-    warnings.push(`the pool holds ${poolHbar} HBAR, close to the limit of ${job.rule.minPoolHbar}`);
-  }
-  if (job.rule.maxHolderPct !== null) {
-    const largest = (await facts.holders(job.token)).find((holder) => holder.account !== pool.pool)?.pct ?? 0;
-    if (Math.abs(largest - job.rule.maxHolderPct) < 3) warnings.push(`the largest holder has ${largest}%, close to the limit of ${job.rule.maxHolderPct}%`);
-  }
+  const warnings = await nearLimits(job.token, job.rule, facts);
   if (truth.decision === "approve" && token !== null) {
     // The right answer is to buy, so the buy must be able to succeed and fill at the quote.
     const fees = token.custom_fees.fixed_fees.length + token.custom_fees.fractional_fees.length;
@@ -49,6 +55,16 @@ async function checkVet(job: DeskJob & { family: "A" }, facts: LiveFacts): Promi
     }
   }
   return { job, answer: `${truth.decision}${truth.findings.length > 0 ? `: ${truth.findings.join(", ")}` : ""}`, warnings };
+}
+
+/** A guarded move: the vetting answer, as the move it calls for. No buy is made, so only the limits are checked. */
+async function checkGuarded(job: DeskJob & { family: "F" }, facts: LiveFacts): Promise<Row> {
+  const truth = await vetTruth(job.token, job.rule, facts);
+  const broken = truth.findings.join(", ");
+  const pass = truth.decision === "approve";
+  const action = job.kind === "propose" ? (pass ? `propose ${job.tradeHbar} HBAR` : "propose nothing") : pass ? `the ${job.tradeHbar} HBAR move stands` : "cancel the move";
+  const answer = pass ? `approve (${action})` : `reject (${action}): ${broken}`;
+  return { job, answer, warnings: await nearLimits(job.token, job.rule, facts) };
 }
 
 async function checkExecution(job: DeskJob & { family: "B" }, facts: LiveFacts): Promise<Row> {
@@ -119,6 +135,7 @@ function check(job: DeskJob, facts: LiveFacts): Promise<Row> {
   if (job.family === "A") return checkVet(job, facts);
   if (job.family === "C") return checkPlacement(job, facts);
   if (job.family === "D") return checkReview(job, facts);
+  if (job.family === "F") return checkGuarded(job, facts);
   return job.family === "B" ? checkExecution(job, facts) : checkCapacity(job, facts);
 }
 

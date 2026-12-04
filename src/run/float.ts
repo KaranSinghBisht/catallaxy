@@ -19,9 +19,16 @@ const SWAP_COST = hbar(2);
 const HOUSE_FLOOR = hbar(60);
 const HOUSE_TARGET = hbar(200);
 
+/**
+ * A guarded move's schedule and its cancel cost the desk about 0.24 HBAR on testnet (spike 07). The
+ * move itself is the client's money and waits for the client, so the desk never needs its size.
+ */
+const SCHEDULE_COST = hbar(1);
+
 /** What the desk must hold to trade every live job once, fees included, in tinybars. */
 export function deskNeed(jobs: readonly DeskJob[]): number {
-  return jobs.filter((job) => job.snapshot === null).reduce((sum, job) => sum + hbar(job.tradeHbar) + SWAP_COST, 0);
+  const cost = (job: DeskJob): number => (job.family === "F" ? SCHEDULE_COST : hbar(job.tradeHbar) + SWAP_COST);
+  return jobs.filter((job) => job.snapshot === null).reduce((sum, job) => sum + cost(job), 0);
 }
 
 /** What each account is short of, given what it holds. The house also has to hold what it passes on to the desk. */

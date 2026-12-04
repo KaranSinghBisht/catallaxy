@@ -9,6 +9,7 @@ import { ScriptedModel } from "../model/scripted";
 import { FakeRegistry } from "../registry/fake";
 import { silentLogger } from "../run/log";
 import { DeskChecker } from "./checker/index";
+import { dryScheduleOps, openMover } from "./mover";
 import { fakeWorlds, TEST_LIMITS, vetJob } from "./testing";
 import { DOVU, PLACE_TOKENS, placeJob, POOLS, SAUCE_MAINNET, USDC, WHBAR, YIELDS } from "./testing-place";
 import { DeskTools } from "./tools/index";
@@ -43,7 +44,7 @@ async function desk() {
 
 describe("the yields tool", () => {
   const { facts } = fakeWorlds(PLACE_TOKENS, YIELDS);
-  const context = (job: DeskJob) => ({ job, facts, trader: new DryTrader(facts), limits: TEST_LIMITS, evidence: [] });
+  const context = (job: DeskJob) => ({ job, facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)), limits: TEST_LIMITS, evidence: [] });
 
   it("lists the job's pools with their figures on its date, highest first as asked", async () => {
     const result = await yields.run({ sort_by: "fees" }, context(placeJob()));

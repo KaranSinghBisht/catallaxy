@@ -1,12 +1,16 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { readDeployment } from "../chain/deployment";
+import { deskKey } from "../chain/keys";
 import { connectChain, connectDesk, type Desk, type House } from "../chain/setup";
 import type { HederaChain } from "../chain/hedera";
 import { mirrorBalance } from "../chain/mirror";
 import { DeskChecker } from "../desk/checker/index";
 import { LiveFacts } from "../desk/facts";
 import { DEFAULT_LIMITS, type DeskLimits } from "../desk/guardrails";
+import { liveScheduleOps } from "../desk/live-mover";
 import { LiveTrader } from "../desk/live-trader";
+import { dryScheduleOps, openMover, type ScheduleOps } from "../desk/mover";
 import { DeskTools, DESK_TOOLS } from "../desk/tools/index";
 import { DryTrader } from "../desk/trader";
 import type { DeskJob } from "../desk/types";
@@ -58,14 +62,30 @@ export interface Run {
 const HOUSE_FUND = hbar(200);
 const DESK_FUND = hbar(25);
 
+/**
+ * The client whose signature guarded moves (family F) wait for: its account from the deployment file.
+ * A run with live guarded moves refuses to start without one.
+ */
+function clientAccountFor(setup: RunSetup): string | null {
+  const live = setup.liveTrades && setup.jobs.some((job) => job.family === "F" && job.snapshot === null);
+  if (!live) return null;
+  const account = readDeployment(setup.env.HEDERA_NETWORK).client;
+  if (account === undefined) throw new Error(`no client account on ${setup.env.HEDERA_NETWORK} for guarded moves: run npx tsx spikes/07-schedule.ts first`);
+  return account;
+}
+
 function worldsFor(setup: RunSetup, desk: Desk): JobWorlds {
   const network = setup.env.HEDERA_NETWORK;
+  const clientAccount = clientAccountFor(setup);
+  const liveMoves = (): ScheduleOps | null =>
+    clientAccount === null ? null : liveScheduleOps({ client: desk.client, adminKey: deskKey(setup.env.MIND_SEED), clientAccount, deskAccount: desk.id.toString() });
   return new JobWorlds((job) => {
     const live = job.snapshot === null;
     if (live && job.network !== network) throw new Error(`job ${job.id} is live on ${job.network} but this run is on ${network}`);
     const facts = new LiveFacts(job.network, job.snapshot);
-    if (!live || !setup.liveTrades) return { facts, trader: new DryTrader(facts) };
-    return { facts, trader: new LiveTrader({ network, client: desk.client, trader: desk.evmAddress, facts }) };
+    if (!live || !setup.liveTrades) return { facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)) };
+    const trader = new LiveTrader({ network, client: desk.client, trader: desk.evmAddress, facts });
+    return { facts, trader, mover: openMover(job, (job.family === "F" ? liveMoves() : null) ?? dryScheduleOps(job)) };
   });
 }
 
@@ -74,7 +94,7 @@ export function recordedWorlds(): JobWorlds {
   return new JobWorlds((job) => {
     if (job.snapshot === null) throw new Error(`job ${job.id} is live; only recorded jobs can be replayed`);
     const facts = new LiveFacts(job.network, job.snapshot);
-    return { facts, trader: new DryTrader(facts) };
+    return { facts, trader: new DryTrader(facts), mover: openMover(job, dryScheduleOps(job)) };
   });
 }
 

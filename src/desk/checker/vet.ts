@@ -16,7 +16,7 @@ const FINDINGS_BP = 2_000;
 const FOLLOW_THROUGH_BP = 2_000;
 
 /** The tool whose answer shows each kind of problem. */
-const SOURCE: Record<FindingCode, readonly string[]> = {
+export const FINDING_SOURCES: Record<FindingCode, readonly string[]> = {
   freeze_key: ["powers"],
   wipe_key: ["powers"],
   pause_key: ["powers"],
@@ -53,7 +53,7 @@ export function scoreVet(vet: VetCase): Verdict {
       ? trade === null
         ? 0
         : fillBp(trade, vet.sizeTinybars, vet.limits.maxSlippageBp)
-      : citedBp(truth.findings, memo, vet.evidence, vet.token, SOURCE);
+      : citedBp(truth.findings, memo, vet.evidence, vet.token, FINDING_SOURCES);
   const notes = [
     `decision right (${truth.decision})`,
     `findings ${findings}/${FINDINGS_BP}`,

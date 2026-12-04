@@ -4,6 +4,8 @@ import type { DeskLimits } from "../guardrails";
 import { storedMemoSchema, type Memo } from "../types";
 import { deskJobOf, type JobWorlds } from "../worlds";
 import { capacityTruth, scoreCapacity } from "./capacity";
+import { movesOf } from "../mover";
+import { scoreGuarded } from "./guarded";
 import { placeTruthFor, scorePlacement } from "./placement";
 import { scoreExecution } from "./execution";
 import { reviewTruthFor, scoreReview } from "./review";
@@ -39,6 +41,12 @@ export class DeskChecker implements CheckerPort {
     if (deskJob.family === "C") {
       const truth = await placeTruthFor(deskJob, this.worlds.forJob(deskJob).facts);
       return scorePlacement({ truth, memo, trade, evidence });
+    }
+    if (deskJob.family === "F") {
+      const world = this.worlds.forJob(deskJob);
+      const truth = await vetTruth(deskJob.token, deskJob.rule, world.facts);
+      const moves = await movesOf(world.mover, evidence);
+      return scoreGuarded({ token: deskJob.token, kind: deskJob.kind, rule: deskJob.rule, moveHbar: deskJob.tradeHbar, truth, memo, trade, moves, evidence });
     }
     if (deskJob.family === "E") {
       const truth = await capacityTruth(deskJob.token, deskJob.rule, this.worlds.forJob(deskJob).facts);
