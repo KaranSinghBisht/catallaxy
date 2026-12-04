@@ -23,7 +23,16 @@ describe("the founding message", () => {
       { role: "depth", terminal: false, bid: null },
       { role: "reporter", terminal: true },
     ];
-    expect(foundingMessage(engineConfig(), seeds, 0)).toMatchObject({ term: ["m03"], bids: { m01: hbar(0.11) } });
+    expect(foundingMessage(engineConfig(), seeds, 0)).toMatchObject({ term: ["m03"], b: [hbar(0.11), null, null] });
+    expect(foundingMessage(engineConfig(), seeds, 0)).not.toHaveProperty("bids");
+  });
+
+  it("names the trained run a final run's founders copy, and fits with 24 founders that all have bids", () => {
+    const seeds: FoundingSeed[] = Array.from({ length: 24 }, (_, index) => ({ role: index < 4 ? "reporter" : "calc", terminal: index < 4, bid: hbar(0.25) + index }));
+    const message = { ...foundingMessage(engineConfig(), seeds, hbar(1_000_000), "run-2"), run: "r".repeat(30) };
+    expect(message).toMatchObject({ from: "run-2", seeds: 24 });
+    expect(Buffer.byteLength(JSON.stringify(message), "utf8")).toBeLessThanOrEqual(MAX_MESSAGE_BYTES);
+    expect(foundingMessage(engineConfig(), seeds, 0)).not.toHaveProperty("from");
   });
 
   it("fits in one topic message with the run's name added", () => {

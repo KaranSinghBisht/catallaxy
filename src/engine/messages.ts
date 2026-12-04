@@ -81,24 +81,29 @@ export interface FoundingSeed {
 /**
  * Posted once, before the founders are born: what a stranger needs, beyond the other messages, to
  * replay the run from the topics alone. `cfg` is the engine's whole configuration; `house` is the
- * float the engine counts the house as holding; `term` and `bids` name the founders (m01, m02, …
- * in order) that are terminal or start with a bid. Their births follow on the lineage topic.
+ * float the engine counts the house as holding; `term` names the founders (m01, m02, … in order) that
+ * are terminal, and `b` lists every founder's starting bid in that order (`bids: {}` when none has
+ * one). Their births follow on the lineage topic.
+ *
+ * A final run's founders copy the living minds of a trained run, which `from` names. Which founder
+ * copies which mind needs no room here: each founder's birth message carries its genome's hash, which
+ * equals the copied mind's in that run's own birth messages.
  */
-export function foundingMessage(config: EngineConfig, seeds: readonly FoundingSeed[], houseFloat: number): Message {
+export function foundingMessage(config: EngineConfig, seeds: readonly FoundingSeed[], houseFloat: number, from?: string): Message {
   const ids = seeds.map((_, index) => newbornId(index + 1));
-  const bids: Record<MindId, number> = {};
-  for (const [index, seed] of seeds.entries()) {
-    if (seed.bid !== undefined && seed.bid !== null) bids[newbornId(index + 1)] = seed.bid;
-  }
-  return {
+  const bids = seeds.map((seed) => seed.bid ?? null);
+  const message: Message = {
     v: 1,
     t: "found",
     cfg: { ...config },
     house: houseFloat,
     seeds: seeds.length,
     term: ids.filter((_, index) => seeds[index]?.terminal === true),
-    bids,
+    // Founders with bids are a trained population: their bids as a list in founder order, which keeps
+    // 24 of them within one topic message. Layer 1's founders have none, written as before.
+    ...(bids.some((bid) => bid !== null) ? { b: bids } : { bids: {} }),
   };
+  return from === undefined ? message : { ...message, from };
 }
 
 export function recordOf(mind: Mind, status: MindRecord["status"], account: string): MindRecord {

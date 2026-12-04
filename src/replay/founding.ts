@@ -61,7 +61,7 @@ function founder(birth: BirthMsg, index: number, found: FoundMsg | null, finding
     role: birth.r,
     // The prompt itself is not public; its hash stands in for it.
     genome: birth.h,
-    bid: found === null ? null : (found.bids[birth.id] ?? null),
+    bid: found === null ? null : (found.b?.[index] ?? found.bids[birth.id] ?? null),
     generation: 0,
     parent: null,
     method: "seed",
@@ -80,6 +80,8 @@ export function foundRun(messages: RunMessages, defaults: EngineConfig, findings
   const births = seedBirths(messages, findings);
   if (births.length === 0) findings.mismatch(null, "no founders' births on the lineage topic");
   if (found !== null && found.seeds !== births.length) findings.mismatch(null, `the founding message names ${found.seeds} founders; the lineage topic announces ${births.length}`);
+  if (found?.b !== undefined && found.b.length !== found.seeds) findings.mismatch(null, `the founding message lists ${found.b.length} bids for ${found.seeds} founders`);
+  if (found?.from !== undefined) findings.note(null, `the founders copy the living minds of run ${found.from}: compare their genome hashes with that run's birth messages`);
   const minds = births.map((birth, index) => founder(birth, index, found, findings));
   const ids = new Set(minds.map((mind) => mind.id));
   const strangers = [...(found?.term ?? []), ...Object.keys(found?.bids ?? {})].filter((id) => !ids.has(id));

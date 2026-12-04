@@ -77,7 +77,12 @@ const foundSchema = z.object({
   house: z.number().int(),
   seeds: z.number().int().min(0),
   term: z.array(id),
-  bids: z.record(z.string(), tinybars),
+  /** Founders' bids by ID: runs whose founders had none write it empty. */
+  bids: z.record(z.string(), tinybars).default({}),
+  /** Founders' bids in founder order, null for none: a final run, whose founders a trained run gave bids. */
+  b: z.array(tinybars.nullable()).optional(),
+  /** The trained run a final run's founders copy. */
+  from: z.string().optional(),
 });
 
 const jobsMessage = z.discriminatedUnion("t", [foundSchema, openSchema, resultSchema, ruleSchema]);
