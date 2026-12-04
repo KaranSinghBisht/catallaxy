@@ -29,7 +29,8 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 | Job briefs (`jobs/`) | Drafted by `npm run jobs:draft` from scouted tokens: 30 training jobs (live on testnet) and 20 held-out jobs (recorded, testnet and mainnet). **Not yet edited or approved by the builder**; `npm run jobs:check` works out each answer |
 | Training and held-out runs, results | Commands built (`npm run train`, `heldout`, `model:check`) and tried on testnet with a scripted expert in place of the model. **No run with real minds yet** |
 | ENS registry | Not started |
-| Dashboard | Not started |
+| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay. It shows `sample-1`, a scripted pipeline test, until there is a real run. **Not deployed**; resolving ENS names waits on the registry |
+| Single-agent baseline (`npm run baseline`) | Built and tried on the 20 held-out jobs with the scripted expert. **Not yet run with the model** |
 
 Run the checks with `npm install && npm run check`.
 

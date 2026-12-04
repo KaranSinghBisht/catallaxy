@@ -5,8 +5,8 @@ grows.
 
 ## Tools
 
-- **Claude Code** (Anthropic), with the models Claude Opus 5.5 and Claude Fable 5.2, for research, the design
-  spec, planning and code.
+- **Claude Code** (Anthropic), with the models Claude Fable 5.2, Claude Opus 5.5 and Claude Sonnet 5.5, for
+  research, the design spec, planning and code.
 - **At run time** the desk's minds are calls to Claude Haiku 5.5 through the Anthropic API
   (`src/model/anthropic.ts`). Every prompt they are given is a file in `prompts/`; `prompts/README.md` says which
   parts are fixed and which part the economy rewrites.
@@ -21,6 +21,9 @@ grows.
   by commit.
 - Code that handles money is read by a second Claude agent that did not write it. Its findings and the fixes are
   in `docs/notes/reviews.md`.
+- Independent parts (the dashboard, the baseline, replay, the ENS registry) were each written by a separate Claude
+  agent on its own branch from a written brief, then read, tried and merged by the main session. The commit
+  trailers name the model that wrote each commit.
 - This is a spec-driven workflow. The spec (`docs/specs/`), the plan (`docs/plans/`) and the prompts (`prompts/`)
   are in the repo.
 
@@ -60,6 +63,8 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
 | `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all five tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
+| `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-1` is a scripted pipeline test |
+| `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
 | `src/run/` (train, heldout, model-check, retire, assemble, files, jobs, report) and its tests | Claude | The commands that play jobs on testnet, save a run's files and resume it |
 | `src/desk/dex.ts`, `src/desk/v2-call.ts` | Claude | Addresses from SaucerSwap's documentation; a V2 quote is the buy itself, simulated (see `docs/notes/spikes.md`) |
 | `src/desk/draft.ts`, `src/run/jobs-draft.ts`, `src/run/jobs-check.ts` | Claude | Draft job files from scouted tokens and work out each job's right answer |
