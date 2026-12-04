@@ -234,7 +234,9 @@ export class AnthropicModel implements ModelPort {
 
   /**
    * One step of the baseline agent: the same model, effort and output cap as a mind's action, all of
-   * `call.roles` offered, and exactly one tool call required. Returns the tool's name and input.
+   * `call.roles` offered, and one tool call played. Returns the tool's name and input. A reply with
+   * several calls plays its first, as a mind's reply is read: through OpenRouter the request's
+   * `disable_parallel_tool_use` does not hold, and a step lost to it would handicap the baseline.
    */
   async choose(call: SoloCall): Promise<{ role: string; input: unknown }> {
     const reply = await this.ask("act", {
@@ -249,8 +251,9 @@ export class AnthropicModel implements ModelPort {
     });
     const uses = reply.content.flatMap((block) => (block.type === "tool_use" ? [block] : []));
     const [use] = uses;
-    if (uses.length !== 1 || use === undefined) throw new ModelError(`the model made ${uses.length} tool calls, not one`);
+    if (use === undefined) throw new ModelError("the model made no tool call");
     if (!call.roles.includes(use.name)) throw new ModelError("the model called a tool that was not offered");
+    if (uses.length > 1) this.deps.log.warn("several tool calls; the first is played", { job: call.job, step: call.step, calls: uses.length, played: use.name });
     this.deps.trace?.({
       kind: "act",
       mind: "solo",

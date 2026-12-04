@@ -97,6 +97,26 @@ describe("a full job", () => {
   });
 });
 
+describe("a reply with several tool calls", () => {
+  it("plays the first, as a mind's reply is read, and the job goes on", async () => {
+    const { chooser } = claude([reply([toolUse("powers", { token: SAUCE }), depthCall("v1"), depthCall("v2")]), reply([toolUse("reporter", memo)])]);
+    const record = await playSolo(vetJob(), ports(chooser), config);
+    expect(record.evidence.map((item) => [item.role, item.ok])).toEqual([
+      ["powers", true],
+      ["reporter", true],
+    ]);
+    expect(record.end).toBe("final_answer");
+  });
+});
+
+describe("the baseline's prompt", () => {
+  it("names every tool it is offered and no fixed count", () => {
+    const system = soloSystem({ book: loadPrompts(ROLES), baseline: loadBaselineText(), roles: ROLES, toolDescription: () => "a tool" });
+    for (const role of ROLES) expect(system).toContain(`Tool \`${role}\``);
+    expect(loadBaselineText()).not.toMatch(/\b(five|six|seven|eight|nine) tools\b/);
+  });
+});
+
 describe("the step limit", () => {
   it("ends the job after the engine's maxSteps without a memo, and the checker scores that", async () => {
     const small = engineConfig({ maxSteps: 3, terminalSteps: 1 });
