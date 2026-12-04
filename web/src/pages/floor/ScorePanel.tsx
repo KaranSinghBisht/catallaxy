@@ -10,8 +10,12 @@ const memoSchema = z.object({
   findings: z.array(z.object({ code: z.string(), evidence: z.array(z.number()) })),
   venue: z.string().nullable(),
   tokens_out: z.string().nullable(),
+  /** Only in memos that answer a question (family E); older traces have no such field. */
+  answer_units: z.string().nullable().optional(),
   text: z.string(),
 });
+
+const DECISION_TAG: Readonly<Record<string, string>> = { approve: "tag tag--good", reject: "tag tag--bad" };
 
 export function MemoView({ evidence }: { readonly evidence: Evidence }) {
   const memo = memoSchema.safeParse(evidence.input);
@@ -23,12 +27,18 @@ export function MemoView({ evidence }: { readonly evidence: Evidence }) {
       </div>
     );
   }
-  const { decision, findings, venue, tokens_out: tokensOut, text } = memo.data;
+  const { decision, findings, venue, tokens_out: tokensOut, answer_units: answer, text } = memo.data;
   return (
     <div className="memo">
       <h3>Memo (E{evidence.n})</h3>
       <p>
-        Decision: <span className={`tag ${decision === "approve" ? "tag--good" : "tag--bad"}`}>{decision}</span>
+        Decision: <span className={DECISION_TAG[decision] ?? "tag"}>{decision}</span>
+        {answer === null || answer === undefined ? null : (
+          <>
+            {" "}
+            Answer: <span className="mono">{answer}</span> token units.
+          </>
+        )}
         {venue === null ? null : (
           <>
             {" "}
