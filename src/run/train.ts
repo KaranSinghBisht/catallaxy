@@ -1,0 +1,123 @@
+import { parseArgs } from "node:util";
+import { toEngineJob } from "../desk/worlds";
+import { engineConfig } from "../engine/config";
+import { trainJob, type EconomyState } from "../engine/economy";
+import { StopRun } from "../engine/ports";
+import { seededRng } from "../engine/rng";
+import { formatUsd } from "../model/spend";
+import { assembleRun, openEconomy, type Run } from "./assemble";
+import { openMessage, revealMessage, ruleSalt } from "./commit";
+import { hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
+import { RunFiles } from "./files";
+import { loadJobs } from "./jobs";
+import { balanceLines, checkBalances, jobLine, mean, say } from "./report";
+
+/**
+ * Plays training jobs on Hedera testnet: real accounts, real settlement, real swaps.
+ *
+ *   npm run train -- --run pilot --jobs jobs/train --limit 10
+ *   npm run train -- --run dry-1 --jobs jobs/train --model scripted --dry
+ *
+ * A run is resumed from runs/<run>/state.json if it exists. --model scripted uses the expert that
+ * reads the hidden rule (pipeline tests only). --dry makes every trade a dry run.
+ */
+
+interface Played {
+  readonly number: number;
+  readonly id: string;
+  readonly family: string;
+  readonly scoreBp: number;
+  readonly void: boolean;
+  readonly end: string;
+}
+
+function options() {
+  const { values } = parseArgs({
+    options: {
+      run: { type: "string" },
+      jobs: { type: "string", default: "jobs/train" },
+      limit: { type: "string" },
+      model: { type: "string", default: "claude" },
+      dry: { type: "boolean", default: false },
+      think: { type: "boolean", default: false },
+      "max-minds": { type: "string", default: "24" },
+      seed: { type: "string", default: "1" },
+    },
+  });
+  if (values.run === undefined || !/^[a-z0-9-]{1,30}$/.test(values.run)) throw new Error("--run is required: lowercase letters, digits and hyphens");
+  if (values.model !== "claude" && values.model !== "scripted") throw new Error("--model is claude or scripted");
+  return { ...values, run: values.run, model: values.model as "claude" | "scripted" };
+}
+
+async function playAll(run: Run, files: RunFiles, start: EconomyState, todo: ReturnType<typeof loadJobs>, seedHex: string, config: ReturnType<typeof engineConfig>, seed: number) {
+  let state = start;
+  const played: Played[] = [];
+  for (const job of todo) {
+    const salt = ruleSalt(seedHex, job.id);
+    try {
+      await run.chain.publish("jobs", openMessage(job, salt));
+      const next = await trainJob(state, toEngineJob(job), run.ports, config, seededRng(seed * 10_000 + state.jobsRun + 1));
+      await run.chain.publish("jobs", revealMessage(job, salt));
+      state = next.state;
+      const { record } = next;
+      files.saveJob("train", `${String(record.number).padStart(3, "0")}-${job.id}`, { job: { ...job, rule: undefined }, rule: job.rule, salt, record });
+      files.saveState(state);
+      played.push({ number: record.number, id: job.id, family: job.family, scoreBp: record.verdict.scoreBp, void: record.void, end: record.end });
+      say(jobLine(job, record, state.minds.length, run.meter));
+    } catch (error) {
+      if (!(error instanceof StopRun)) throw error;
+      say(`Stopped before job ${job.id}: ${error.message}`);
+      break;
+    }
+  }
+  return { state, played };
+}
+
+async function main(): Promise<void> {
+  const args = options();
+  const env = loadEnv(hederaEnvSchema);
+  const modelEnv = loadEnv(modelEnvSchema);
+  if (args.model === "claude" && modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
+  const jobs = loadJobs(args.jobs);
+  const files = new RunFiles(`runs/${args.run}`);
+  const config = engineConfig({ maxPopulation: Number(args["max-minds"]) });
+  const run = await assembleRun({ env, modelEnv, runName: args.run, files, jobs, model: args.model, liveTrades: !args.dry, settings: { think: args.think } });
+  try {
+    const { state: opened, resumed } = await openEconomy(run, files, config, env.HEDERA_NETWORK);
+    say(`Run ${args.run} on ${env.HEDERA_NETWORK}: ${resumed ? `resumed after ${opened.jobsRun} jobs` : "economy founded"}; ${opened.minds.length} minds; house ${run.house.id.toString()}, desk ${run.desk.id.toString()}.`);
+    if (resumed) for (const line of balanceLines(await checkBalances(run, opened, env.HEDERA_NETWORK))) say(line);
+
+    const remaining = jobs.slice(opened.jobsRun);
+    const todo = args.limit === undefined ? remaining : remaining.slice(0, Number(args.limit));
+    const { state, played } = await playAll(run, files, opened, todo, env.MIND_SEED, config, Number(args.seed));
+
+    const balances = await checkBalances(run, state, env.HEDERA_NETWORK);
+    const summary = {
+      run: args.run,
+      network: env.HEDERA_NETWORK,
+      model: args.model,
+      jobsPlayed: played.length,
+      jobsRunInAll: state.jobsRun,
+      meanScore: mean(played.map((job) => job.scoreBp)) / 10_000,
+      passed: played.filter((job) => job.scoreBp >= 6_000).length,
+      voided: played.filter((job) => job.void).length,
+      minds: state.minds.length,
+      dead: state.dead.length,
+      spend: run.meter === null ? null : { ...run.meter.totals, byKind: run.meter.byKind() },
+      balancesEqualLedger: balances.equal,
+      played,
+    };
+    files.saveSummary(`summary-after-${String(state.jobsRun).padStart(3, "0")}`, summary);
+    say(`\nPlayed ${played.length} jobs: mean score ${summary.meanScore.toFixed(2)}, ${summary.passed} passed (score ≥ 0.6), ${summary.voided} void. ${state.minds.length} minds alive, ${state.dead.length} dead.`);
+    if (run.meter !== null) say(`Model spend this run: ${formatUsd(run.meter.totals.nano)} over ${run.meter.totals.calls} calls; today ${formatUsd(run.meter.todayNano)}.`);
+    for (const line of balanceLines(balances)) say(line);
+    if (!balances.equal) process.exitCode = 1;
+  } finally {
+    run.close();
+  }
+}
+
+main().catch((error: unknown) => {
+  process.stderr.write(`train failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
+  process.exitCode = 1;
+});

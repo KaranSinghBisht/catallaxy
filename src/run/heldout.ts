@@ -1,0 +1,94 @@
+import { parseArgs } from "node:util";
+import { toEngineJob } from "../desk/worlds";
+import { engineConfig } from "../engine/config";
+import { testJob } from "../engine/economy";
+import { StopRun } from "../engine/ports";
+import { formatUsd } from "../model/spend";
+import { assembleRun, openEconomy } from "./assemble";
+import { openMessage, ruleSalt } from "./commit";
+import { hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
+import { RunFiles } from "./files";
+import { loadJobs } from "./jobs";
+import { jobLine, mean, say } from "./report";
+
+/**
+ * Plays the held-out jobs with everything frozen: minds act on their existing bids, no money
+ * moves, nobody is born or dies, and every trade is a dry run at the recorded quote.
+ *
+ *   npm run heldout -- --run main --jobs jobs/heldout --label gen0 --repeat 3
+ *
+ * Run it before training (it founds the economy if needed) and again after, with another label.
+ */
+
+async function main(): Promise<void> {
+  const { values } = parseArgs({
+    options: {
+      run: { type: "string" },
+      jobs: { type: "string", default: "jobs/heldout" },
+      label: { type: "string" },
+      repeat: { type: "string", default: "3" },
+      model: { type: "string", default: "claude" },
+      think: { type: "boolean", default: false },
+    },
+  });
+  if (values.run === undefined || !/^[a-z0-9-]{1,30}$/.test(values.run)) throw new Error("--run is required: lowercase letters, digits and hyphens");
+  if (values.label === undefined || !/^[a-z0-9]{1,8}$/.test(values.label)) throw new Error("--label is required: up to 8 lowercase letters or digits, for example gen0");
+  if (values.model !== "claude" && values.model !== "scripted") throw new Error("--model is claude or scripted");
+  const env = loadEnv(hederaEnvSchema);
+  const modelEnv = loadEnv(modelEnvSchema);
+  if (values.model === "claude" && modelEnv.ANTHROPIC_API_KEY === undefined) throw new Error("ANTHROPIC_API_KEY is not set in .env (or use --model scripted)");
+  const jobs = loadJobs(values.jobs);
+  const files = new RunFiles(`runs/${values.run}`);
+  const config = engineConfig();
+  const run = await assembleRun({ env, modelEnv, runName: values.run, files, jobs, model: values.model, liveTrades: false, settings: { think: values.think } });
+  try {
+    const { state } = await openEconomy(run, files, config, env.HEDERA_NETWORK);
+    say(`Held-out pass "${values.label}" for run ${values.run}: ${jobs.length} jobs × ${values.repeat}, after ${state.jobsRun} training jobs, ${state.minds.length} minds.`);
+    const passes: { repeat: number; scores: { id: string; family: string; scoreBp: number; end: string }[] }[] = [];
+    let stopped = false;
+    for (let repeat = 1; repeat <= Number(values.repeat) && !stopped; repeat += 1) {
+      const scores: { id: string; family: string; scoreBp: number; end: string }[] = [];
+      for (const job of jobs) {
+        // Each pass gets its own job ids, so ties are broken afresh and the topics tell the passes apart.
+        const played = { ...job, id: `${job.id}-${values.label}-r${repeat}` };
+        try {
+          await run.chain.publish("jobs", openMessage(played, ruleSalt(env.MIND_SEED, job.id)));
+          const record = await testJob(state, toEngineJob(played), run.ports, config);
+          files.saveJob(`heldout-${values.label}-r${repeat}`, job.id, { job: { ...played, rule: undefined }, record });
+          scores.push({ id: job.id, family: job.family, scoreBp: record.verdict.scoreBp, end: record.end });
+          say(jobLine(played, record, state.minds.length, run.meter));
+        } catch (error) {
+          if (!(error instanceof StopRun)) throw error;
+          say(`Stopped at ${played.id}: ${error.message}`);
+          stopped = true;
+          break;
+        }
+      }
+      passes.push({ repeat, scores });
+    }
+    const complete = passes.filter((pass) => pass.scores.length === jobs.length);
+    const means = complete.map((pass) => mean(pass.scores.map((score) => score.scoreBp)) / 10_000);
+    const summary = {
+      run: values.run,
+      label: values.label,
+      afterTrainingJobs: state.jobsRun,
+      jobs: jobs.length,
+      completePasses: complete.length,
+      meanOfPasses: mean(means),
+      lowestPass: means.length === 0 ? null : Math.min(...means),
+      highestPass: means.length === 0 ? null : Math.max(...means),
+      spend: run.meter === null ? null : run.meter.totals,
+      passes,
+    };
+    files.saveSummary(`heldout-${values.label}`, summary);
+    say(`\n${complete.length} complete passes. Mean score ${summary.meanOfPasses.toFixed(3)} (lowest pass ${summary.lowestPass?.toFixed(3) ?? "–"}, highest ${summary.highestPass?.toFixed(3) ?? "–"}).`);
+    if (run.meter !== null) say(`Model spend: ${formatUsd(run.meter.totals.nano)} over ${run.meter.totals.calls} calls.`);
+  } finally {
+    run.close();
+  }
+}
+
+main().catch((error: unknown) => {
+  process.stderr.write(`heldout failed: ${error instanceof Error ? error.message : "unknown error"}\n`);
+  process.exitCode = 1;
+});

@@ -1,0 +1,122 @@
+import { connectChain, connectDesk, type Desk, type House } from "../chain/setup";
+import type { HederaChain } from "../chain/hedera";
+import { mirrorBalance } from "../chain/mirror";
+import { DeskChecker } from "../desk/checker/index";
+import { LiveFacts } from "../desk/facts";
+import { DEFAULT_LIMITS, type DeskLimits } from "../desk/guardrails";
+import { LiveTrader } from "../desk/live-trader";
+import { DeskTools, LAYER_1 } from "../desk/tools/index";
+import { DryTrader } from "../desk/trader";
+import type { DeskJob } from "../desk/types";
+import { JobWorlds } from "../desk/worlds";
+import type { EngineConfig } from "../engine/config";
+import { foundEconomy, type EconomyState, type SeedMind } from "../engine/economy";
+import { hbar } from "../engine/money";
+import type { ModelPort, Ports } from "../engine/ports";
+import { anthropicClient, AnthropicModel, type ModelSettings } from "../model/anthropic";
+import { loadPrompts, type PromptBook } from "../model/prompts";
+import { ScriptedModel } from "../model/scripted";
+import { daySpendFile, HAIKU_5_5, SpendMeter, usd } from "../model/spend";
+import { FakeRegistry } from "../registry/fake";
+import type { HederaEnv, ModelEnv } from "./env";
+import type { RunFiles } from "./files";
+import { createLogger } from "./log";
+
+/** Puts a run together: the chain, the desk, the model and the files. Shared by the run commands. */
+
+export interface RunSetup {
+  readonly env: HederaEnv;
+  readonly modelEnv: ModelEnv;
+  /** Names the population: its keys, its accounts and its folder. */
+  readonly runName: string;
+  readonly files: RunFiles;
+  readonly jobs: readonly DeskJob[];
+  /** "claude" for real minds; "scripted" for the expert that reads the rule (pipeline tests only). */
+  readonly model: "claude" | "scripted";
+  /** false: every trade is a dry run at the quote, whatever the job says. */
+  readonly liveTrades: boolean;
+  readonly settings?: Partial<ModelSettings>;
+}
+
+export interface Run {
+  readonly ports: Ports;
+  readonly chain: HederaChain;
+  readonly house: House;
+  readonly desk: Desk;
+  readonly prompts: PromptBook;
+  readonly meter: SpendMeter | null;
+  close(): void;
+}
+
+/** The test HBAR the house starts with if it has to be created, and the desk's float. */
+const HOUSE_FUND = hbar(200);
+const DESK_FUND = hbar(25);
+
+function worldsFor(setup: RunSetup, desk: Desk): JobWorlds {
+  const network = setup.env.HEDERA_NETWORK;
+  return new JobWorlds((job) => {
+    const live = job.snapshot === null;
+    if (live && job.network !== network) throw new Error(`job ${job.id} is live on ${job.network} but this run is on ${network}`);
+    const facts = new LiveFacts(job.network, job.snapshot);
+    if (!live || !setup.liveTrades) return { facts, trader: new DryTrader(facts) };
+    return { facts, trader: new LiveTrader({ network, client: desk.client, trader: desk.evmAddress, facts }) };
+  });
+}
+
+function modelFor(setup: RunSetup, prompts: PromptBook, tools: DeskTools): { model: ModelPort; meter: SpendMeter | null } {
+  if (setup.model === "scripted") return { model: new ScriptedModel(), meter: null };
+  const day = daySpendFile(".catallaxy/spend.json");
+  const meter = new SpendMeter(HAIKU_5_5, usd(setup.modelEnv.MAX_USD_PER_RUN), usd(setup.modelEnv.MAX_USD_PER_DAY), day.spentToday, day.save);
+  const model = new AnthropicModel({
+    client: anthropicClient(setup.modelEnv.ANTHROPIC_API_KEY),
+    meter,
+    prompts,
+    toolFor: (role) => tools.toolFor(role),
+    log: createLogger("model"),
+    trace: (entry) => setup.files.appendCall(entry),
+    ...(setup.settings === undefined ? {} : { settings: setup.settings }),
+  });
+  return { model, meter };
+}
+
+export async function assembleRun(setup: RunSetup): Promise<Run> {
+  if (setup.env.HEDERA_NETWORK !== "testnet") throw new Error("this command runs on testnet; a mainnet run is started by the builder with its own command");
+  const { chain, house } = await connectChain(setup.env, setup.runName, HOUSE_FUND);
+  const desk = await connectDesk(setup.env, house, DESK_FUND);
+  const limits: DeskLimits = { ...DEFAULT_LIMITS, allowTokens: [...new Set(setup.jobs.map((job) => job.token))] };
+  const worlds = worldsFor(setup, desk);
+  const tools = new DeskTools(worlds, limits);
+  const prompts = loadPrompts(LAYER_1.map((tool) => tool.role));
+  const { model, meter } = modelFor(setup, prompts, tools);
+  const ports: Ports = { model, tools, checker: new DeskChecker(worlds, limits), chain, registry: new FakeRegistry(), log: createLogger("engine") };
+  return {
+    ports,
+    chain,
+    house,
+    desk,
+    prompts,
+    meter,
+    close: () => {
+      desk.client.close();
+      house.client.close();
+    },
+  };
+}
+
+/** Layer 1's founders: one mind per role and a second reporter, all with the same generic strategy. */
+export function founders(prompts: PromptBook): SeedMind[] {
+  return [...LAYER_1.map((tool) => tool.role), "reporter"].map((role) => ({ role, genome: prompts.generation0, terminal: role === "reporter" }));
+}
+
+/** Resumes the run from its state file, or founds the economy. */
+export async function openEconomy(run: Run, files: RunFiles, config: EngineConfig, network: HederaEnv["HEDERA_NETWORK"]): Promise<{ state: EconomyState; resumed: boolean }> {
+  const saved = files.loadState();
+  if (saved !== null) {
+    for (const mind of saved.minds) await run.chain.restore(mind);
+    return { state: saved, resumed: true };
+  }
+  const float = (await mirrorBalance(network, run.house.id.toString())) ?? 0;
+  const state = await foundEconomy(founders(run.prompts), float, config, run.ports);
+  files.saveState(state);
+  return { state, resumed: false };
+}
