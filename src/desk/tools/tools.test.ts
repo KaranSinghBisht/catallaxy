@@ -93,8 +93,8 @@ describe("swap", () => {
     ["another token than the job's", { ...order, token: OTHER }, "the desk will not buy another token"],
     ["more than one action may spend", { ...order, hbar: 6 }, "one action may spend at most 5 HBAR"],
     ["more than the job's budget", { ...order, hbar: 2.5 }, "more than this job's budget"],
-    ["a minimum output of zero", { ...order, min_tokens_out: "0" }, "min_tokens_out must be above zero"],
-    ["a minimum output more than 2% under the quote", { ...order, min_tokens_out: "110000000" }, "allows more than 2% slippage"],
+    ["a minimum output of zero", { ...order, min_tokens_out: "0" }, `min_tokens_out must be above zero: the depth tool gives the quote for ${order.hbar} HBAR on ${order.venue}`],
+    ["a minimum output more than 2% under the quote", { ...order, min_tokens_out: "110000000" }, "allows more than 2% slippage: it must be at least 98% of the current quote; the depth tool gives"],
     ["a minimum output above the quote", { ...order, min_tokens_out: "120000000" }, "above the current quote"],
   ])("refuses %s", async (_what, input, reason) => {
     const result = await desk().run("swap", input, vetJob({}, { tradeHbar: order.hbar }));
