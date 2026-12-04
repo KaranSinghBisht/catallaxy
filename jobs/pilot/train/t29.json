@@ -1,0 +1,17 @@
+{
+  "id": "t29",
+  "token": "0.0.10838433",
+  "network": "testnet",
+  "snapshot": null,
+  "family": "A",
+  "tradeHbar": 2,
+  "brief": "Check FSPK (0.0.10838433) before we buy 2 HBAR of it. Our conditions: nobody is able to freeze an account, no account other than that pool holds more than 75% of the supply and any transfer fee is at most 1%. Buy if they all hold; if not, reject and list the problems.",
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": 75
+  }
+}
