@@ -1,7 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { toEngineJob } from "../desk/worlds";
-import { engineConfig } from "../engine/config";
 import { trainJob, type EconomyState, type SeedMind } from "../engine/economy";
 import type { EngineConfig } from "../engine/config";
 import type { DeskJob } from "../desk/types";
@@ -12,7 +11,8 @@ import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy, type Run } from "./assemble";
 import { ensureFloat } from "./float";
 import { openMessage, revealMessage, ruleSalt } from "./commit";
-import { ensEnvSchema, hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
+import { runConfig } from "./config";
+import { engineEnvSchema, ensEnvSchema, hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
 import { loadJobs } from "./jobs";
 import { balanceLines, checkBalances, jobLine, mean, say, withNetworkBalances } from "./report";
@@ -61,7 +61,7 @@ function options(args: string[]) {
   return { ...values, run: values.run, model: values.model as "claude" | "scripted" };
 }
 
-async function playAll(run: Run, files: RunFiles, start: EconomyState, todo: ReturnType<typeof loadJobs>, seedHex: string, config: ReturnType<typeof engineConfig>, seed: number) {
+async function playAll(run: Run, files: RunFiles, start: EconomyState, todo: ReturnType<typeof loadJobs>, seedHex: string, config: EngineConfig, seed: number) {
   let state = start;
   const played: Played[] = [];
   for (const job of todo) {
@@ -170,7 +170,7 @@ export async function train(argv: string[]): Promise<void> {
   if (args.model === "claude") requireProvider(modelEnv);
   const jobs = loadJobs(args.jobs);
   const files = new RunFiles(`runs/${args.run}`);
-  const config = engineConfig({ maxPopulation: Number(args["max-minds"]) });
+  const config = runConfig(loadEnv(engineEnvSchema), { maxPopulation: Number(args["max-minds"]) });
   const run = await assembleRun({ env, modelEnv, ens, runName: args.run, files, jobs, model: args.model, liveTrades: !args.dry, settings: { think: args.think } });
   try {
     await playSession({

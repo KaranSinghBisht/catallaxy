@@ -3,7 +3,7 @@ import { parseArgs } from "node:util";
 import { summarise, type JobScore, type Pass } from "../baseline/passes";
 import type { DeskJob } from "../desk/types";
 import { toEngineJob } from "../desk/worlds";
-import { engineConfig, type EngineConfig } from "../engine/config";
+import type { EngineConfig } from "../engine/config";
 import { testJob, type EconomyState } from "../engine/economy";
 import { StopRun } from "../engine/ports";
 import { DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
@@ -12,7 +12,8 @@ import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy, type Run } from "./assemble";
 import { ensureFloat } from "./float";
 import { openMessage, ruleSalt } from "./commit";
-import { ensEnvSchema, hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
+import { runConfig } from "./config";
+import { engineEnvSchema, ensEnvSchema, hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
 import { mergePasses, passSummaryName } from "./heldout-merge";
 import { loadJobs } from "./jobs";
@@ -120,7 +121,7 @@ export async function heldout(args: string[]): Promise<void> {
   const modelEnv = loadEnv(modelEnvSchema);
   if (values.model === "claude") requireProvider(modelEnv);
   const jobs = loadJobs(values.jobs);
-  const config = engineConfig();
+  const config = runConfig(loadEnv(engineEnvSchema));
   const run = await assembleRun({ env, modelEnv, ens, runName: values.run, files, jobs, model: values.model, liveTrades: false, settings: { think: values.think } });
   try {
     // A run's first held-out pass founds its economy, which the house pays for: fill the house first, as

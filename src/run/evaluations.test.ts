@@ -11,7 +11,7 @@ vi.mock("./assemble", () => ({
   assembleRun: async () => ({ meter: null, close: () => undefined }),
   openEconomy: async () => ({ state: { minds: [], jobsRun: 4 } }),
 }));
-vi.mock("./env", () => ({ hederaEnvSchema: {}, modelEnvSchema: {}, loadEnv: () => ({ ANTHROPIC_API_KEY: "test" }) }));
+vi.mock("./env", () => ({ engineEnvSchema: {}, hederaEnvSchema: {}, modelEnvSchema: {}, loadEnv: () => ({ ANTHROPIC_API_KEY: "test" }) }));
 vi.mock("./jobs", () => ({ loadJobs: vi.fn() }));
 vi.mock("./report", async (original) => ({ ...await original<typeof import("./report")>(), say: () => undefined }));
 

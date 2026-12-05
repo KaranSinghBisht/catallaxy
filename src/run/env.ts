@@ -36,10 +36,21 @@ export const ensEnvSchema = z.object({
 
 export const ensReadEnvSchema = ensEnvSchema.omit({ ENS_WRITER_KEY: true });
 
+/** Engine switches a run may set from the environment, so that every step of one run plays by the same rules. */
+export const engineEnvSchema = z.object({
+  /**
+   * max_plus_eps (the default) is the rule in the paper's text: a newcomer takes the highest bid plus ε for
+   * life. fixed is the rule in the paper's released research configuration: a newcomer outbids once, then
+   * everyone bids the same base bid.
+   */
+  BID_SCHEME: z.enum(["max_plus_eps", "fixed"], { error: "must be max_plus_eps or fixed" }).optional(),
+});
+
 export type HederaEnv = z.infer<typeof hederaEnvSchema>;
 export type ModelEnv = z.infer<typeof modelEnvSchema>;
 export type EnsEnv = z.infer<typeof ensEnvSchema>;
 export type EnsReadEnv = z.infer<typeof ensReadEnvSchema>;
+export type EngineEnv = z.infer<typeof engineEnvSchema>;
 /** The seed alone, for commands that derive the minds' addresses without touching Hedera. */
 export const mindSeedEnvSchema = hederaEnvSchema.pick({ MIND_SEED: true });
 
