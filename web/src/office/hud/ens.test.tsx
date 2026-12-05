@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it } from "vitest";
 import { compileTimeline } from "../timeline/compile";
-import { loadPublished } from "../timeline/testing";
+import { loadPublished, loadUnnamed } from "../timeline/testing";
 import type { JobTimeline, Timeline } from "../timeline/types";
 import { EnsBlock } from "./DossierParts";
 import { buildFeed } from "./feed";
@@ -10,12 +10,12 @@ import { MindFeed } from "./MindFeed";
 import { mindsById, momentAt } from "./moment";
 
 let run2: Timeline;
-let run3: Timeline;
+let unnamed: Timeline;
 const ignore = (): void => undefined;
 const load = async (name: string): Promise<Timeline> => compileTimeline(await loadPublished(name));
 
 beforeAll(async () => {
-  [run2, run3] = await Promise.all([load("run-2"), load("run-3")]);
+  [run2, unnamed] = await Promise.all([load("run-2"), loadUnnamed("run-3").then(compileTimeline)]);
 });
 
 /** The feed as drawn once a job's bankrupt have left and its newborn arrived. */
@@ -50,7 +50,7 @@ describe("ENS names in the feed", () => {
   });
 
   it("adds nothing for a run played without names", () => {
-    const html = feedAfter(run3, withBirthsAndDeaths(run3));
+    const html = feedAfter(unnamed, withBirthsAndDeaths(unnamed));
     expect(html).not.toContain("named");
     expect(html).not.toContain("ENS record");
   });

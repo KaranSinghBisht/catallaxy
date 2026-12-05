@@ -24,3 +24,15 @@ const fromDisk: Fetcher = async (url) => {
 export function loadPublished(name: string): Promise<RunData> {
   return loadRun(name, { base: "/data", fetcher: fromDisk });
 }
+
+/**
+ * The same published run as if it had been played without names. Which runs are named on ENS changes after
+ * they are played (run-3 was named a day later), so a test of what an unnamed run shows asks for this
+ * instead of counting on one run staying unnamed.
+ */
+export async function loadUnnamed(name: string): Promise<RunData> {
+  const run = await loadPublished(name);
+  if (run.deployment === null) return run;
+  const { ens: _names, ...deployment } = run.deployment;
+  return { ...run, deployment };
+}

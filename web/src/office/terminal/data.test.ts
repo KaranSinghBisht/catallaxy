@@ -3,7 +3,7 @@ import { mindsById, momentAt } from "../hud/moment";
 import { compileTimeline } from "../timeline/compile";
 import { indexTimeline } from "../timeline/index";
 import { stateAt } from "../timeline/stateAt";
-import { loadPublished } from "../timeline/testing";
+import { loadPublished, loadUnnamed } from "../timeline/testing";
 import type { Timeline } from "../timeline/types";
 import { blotterRows, deskTotals, landedAt, sparkOf, sparkPoints } from "./blotterRows";
 import { deskChart, leadersAt, linePoints, shareAt, timeAtShare, totalPoints } from "./chart";
@@ -157,18 +157,19 @@ describe("the tape", () => {
     expect(rows.filter((row) => row.kind === "refund").every((row) => row.status === "none")).toBe(true);
     expect(rows.filter((row) => row.kind === "bid").every((row) => row.status === "none")).toBe(true);
     const bankrupt = rows.find((row) => row.kind === "bankrupt")!;
-    expect(bankrupt.note).toBe("in the job, which is void");
+    expect(bankrupt.note).toMatch(/^in the job, which is void( · its ENS record now reads bankrupt)?$/);
     expect(bankrupt.mind).toBe(voided.deaths[0]!.mind);
   });
 
-  it("in a run named on ENS, a birth carries its name and a bankruptcy what its record now reads", () => {
+  it("in a run named on ENS, a birth carries its name and a bankruptcy what its record now reads", async () => {
     const job = run2.jobs.find((candidate) => candidate.births.length > 0 && candidate.deaths.length > 0)!;
     const rows = tapeAt(run2, job.phases.end - 0.01).filter((row) => row.job === job.index);
     const born = rows.find((row) => row.kind === "born")!;
     expect(born.note).toContain(`· named ${born.mind}.run-2.catallaxy.eth`);
     expect(rows.find((row) => row.kind === "bankrupt")!.note).toContain("its ENS record now reads bankrupt");
-    const unnamed = run3.jobs.find((candidate) => candidate.births.length > 0)!;
-    const plain = tapeAt(run3, unnamed.phases.end - 0.01).find((row) => row.kind === "born" && row.job === unnamed.index)!;
+    const plainRun = compileTimeline(await loadUnnamed("run-3"));
+    const unnamed = plainRun.jobs.find((candidate) => candidate.births.length > 0)!;
+    const plain = tapeAt(plainRun, unnamed.phases.end - 0.01).find((row) => row.kind === "born" && row.job === unnamed.index)!;
     expect(plain.note).not.toContain("named");
   });
 

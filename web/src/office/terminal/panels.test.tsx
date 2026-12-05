@@ -6,7 +6,7 @@ import { captionNear } from "../hud/captions";
 import { mindsById, momentAt } from "../hud/moment";
 import { compileTimeline } from "../timeline/compile";
 import { stateAt } from "../timeline/stateAt";
-import { loadPublished } from "../timeline/testing";
+import { loadPublished, loadUnnamed } from "../timeline/testing";
 import type { JobTimeline, Timeline } from "../timeline/types";
 import { ViewChoice } from "../ViewSwitch";
 import { Auction, WirePane } from "./Auction";
@@ -276,15 +276,16 @@ describe("the terminal's panes on run-3", () => {
     expect(html).not.toMatch(/<canvas/);
   });
 
-  it("mind page: who it is, its Hedera account on HashScan, its record and its own tape; no ENS name in this run", () => {
-    const job = t37();
+  it("mind page: who it is, its Hedera account on HashScan, its record and its own tape; no ENS name in a run played without names", async () => {
+    const plain = compileTimeline(await loadUnnamed("run-3"));
+    const job = plain.jobs[36]!;
     const id = job.steps[0]!.winner;
     const t = job.phases.end - 0.01;
-    const record = mindRecord(run3, id, t);
+    const record = mindRecord(plain, id, t);
     const html = render(
       <MindPage
-        timeline={run3}
-        mind={mindsById(run3).get(id)!}
+        timeline={plain}
+        mind={mindsById(plain).get(id)!}
         jobIndex={36}
         wealth={job.wealthAfter[id]!}
         record={record}
