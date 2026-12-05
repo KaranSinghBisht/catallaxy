@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { EmptyState, Notice } from "../components/common";
 import { Shell } from "../components/Shell";
 import { dataBase, loadIndex } from "../data/loadRun";
+import { displayOrder } from "../data/runOrder";
 import type { IndexEntry } from "../data/schemas";
 import { useAsync } from "../hooks/useAsync";
 import { SCRIPTED_LABEL } from "../data/results";
@@ -64,7 +65,7 @@ export function HomePage() {
       {index.status === "ready" && index.value.length === 0 ? <EmptyState>No run has been published yet.</EmptyState> : null}
       {index.status === "ready" && index.value.length > 0 ? (
         <ul className="run-list" aria-label="Published runs">
-          {index.value.map((entry) => (
+          {displayOrder(index.value).map((entry) => (
             <RunCard key={entry.name} entry={entry} />
           ))}
         </ul>
