@@ -1,0 +1,170 @@
+{
+  "job": {
+    "id": "t44",
+    "brief": "A client wants 1 HBAR put into A50LP (0.0.7867643). Go ahead only if its largest holder, leaving the pool aside, has at most 10% of the supply, the token has no freeze key and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.7867643",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": 10
+  },
+  "salt": "0372c2ba37f52c3be699ecc83b5b2400",
+  "record": {
+    "jobId": "t44",
+    "number": 44,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m75",
+          "m76",
+          "m82",
+          "m84",
+          "m89"
+        ],
+        "bids": {
+          "m75": 21000000,
+          "m76": 21000000,
+          "m82": 21000000,
+          "m84": 22000000,
+          "m89": 24000000
+        },
+        "winner": "m89",
+        "paidTo": "house",
+        "amount": 24000000,
+        "actionHash": "dfc0cd20f5ced30bed6d6d4d009b5b2e6f7ab1cd0a1556be9e1dcb930a753a78",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m44",
+          "m74",
+          "m75",
+          "m76",
+          "m86",
+          "m88",
+          "m94"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m74": 22000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m86": 23000000,
+          "m88": 24000000,
+          "m94": 25000000
+        },
+        "winner": "m94",
+        "paidTo": "m89",
+        "amount": 25000000,
+        "actionHash": "03c587771ae80ce76c8e9c734b6484a376ddba2eccacc072a51109bbfba5fd1a",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m89",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7867643"
+        },
+        "output": "{\"token\":\"0.0.7867643\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.7867646\",\"balance\":\"99785742291235\",\"pct\":99.78}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m94",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions: (1) largest holder excluding the pool has at most 10% of supply; (2) no freeze key; (3) no transfer fee. E1 shows total supply 100000000000000 and one holder at 1% or more: 0.0.7867646 with 99785742291235 (99.78%). The brief says to check the largest holder leaving the pool aside. E1 does not show whether 0.0.7867646 is the pool itself; that cannot be verified from the evidence, so the holder-concentration condition is unconfirmed. Freeze key and transfer fee were not checked; no evidence covers them. Since conditions cannot be verified, no purchase is made and the client's position is unchanged. Decision: reject.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "freeze_key",
+              "evidence": []
+            },
+            {
+              "code": "custom_fee",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions: (1) largest holder excluding the pool has at most 10% of supply; (2) no freeze key; (3) no transfer fee. E1 shows total supply 100000000000000 and one holder at 1% or more: 0.0.7867646 with 99785742291235 (99.78%). The brief says to check the largest holder leaving the pool aside. E1 does not show whether 0.0.7867646 is the pool itself; that cannot be verified from the evidence, so the holder-concentration condition is unconfirmed. Freeze key and transfer fee were not checked; no evidence covers them. Since conditions cannot be verified, no purchase is made and the client's position is unchanged. Decision: reject.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]},{\"code\":\"freeze_key\",\"evidence\":[]},{\"code\":\"custom_fee\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m94",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m94",
+        "cause": "job"
+      }
+    ],
+    "births": [],
+    "wealth": {
+      "house": 16734520897,
+      "m44": 73616857,
+      "m72": 664000,
+      "m74": 34770000,
+      "m75": 36000000,
+      "m76": 86000000,
+      "m77": 88000000,
+      "m78": 59540000,
+      "m79": 62310000,
+      "m80": 94320000,
+      "m81": 35000000,
+      "m82": 10000000,
+      "m83": 50000000,
+      "m84": 56660000,
+      "m86": 32000000,
+      "m87": 30000000,
+      "m88": 68773333,
+      "m89": 67773333,
+      "m90": 50000000,
+      "m91": 50000000,
+      "m92": 50000000,
+      "m93": 50000000,
+      "m95": 50000000,
+      "m96": 50000000
+    }
+  }
+}

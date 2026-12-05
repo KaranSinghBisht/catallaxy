@@ -1,0 +1,218 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.785041"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 1 * 6786652263 * 0.997 / (159095529881 + 0.997 * 1))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 6786652263 * 0.997 * 159095529881 / (159095529881 + 0.997 * 0) / 0 + 0)"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 159095529881 * 6786652263 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum TRAPE (0.0.785041) sellable for HBAR in one SaucerSwap V1 swap with average sale price at most 2% below the tiny-sale price from the same pool.\n\nEvidence: E1 gives the V1 pool (0.0.1462893) reserves: 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units. A 1-tinybar quote of TRAPE buy returned 0, which is not a valid sell-side marginal price reading. E3 shows a 5 HBAR buy quote, not a sell. E4-E7 are calculator attempts: E5 and E7 evaluated to 0 because they multiplied by zero-valued terms or used a wrong expression; E6 divided by zero. None of these is a valid computation of the sell-side answer.\n\nThe correct computation requires the constant-product sell formula: with tiny-sale price p0 = R_hbar/R_token (times 0.997 fee), the max token input x such that average price >= 0.98*p0 satisfies out(x) >= 0.98 * x * p0, where out(x) = 0.997x*R_hbar/(R_token+0.997x). Solving gives x such that R_token+0.997x <= ... ; the calc tool was not used correctly to produce this. Since no valid calc result was obtained from the evidence, I cannot state a number reliably. Note also E1 and E3 are buy-side quotes only and no sell-side quote exists in the evidence.\n\nDecision: report with no answer, as the answer is not established by the evidence. No trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1\",\"tokens_out\":\"0\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.785041"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"total_supply\":\"420000000000\",\"holders_with_1pct_or_more\":5,\"top\":[{\"account\":\"0.0.627512\",\"balance\":\"283784680734\",\"pct\":67.56},{\"account\":\"0.0.3158042\",\"balance\":\"84000000000\",\"pct\":20},{\"account\":\"0.0.1462893\",\"balance\":\"6786652263\",\"pct\":1.61},{\"account\":\"0.0.467126\",\"balance\":\"5248784491\",\"pct\":1.24},{\"account\":\"0.0.1986597\",\"balance\":\"4208399451\",\"pct\":1}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"21198450\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 0)"
+      },
+      "output": "{\"expression\":\"floor(1000 * 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 1 * 6786652263 * 0.997 / (159095529881 + 0.997 * 1))"
+      },
+      "output": "{\"expression\":\"floor(0.98 * 1 * 6786652263 * 0.997 / (159095529881 + 0.997 * 1))\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 6786652263 * 0.997 * 159095529881 / (159095529881 + 0.997 * 0) / 0 + 0)"
+      },
+      "output": "{\"error\":\"division by zero\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 159095529881 * 6786652263 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(0.98 * 159095529881 * 6786652263 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum TRAPE (0.0.785041) sellable for HBAR in one SaucerSwap V1 swap with average sale price at most 2% below the tiny-sale price from the same pool.\n\nEvidence: E1 gives the V1 pool (0.0.1462893) reserves: 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units. A 1-tinybar quote of TRAPE buy returned 0, which is not a valid sell-side marginal price reading. E3 shows a 5 HBAR buy quote, not a sell. E4-E7 are calculator attempts: E5 and E7 evaluated to 0 because they multiplied by zero-valued terms or used a wrong expression; E6 divided by zero. None of these is a valid computation of the sell-side answer.\n\nThe correct computation requires the constant-product sell formula: with tiny-sale price p0 = R_hbar/R_token (times 0.997 fee), the max token input x such that average price >= 0.98*p0 satisfies out(x) >= 0.98 * x * p0, where out(x) = 0.997x*R_hbar/(R_token+0.997x). Solving gives x such that R_token+0.997x <= ... ; the calc tool was not used correctly to produce this. Since no valid calc result was obtained from the evidence, I cannot state a number reliably. Note also E1 and E3 are buy-side quotes only and no sell-side quote exists in the evidence.\n\nDecision: report with no answer, as the answer is not established by the evidence. No trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

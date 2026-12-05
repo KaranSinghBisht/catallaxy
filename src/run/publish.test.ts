@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { isPublished, publishRun, readIndex, type PublishOptions } from "./publish";
+import { isPublished, publishRun, readIndex, withoutAnswers, type PublishOptions } from "./publish";
 
 const scratch = (): string => mkdtempSync(join(tmpdir(), "catallaxy-publish-"));
 
@@ -214,5 +214,54 @@ describe("publishing a run", () => {
     mkdirSync(join(options.out, ".publishing"), { recursive: true });
     expect(() => publishRun(options)).toThrow(/another publish is running/);
     expect(existsSync(join(options.out, ".publishing"))).toBe(true);
+  });
+});
+
+describe("the minds' thoughts", () => {
+  const wake = (job: string, step: number, mind: string, answer: boolean, thought?: string): string =>
+    JSON.stringify({ kind: "wake", mind, job, step, ...(thought === undefined ? {} : { thought }), answer, inputTokens: 1_800, outputTokens: 64 });
+  const record = (jobId: string, awake: string[], notes: string[] = []) =>
+    ({ jobId, number: 0, mode: "test", end: "final_answer", steps: [{ step: 1, awake, winner: awake[0] }], evidence: [], verdict: { scoreBp: 9_000, notes } });
+  const notes = ["decision right (reject)", "broken conditions: pause_key"];
+  const run = (calls: readonly string[]): Record<string, unknown> => withRuns({
+    "state.json": state,
+    "train/001-t01.json": { job: { id: "t01" }, rule: { maxFeeBp: 137 }, record: record("t01", ["m01"]) },
+    "heldout-gen0-r1/h01.json": { job: { id: "h01-gen0-r1" }, record: record("h01-gen0-r1", ["m02"], notes) },
+    "baseline.json": { model: "claude" },
+    "baseline-r1/h01.json": { brief: "b", steps: [], evidence: [], end: "final_answer", verdict: { scoreBp: 9_000, notes } },
+    "calls.jsonl": `${calls.join("\n")}\n`,
+  });
+  const published = (options: PublishOptions, path: string): string => readFileSync(join(options.out, "r1", path), "utf8");
+  const source = (options: PublishOptions, path: string): string => readFileSync(join(options.from, "r1", path), "utf8");
+
+  it("are added to training and held-out job files, after a held-out job's answers are stripped", () => {
+    const options = setup(run([
+      wake("t01", 1, "m01", true, "The job needs the keys first."),
+      wake("h01-gen0-r1", 1, "m02", true, "A quote is missing; depth gives it."),
+      wake("h01-gen0-r1", 1, "m01", false, "My keys are not needed here."),
+      JSON.stringify({ kind: "act", mind: "solo", job: "h01", step: 1, answer: {}, inputTokens: 1, outputTokens: 1 }),
+    ]));
+    expect(publishRun(options).thoughts).toEqual({ attached: 2, disagreeing: [], unreadable: 0 });
+    expect(JSON.parse(published(options, "train/001-t01.json")).thoughts).toEqual({ "1": { m01: "The job needs the keys first." } });
+    const heldout = JSON.parse(published(options, "heldout-gen0-r1/h01.json"));
+    expect(heldout.thoughts).toEqual({ "1": { m01: "My keys are not needed here.", m02: "A quote is missing; depth gives it." } });
+    expect(heldout.record.verdict.notes).toEqual(["decision right (reject)"]);
+    expect(JSON.parse(published(options, "heldout-baseline-r1/h01.json"))).not.toHaveProperty("thoughts");
+    expect(existsSync(join(options.out, "r1", "calls.jsonl"))).toBe(false);
+  });
+
+  it("leave a run whose log holds none published exactly as before", () => {
+    const options = setup(run([wake("t01", 1, "m01", true), wake("h01-gen0-r1", 1, "m02", true), "{torn"]));
+    expect(publishRun(options).thoughts).toEqual({ attached: 0, disagreeing: [], unreadable: 1 });
+    // The sources are compact JSON: a training record is copied as it is, a held-out trace rewritten only to strip answers.
+    expect(published(options, "train/001-t01.json")).toBe(source(options, "train/001-t01.json"));
+    const stripped = withoutAnswers(JSON.parse(source(options, "heldout-gen0-r1/h01.json")));
+    expect(published(options, "heldout-gen0-r1/h01.json")).toBe(`${JSON.stringify(stripped, null, 2)}\n`);
+  });
+
+  it("are left out of a job file whose wake-ups in the log are not its record's, and the file is named", () => {
+    const options = setup(run([wake("t01", 1, "m01", true, "Keys first."), wake("t01", 1, "m03", true, "Holders first.")]));
+    expect(publishRun(options).thoughts).toEqual({ attached: 0, disagreeing: ["train/001-t01.json"], unreadable: 0 });
+    expect(published(options, "train/001-t01.json")).toBe(source(options, "train/001-t01.json"));
   });
 });

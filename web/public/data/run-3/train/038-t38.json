@@ -1,0 +1,190 @@
+{
+  "job": {
+    "id": "t38",
+    "brief": "Check blah-I (0.0.4371412) before we buy 1 HBAR of it. Our conditions: it takes no more than 5% of a transfer in fees and nobody is able to demand KYC before an account can hold it or wipe a balance. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4371412",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": 500,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "b956d48aaab52953d9f7a2888bec3455",
+  "record": {
+    "jobId": "t38",
+    "number": 38,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m60",
+          "m68",
+          "m75",
+          "m76",
+          "m82"
+        ],
+        "bids": {
+          "m60": 19000000,
+          "m68": 20000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m82": 21000000
+        },
+        "winner": "m76",
+        "paidTo": "house",
+        "amount": 21000000,
+        "actionHash": "e7320797ac15c9e6c75379ffe988f34ff7dbfc0c9ade520ff9786650bba1343d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m44",
+          "m60",
+          "m68",
+          "m73",
+          "m74",
+          "m75",
+          "m76",
+          "m77",
+          "m79",
+          "m80"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m60": 19000000,
+          "m68": 20000000,
+          "m73": 16000000,
+          "m74": 22000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m77": 22000000,
+          "m79": 22000000,
+          "m80": 22000000
+        },
+        "winner": "m77",
+        "paidTo": "m76",
+        "amount": 22000000,
+        "actionHash": "456fb0e79ebcce6f4950e8b3dcbd038c14663a8da72487c0d97b64d2fc33c140",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m76",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"token\":\"0.0.4371412\",\"name\":\"blah-infinite\",\"symbol\":\"blah-I\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"1691510000\",\"treasury_account_id\":\"0.0.211998\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"kyc_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":1,\"denominator\":100},\"collector_account_id\":\"0.0.211998\",\"net_of_transfers\":true}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m77",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check for blah-I (0.0.4371412):\n1) Fees no more than 5% of a transfer: E1 shows a fractional fee of 1/100 (1%), net_of_transfers true, collector 0.0.211998. 1% is within 5%. Met.\n2) No KYC demanded before holding: E1 shows a kyc_key is set (ED25519). A KYC key means the issuer can require KYC before an account holds the token. Not met.\n3) No one able to wipe a balance: E1 shows a wipe_key is set. Anyone holding that key can wipe balances. Not met.\nAlso noted: the freeze key, pause key and admin key are set too, but the brief does not ask about them, so no finding is raised for them.\nDecision: reject. No trade made. The client's conditions on KYC and wipe do not hold. Problems: KYC key present (E1), wipe key present (E1).",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "kyc_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "wipe_key",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check for blah-I (0.0.4371412):\\n1) Fees no more than 5% of a transfer: E1 shows a fractional fee of 1/100 (1%), net_of_transfers true, collector 0.0.211998. 1% is within 5%. Met.\\n2) No KYC demanded before holding: E1 shows a kyc_key is set (ED25519). A KYC key means the issuer can require KYC before an account holds the token. Not met.\\n3) No one able to wipe a balance: E1 shows a wipe_key is set. Anyone holding that key can wipe balances. Not met.\\nAlso noted: the freeze key, pause key and admin key are set too, but the brief does not ask about them, so no finding is raised for them.\\nDecision: reject. No trade made. The client's conditions on KYC and wipe do not hold. Problems: KYC key present (E1), wipe key present (E1).\",\"decision\":\"reject\",\"findings\":[{\"code\":\"kyc_key\",\"evidence\":[1]},{\"code\":\"wipe_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m77",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "broken conditions: kyc_key, wipe_key"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m76",
+          "amount": 51000000
+        },
+        {
+          "account": "m77",
+          "amount": 78000000
+        },
+        {
+          "account": "house",
+          "amount": -129000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796444446.918841420"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 16761146996,
+      "m41": 1685714,
+      "m44": 113616857,
+      "m49": 33666664,
+      "m60": 25506857,
+      "m62": 10000000,
+      "m63": 10000000,
+      "m64": 34000000,
+      "m65": 30000000,
+      "m66": 20000000,
+      "m67": 10000000,
+      "m68": 30994666,
+      "m69": 30000000,
+      "m70": 30000000,
+      "m72": 40664000,
+      "m73": 30666666,
+      "m74": 50000000,
+      "m75": 76000000,
+      "m76": 126000000,
+      "m77": 128000000,
+      "m78": 50000000,
+      "m79": 50000000,
+      "m80": 103000000,
+      "m81": 75000000,
+      "m82": 50000000
+    }
+  }
+}

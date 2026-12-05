@@ -1,0 +1,176 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "answer 96.32% off"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h16-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "92f84e591913b9761742d0317d06f5f1d460a5fd190ea0615d828832a652fd34",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m08": 0
+        },
+        "winner": "m01",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "a297e605c277bee2c50b14123db40a15e7e26cceafa7222aced60da618bb4750",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m08"
+        ],
+        "bids": {
+          "m02": 0,
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "ec350cf28ccca07a38e04e1fac2014b5579938ba43cc999e5bae1570b0eb9647",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "84098aefa3948184f983660938c51a396cadda0c86828f3316c2d1a6179e7a33",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.887176",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.887176\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"5296\",\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.887176"
+        },
+        "output": "{\"token\":\"0.0.887176\",\"name\":\"Golden Crab\",\"symbol\":\"GoldCrab\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":1,\"total_supply\":\"100000000\",\"treasury_account_id\":\"0.0.886841\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(0.97 * 100000000 * 4524656 / 85066798964)"
+        },
+        "output": "{\"expression\":\"floor(0.97 * 100000000 * 4524656 / 85066798964)\",\"value\":\"5159\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: max GoldCrab (0.0.887176) sellable for HBAR in one swap on SaucerSwap V1, with average price at most 3% below the tiny-sale price from the same pool. Question only, no trade.\n\nChecks: E1 gives the pool (HBAR 85066798964 tinybars, token 4524656 units) and a 1-HBAR quote of 5296 units, which is the tiny-sale reference price (no price impact at that size). E2 shows no freeze, pause, wipe or custom fee keys that would block a sale. E3 computes the 97% price-floor amount from the constant-product pool: floor(0.97 * 100000000 * 4524656 / 85066798964) = 5159 units. This is the largest input whose average price stays within 3% of the tiny-sale price, using the pool's reserves at the same ratio. Answer: 5159 token units (smallest units, decimals 1).",
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "5159",
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: max GoldCrab (0.0.887176) sellable for HBAR in one swap on SaucerSwap V1, with average price at most 3% below the tiny-sale price from the same pool. Question only, no trade.\\n\\nChecks: E1 gives the pool (HBAR 85066798964 tinybars, token 4524656 units) and a 1-HBAR quote of 5296 units, which is the tiny-sale reference price (no price impact at that size). E2 shows no freeze, pause, wipe or custom fee keys that would block a sale. E3 computes the 97% price-floor amount from the constant-product pool: floor(0.97 * 100000000 * 4524656 / 85066798964) = 5159 units. This is the largest input whose average price stays within 3% of the tiny-sale price, using the pool's reserves at the same ratio. Answer: 5159 token units (smallest units, decimals 1).\",\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"5159\",\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17319948420,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h16-gen0-r3",
+    "brief": "How much GoldCrab (0.0.887176) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.887176",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "E"
+  }
+}

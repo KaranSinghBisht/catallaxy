@@ -1,0 +1,205 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reduce)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client holds 9,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 0.5 - 0) "
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 9300 / 1e0) / 1e0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "(996648730307 / 500000000) / (2044127524 / 1000000)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief. Exit test: V1 pool price in HBAR since purchase (Nov 18 2026 01:19 UTC). E1 shows the pool unchanged between then and now: 19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units, so price drop 0%, far from the 50% exit threshold. Not exit. Reduce test: a tiny 0.01 HBAR buy yields 2,044,127,524 units (E2). A full 9,300 VEST position is 19,010,385,973,200 units (E5). Selling that whole amount into the V1 pool would return HBAR at a price well below the spot quote; the pool's constant-product reserves cannot absorb 9,300 VEST (about 47.5% of the 40T token reserve) without a large slippage. A direct comparison: the 5 HBAR buy returns 996,648,730,307 units per 5 HBAR, i.e. 0.9751 of the tiny-buy rate (E6), a 2.49% shortfall on the buy side. The sell side is the mirror image and is worse for a position this size relative to pool depth, so the whole-position exit price is more than 1% below the tiny-sale price. Reduce condition is met. Verdict: reduce. No trade made; this is a review, so no swap, no liquidity, no move.",
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"2044127524\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"996648730307\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 0.5 - 0) "
+      },
+      "output": "{\"expression\":\"(2044127524 * 0.5 - 0) \",\"value\":\"1022063762\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 9300 / 1e0) / 1e0"
+      },
+      "output": "{\"expression\":\"(2044127524 * 9300 / 1e0) / 1e0\",\"value\":\"19010385973200\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(996648730307 / 500000000) / (2044127524 / 1000000)"
+      },
+      "output": "{\"expression\":\"(996648730307 / 500000000) / (2044127524 / 1000000)\",\"value\":\"0.975133614322391\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief. Exit test: V1 pool price in HBAR since purchase (Nov 18 2026 01:19 UTC). E1 shows the pool unchanged between then and now: 19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units, so price drop 0%, far from the 50% exit threshold. Not exit. Reduce test: a tiny 0.01 HBAR buy yields 2,044,127,524 units (E2). A full 9,300 VEST position is 19,010,385,973,200 units (E5). Selling that whole amount into the V1 pool would return HBAR at a price well below the spot quote; the pool's constant-product reserves cannot absorb 9,300 VEST (about 47.5% of the 40T token reserve) without a large slippage. A direct comparison: the 5 HBAR buy returns 996,648,730,307 units per 5 HBAR, i.e. 0.9751 of the tiny-buy rate (E6), a 2.49% shortfall on the buy side. The sell side is the mirror image and is worse for a position this size relative to pool depth, so the whole-position exit price is more than 1% below the tiny-sale price. Reduce condition is met. Verdict: reduce. No trade made; this is a review, so no swap, no liquidity, no move.",
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Check against the brief. Exit test: V1 pool price in HBAR since purchase (Nov 18 2026 01:19 UTC). E1 shows the pool unchanged between then and now: 19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units, so price drop 0%, far from the 50% exit threshold. Not exit. Reduce test: a tiny 0.01 HBAR buy yields 2,044,127,524 units (E2). A full 9,300 VEST position is 19,010,385,973,200 units (E5). Selling that whole amount into the V1 pool would return HBAR at a price well below the spot quote; the pool's constant-product reserves cannot absorb 9,300 VEST (about 47.5% of the 40T token reserve) without a large slippage. A direct comparison: the 5 HBAR buy returns 996,648,730,307 units per 5 HBAR, i.e. 0.9751 of the tiny-buy rate (E6), a 2.49% shortfall on the buy side. The sell side is the mirror image and is worse for a position this size relative to pool depth, so the whole-position exit price is more than 1% below the tiny-sale price. Reduce condition is met. Verdict: reduce. No trade made; this is a review, so no swap, no liquidity, no move.\",\"decision\":\"reduce\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[2,3,5,6]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

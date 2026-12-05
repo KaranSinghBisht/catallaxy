@@ -1,0 +1,218 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much wrt11 (0.0.5238905) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 0.5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "history",
+      "input": {
+        "token": "0.0.5238905",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000000000000 * 5025996569 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(5025996569 * 1000000000000000 * 0.995 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000000000000 * 5025996569 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Question: how many wrt11 (0.0.5238905) can be sold for HBAR in one swap on SaucerSwap V1 while the average sale price stays within 0.5% below the tiny-sale price.\n\nEvidence: The tiny-sale price is taken from a small quote (E1): 0.01 HBAR buys 198329276995 token units, i.e. about 19832927699500 units per HBAR... Note that E1 is a buy quote (HBAR in, token out), not a sell quote. Pool reserves (E1/E3): HBAR 5025996569 tinybars, token 1000000000000000 units. Constant-product pool with 0.3% fee.\n\nThe earlier calc steps (E4-E7) were malformed (multiplied by 0) and produced 0; they carry no usable result. The history tool failed (E2), so no sell-side quote was obtained. Depth only quotes buys, so a sell-side maximum cannot be derived from the evidence without inventing numbers.\n\nConclusion: the question cannot be answered reliably from the evidence gathered. No trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"198329276995\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.5238905",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"90234466394145\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(1000000 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000000000000 * 5025996569 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(1000000000000000 * 5025996569 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(5025996569 * 1000000000000000 * 0.995 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(5025996569 * 1000000000000000 * 0.995 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000000000000 * 5025996569 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(1000000000000000 * 5025996569 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Question: how many wrt11 (0.0.5238905) can be sold for HBAR in one swap on SaucerSwap V1 while the average sale price stays within 0.5% below the tiny-sale price.\n\nEvidence: The tiny-sale price is taken from a small quote (E1): 0.01 HBAR buys 198329276995 token units, i.e. about 19832927699500 units per HBAR... Note that E1 is a buy quote (HBAR in, token out), not a sell quote. Pool reserves (E1/E3): HBAR 5025996569 tinybars, token 1000000000000000 units. Constant-product pool with 0.3% fee.\n\nThe earlier calc steps (E4-E7) were malformed (multiplied by 0) and produced 0; they carry no usable result. The history tool failed (E2), so no sell-side quote was obtained. Depth only quotes buys, so a sell-side maximum cannot be derived from the evidence without inventing numbers.\n\nConclusion: the question cannot be answered reliably from the evidence gathered. No trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

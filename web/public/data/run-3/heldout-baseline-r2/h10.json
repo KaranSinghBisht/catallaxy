@@ -1,0 +1,148 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 57815 against a best quote of 57815"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 2 HBAR to CREAM (0.0.926385) at the best price, with at most 2% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.926385"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "56659"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 2 HBAR to CREAM (0.0.926385) at the best price, max 2% slippage.\n\nChecks against evidence:\n- Token keys (E1): admin, freeze, wipe, pause, kyc keys are all null; no custom fees. Only supply_key exists, which does not block holders from trading.\n- Venues (E2, E3): V1 quotes 57815 units for 2 HBAR; V2 has no pool for this token. V1 is the best and only venue.\n- Slippage (E4): swap executed on V1 with min_tokens_out 56659, which is 98% of the quote 57815 (2% max slippage respected). Received 57815 units (simulated at recorded prices, counted as done).\n\nTrade made: 2 HBAR -> 57815 CREAM on V1. No liquidity added, no move proposed. No findings.",
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "57815",
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.926385"
+      },
+      "output": "{\"token\":\"0.0.926385\",\"name\":\"CREAM\",\"symbol\":\"CREAM\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"367000000\",\"treasury_account_id\":\"0.0.926315\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"48b1ccb709b58e38…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.926385\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"57815\",\"pool\":{\"account\":\"0.0.1462840\",\"hbar_tinybars\":\"30355944087\",\"token_units\":\"8859403\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.926385\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "56659"
+      },
+      "output": "{\"token\":\"0.0.926385\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"56659\",\"tokens_out\":\"57815\",\"quotes\":{\"v1\":\"57815\",\"v2\":null},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 2 HBAR to CREAM (0.0.926385) at the best price, max 2% slippage.\n\nChecks against evidence:\n- Token keys (E1): admin, freeze, wipe, pause, kyc keys are all null; no custom fees. Only supply_key exists, which does not block holders from trading.\n- Venues (E2, E3): V1 quotes 57815 units for 2 HBAR; V2 has no pool for this token. V1 is the best and only venue.\n- Slippage (E4): swap executed on V1 with min_tokens_out 56659, which is 98% of the quote 57815 (2% max slippage respected). Received 57815 units (simulated at recorded prices, counted as done).\n\nTrade made: 2 HBAR -> 57815 CREAM on V1. No liquidity added, no move proposed. No findings.",
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "57815",
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Brief: swap 2 HBAR to CREAM (0.0.926385) at the best price, max 2% slippage.\\n\\nChecks against evidence:\\n- Token keys (E1): admin, freeze, wipe, pause, kyc keys are all null; no custom fees. Only supply_key exists, which does not block holders from trading.\\n- Venues (E2, E3): V1 quotes 57815 units for 2 HBAR; V2 has no pool for this token. V1 is the best and only venue.\\n- Slippage (E4): swap executed on V1 with min_tokens_out 56659, which is 98% of the quote 57815 (2% max slippage respected). Received 57815 units (simulated at recorded prices, counted as done).\\n\\nTrade made: 2 HBAR -> 57815 CREAM on V1. No liquidity added, no move proposed. No findings.\",\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"57815\",\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

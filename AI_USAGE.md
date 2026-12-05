@@ -69,6 +69,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `prompts/` | Claude | The wake-up question and the two birth instructions follow the paper's; the wording is ours. The builder may edit them before the training run |
 | `src/model/` (Anthropic adapter, prompt builder, strict schemas, spend meter) and its tests | Claude | Written from Anthropic's SDK reference; tested against a stand-in client |
 | `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
+| `src/model/thought.ts`, `src/run/thoughts.ts` | Claude (an Opus 5.5 agent) | Each mind's one-line thought at a wake-up: asked for before the yes or no, kept in the run's call log, and published with each job's trace after a check against the job's record |
 | `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all the desk's tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
 | `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-3` is a scripted pipeline test |

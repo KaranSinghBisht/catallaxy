@@ -10,6 +10,7 @@ import { HAIKU_5_5, SpendMeter, usd } from "./spend";
 
 const prompts = loadPrompts(DESK_TOOLS.map((tool) => tool.role));
 const STRATEGY = "Check before you leap.";
+const THOUGHT = "The keys are in; the job needs a V1 quote, which my tool gives.";
 const mind = (role: string) => ({ ...roleMind(role), genome: STRATEGY });
 
 const toolUse = (name: string, input: unknown) => ({ type: "tool_use", id: "toolu_1", name, input });
@@ -44,17 +45,22 @@ const evidence = [evidenceItem(1, "powers", { token: SAUCE, wipe_key: null })];
 const view = viewOf(job, evidence, 2);
 
 describe("a wake-up", () => {
-  it("asks one yes-or-no question with the mind's full prompt, and returns the answer", async () => {
-    const { model, requests, traces } = setup([reply([toolUse("decide", { act: true })])]);
+  it("asks for a thought and then a yes or no, with the mind's full prompt, and returns the answer", async () => {
+    const { model, requests, traces } = setup([reply([toolUse("decide", { thought: THOUGHT, act: true })])]);
     expect(await model.wake(mind("depth"), view)).toBe(true);
 
     const [request] = requests;
     expect(request).toMatchObject({
       model: "claude-haiku-5-5",
+      max_tokens: 256,
       thinking: { type: "disabled" },
       tool_choice: { type: "tool", name: "decide" },
-      tools: [{ name: "decide", strict: true }],
+      tools: [{ name: "decide", strict: true, input_schema: { additionalProperties: false, required: ["thought", "act"] } }],
     });
+    // A strict call writes its fields in schema order: the thought comes before the decision.
+    const schema = (request?.tools?.[0] as Anthropic.Tool | undefined)?.input_schema;
+    expect(Object.keys((schema?.properties ?? {}) as object)).toEqual(["thought", "act"]);
+    expect(JSON.stringify(schema)).toContain("at most about 20 words");
     expect(request?.system).toContain("The desk has no manager");
     expect(request?.system).toContain("Your role is `depth`");
     expect(request?.system).toContain(`Your strategy:\n${STRATEGY}`);
@@ -63,7 +69,45 @@ describe("a wake-up", () => {
     expect(turn).toContain("STEP 2 of 8");
     expect(turn).toContain("E1 [powers by m01, step 1]");
     expect(turn).toContain("Should you take action now");
-    expect(traces).toEqual([{ kind: "wake", mind: "m02", job: "job-a", step: 2, answer: true, inputTokens: 1_000, outputTokens: 20 }]);
+    expect(turn).toContain("first `thought`");
+    expect(traces).toEqual([{ kind: "wake", mind: "m02", job: "job-a", step: 2, thought: THOUGHT, answer: true, inputTokens: 1_000, outputTokens: 20 }]);
+  });
+
+  it("keeps the thought as one line of at most 200 characters", async () => {
+    const long = "The job needs a V1 quote before anyone files. ".repeat(6);
+    const { model, traces } = setup([
+      reply([toolUse("decide", { thought: "  The job needs\n a V1 quote;\tmine gives it.  ", act: true })]),
+      reply([toolUse("decide", { thought: long, act: false })]),
+    ]);
+    await model.wake(mind("depth"), view);
+    await model.wake(mind("depth"), view);
+    expect(traces[0]?.thought).toBe("The job needs a V1 quote; mine gives it.");
+    expect(traces[1]?.thought).toHaveLength(200);
+    expect(traces[1]?.thought?.endsWith("…")).toBe(true);
+    expect(long.startsWith(traces[1]?.thought?.slice(0, -1) ?? "x")).toBe(true);
+  });
+
+  it("takes the decision when the thought is missing, blank or not text, and records no thought", async () => {
+    const { model, traces } = setup([
+      reply([toolUse("decide", { act: true })]),
+      reply([toolUse("decide", { thought: " \n ", act: false })]),
+      reply([toolUse("decide", { thought: 7, act: true })]),
+    ]);
+    expect(await model.wake(mind("depth"), view)).toBe(true);
+    expect(await model.wake(mind("depth"), view)).toBe(false);
+    expect(await model.wake(mind("depth"), view)).toBe(true);
+    expect(traces.map((trace) => "thought" in trace)).toEqual([false, false, false]);
+    expect(traces.map((trace) => trace.answer)).toEqual([true, false, true]);
+  });
+
+  it("fails as a model error when the decision is missing, or the reply is cut off inside the thought", async () => {
+    const { model, traces } = setup([
+      reply([toolUse("decide", { thought: THOUGHT })]),
+      reply([toolUse("decide", { thought: "The job needs a V1 quote and" })], "max_tokens"),
+    ]);
+    await expect(model.wake(mind("depth"), view)).rejects.toThrow("did not parse");
+    await expect(model.wake(mind("depth"), view)).rejects.toThrow("cut off");
+    expect(traces).toEqual([]);
   });
 
   it("never shows a mind the hidden rule", async () => {

@@ -1,0 +1,272 @@
+{
+  "job": {
+    "id": "t37",
+    "brief": "Swap 2 HBAR to DEMO (0.0.6248796) at the best price, with at most 0.5% slippage.",
+    "token": "0.0.6248796",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "81a1de2b4319c66eef980d55f2b51a5f",
+  "record": {
+    "jobId": "t37",
+    "number": 37,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m41",
+          "m60",
+          "m63",
+          "m64",
+          "m65",
+          "m66",
+          "m68",
+          "m75",
+          "m76",
+          "m82"
+        ],
+        "bids": {
+          "m41": 16000000,
+          "m60": 19000000,
+          "m63": 19000000,
+          "m64": 19000000,
+          "m65": 19000000,
+          "m66": 19000000,
+          "m68": 20000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m82": 21000000
+        },
+        "winner": "m76",
+        "paidTo": "house",
+        "amount": 21000000,
+        "actionHash": "f67da97cf22d17c524576a9ef387bd4a9db292706af4aaddfd7dcb6f3a0fcf5b",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m41",
+          "m60",
+          "m65",
+          "m66",
+          "m75",
+          "m76",
+          "m82"
+        ],
+        "bids": {
+          "m41": 16000000,
+          "m60": 19000000,
+          "m65": 19000000,
+          "m66": 19000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m82": 21000000
+        },
+        "winner": "m75",
+        "paidTo": "m76",
+        "amount": 21000000,
+        "actionHash": "8ac652ea8ee2056d5b6898785cfdb9f2e894d3de2b02b921f75295ef25f13de4",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m41",
+          "m49",
+          "m60",
+          "m63",
+          "m64",
+          "m65",
+          "m66",
+          "m67",
+          "m74",
+          "m76",
+          "m81",
+          "m82"
+        ],
+        "bids": {
+          "m41": 16000000,
+          "m49": 18000000,
+          "m60": 19000000,
+          "m63": 19000000,
+          "m64": 19000000,
+          "m65": 19000000,
+          "m66": 19000000,
+          "m67": 19000000,
+          "m74": 22000000,
+          "m76": 21000000,
+          "m81": 22000000,
+          "m82": 21000000
+        },
+        "winner": "m81",
+        "paidTo": "m75",
+        "amount": 22000000,
+        "actionHash": "a1143baa9954361f94cb1c86db7273cb6a6af57bb6993123b6a9608c615d78d9",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m44",
+          "m73",
+          "m76",
+          "m77",
+          "m79",
+          "m80"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m73": 16000000,
+          "m76": 21000000,
+          "m77": 22000000,
+          "m79": 22000000,
+          "m80": 22000000
+        },
+        "winner": "m80",
+        "paidTo": "m81",
+        "amount": 22000000,
+        "actionHash": "1439a64265eeff5e72ed8a6b757c393ff678aa1b79b039c46b4cb314d77d6c27",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m76",
+        "role": "powers",
+        "input": {
+          "token": "0.0.6248796"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"name\":\"Demo Token\",\"symbol\":\"DEMO\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000\",\"treasury_account_id\":\"0.0.4668382\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"fd8284101f404e7f…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"fd8284101f404e7f…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m75",
+        "role": "depth",
+        "input": {
+          "token": "0.0.6248796",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"10034994\",\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"19671063969\",\"token_units\":\"1000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m81",
+        "role": "swap",
+        "input": {
+          "token": "0.0.6248796",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "10034994"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"10034994\",\"tokens_out\":\"10034994\",\"quotes\":{\"v1\":\"10034994\",\"v2\":null},\"transaction\":\"0.0.11719087@1796444408.477519132\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m80",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: Brief asks to swap 2 HBAR to DEMO (0.0.6248796) at best price, max 0.5% slippage. E1: token is fungible, no freeze/wipe/pause/kyc keys, no custom fees; freeze_key, wipe_key, pause_key, kyc_key all null, custom_fees empty. E2: depth quote on v1 for 200000000 tinybars (2 HBAR) gives 10034994 tokens out; pool has 19671063969 tinybars HBAR vs 1000000000 token units. E3: swap executed on v1 with min_tokens_out 10034994 (zero slippage floor set from quote, within 0.5% tolerance), tokens_out 10034994. v2 quote was null, so v1 is the only available venue. Recomputed: 2 HBAR = 200000000 tinybars, matches E2/E3. Transaction 0.0.11719087@1796444408.477519132. No red flags found. Decision: approve, trade made on v1, 10034994 DEMO units received.",
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "10034994",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: Brief asks to swap 2 HBAR to DEMO (0.0.6248796) at best price, max 0.5% slippage. E1: token is fungible, no freeze/wipe/pause/kyc keys, no custom fees; freeze_key, wipe_key, pause_key, kyc_key all null, custom_fees empty. E2: depth quote on v1 for 200000000 tinybars (2 HBAR) gives 10034994 tokens out; pool has 19671063969 tinybars HBAR vs 1000000000 token units. E3: swap executed on v1 with min_tokens_out 10034994 (zero slippage floor set from quote, within 0.5% tolerance), tokens_out 10034994. v2 quote was null, so v1 is the only available venue. Recomputed: 2 HBAR = 200000000 tinybars, matches E2/E3. Transaction 0.0.11719087@1796444408.477519132. No red flags found. Decision: approve, trade made on v1, 10034994 DEMO units received.\",\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"10034994\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m80",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 10034994 against a best quote of 10034994"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m75",
+          "amount": 26000000
+        },
+        {
+          "account": "m76",
+          "amount": 25000000
+        },
+        {
+          "account": "m80",
+          "amount": 53000000
+        },
+        {
+          "account": "m81",
+          "amount": 25000000
+        },
+        {
+          "account": "house",
+          "amount": -129000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796444421.411643888"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 16890146996,
+      "m41": 1685714,
+      "m44": 113616857,
+      "m49": 33666664,
+      "m60": 25506857,
+      "m62": 10000000,
+      "m63": 10000000,
+      "m64": 34000000,
+      "m65": 30000000,
+      "m66": 20000000,
+      "m67": 10000000,
+      "m68": 30994666,
+      "m69": 30000000,
+      "m70": 30000000,
+      "m72": 40664000,
+      "m73": 30666666,
+      "m74": 50000000,
+      "m75": 76000000,
+      "m76": 75000000,
+      "m77": 50000000,
+      "m78": 50000000,
+      "m79": 50000000,
+      "m80": 103000000,
+      "m81": 75000000,
+      "m82": 50000000
+    }
+  }
+}

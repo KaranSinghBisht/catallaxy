@@ -1,0 +1,271 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (keep)",
+        "findings 0/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h22-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m10",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0
+        },
+        "winner": "m03",
+        "paidTo": "m10",
+        "amount": 0,
+        "actionHash": "383812ce023077c9318db077d59c13a6267d98868cd374f188b3544b5a12f5cb",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m04": 0,
+          "m09": 0
+        },
+        "winner": "m04",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "cba847d92e29c58a81e5f7e696c24eac68c62c2055aedd96b7bfca80feec9607",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "6861679e3c35b302194a35652e71587390696575d9a1df8fe23e01f0479594b3",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m01",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "b0508c6ade2784d87ad61599247717c1960a4b139a75f3c2b4d1e2c49728adbd",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m01",
+          "m09",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m09": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "27ffb8a6e3d93d26b8299472358fbe55213d78935e42f98e6acad4d6850e7524",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7814397"
+        },
+        "output": "{\"token\":\"0.0.7814397\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.7814398\",\"balance\":\"50000000000000\",\"pct\":50},{\"account\":\"0.0.2949227\",\"balance\":\"50000000000000\",\"pct\":50}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.7814397"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers FFT (0.0.7814397); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7814397",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"260419103742\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "1 * 100000000 / 260419103742 / (19042520860 / 50000000000000) - 1"
+        },
+        "output": "{\"expression\":\"1 * 100000000 / 260419103742 / (19042520860 / 50000000000000) - 1\",\"value\":\"0.008260432646906\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Check against brief: (1) Exit trigger: price drop >10% since Nov 25, 2026 01:19 UTC on V1 — no historical price evidence exists (E1 yields failed, E3 feed failed, no price-history tool result). Cannot confirm a >10% fall, so exit is not established. (2) Reduce trigger A: V1 HBAR pool lost >20% since purchase — no pool-history evidence; current pool holds 19,042,520,860 tinybars (E4), but no baseline to compare, so not established. (3) Reduce trigger B: whole-position slippage >10% vs tiny sale — E4 gives a 1 HBAR sale quote; E5 computes the tiny-sale vs. 1 HBAR average price gap as 0.83%, which is a proxy only. The brief's whole-position (8,900 FFT) quote was not measured, so this trigger is not tested. Concentration (E2): 2 holders each at 50% of supply, a red flag but not a brief condition. Verdict: keep, based on no confirmed trigger; the unmeasured checks (historical price, pool baseline, whole-position quote) leave residual uncertainty.\n\nMemo for client: Recommendation KEEP on your 8,900 FFT position. No exit or reduce condition could be confirmed from the evidence. We lack historical V1 price and pool data for the Nov 25, 2026 baseline, and did not quote the full 8,900 FFT sale. The 1 HBAR probe shows a small-sale price impact well under 10%. Note that supply is held 50/50 by two accounts, which is a concentration risk. No trade was made.",
+          "decision": "keep",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "feed_gap",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Check against brief: (1) Exit trigger: price drop >10% since Nov 25, 2026 01:19 UTC on V1 — no historical price evidence exists (E1 yields failed, E3 feed failed, no price-history tool result). Cannot confirm a >10% fall, so exit is not established. (2) Reduce trigger A: V1 HBAR pool lost >20% since purchase — no pool-history evidence; current pool holds 19,042,520,860 tinybars (E4), but no baseline to compare, so not established. (3) Reduce trigger B: whole-position slippage >10% vs tiny sale — E4 gives a 1 HBAR sale quote; E5 computes the tiny-sale vs. 1 HBAR average price gap as 0.83%, which is a proxy only. The brief's whole-position (8,900 FFT) quote was not measured, so this trigger is not tested. Concentration (E2): 2 holders each at 50% of supply, a red flag but not a brief condition. Verdict: keep, based on no confirmed trigger; the unmeasured checks (historical price, pool baseline, whole-position quote) leave residual uncertainty.\\n\\nMemo for client: Recommendation KEEP on your 8,900 FFT position. No exit or reduce condition could be confirmed from the evidence. We lack historical V1 price and pool data for the Nov 25, 2026 baseline, and did not quote the full 8,900 FFT sale. The 1 HBAR probe shows a small-sale price impact well under 10%. Note that supply is held 50/50 by two accounts, which is a concentration risk. No trade was made.\",\"decision\":\"keep\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[2]},{\"code\":\"feed_gap\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17319948420,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h22-gen0-r2",
+    "brief": "A client holds 8,900 FFT (0.0.7814397), bought on Nov 25, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 20% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.7814397",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "890000000000",
+      "since": "2026-11-25T01:19:00Z"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "m72",
+  "serial": 72,
+  "role": "yields",
+  "genome": "Pool selection:\n- Apply the brief's hard conditions first: TVL threshold, fee yield only (ignore reward yield), and the per-pool cap.\n- Before allocating, run the token-info tool on every token in each candidate pool, including the paired token and stablecoins. Any token whose issuer can freeze holders, or with freeze_default true, disqualifies every pool holding it. Unchecked tokens are not allowed in an allocation. Never treat \"unverified\" as acceptable; check it or exclude it.\n- Rank only fully verified qualifying pools by fee yield. Check that the yield is not a one-period spike.\n- Prefer the strongest verified pool over spreading into weaker or unverified ones.\n- Use whole percentages that sum to the amount deployed. Keep the rest as cash and state it.\n- Keep the memo concise and file it in the same turn as your last data call.\n- Never trade; report the split only.",
+  "bid": 20000000,
+  "generation": 3,
+  "parent": "m45",
+  "method": "amend",
+  "terminal": false,
+  "alive": false
+}

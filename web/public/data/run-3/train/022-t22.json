@@ -1,0 +1,181 @@
+{
+  "job": {
+    "id": "t22",
+    "brief": "A client holds 170 HBARX (0.0.2256383), bought on Nov 7, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 15% since we bought. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.2256383",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "170000000",
+      "since": "2026-11-07T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 15,
+    "reduceDrainPct": null,
+    "reduceImpactPct": null
+  },
+  "salt": "5579eafc3bf1cb4c1d3f773c28048ccb",
+  "record": {
+    "jobId": "t22",
+    "number": 22,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m19",
+          "m32",
+          "m34",
+          "m35",
+          "m36",
+          "m37",
+          "m39",
+          "m41"
+        ],
+        "bids": {
+          "m19": 13000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m35": 15000000,
+          "m36": 15000000,
+          "m37": 15000000,
+          "m39": 15000000,
+          "m41": 16000000
+        },
+        "winner": "m41",
+        "paidTo": "house",
+        "amount": 16000000,
+        "actionHash": "5a29d5edb1fec9bb8b06b71704dc75c11b3b4e59286d62486d4f87aef43c82b1",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m30",
+          "m32",
+          "m34",
+          "m35",
+          "m37",
+          "m38",
+          "m39",
+          "m44"
+        ],
+        "bids": {
+          "m30": 15000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m35": 15000000,
+          "m37": 15000000,
+          "m38": 16000000,
+          "m39": 15000000,
+          "m44": 17000000
+        },
+        "winner": "m44",
+        "paidTo": "m41",
+        "amount": 17000000,
+        "actionHash": "0b6fbea5fc645c9cd7c43683c121caaf22653b99fc4d6a5ee1f80e018f0c43e3",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m41",
+        "role": "history",
+        "input": {
+          "token": "0.0.2256383",
+          "since": "2026-11-07T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.2256383\",\"decimals\":6,\"then\":{\"block\":42761270,\"timestamp\":\"1794014337.353745830\",\"pool\":{\"account\":\"0.0.2656978\",\"hbar_tinybars\":\"185373337500\",\"token_units\":\"45667364495\"}},\"now\":{\"pool\":{\"account\":\"0.0.2656978\",\"hbar_tinybars\":\"185373337500\",\"token_units\":\"45667364495\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m44",
+        "role": "reporter",
+        "input": {
+          "text": "Brief check against evidence. Condition: exit if HBARX price in HBAR on SaucerSwap V1 has fallen more than 15% since purchase on Nov 7, 2026 01:19 UTC; otherwise keep. E1 gives the pool (0.0.2656978) state at purchase (block 42761270) and now: both show 185373337500 tinybars HBAR and 45667364495 HBARX units, so the implied price is unchanged. price_drop_pct = 0, hbar_drain_pct = 0. No price drop above 15% is shown, so the exit condition is not met. Verdict: keep. Caveat: E1 shows identical \"then\" and \"now\" pool reserves, which is consistent with no movement but should be confirmed against a live quote. No trade made.",
+          "decision": "keep",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief check against evidence. Condition: exit if HBARX price in HBAR on SaucerSwap V1 has fallen more than 15% since purchase on Nov 7, 2026 01:19 UTC; otherwise keep. E1 gives the pool (0.0.2656978) state at purchase (block 42761270) and now: both show 185373337500 tinybars HBAR and 45667364495 HBARX units, so the implied price is unchanged. price_drop_pct = 0, hbar_drain_pct = 0. No price drop above 15% is shown, so the exit condition is not met. Verdict: keep. Caveat: E1 shows identical \\\"then\\\" and \\\"now\\\" pool reserves, which is consistent with no movement but should be confirmed against a live quote. No trade made.\",\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m44",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (keep)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "red flags: none, so keep (price fell 0%, pool HBAR fell 0%, selling it all moves the price 0.36%)"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m41",
+          "amount": 51000000
+        },
+        {
+          "account": "m44",
+          "amount": 83000000
+        },
+        {
+          "account": "house",
+          "amount": -134000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796443089.583484335"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 16918941285,
+      "m11": 82785713,
+      "m15": 5234760,
+      "m19": 25996666,
+      "m23": 23666666,
+      "m24": 36990000,
+      "m27": 10000000,
+      "m28": 10000000,
+      "m29": 10000000,
+      "m30": 10000000,
+      "m31": 88333332,
+      "m32": 83999998,
+      "m34": 50000000,
+      "m35": 40000000,
+      "m36": 40000000,
+      "m37": 30000000,
+      "m38": 30000000,
+      "m39": 40000000,
+      "m41": 101000000,
+      "m42": 50000000,
+      "m43": 50000000,
+      "m44": 133000000,
+      "m45": 50000000
+    }
+  }
+}

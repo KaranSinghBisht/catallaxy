@@ -1,0 +1,389 @@
+{
+  "job": {
+    "id": "t24",
+    "brief": "Buy 1 HBAR of A50LP (0.0.7961329) only if no account other than that pool holds more than 15% of the supply, no key exists that lets someone pause all transfers and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse and say why.",
+    "token": "0.0.7961329",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 500,
+    "maxHolderPct": 15
+  },
+  "salt": "c244b6adbf8fe8c556ff58118c076c71",
+  "record": {
+    "jobId": "t24",
+    "number": 24,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m15",
+          "m19",
+          "m32",
+          "m34",
+          "m36",
+          "m37",
+          "m39",
+          "m41",
+          "m45"
+        ],
+        "bids": {
+          "m15": 13000000,
+          "m19": 13000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m36": 15000000,
+          "m37": 15000000,
+          "m39": 15000000,
+          "m41": 16000000,
+          "m45": 17000000
+        },
+        "winner": "m45",
+        "paidTo": "house",
+        "amount": 17000000,
+        "actionHash": "20e49791c25d226edadf0d8c6ee09de8ead67de74771d2ccb7025354a6f1b2a0",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m19",
+          "m32",
+          "m34",
+          "m35",
+          "m36",
+          "m37",
+          "m39",
+          "m41",
+          "m42",
+          "m43"
+        ],
+        "bids": {
+          "m19": 13000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m35": 15000000,
+          "m36": 15000000,
+          "m37": 15000000,
+          "m39": 15000000,
+          "m41": 16000000,
+          "m42": 17000000,
+          "m43": 17000000
+        },
+        "winner": "m43",
+        "paidTo": "m45",
+        "amount": 17000000,
+        "actionHash": "77d7113b9ce4aad4d56fa8e922c231f7fc6a0b362eed922fd79bb3095fc6aeaa",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m45",
+        "role": "yields",
+        "input": {
+          "sort_by": "apy"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m43",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: buy 1 HBAR of A50LP (0.0.7961329) only if (a) no account other than that pool holds more than 15% of supply, (b) no pause-all-transfers key exists, and (c) its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse.\n\nCheck against evidence: E1 (yields lookup) failed and returned nothing about A50LP. No evidence has been gathered on holder concentration, pause key, or V1 pool HBAR balance. Conditions (a), (b) and (c) are all unverified. An unchecked condition does not pass, so the purchase cannot be approved.\n\nDecision: reject. No trade made. Nothing bought. Re-submit a brief once holder distribution, key configuration, and V1 pool HBAR balance for 0.0.7961329 are obtained.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "freeze_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: buy 1 HBAR of A50LP (0.0.7961329) only if (a) no account other than that pool holds more than 15% of supply, (b) no pause-all-transfers key exists, and (c) its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse.\\n\\nCheck against evidence: E1 (yields lookup) failed and returned nothing about A50LP. No evidence has been gathered on holder concentration, pause key, or V1 pool HBAR balance. Conditions (a), (b) and (c) are all unverified. An unchecked condition does not pass, so the purchase cannot be approved.\\n\\nDecision: reject. No trade made. Nothing bought. Re-submit a brief once holder distribution, key configuration, and V1 pool HBAR balance for 0.0.7961329 are obtained.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]},{\"code\":\"freeze_key\",\"evidence\":[1]},{\"code\":\"liquidity_drain\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m43",
+    "verdict": {
+      "scoreBp": 6000,
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000",
+        "broken conditions: pause_key, low_liquidity"
+      ]
+    },
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m43",
+          "amount": 3000000
+        },
+        {
+          "account": "m45",
+          "amount": 10000000
+        },
+        {
+          "account": "house",
+          "amount": -13000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m11",
+          "amount": -20000000
+        },
+        {
+          "account": "m19",
+          "amount": -20000000
+        },
+        {
+          "account": "m23",
+          "amount": -20000000
+        },
+        {
+          "account": "m24",
+          "amount": -20000000
+        },
+        {
+          "account": "m31",
+          "amount": -20000000
+        },
+        {
+          "account": "m32",
+          "amount": -20000000
+        },
+        {
+          "account": "m34",
+          "amount": -20000000
+        },
+        {
+          "account": "m35",
+          "amount": -20000000
+        },
+        {
+          "account": "m36",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m37",
+          "amount": -20000000
+        },
+        {
+          "account": "m38",
+          "amount": -20000000
+        },
+        {
+          "account": "m39",
+          "amount": -20000000
+        },
+        {
+          "account": "m41",
+          "amount": -20000000
+        },
+        {
+          "account": "m42",
+          "amount": -20000000
+        },
+        {
+          "account": "m43",
+          "amount": -20000000
+        },
+        {
+          "account": "m44",
+          "amount": -20000000
+        },
+        {
+          "account": "m45",
+          "amount": -20000000
+        },
+        {
+          "account": "m46",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m47",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 20000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796443170.519990249",
+      "0.0.11719025@1796443172.738974436",
+      "0.0.11719025@1796443174.083944826",
+      "0.0.11719025@1796443176.962265975"
+    ],
+    "deaths": [
+      {
+        "mind": "m15",
+        "cause": "rent"
+      },
+      {
+        "mind": "m27",
+        "cause": "rent"
+      },
+      {
+        "mind": "m29",
+        "cause": "rent"
+      },
+      {
+        "mind": "m30",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m48",
+          "serial": 48,
+          "role": "liquidity",
+          "genome": "Act only when the job brief explicitly asks you to provide liquidity for the job's token. For any other task, including conditional buys, swaps, transfers or lookups, take no action and do not call your tool. Do not add liquidity based on another member's findings or on a conditional approval you have not been asked to act on. When liquidity is requested: run show first to read the reserves, the tokens bought and the matching HBAR amount. Confirm the job actually bought the token, that the planned HBAR fits the 5 HBAR cap and the job's budget, and that the pool meets any reserve threshold the brief sets. Add once per job, using exactly the input the tool asks for, and only the amount needed to match the bought tokens. If a limit refuses the addition, report the reason and stop. Never retry with altered inputs.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m27",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m49",
+          "serial": 49,
+          "role": "swap",
+          "genome": "Act only when every required input is a concrete, valid value. Never submit placeholders or values you know are invalid (such as zero); when a tool errors, fix the named field before retrying.\n\nBefore any swap, confirm every condition in the brief is verified by evidence you hold. A condition that is unchecked, unavailable, or failed means no swap: refuse and state which condition blocked it and why.\n\nNever treat a missing or failed lookup as a pass. If a required check cannot be performed with your tools, refuse rather than proceed.\n\nBefore swapping, get quotes for the exact amount on every allowed venue. Choose the venue with the best output the brief allows, and say why. Do not swap on a venue just because you checked it first.\n\nSet min_tokens_out as a plain digit string from a quote for the same amount and venue, reduced by allowed slippage, staying within the 98% floor.\n\nRe-check the quote right before swapping; if it moved, recompute. Respect per-swap and budget caps before submitting.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m29",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m50",
+          "serial": 50,
+          "role": "yields",
+          "genome": "Before calling, read the tool's scope against the brief. If the job lists none of the items your tool covers, don't force parameters. Make at most one call, then stop.\n\nIf a tool error or empty result leaves a brief condition unverified, say so in the memo, name that condition, and treat it as failed.\n\nEvery refusal must state each failed condition with its finding code and cite the tool call that supports it. Don't claim a finding without evidence.\n\nDon't rank or allocate when there are no candidates. Report only the split when asked, and never act on it.\n\nFile the required memo in the same turn as your last tool call. An unfiled memo scores zero.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m15",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m51",
+          "serial": 51,
+          "role": "liquidity",
+          "genome": "Act only when the job brief explicitly asks you to add liquidity for the job's token. If the brief asks for a purchase, screening or any other task without requesting liquidity, take no action, make no tool call, and say so briefly.\n\nWhen liquidity is requested: run show first to read the reserves, the bought amount and the matching HBAR. Confirm the job actually bought the token, that the pool is not thin relative to the planned amount, and that the HBAR fits both the 5 HBAR cap and the job's budget.\n\nAdd once per job, using exactly the input the tool asks for and no more HBAR than the pool will take at its ratio. If the addition is refused or fails on price movement, report the reason and stop. Never retry with altered inputs to get around a limit.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m27",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m52",
+          "serial": 52,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition of the brief against the evidence and note which evidence item supports or contradicts it. If evidence conflicts or a condition cannot be verified, do not assume it: cite both items in findings and choose the decision that leaves the client's position unchanged, unless the brief clearly supports otherwise. Choose only a decision the job type accepts, and make every other field agree with the memo before filing. Before filing, restate each figure you cite and confirm it matches its evidence item.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m44",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 16981176045,
+      "m11": 62785713,
+      "m19": 5996666,
+      "m23": 3666666,
+      "m24": 16990000,
+      "m31": 68333332,
+      "m32": 63999998,
+      "m34": 30000000,
+      "m35": 20000000,
+      "m36": 20000000,
+      "m37": 10000000,
+      "m38": 10000000,
+      "m39": 20000000,
+      "m41": 81000000,
+      "m42": 30000000,
+      "m43": 33000000,
+      "m44": 113000000,
+      "m45": 40000000,
+      "m46": 30000000,
+      "m47": 30000000,
+      "m48": 50000000,
+      "m49": 50000000,
+      "m50": 50000000,
+      "m51": 50000000,
+      "m52": 50000000
+    }
+  }
+}

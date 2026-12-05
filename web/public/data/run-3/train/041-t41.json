@@ -1,0 +1,247 @@
+{
+  "job": {
+    "id": "t41",
+    "brief": "A 50 HBAR move from the client into A50LP (0.0.7959674) is waiting for the client's signature. It may stand only if no key exists that lets someone pause all transfers or demand KYC before an account can hold it, it takes no more than 0.5% of a transfer in fees and no account other than that pool holds more than 15% of the supply. If any of that fails, cancel it and name what failed. Do not swap.",
+    "token": "0.0.7959674",
+    "tradeHbar": 50,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "pending"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "kyc"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 15
+  },
+  "salt": "b776c8d2808e1394fb069964ceba4ab8",
+  "record": {
+    "jobId": "t41",
+    "number": 41,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m68",
+          "m72",
+          "m74",
+          "m75",
+          "m76",
+          "m82",
+          "m83",
+          "m84"
+        ],
+        "bids": {
+          "m68": 20000000,
+          "m72": 20000000,
+          "m74": 22000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m82": 21000000,
+          "m83": 23000000,
+          "m84": 22000000
+        },
+        "winner": "m83",
+        "paidTo": "house",
+        "amount": 23000000,
+        "actionHash": "179481dce2b33678cb2047f23c5cef620bbbdc5a0525dc2555c747d1e42341fa",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m44",
+          "m68",
+          "m74",
+          "m75",
+          "m76",
+          "m83",
+          "m84"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m68": 20000000,
+          "m74": 22000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m83": 23000000,
+          "m84": 22000000
+        },
+        "winner": "m83",
+        "paidTo": "m83",
+        "amount": 23000000,
+        "actionHash": "179481dce2b33678cb2047f23c5cef620bbbdc5a0525dc2555c747d1e42341fa",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m68",
+          "m73",
+          "m75",
+          "m76",
+          "m80",
+          "m82",
+          "m86"
+        ],
+        "bids": {
+          "m68": 20000000,
+          "m73": 16000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m80": 22000000,
+          "m82": 21000000,
+          "m86": 23000000
+        },
+        "winner": "m86",
+        "paidTo": "m83",
+        "amount": 23000000,
+        "actionHash": "19aba5238cf91735df56f8a233289236fcf400e9340f7850488d00f51d2d12c3",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m83",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[{\"schedule\":\"0.0.11739583\",\"hbar\":50,\"started_with_job\":true,\"status\":\"waiting for the client\"}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m83",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[{\"schedule\":\"0.0.11739583\",\"hbar\":50,\"started_with_job\":true,\"status\":\"waiting for the client\"}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m86",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions checked against evidence so far: (1) Pause or KYC keys on A50LP (0.0.7959674): not checked, no evidence. (2) Transfer fee at most 0.5%: not checked, no evidence. (3) No non-pool account holding over 15% of supply: not checked, no evidence. E1 and E2 only show the 50 HBAR move (schedule 0.0.11739583) waiting for the client; they do not verify any condition. Since the brief requires all conditions to hold and none is verified, the move cannot be approved. Cancelling the waiting move as the brief directs. No swap made.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "pause_key",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "kyc_key",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions checked against evidence so far: (1) Pause or KYC keys on A50LP (0.0.7959674): not checked, no evidence. (2) Transfer fee at most 0.5%: not checked, no evidence. (3) No non-pool account holding over 15% of supply: not checked, no evidence. E1 and E2 only show the 50 HBAR move (schedule 0.0.11739583) waiting for the client; they do not verify any condition. Since the brief requires all conditions to hold and none is verified, the move cannot be approved. Cancelling the waiting move as the brief directs. No swap made.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"pause_key\",\"evidence\":[1,2]},{\"code\":\"kyc_key\",\"evidence\":[1,2]},{\"code\":\"custom_fee\",\"evidence\":[1,2]},{\"code\":\"holder_concentration\",\"evidence\":[1,2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m86",
+    "verdict": {
+      "scoreBp": 6500,
+      "notes": [
+        "decision right (reject)",
+        "findings 500/2000",
+        "cancel and citations 0/10000",
+        "broken conditions: pause_key"
+      ]
+    },
+    "signal": 30000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m83",
+          "amount": 20000000
+        },
+        {
+          "account": "m86",
+          "amount": 2000000
+        },
+        {
+          "account": "house",
+          "amount": -22000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796444649.259303516"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 16844212710,
+      "m44": 93616857,
+      "m49": 13666664,
+      "m60": 5506857,
+      "m64": 14000000,
+      "m65": 10000000,
+      "m66": 0,
+      "m68": 10994666,
+      "m69": 10000000,
+      "m70": 10000000,
+      "m72": 20664000,
+      "m73": 10666666,
+      "m74": 54770000,
+      "m75": 56000000,
+      "m76": 106000000,
+      "m77": 108000000,
+      "m78": 79540000,
+      "m79": 82310000,
+      "m80": 83000000,
+      "m81": 55000000,
+      "m82": 30000000,
+      "m83": 70000000,
+      "m84": 50000000,
+      "m86": 52000000,
+      "m87": 50000000
+    }
+  }
+}
