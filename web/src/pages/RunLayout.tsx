@@ -1,5 +1,6 @@
-import { Outlet, useParams } from "react-router-dom";
+import { Outlet, useLocation, useParams } from "react-router-dom";
 import { Notice } from "../components/common";
+import { SessionStrip } from "../components/SessionStrip";
 import { Shell } from "../components/Shell";
 import { RunProvider } from "../context/RunContext";
 import { dataBase, loadRun } from "../data/loadRun";
@@ -10,6 +11,8 @@ import { useAsync } from "../hooks/useAsync";
 /** Loads the run named in the URL and frames its pages. */
 export function RunLayout() {
   const { run: name = "" } = useParams();
+  // The office fills the window and carries the run's figures in its own panels.
+  const inOffice = /\/office\/?$/.test(useLocation().pathname);
   const valid = RUN_NAME.test(name);
   const loaded = useAsync(`run:${name}`, () => (valid ? loadRun(name, { base: dataBase() }) : Promise.reject(new Error(`"${name}" is not a run name.`))));
 
@@ -31,7 +34,7 @@ export function RunLayout() {
   }
   const run = loaded.value;
   return (
-    <Shell run={run.name}>
+    <Shell run={run.name} strip={inOffice ? undefined : <SessionStrip run={run} />}>
       <RunProvider run={run}>
         {isScripted(run) ? <Notice kind="scripted">{SCRIPTED_LABEL}</Notice> : null}
         {run.problems.length > 0 ? (

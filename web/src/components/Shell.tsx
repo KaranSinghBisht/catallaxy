@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 
-/** The frame around every page: skip link, header with the run's tabs, footer. */
+/** The frame around every page: skip link, header with the run's tabs, the run's strip of figures, footer. */
 
 const TABS = [
   { to: "office", label: "Office" },
@@ -22,7 +22,7 @@ function Mark() {
   );
 }
 
-export function Shell({ run, children }: { readonly run: string | null; readonly children: ReactNode }) {
+export function Shell({ run, strip, children }: { readonly run: string | null; readonly strip?: ReactNode; readonly children: ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#main">
@@ -46,6 +46,7 @@ export function Shell({ run, children }: { readonly run: string | null; readonly
           )}
         </div>
       </header>
+      {strip}
       <main id="main" className="page" tabIndex={-1}>
         {children}
       </main>
