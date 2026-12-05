@@ -101,13 +101,50 @@ bankrupt, and the reporters that reached the end had been tried: six of the seve
 - **Execution fell** (B: 0.750 to 0.492): 6 of the final population's 12 execution passes ran out of steps, against 2
   of the founders'. The depth question (E) stayed at 0.167 in both populations and 0.333 for the single agent.
 
+## Where one agent is ahead
+
+One agent with every tool scored higher than the desk in every run. A held-out pass ends in one of three ways: a
+memo is filed, nobody bids for the next step, or the eight steps run out. A pass that ends without a memo has no
+answer and scores 0. Counted from the records (`end` in each held-out record; the agent's figure is its mean of three
+passes on the same jobs, weighted by the desk's passes), the gap splits into the passes with no answer and the
+passes with one:
+
+| Population | Gap to one agent | Passes with no answer | …their share of the gap | Desk, where it answered | One agent on those jobs |
+|---|---:|---:|---:|---:|---:|
+| Run-1 founders | 0.106 | 10 of 75 | 0.033 | 0.450 | 0.534 |
+| Run-2 founders | 0.102 | 21 of 84 | 0.091 | 0.527 | 0.542 |
+| Run-3 founders | 0.152 | 19 of 84 | 0.112 | 0.665 | 0.716 |
+| Run-4 founders | 0.273 | 31 of 84 | 0.240 | 0.630 | 0.683 |
+| Run-5 founders | 0.237 | 33 of 84 | 0.248 | 0.736 | 0.719 |
+| Run-1 trained | 0.289 | 0 of 75 | 0.000 | 0.207 | 0.496 |
+| Run-2 trained | 0.126 | 19 of 84 | 0.105 | 0.479 | 0.506 |
+| Run-3 trained | 0.392 | 15 of 84 | 0.149 | 0.334 | 0.630 |
+| Run-4 trained | 0.336 | 25 of 84 | 0.208 | 0.476 | 0.658 |
+| Run-5 trained | 0.198 | 17 of 84 | 0.115 | 0.610 | 0.714 |
+
+- **The founders' answers are about as good as the single agent's.** On the jobs of runs 2 to 5, where the twelve
+  founders filed a memo it scored within 0.06 of the agent's score on the same jobs (in run-5 a little above it).
+  Their gap is the passes they never finish: between 19 and 33 of 84.
+- **The trained populations lost on both counts** in runs 1, 3 and 4, where barely tested newcomers filed the memos.
+  In run-5, 0.115 of the 0.198 is the 17 passes with no answer (16 of them out of steps) and 0.083 is lower scores
+  on the 67 answered.
+- **What this does not show:** a pass and a job are not the same thing, and the passes a population finishes are not
+  a random sample of its jobs. Comparing with the agent on the same jobs removes how hard the jobs are; it does not
+  remove the chance that a desk finishes the passes that happened to go well.
+- **So, on these jobs, one agent is the better tool for a single owner:** it has no hand-off to miss, and its 84
+  passes cost $0.45 of model calls against the final population's $3.96. The desk is not built to beat it on score.
+  What it adds is in how the work is held: every mind has one tool and its own Hedera account, bids for each step,
+  pays the mind that set it up, is paid by the score and is removed when its money runs out, and nobody writes the
+  order of the work. Matching the agent's score starts with finishing: the bid rule of this run ended the stalls
+  (24 passes to 1), and the step limit is the next thing to test.
+
 ## What this run does and does not show
 
 - It shows that with real minds on these jobs the population trained by the code's rule did better than the
   population trained by the text's rule, by more than two plays of the same founders differ.
 - It does not show that training helps. The gain over the founders is +0.040 with an interval from −0.129 to +0.204,
   and it is one run. A second run by each rule would be needed before calling the direction settled.
-- One agent with every tool is still ahead of the trained population by 0.198.
+- One agent with every tool is still ahead of the trained population by 0.198 (the section above splits it).
 - The comparison with run-4 is between two runs. The intervals are over the 28 jobs; they do not measure how much two
   runs by the same rule differ from each other.
 

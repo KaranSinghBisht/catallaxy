@@ -145,6 +145,26 @@ One agent with every tool is still ahead of the trained population (by 0.198, 95
 is one run, so the direction is not settled. The replay of all 231 jobs matched. Write-up:
 [`docs/notes/run-5.md`](docs/notes/run-5.md).
 
+**Where one agent is ahead.** One agent with every tool scored higher than the desk in every run, and the records
+say where. A held-out pass that ends without a memo (nobody bids for the next step, or the eight steps run out) has
+no answer and scores 0. For the twelve founders on the jobs of runs 2 to 5:
+
+| Founders of | Passes with no answer | Desk, where it answered | One agent on the same jobs |
+|---|---:|---:|---:|
+| Run-2 | 21 of 84 | 0.527 | 0.542 |
+| Run-3 | 19 of 84 | 0.665 | 0.716 |
+| Run-4 | 31 of 84 | 0.630 | 0.683 |
+| Run-5 | 33 of 84 | 0.736 | 0.719 |
+
+Where the founders file an answer it is about as good as the single agent's; their gap is the passes they never
+finish. Run-5's trained population finished more (17 of 84 without an answer, 16 of them out of steps) and answered
+a little worse (0.610 against 0.714): 0.115 of its 0.198 gap is unfinished passes. So for one owner with jobs this
+short, one agent is the better tool today: it has no hand-off to miss and costs about a ninth as much in model calls
+($0.45 against $3.96 for the same 84 passes). The desk is not built to beat it on score. What it adds is in how the
+work is held: every mind has one tool and its own Hedera account, bids for each step, pays the mind that set it up,
+is paid by the score and is removed when its money runs out, and nobody writes the order of the work. The table for
+every run and what it cannot show are in [`docs/notes/run-5.md`](docs/notes/run-5.md).
+
 ## How the desk decides
 
 ### A job

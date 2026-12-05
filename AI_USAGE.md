@@ -63,6 +63,8 @@ made before the start. The spec in this repo was written after the start, from t
 - The look of the dashboard's record pages.
 - Playing run-5 on the same jobs under the bid rule of the paper's released code.
 - Having the code and the runs' records audited by a second tool (Codex) before submitting.
+- Having the gap between the desk and a single agent broken down by how each held-out pass ended (README, "Where
+  one agent is ahead").
 - The site's mark and address.
 
 ## The demo video
@@ -91,6 +93,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/model/` (Anthropic adapter, prompt builder, strict schemas, spend meter) and its tests | Claude | Written from Anthropic's SDK reference; tested against a stand-in client |
 | `src/model/scripted.ts` | Claude | A scripted expert that reads the hidden rule. It tests the pipeline and is never reported as a result |
 | `docs/notes/run-5.md` and the README's run-5 section | Claude (the main session, with counts taken from the run's records and logs by scripts) | What changed when the same jobs were played by the bid rule of the paper's code |
+| The README's "Where one agent is ahead" and the section of that name in `docs/notes/run-5.md` | Claude (the main session, counted from every held-out record by a script) | The gap to the single agent, split into passes with no answer and passes with one |
 | `docs/notes/run-4.md` and the README's run-4 section | Claude (a separate agent wrote them from the run's records and call log; the main session checked its counts against the published records and edited) | What run-4's recorded thoughts show |
 | `src/model/thought.ts`, `src/run/thoughts.ts` | Claude (an Opus 5.5 agent) | Each mind's one-line thought at a wake-up: asked for before the yes or no, kept in the run's call log, and published with each job's trace after a check against the job's record |
 | `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all the desk's tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
