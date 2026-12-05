@@ -11,6 +11,9 @@ grows.
   run commands (Fri Dec 4, afternoon). Claude wrote the
   brief from the reviewer's findings, read Codex's diff, ran both checks and added what it had missed. Those
   commits say "Fixes applied with Codex" in their message.
+- **Codex as an outside auditor.** The builder had Codex audit the finished code and the runs' records twice (Sat
+  Dec 5, evening) and brought its findings to Claude. Claude checked each against the code and the records, fixed
+  one in code and wrote the rest into the README's "Known limits". Codex wrote no code in that step.
 - **At run time** the desk's minds are calls to Claude Haiku 5.5 with the Anthropic SDK (`src/model/anthropic.ts`),
   sent either to the Anthropic API or, with an OpenRouter key, to OpenRouter's endpoint for the same API with
   Anthropic as the only provider (`src/model/client.ts`). Every prompt they are given is a file in `prompts/`; `prompts/README.md` says which
@@ -58,6 +61,9 @@ made before the start. The spec in this repo was written after the start, from t
 - Naming run-3's minds on ENS, and playing run-4 with every mind's thought recorded.
 - A second view of the office, a trading terminal, that the viewer can switch to.
 - The look of the dashboard's record pages.
+- Playing run-5 on the same jobs under the bid rule of the paper's released code.
+- Having the code and the runs' records audited by a second tool (Codex) before submitting.
+- The site's mark and address.
 
 ## The demo video
 
@@ -131,6 +137,9 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/identity/`, `src/run/identity.ts`, `spikes/09-erc8004.ts` | Claude | ERC-8004 identities for a run's living minds on Hedera testnet, and the ENSIP-25 record (ERC-7930 address checked against ENSIP-25's example and CAIP-350) |
 | `src/chain/evm.ts` (retry) | Claude | Contract calls tried again when the mirror node's simulation fails by chance with a "Safe … failed" reason |
 | `src/run/final.ts`, `src/run/final-plan.ts`, `jobs:draft --final`, `CATALLAXY_ENV` in `src/run/env.ts` | Claude | The mainnet final run's command: a trained population as founders, a budget the builder caps, mainnet only with `--real-money`; the builder starts it |
+| `src/run/config.ts`, `BID_SCHEME` in `src/run/env.ts` | Claude | A run's bid rule chosen from the environment: the paper's text (the default) or its released code (`fixed`), published in the run's founding message so a replay plays by the same rule |
+| `closedToBuying` in `src/desk/guardrails.ts` | Claude, from a finding of the builder's Codex audit | The swap tool refuses jobs that are not a purchase |
+| `web/src/components/Mark.tsx`, `web/public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `mark.svg`, `og.png` | Claude | The project's mark, drawn in code (twelve minds on a ring, each joined to the one five places round), as the header's logo, the icons and the link preview |
 | `jobs/pilot/train/` | A frozen copy of `jobs/train` as drafted at ~12:45 AM on Sat Dec 5 | The jobs the first pilot played, kept so it can be replayed ([`docs/notes/pilots.md`](docs/notes/pilots.md)) |
 | `jobs/scout-*.json` | Output of `npm run scout` | Facts about real tokens, read from the mirror node at one block |
 | `jobs/train/`, `jobs/heldout/` | Drafted by `npm run jobs:draft` (Claude's code), then edited and approved by the builder | Each file is a brief and its hidden rule. The drafter picks the token and the thresholds and writes the brief from sentence patterns |
