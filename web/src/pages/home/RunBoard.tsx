@@ -30,8 +30,8 @@ function Bids({ entry }: { readonly entry: IndexEntry }) {
   if (entry.bidScheme === undefined) return <span className="muted">&ndash;</span>;
   const rule = bidRule(entry.bidScheme);
   return (
-    <span title={`${rule.does} From ${rule.source}.`}>
-      {rule.name} <small className="muted">{rule.source}</small>
+    <span className="board__bids" title={`${rule.does} From ${rule.source}.`}>
+      <span>{rule.name}</span> <small className="muted">{rule.source}</small>
     </span>
   );
 }
