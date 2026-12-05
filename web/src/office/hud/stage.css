@@ -1,0 +1,247 @@
+/* The middle of the floor: the tour's card under the top bar and the captions above the controls. */
+
+/* Over the body's middle column: the same row, inset by the columns and the gaps beside them. */
+.hud__stage {
+  display: flex;
+  flex-direction: column;
+  grid-row: 2;
+  grid-column: 1;
+  align-items: center;
+  gap: var(--hud-gap);
+  min-width: 0;
+  min-height: 0;
+  margin: 0 calc(var(--hud-right) + var(--hud-gap)) 0 calc(var(--hud-left) + var(--hud-gap));
+  pointer-events: none;
+}
+
+/* In the clean view the stage spans the window, and the captions sit just above the slim scrubber. */
+.hud.is-hidden .hud__stage {
+  grid-row: 1 / -1;
+  margin: 0 0 30px;
+}
+
+/* ---------- Captions ---------- */
+
+.hud-caption {
+  position: relative;
+  display: grid;
+  align-content: center;
+  width: min(720px, 100%);
+  /* Always two lines tall, so the bar (and the camera's clear area above it) keeps still as sentences change. */
+  min-height: calc(2.9em + 23px);
+  margin-top: auto;
+  padding: 10px 18px 11px 20px;
+  font: 450 17px/1.45 var(--hud-sans);
+  border: 1px solid var(--hud-hairline);
+  border-radius: var(--hud-radius);
+  background: var(--hud-glass);
+  box-shadow: var(--hud-frost);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  transition: opacity 600ms ease;
+}
+
+/* The tone is a thin edge on the left, never the text's colour. */
+.hud-caption::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 300ms ease;
+}
+
+.hud-caption--good::before {
+  background: var(--hud-good);
+}
+
+.hud-caption--bad::before {
+  background: var(--hud-brick);
+}
+
+/* Between jobs there is no new sentence: the last one stays, faded. */
+.hud-caption.is-resting {
+  opacity: 0.55;
+}
+
+.hud-caption__line {
+  grid-area: 1 / 1;
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--hud-ink);
+  text-align: center;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hud-caption__line.is-entering {
+  animation: hud-caption-in 360ms ease both;
+}
+
+/* Without motion the old sentence is never drawn; with it, it fades out under the new one. */
+.hud-caption__line.is-leaving {
+  opacity: 0;
+  animation: hud-caption-out 260ms ease both;
+}
+
+@keyframes hud-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hud-caption-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.hud-caption__mind {
+  display: inline;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: 600 0.94em var(--hud-mono);
+  text-decoration: underline dotted var(--hud-faint);
+  text-underline-offset: 3px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hud-caption__mind:hover {
+  background: var(--hud-line);
+}
+
+.is-leaving .hud-caption__mind {
+  pointer-events: none;
+}
+
+@container hud (min-width: 1400px) {
+  .hud-caption {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Tour card ---------- */
+
+.hud-tour {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(540px, 100%);
+  padding: 9px 10px 9px 16px;
+  border: 1px solid var(--hud-hairline);
+  border-radius: var(--hud-radius);
+  background: var(--hud-glass);
+  box-shadow: var(--hud-frost);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  pointer-events: auto;
+  animation: hud-rise 360ms var(--hud-ease) both;
+}
+
+.hud-tour__text {
+  min-width: 0;
+}
+
+.hud-tour__head {
+  margin: 0;
+  color: var(--hud-ink);
+  font-size: 13.5px;
+}
+
+.hud-tour__count {
+  color: var(--hud-muted);
+  font: 600 11px/1 var(--hud-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud-tour__line {
+  margin: 2px 0 0;
+  color: var(--hud-ink-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.hud-tour__skip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--hud-line-2);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--hud-ink);
+  font: 500 12px/1 var(--hud-sans);
+  cursor: pointer;
+}
+
+.hud-tour__skip:hover {
+  border-color: var(--hud-accent-2);
+}
+
+.hud-tour__skip kbd {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--hud-line);
+  color: var(--hud-muted);
+  font: 500 10.5px/1 var(--hud-mono);
+}
+
+/* ---------- The captions switch in the control bar ---------- */
+
+.hud-scrub__extra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-cc {
+  padding: 6px 9px;
+  border: 1px solid var(--hud-line-2);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 82%);
+  color: var(--hud-ink-2);
+  font: 600 11px/1 var(--hud-mono);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.hud-cc[aria-pressed="true"] {
+  border-color: var(--hud-accent);
+  background: var(--hud-accent);
+  color: #fff;
+}
+
+/* ---------- Phone: the stage floats under the top bar ---------- */
+
+@container hud (max-width: 760px) {
+  .hud__stage {
+    margin: 0;
+  }
+
+  .hud-caption {
+    order: 2;
+    margin-top: 0;
+    font-size: 15px;
+  }
+}
