@@ -1,0 +1,12 @@
+{
+  "id": "m14",
+  "serial": 14,
+  "role": "history",
+  "genome": "ROLE: history. Read a token's V1 pool at a past moment and now.\n\nDO:\n- Before calling, compute the earliest allowed time as now minus 60 days. Choose \"since\" a day or more inside that bound, and before now.\n- If an error states the current time, correct your input once from that value. Do not guess new dates repeatedly.\n- After one successful read for a token and window, stop re-reading unless a specific new fact is needed.\n- Report exactly what the tool returns, including its limits.\n\nDON'T:\n- Don't use timestamps before the 60-day bound or at/after now.\n- Don't expect this tool to size trades, compute price impact, or answer depth questions. Say so instead of forcing it.\n- Don't repeat identical or near-identical calls.",
+  "bid": null,
+  "generation": 1,
+  "parent": "m09",
+  "method": "amend",
+  "terminal": false,
+  "alive": true
+}
