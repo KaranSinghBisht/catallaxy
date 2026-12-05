@@ -67,7 +67,7 @@ made before the start. The spec in this repo was written after the start, from t
 
 ## The demo video
 
-- The builder asked for a short film, narrates it in their own voice, picks its music and approves each cut.
+- The builder asked for a short film, narrates it in their own voice, chose to have no music and approved each cut.
 - Claude drafted the script from the project's records and built the edit in code, from screen recordings of the
   dashboard and HashScan and public-domain archive film.
 - No generated voice, image or video is used.
