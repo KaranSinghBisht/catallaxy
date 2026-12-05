@@ -286,8 +286,13 @@
 }
 /* Inside a pane the band lies against the pane's own rules, with no box of its own. */
 .card > .facts {
-  margin: calc(-1 * var(--pad));
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
   border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.card > .facts:last-child {
+  margin-bottom: calc(-1 * var(--pad));
+  border-bottom: 0;
 }
 .card > h2:first-child + .facts,
 .card > .card__head:first-child + .facts {
