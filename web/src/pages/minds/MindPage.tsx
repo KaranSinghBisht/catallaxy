@@ -93,7 +93,15 @@ export function MindPage() {
         <dl className="facts">
           <div>
             <dt>Status</dt>
-            <dd>{view.alive ? <span className="tag tag--good">alive</span> : <span className="tag tag--bad">bankrupt: its account was deleted</span>}</dd>
+            <dd>
+              {view.alive ? (
+                <span className="tag tag--good">alive</span>
+              ) : (
+                <>
+                  <span className="tag tag--bad">bankrupt</span> <span className="muted">its account was deleted</span>
+                </>
+              )}
+            </dd>
           </div>
           <div>
             <dt>Generation</dt>
