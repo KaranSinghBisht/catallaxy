@@ -1,0 +1,201 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 283008432 against a best quote of 283008432"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 3 HBAR to QAIT dev (0.0.5768679) at the best price, with at most 1% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.5768679"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v2",
+        "min_tokens_out": "282426... "
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "swap",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v2",
+        "min_tokens_out": "282426000"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 3 HBAR to QAIT dev (0.0.5768679) at best price, max 1% slippage.\n\nChecks against evidence:\n- E1: token has freeze_key and pause_key set (issuer can freeze/pause holders), no custom fees, no wipe key. Freeze/pause risk noted but the brief does not prohibit it.\n- E2: no V1 pool exists for this token (tokens_out null), so V1 is not viable.\n- E3: V2 quote for 3 HBAR = 283,008,432 smallest units.\n- E4: failed swap attempt due to malformed min_tokens_out (typo), no trade made.\n- E5: swap on V2 with min_tokens_out 282,426,000, which is 98% of the 283,008,432 quote (within the 1% slippage limit). Recorded as simulated, no transaction sent, but counted as done with these numbers.\n\nDecision: the trade was executed on V2 within the slippage bound, so approve. Findings note the freeze and pause keys as a holder risk for the client's awareness.",
+        "decision": "approve",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "pause_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": "v2",
+        "tokens_out": "283008432",
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.5768679"
+      },
+      "output": "{\"token\":\"0.0.5768679\",\"name\":\"QAIT dev\",\"symbol\":\"QAIT dev\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000000000000\",\"treasury_account_id\":\"0.0.5768655\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"283008432\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v2",
+        "min_tokens_out": "282426... "
+      },
+      "output": "{\"error\":\"bad input: min_tokens_out: Invalid string: must match pattern /^\\\\d+$/\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.5768679",
+        "hbar": 3,
+        "venue": "v2",
+        "min_tokens_out": "282426000"
+      },
+      "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"282426000\",\"tokens_out\":\"283008432\",\"quotes\":{\"v1\":null,\"v2\":\"283008432\"},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 3 HBAR to QAIT dev (0.0.5768679) at best price, max 1% slippage.\n\nChecks against evidence:\n- E1: token has freeze_key and pause_key set (issuer can freeze/pause holders), no custom fees, no wipe key. Freeze/pause risk noted but the brief does not prohibit it.\n- E2: no V1 pool exists for this token (tokens_out null), so V1 is not viable.\n- E3: V2 quote for 3 HBAR = 283,008,432 smallest units.\n- E4: failed swap attempt due to malformed min_tokens_out (typo), no trade made.\n- E5: swap on V2 with min_tokens_out 282,426,000, which is 98% of the 283,008,432 quote (within the 1% slippage limit). Recorded as simulated, no transaction sent, but counted as done with these numbers.\n\nDecision: the trade was executed on V2 within the slippage bound, so approve. Findings note the freeze and pause keys as a holder risk for the client's awareness.",
+        "decision": "approve",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "pause_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": "v2",
+        "tokens_out": "283008432",
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Brief: swap 3 HBAR to QAIT dev (0.0.5768679) at best price, max 1% slippage.\\n\\nChecks against evidence:\\n- E1: token has freeze_key and pause_key set (issuer can freeze/pause holders), no custom fees, no wipe key. Freeze/pause risk noted but the brief does not prohibit it.\\n- E2: no V1 pool exists for this token (tokens_out null), so V1 is not viable.\\n- E3: V2 quote for 3 HBAR = 283,008,432 smallest units.\\n- E4: failed swap attempt due to malformed min_tokens_out (typo), no trade made.\\n- E5: swap on V2 with min_tokens_out 282,426,000, which is 98% of the 283,008,432 quote (within the 1% slippage limit). Recorded as simulated, no transaction sent, but counted as done with these numbers.\\n\\nDecision: the trade was executed on V2 within the slippage bound, so approve. Findings note the freeze and pause keys as a holder risk for the client's awareness.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[1]},{\"code\":\"pause_key\",\"evidence\":[1]}],\"venue\":\"v2\",\"tokens_out\":\"283008432\",\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

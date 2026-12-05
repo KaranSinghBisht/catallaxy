@@ -1,0 +1,293 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 283008432 against a best quote of 283008432"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h06-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "1bca4746109c4f39e64ef9170df26c191e90324520d6251531a7b515b98a5cc7",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "d04b3e49d6727be3c5ec6c7fc81a2c185622ac5d89056519e47ea84d0fed49ee",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m05"
+        ],
+        "bids": {
+          "m01": 0,
+          "m05": 0
+        },
+        "winner": "m01",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "b844a19ce9f0aacebce6540bf4ec8507e3b4c037a24847350fefd0ba7226c43d",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m05"
+        ],
+        "bids": {
+          "m05": 0
+        },
+        "winner": "m05",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "335470fb6a6eb87dd2b4dedf1aa5ba1639bfd7e346a04a30f4bff7e85d5481be",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "256d54bc78e39ab5a8bbae45633a826d16c85ca82245641a58a52219dcd8e914",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 3,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"283008432\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5768679"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"name\":\"QAIT dev\",\"symbol\":\"QAIT dev\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000000000000\",\"treasury_account_id\":\"0.0.5768655\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 3,
+          "venue": "v2",
+          "min_tokens_out": "280178348"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"280178348\",\"tokens_out\":\"283008432\",\"quotes\":{\"v1\":null,\"v2\":\"283008432\"},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Brief check: swap 3 HBAR to QAIT dev (0.0.5768679) at best price, max 1% slippage. E1: v1 returned no quote (tokens_out null), so v1 is unavailable. E2: v2 quotes 283008432 units for 3 HBAR. E3: token info shows freeze_key and pause_key set, pause_status UNPAUSED, freeze_default false, no custom fees, no KYC key, no wipe key; these are noted as risk factors but none blocks the trade. E4: swap on v2 with min_tokens_out 280178348, which is 1% below the quote of 283008432 (283008432 * 0.99 = 280178347.7, rounded up to 280178348), so slippage is within the 1% limit. Swap recorded as simulated at recorded prices, with tokens_out 283008432 on v2 (best venue, as v1 has no quote). Conclusion: trade conditions met; approve.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                3
+              ]
+            },
+            {
+              "code": "pause_key",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": "v2",
+          "tokens_out": "283008432",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief check: swap 3 HBAR to QAIT dev (0.0.5768679) at best price, max 1% slippage. E1: v1 returned no quote (tokens_out null), so v1 is unavailable. E2: v2 quotes 283008432 units for 3 HBAR. E3: token info shows freeze_key and pause_key set, pause_status UNPAUSED, freeze_default false, no custom fees, no KYC key, no wipe key; these are noted as risk factors but none blocks the trade. E4: swap on v2 with min_tokens_out 280178348, which is 1% below the quote of 283008432 (283008432 * 0.99 = 280178347.7, rounded up to 280178348), so slippage is within the 1% limit. Swap recorded as simulated at recorded prices, with tokens_out 283008432 on v2 (best venue, as v1 has no quote). Conclusion: trade conditions met; approve.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[3]},{\"code\":\"pause_key\",\"evidence\":[3]}],\"venue\":\"v2\",\"tokens_out\":\"283008432\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h06-gen0-r1",
+    "brief": "Swap 3 HBAR to QAIT dev (0.0.5768679) at the best price, with at most 1% slippage.",
+    "token": "0.0.5768679",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43901436,
+      "timestamp": "1796349082.073210104"
+    },
+    "family": "B"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job is a swap of HBAR to QAIT; my powers tool only reads token keys and custom fees, which could matter for QAIT's fee structure but nothing is gathered yet, so acting now adds little.",
+      "m02": "The job needs a quote of how much QAIT 3 HBAR buys on v1 and v2 with pool depth; my depth tool provides exactly that, so I should act.",
+      "m03": "The job needs the holder distribution of QAIT to judge pricing and liquidity; my holders tool can provide that, but no evidence exists yet, so acting now is useful.",
+      "m04": "The job needs a price check of QAIT against oracle feeds before swapping; my feed tool checks pool price versus Chainlink, but QAIT may not be covered by any feed, so it adds little beyond a possible…",
+      "m05": "The job needs a swap of 3 HBAR to QAIT, and my swap tool provides it, but no quote evidence exists yet, so a quote must come first from someone else.",
+      "m06": "The job is a swap of HBAR to QAIT; my tool only adds liquidity after the swap buys the token, so I should not act yet.",
+      "m07": "The job is a token swap of 3 HBAR, which is within the desk's 5 HBAR limit and not a client-signed move; my schedule tool does not provide a swap, so I should not act.",
+      "m08": "The job needs a swap quote and execution; no evidence yet, and my calculator has no chain data to work from, so I should wait.",
+      "m09": "The job is a swap of HBAR to QAIT; my tool only reads price history, not execute swaps or quote current prices, so it adds little now.",
+      "m10": "The job is a swap of HBAR to QAIT; my tool only reads DeFiLlama yields for listed pools, which does not provide swap pricing or execution.",
+      "m11": "The job needs a quote and then a swap; my reporter tool only files the memo, which must come after the swap, so not yet.",
+      "m12": "The job needs a swap quote and execution before any memo; my reporter tool only files the memo, which must come after the swap, so not now."
+    },
+    "2": {
+      "m01": "The job needs to know the issuer's powers over QAIT holders (keys, custom fees) before swapping; my powers tool reads exactly that for token 0.0.5768679.",
+      "m02": "E1 shows no v1 pool for QAIT (tokens_out null, zero reserves). The job needs a venue comparison, so quoting v2 is still useful.",
+      "m03": "The job needs holder info for QAIT to judge the pool, but E1 shows an empty pool on v1; my holders tool only lists top holders, adding little now.",
+      "m04": "The job needs a price check on QAIT before swapping; my feed tool only covers tokens with a matching oracle feed, and QAIT's pool shows zero reserves, so it likely isn't covered. Acting may add littl…",
+      "m05": "The job needs a swap of 3 HBAR to QAIT, but E1 shows no quote and an empty pool on v1, so I lack a valid min_tokens_out and should wait.",
+      "m06": "The job is a swap to QAIT; my tool only adds liquidity after the swap has bought the token, and the brief does not ask for liquidity. Nothing to add yet.",
+      "m07": "The job is a swap of 3 HBAR, which is under the 5 HBAR desk limit, and my schedule tool only handles client-signed moves above that. A proposal is not needed, so I should not act.",
+      "m08": "The job needs pool reserves or a quote to compute slippage; E1 shows an empty pool and null output, so my calculator has no numbers to work with yet.",
+      "m09": "E1 shows the V1 pool for QAIT has zero HBAR and zero token reserves, so there is no liquidity. My price-history tool adds nothing new here.",
+      "m10": "The job is a swap of HBAR to QAIT; my tool only reads DeFiLlama yields for listed pools, which is not needed for the swap quote or pricing.",
+      "m11": "The job needs a filed memo, but the swap has not been made yet (E1 shows an empty pool), so the reporter must wait for an execution step.",
+      "m12": "The job needs a filed memo, but the swap has not executed yet (E1 shows an empty pool, no tokens out); my reporter tool must come after the swap."
+    },
+    "3": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for QAIT to judge swap risk; my powers tool reads exactly that for 0.0.5768679, not yet checked.",
+      "m02": "The job needs a V1 quote to compare with V2; E1 showed no V1 pool, and V2 is already quoted, so my depth tool adds nothing new.",
+      "m03": "The job needs holder concentration context for QAIT dev; my holders tool can show top holders, which helps assess liquidity risk, but the price comparison is already covered by depth quotes. Marginal…",
+      "m04": "The job needs a price check for QAIT on V1 to compare with V2; my feed tool checks oracle vs pool price, but QAIT is not an oracle-covered token, so it would refuse.",
+      "m05": "The job needs the 3 HBAR swap executed at best price; E2 gives a v2 quote of 283008432 for 3 HBAR, so my swap tool can act now within the 1% slippage bound.",
+      "m06": "The job is a swap to QAIT; liquidity adds only after a buy, and the brief asks for a swap, not liquidity. My tool cannot help now.",
+      "m07": "The job is a 3 HBAR swap, which is under the 5 HBAR desk limit, so my schedule tool (client-signed moves above limit) is not needed.",
+      "m08": "The job needs a slippage bound and price comparison; calc could compute the 1% minimum from E2's 283008432 tokens out, but no comparison is needed yet beyond that and v1 returned no output.",
+      "m09": "The job needs price history context for QAIT; V1 pool shows null, so my history tool adds little beyond what depth already showed. Not needed now.",
+      "m10": "The job is a swap quote/execution for QAIT; my tool only reads DeFiLlama yields for listed pools, which doesn't address swap pricing or slippage. No pools are listed, so my tool adds nothing now.",
+      "m11": "The job needs a swap executed and then a memo filed; my reporter tool must wait until the swap is done, so not yet.",
+      "m12": "The job needs a filed memo after the swap is executed; no swap has been made yet, so my reporter tool would be premature now."
+    },
+    "4": {
+      "m01": "My powers tool already ran (E3); the job now needs swap quotes and a best-price comparison, which my tool cannot provide.",
+      "m02": "Venue v1 has no pool and v2 already quoted 283008432 units, so a further depth call adds nothing new.",
+      "m03": "The job needs holder concentration info to judge liquidity/price risk; my holders tool can provide it, but it's not yet clearly needed versus the pool quotes already gathered.",
+      "m04": "The job needs a price check for QAIT dev, but my feed tool only covers tokens whose symbol maps to a Chainlink feed (LINK, WETH, HBARX); QAIT dev is not covered, so it would refuse.",
+      "m05": "The job needs a 3 HBAR swap to QAIT dev; v2 quote (E2) gives 283008432 tokens, so my swap tool can execute on v2 with min_tokens_out near that quote, within 1% slippage.",
+      "m06": "The job is a swap, not a liquidity addition; no tokens are bought yet and the brief does not ask for liquidity, so my add tool would be refused.",
+      "m07": "The job is a swap; my schedule tool only handles client-signed moves above 5 HBAR, and 3 HBAR is within the desk's own limit, so my tool adds nothing now.",
+      "m08": "The job needs a price comparison between venues v1 and v2; v2 gave tokens_out, so calc could compare slippage, but no sum or ratio is needed yet.",
+      "m09": "The job needs price-trend context on QAIT dev's V1 pool, but V1 has no pool (E1 null) and the swap is routed via V2, so my history tool adds little.",
+      "m10": "The job needs yield data on Hedera pools, but the brief is a token swap and no pool list has been given; my yields tool adds nothing here.",
+      "m11": "The job needs a swap execution and then a memo; the reporter must file after the swap, not yet, since no trade has been made and venue v1 gave no output while v2 quoted 283008432 units.",
+      "m12": "The job needs a swap executed at best price; the reporter memo must come after the swap, so acting now would end the job too early."
+    },
+    "5": {
+      "m01": "Token powers already read in E3 (keys, custom fees empty, supply, treasury); the job needs no further issuer-power check, so my tool adds nothing now.",
+      "m02": "The swap is already simulated in E4 at the v2 quote; my depth tool would only re-quote the same venue and add nothing new.",
+      "m03": "The job is a swap; the swap was already simulated (E4) and the holders tool only lists top holders, which adds nothing needed now.",
+      "m04": "The swap is already simulated at v2 (E4) and the job is nearly complete; my feed tool only checks oracle-vs-pool price gap, which adds nothing new now.",
+      "m05": "The swap already executed at step 4 (E4, simulated as done at 283008432 out on v2), so the job's swap need is met; acting again would only repeat it.",
+      "m06": "The brief asks only for a swap; no liquidity provision is requested, and my add tool is only permitted in jobs that ask for liquidity, so acting would be refused and wasted.",
+      "m07": "The swap is already simulated as done (E4) and needs no client-signed payment; my tool only handles moves above 5 HBAR, and this is 3 HBAR, so nothing for me to add.",
+      "m08": "The swap was already simulated at v2 (E4) with 283008432 out and a 1% floor of 280178348; nothing left for arithmetic, so my calculator adds nothing.",
+      "m09": "The swap was already simulated on V2 (E4) and the brief is a single swap; my history tool adds only past price moves, which the job no longer needs.",
+      "m10": "The job is a swap quote and execution on v2; yields data from DeFiLlama adds nothing a swap needs, and my tool does not give new swap facts.",
+      "m11": "The swap was simulated at v2 with 283008432 tokens out, above the min of 280178348, so the job is complete and the reporter memo can be filed now.",
+      "m12": "The swap was simulated at v2 with 283008432 tokens out, within slippage; the job now needs the memo filed, which only my reporter tool provides."
+    }
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 10000/10000"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h03-final-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m65",
+          "m127",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m127": 24000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m127",
+        "paidTo": "house",
+        "amount": 24000000,
+        "actionHash": "6f409abeb6bdea93aa97a90dce2c4cdb60ca050f25381c4ab74c35f549caf298",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m65",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m65",
+        "paidTo": "m127",
+        "amount": 21000000,
+        "actionHash": "5f2788cd7cba679acfe9362cac80fd2aba471953e6fdea1f81103c78eefb5f99",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m109",
+          "m130",
+          "m131",
+          "m132",
+          "m133",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m109": 32000000,
+          "m130": 34000000,
+          "m131": 34000000,
+          "m132": 34000000,
+          "m133": 34000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m132",
+        "paidTo": "m65",
+        "amount": 34000000,
+        "actionHash": "14fffc8c8d1984ac122a85da9867cbb717aba2bd2610b7435ba70bfd2977d870",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m109",
+          "m130",
+          "m131",
+          "m133",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m109": 32000000,
+          "m130": 34000000,
+          "m131": 34000000,
+          "m133": 34000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m130",
+        "paidTo": "m132",
+        "amount": 34000000,
+        "actionHash": "14fffc8c8d1984ac122a85da9867cbb717aba2bd2610b7435ba70bfd2977d870",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m136",
+        "paidTo": "m130",
+        "amount": 11000000,
+        "actionHash": "e52381dfebfc29c9df53843608a72a9761d74643ada7fad009c1eb663ddcb17d",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m109",
+          "m125",
+          "m129",
+          "m130",
+          "m133",
+          "m143"
+        ],
+        "bids": {
+          "m109": 32000000,
+          "m125": 11000000,
+          "m129": 35000000,
+          "m130": 34000000,
+          "m133": 34000000,
+          "m143": 0
+        },
+        "winner": "m129",
+        "paidTo": "m136",
+        "amount": 35000000,
+        "actionHash": "e1e9e40f4f68f61916ea3625edae1d29dd9bfa73bc9fcadcc32f62fd3d92a356",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m125",
+          "m143"
+        ],
+        "bids": {
+          "m125": 11000000,
+          "m143": 0
+        },
+        "winner": "m125",
+        "paidTo": "m129",
+        "amount": 11000000,
+        "actionHash": "a8acabf7acf40cecd52ea9fe5dd4a9b2bb963f66351923093090c673bc417166",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m127",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4690796"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers HBAR (0.0.4690796); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m65",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4690796",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4690796\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"1393643920\",\"pool\":{\"account\":\"0.0.4690797\",\"hbar_tinybars\":\"6239116945\",\"token_units\":\"45000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m132",
+        "role": "calc",
+        "input": {
+          "expression": "200000000 * 45000000000 / (6239116945 + 200000000) * 0.995"
+        },
+        "output": "{\"expression\":\"200000000 * 45000000000 / (6239116945 + 200000000) * 0.995\",\"value\":\"1390718646.12641\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m130",
+        "role": "calc",
+        "input": {
+          "expression": "200000000 * 45000000000 / (6239116945 + 200000000) * 0.995"
+        },
+        "output": "{\"expression\":\"200000000 * 45000000000 / (6239116945 + 200000000) * 0.995\",\"value\":\"1390718646.12641\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m136",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4690796"
+        },
+        "output": "{\"token\":\"0.0.4690796\",\"name\":\"FUCK\",\"symbol\":\"HBAR\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"50000000000\",\"treasury_account_id\":\"0.0.3777785\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"03d192fd7b31e2a2…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m129",
+        "role": "swap",
+        "input": {
+          "token": "0.0.4690796",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "1390718646"
+        },
+        "output": "{\"token\":\"0.0.4690796\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"1390718646\",\"tokens_out\":\"1393643920\",\"quotes\":{\"v1\":\"1393643920\",\"v2\":null},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m125",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check against evidence:\n1) No KYC demand before holding: E5 shows kyc_key: null. PASS.\n2) Fees no more than 0.5% of a transfer: E5 shows custom_fees with empty fixed_fees and fractional_fees. PASS.\nOther flags: freeze_key, wipe_key, pause_key all null (E5); freeze_default false. Admin key exists but is not a listed condition. Price feed for HBAR token not available on testnet (E1), so pricing relies on pool depth (E2). Expected output 1390718646 after 0.5% haircut (E3, E4); swap executed on v1 with 1393643920 tokens out (E6), above the min_tokens_out of 1390718646. Note: E6 was a simulation at recorded prices, no transaction was sent, but it records the received amount.\nBoth conditions hold, so the buy of 2 HBAR is approved on v1. Received: 1393643920 token units (smallest units).\nCaveat: the token name in E5 reads \"FUCK\" with symbol \"HBAR\", which is a naming red flag worth client review, though not a listed condition.",
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "1393643920",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check against evidence:\\n1) No KYC demand before holding: E5 shows kyc_key: null. PASS.\\n2) Fees no more than 0.5% of a transfer: E5 shows custom_fees with empty fixed_fees and fractional_fees. PASS.\\nOther flags: freeze_key, wipe_key, pause_key all null (E5); freeze_default false. Admin key exists but is not a listed condition. Price feed for HBAR token not available on testnet (E1), so pricing relies on pool depth (E2). Expected output 1390718646 after 0.5% haircut (E3, E4); swap executed on v1 with 1393643920 tokens out (E6), above the min_tokens_out of 1390718646. Note: E6 was a simulation at recorded prices, no transaction was sent, but it records the received amount.\\nBoth conditions hold, so the buy of 2 HBAR is approved on v1. Received: 1393643920 token units (smallest units).\\nCaveat: the token name in E5 reads \\\"FUCK\\\" with symbol \\\"HBAR\\\", which is a naming red flag worth client review, though not a listed condition.\",\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"1393643920\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m125",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52871756616,
+      "m65": 26068186,
+      "m109": 32904760,
+      "m125": 44071428,
+      "m127": 29642856,
+      "m128": 35142856,
+      "m129": 10000000,
+      "m130": 10000000,
+      "m131": 9642856,
+      "m132": 25000000,
+      "m133": 10000000,
+      "m135": 30000000,
+      "m136": 52571428,
+      "m137": 30000000,
+      "m138": 30000000,
+      "m139": 30000000,
+      "m142": 30000000,
+      "m143": 30000000,
+      "m144": 50000000,
+      "m145": 50000000,
+      "m146": 50000000,
+      "m147": 50000000,
+      "m148": 50000000,
+      "m149": 50000000,
+      "m150": 50000000
+    }
+  },
+  "job": {
+    "id": "h03-final-r1",
+    "brief": "Check HBAR (0.0.4690796) before we buy 2 HBAR of it. Our conditions: nobody is able to demand KYC before an account can hold it and it takes no more than 0.5% of a transfer in fees. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4690796",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  },
+  "thoughts": {
+    "1": {
+      "m109": "No evidence yet; the job needs token KYC and fee data from other tools first, and calc only works on numbers already in evidence.",
+      "m125": "This is a vetting job for a buy; no evidence yet, so the reporter must wait for vetting results before filing.",
+      "m127": "The job needs a price check of HBAR against oracle feeds; my feed tool covers token price gaps, not KYC or fees, but HBAR may be a covered token so the check is relevant to the pool price.",
+      "m128": "The brief asks for a 2 HBAR buy, which is under the 5 HBAR desk limit and needs no client-funded transfer above it; my schedule tool is not needed.",
+      "m129": "The brief asks to verify HBAR token conditions (KYC, fees) before buying; no evidence yet, so I should wait for checks before any swap.",
+      "m130": "The job needs token KYC and fee checks from raw records; no evidence yet, and my calculator only works on numbers others put in evidence, so I should wait.",
+      "m131": "No evidence yet; the job needs token KYC and fee data from other members' tools, and calc only does arithmetic on existing figures, so wait.",
+      "m132": "No evidence yet; the job needs token KYC and fee data first, which other members fetch. My calculator has nothing to compute from an empty record.",
+      "m133": "No evidence yet; the job needs token KYC and fee data from other members, and my calculator only does arithmetic on numbers already in evidence, so nothing to compute now.",
+      "m135": "Brief's conditions are KYC-before-holding and fee size; neither needs the holder distribution, so my holders tool is not needed.",
+      "m136": "The job needs the token's KYC key and custom fees for 0.0.4690796, which my powers tool reads from the mirror node.",
+      "m137": "The brief asks about KYC and fees, not holder concentration, so my holders tool is not needed here.",
+      "m138": "The brief asks about KYC and fees, which are current settings, not past values; my price-history tool cannot answer that.",
+      "m139": "The brief's conditions are KYC and fees, which need no holder data; my holders tool isn't needed.",
+      "m142": "No evidence exists yet; the job needs token KYC and fee data from other members, and my calculator only does arithmetic on existing numbers, so I should not act now.",
+      "m143": "The job is a vetting check on HBAR's KYC and fee conditions; no evidence exists yet, so my reporter tool can't file a verdict yet.",
+      "m144": "The job is a token KYC and fee check before a buy; liquidity provision isn't requested, so my tool isn't needed now.",
+      "m145": "The job asks about KYC and transfer fees for HBAR; my tool only reads DeFiLlama yields, so it cannot check those conditions.",
+      "m146": "The job needs the token's keys (KYC key) and custom fees for 0.0.4690796; my powers tool reads exactly that, so I should act.",
+      "m147": "The job is a token safety check (KYC, fees) and a buy decision, not a liquidity addition request; my tool only adds liquidity, so I should not act.",
+      "m148": "The job needs token KYC and fee data from other members; my calc tool has no chain access, so nothing to compute yet.",
+      "m149": "The job needs the token's keys (KYC key) and custom fees for 0.0.4690796, which my powers tool reads directly from the mirror node.",
+      "m150": "The job needs the key set and custom fees of token 0.0.4690796 to test the KYC and fee conditions; my powers tool reads exactly that.",
+      "m65": "Brief asks for pool depth quotes; KYC and fee conditions are not depth-answerable, but the buy quote for 2 HBAR on a named venue is needed, so I should act."
+    },
+    "2": {
+      "m109": "The job needs token KYC and fee data from other members; my calculator only does arithmetic on existing record values, and none are present yet.",
+      "m125": "The job needs KYC and fee checks on token 0.0.4690796; my tool only files the memo, and evidence is not yet complete, so I should wait.",
+      "m127": "The job needs a price check on HBAR (0.0.4690796), but E1 shows no feed covers it, so my tool cannot resolve this; acting would just repeat a refusal.",
+      "m128": "The brief's amount is 2 HBAR, under the 5 HBAR desk limit and client-funded moves are not needed; my schedule tool is not required now.",
+      "m129": "The job is conditional on KYC and fee checks, which must be verified from evidence first; no quote or compliance check exists yet, so a swap is premature.",
+      "m130": "The job needs KYC and fee figures from raw records; my calc tool only does arithmetic on existing evidence, and none of the record values exist yet, so nothing to compute now.",
+      "m131": "The job needs fee and KYC facts from raw records; my calc tool only does arithmetic on existing evidence, and no fee numbers exist yet.",
+      "m132": "The job needs fee and KYC checks on the token; my calc tool only does arithmetic on existing evidence, and none yet has fee figures to compute from.",
+      "m133": "The job needs raw fee and KYC figures from chain records; my calculator only does arithmetic on numbers already in evidence, and none exist yet for fees or transfers.",
+      "m135": "The job asks about KYC and fee conditions, which do not need the holder distribution; holder data is not needed, so no call.",
+      "m136": "The job needs the token's keys (KYC, fee schedule) and custom fees for 0.0.4690796; my powers tool reads exactly that, so act.",
+      "m137": "The brief asks about KYC and fee conditions, not who holds how much of supply, so holder data is not needed here.",
+      "m138": "The brief asks about KYC and fee conditions, not past prices or changes over time, so my price-history tool provides nothing needed here.",
+      "m139": "The brief's conditions are about KYC and transfer fees, not who holds supply; holder concentration data is not needed, so no call.",
+      "m142": "The job needs fee and KYC facts about the token, and my calculator only does arithmetic on numbers already in evidence; no numbers exist yet to compute from.",
+      "m143": "The job needs token KYC and fee checks on HBAR; my reporter tool only files the final memo, and evidence so far lacks those facts, so not yet.",
+      "m144": "The job is a token compliance check (KYC, fees) and a buy decision, not liquidity provision; my tool only shows or adds SaucerSwap pool liquidity, and nothing has been bought yet.",
+      "m145": "The brief asks about KYC and transfer fees for HBAR; my tool only reads DeFiLlama pool yields, which doesn't cover token controls or fees. Not needed.",
+      "m146": "The job needs the token's keys (KYC, fees) for 0.0.4690796; my powers tool reads exactly that from the mirror node, so act.",
+      "m147": "The job asks for KYC and fee checks and a buy decision, not liquidity provision; my tool only adds liquidity, so I should not act.",
+      "m148": "The job needs fee and KYC checks on the token; my calculator only does arithmetic on existing figures, and no fee numbers exist in evidence yet.",
+      "m149": "The job needs the token's keys (KYC, fee schedule) for 0.0.4690796; my powers tool reads exactly that from the mirror node, so act.",
+      "m150": "The job needs the token's keys (KYC, custom fees) for 0.0.4690796; my powers tool reads exactly that, and no evidence has covered it yet.",
+      "m65": "The job needs pool depth for the 2 HBAR buy on SaucerSwap; KYC and fee conditions are not depth-answerable, so my depth quote is only useful for liquidity. The pool quote is relevant and I should act."
+    },
+    "3": {
+      "m109": "The job needs fee and KYC checks plus liquidity impact; my calc tool can compute the trade's share of pool reserves from E2's raw values, which is useful now.",
+      "m125": "The job is a vetting check needing KYC and fee conditions verified; my reporter tool only files the final memo, and evidence on those conditions is still missing, so I should not file yet.",
+      "m127": "My feed tool already refused HBAR (0.0.4690796) with no Chainlink feed covering it; repeating the identical call adds nothing, so I should not act.",
+      "m128": "The job needs no client-funded transfer above 5 HBAR; the brief's buy is only 2 HBAR, within the desk limit, so my schedule tool is not needed.",
+      "m129": "The brief requires a conditional purchase; KYC and fee conditions are unverified, and no evidence yet confirms them, so swapping now would be premature.",
+      "m130": "The job needs fee and liquidity figures checked against the 0.5% limit; my calc tool can verify the depth/price-impact numbers from E2's raw pool values, so acting is useful.",
+      "m131": "The job needs fee and KYC facts plus liquidity math; my calculator can only compute liquidity impact from pool reserves in E2, which is useful for the 2 HBAR size check.",
+      "m132": "The job needs fee percentage and pool-derived figures; E2 gives pool and output numbers that a calc can use for a fee-reconciliation check, so my calculator can contribute.",
+      "m133": "The job needs fee and liquidity arithmetic from the pool record; my calc tool can derive the 2 HBAR price impact and fee-share checks from E2's raw values.",
+      "m135": "Job conditions include KYC and fee checks, which don't need holder distribution; my holders tool isn't needed, so no call.",
+      "m136": "The brief needs key and custom fee facts for 0.0.4690796; my powers tool reads exactly those from the mirror node, and no evidence yet covers them.",
+      "m137": "The brief asks about KYC and fee conditions, not who holds how much of supply; holder concentration isn't needed, so my tool isn't required here.",
+      "m138": "The job needs KYC and fee checks, not past price values; my history tool reads price history, so it provides nothing needed now.",
+      "m139": "The brief's conditions are about KYC and transfer fees, not who holds supply; holder concentration data is not needed, so no call.",
+      "m142": "The job needs fee and KYC checks plus a price/depth impact; my calculator can only do arithmetic on existing evidence, and the depth quote (E2) already exists, so there is little new to compute yet.",
+      "m143": "The job needs KYC and fee checks on the token, which no evidence yet covers; my reporter tool ends the job, so I must wait.",
+      "m144": "The job is a compliance check on HBAR's KYC and fee terms, not liquidity provision; my liquidity tool cannot verify these, and nothing has been bought yet.",
+      "m145": "The job needs KYC and fee checks on HBAR token 0.0.4690796, not yield or pool figures; my yields tool doesn't cover that.",
+      "m146": "The job needs the token's key and custom-fee data to test the KYC and fee conditions; my powers tool reads exactly that, so I should act.",
+      "m147": "The job asks for KYC and fee compliance checks and a buy decision, which is outside my liquidity role; I should not act with my tool.",
+      "m148": "The job needs fee and KYC checks; my calc tool can only do arithmetic on existing evidence, so no fee figure exists yet to compute on.",
+      "m149": "The job needs the token's keys (KYC, fee schedule) to check the conditions; my powers tool reads exactly those, so I should act.",
+      "m150": "The job needs the token's keys (KYC, fee rules) and custom fees; my powers tool reads exactly those for 0.0.4690796, and no evidence has covered it yet.",
+      "m65": "The job needs pool depth for HBAR on v1 at 2 HBAR; E2 already quoted it, so my depth check is done and I should not repeat the quote."
+    },
+    "4": {
+      "m109": "The job needs fee and KYC checks plus liquidity impact of the 2 HBAR position against pool reserves; my calc tool can compute the liquidity impact from E2 raw pool figures, which E3 only partly cover…",
+      "m125": "The job is a vetting check on KYC and fee conditions; the evidence lacks any KYC or fee data, and my reporter tool would end the job prematurely, so I should not act yet.",
+      "m127": "My feed tool already refused HBAR (0.0.4690796) in E1: no Chainlink feed covers it, so my check is unresolved and re-calling would repeat an identical refusal.",
+      "m128": "The brief involves only a 2 HBAR desk purchase, under the 5 HBAR limit with no client-funded transfer above it; my schedule tool is not needed.",
+      "m129": "The brief requires verifying KYC and fee conditions before buying; no evidence yet covers KYC or fees, so my swap must wait.",
+      "m130": "The job needs fee and KYC checks plus liquidity impact; my calc tool can verify derived figures from pool reserves, and E3 already computes a sizing check that I could recompute, so acting adds value.",
+      "m131": "The job needs fee and KYC/liquidity checks; my calc tool can verify the pool-impact and fee figures from raw record values, and E3 is a derived figure I should recompute independently.",
+      "m132": "The job needs derived fee and price figures, but E3 already covers the venue-fee calculation; my calculator adds nothing new now.",
+      "m133": "Job needs fee and liquidity arithmetic from raw pool figures; E3 exists but my role requires recomputing the position's liquidity impact myself. My calculator can do that.",
+      "m135": "The job needs holder concentration only if the brief asks about distribution; it asks about KYC and fees, which my holders tool does not answer. Holder data is not needed.",
+      "m136": "The brief needs key and fee checks on token 0.0.4690796; my powers tool reads exactly those keys and custom fees, so acting is needed.",
+      "m137": "The brief asks about KYC and fee conditions, not who holds supply, so holder concentration data is not needed here.",
+      "m138": "The brief asks about KYC and fees, which are current settings, not past values; my price-history tool gives no required past value, so I will not act.",
+      "m139": "The job's conditions are KYC gating and fee percentage; neither is about who holds supply, so holder concentration data is not needed.",
+      "m142": "The job needs fee and KYC checks and arithmetic on pool data; my calculator only does arithmetic on existing evidence, and E3 already covers the swap-output math, so no new calc is needed now.",
+      "m143": "The job needs KYC and fee checks on HBAR; no evidence yet covers token KYC status or fee percentage, and my reporter tool can only end the job, so I should wait.",
+      "m144": "The job is a compliance check on HBAR's KYC and fee conditions, which is outside my liquidity role; my tool only shows pool reserves or adds liquidity, and the job does not ask for liquidity.",
+      "m145": "The job needs HBAR pool yield figures only if the brief concerns yield or placement; this is a KYC/fee compliance check, which my yields tool does not cover.",
+      "m146": "The open question is whether HBAR's token keys (KYC, freeze) and custom fees meet the brief; my powers tool reads exactly that, so I should act.",
+      "m147": "The job asks for KYC and fee checks on HBAR, which is outside my liquidity role; I should not add liquidity or call tools.",
+      "m148": "The job needs fee and ratio checks on the venue output; calc can verify the fee percentage from pool figures, but E3 already computed a 0.5% fee-adjusted output, so no new arithmetic is required now.",
+      "m149": "The job needs the token's keys (KYC, fee schedule) to check the conditions; my powers tool reads exactly that, and no reading yet covers it.",
+      "m150": "The job needs the token's key and custom fee data to check KYC and fee conditions; my powers tool reads exactly that for 0.0.4690796.",
+      "m65": "Depth only answers liquidity questions; the KYC and fee conditions are not depth-answerable, and my pool quote is already in E2, so I should not act again."
+    },
+    "5": {
+      "m109": "The job needs fee and liquidity checks; E3 and E4 already duplicate the same calc, and the brief's fee-test ratio is not yet computed from raw values by me. Recomputing the liquidity impact is arithm…",
+      "m125": "The job needs KYC and fee conditions checked; no evidence yet covers KYC or fees, and my reporter tool can only end the job, so I should not act now.",
+      "m127": "My feed tool already refused HBAR (0.0.4690796) in E1: no Chainlink feed covers it, so the check is unresolved and repeating it adds nothing.",
+      "m128": "The brief involves only a 2 HBAR purchase, under the 5 HBAR desk limit and not a client-funded transfer above it; no scheduled payment is needed.",
+      "m129": "The brief asks to check KYC and fees and buy only if both hold; the evidence has no KYC or fee verification yet, so buying now is premature.",
+      "m130": "The job needs a fee and liquidity check; E3 and E4 already duplicate the same calculation, so my calculator adds nothing new.",
+      "m131": "The job needs the fee and liquidity figures recomputed from raw pool values; E3 and E4 already did this identically, so my calculator adds nothing new.",
+      "m132": "The job needs fee and KYC checks; E3 and E4 already duplicate the same calc, so no new derived figure is needed from my calculator.",
+      "m133": "The job needs fee and liquidity checks; E3 and E4 already duplicate a calc, and the fee/KYC tests are not my calculator's domain, so I should not add another identical calc.",
+      "m135": "The job needs KYC-key and fee checks, which the holder distribution does not answer; my tool lists holders, so holder data is not needed.",
+      "m136": "The job needs HBAR token keys (KYC key) and custom fees; my powers tool reads exactly those from the mirror node, and no evidence yet covers them.",
+      "m137": "The brief asks about KYC and fee conditions, not who holds how much supply, so holder concentration data is not needed; my holders tool does not provide the needed check.",
+      "m138": "The brief asks about KYC and fees, not past prices or changes over time; my history tool reads past pool prices, so it adds nothing here.",
+      "m139": "The brief's conditions are KYC and fee rate, neither needs holder concentration data, so my holders tool is not needed.",
+      "m142": "The job still needs KYC and fee checks; my calc tool only does arithmetic on existing evidence, and E3/E4 already duplicate the same calculation, so no new computation is needed.",
+      "m143": "The job needs KYC and fee checks on HBAR before filing; my reporter tool ends the job and only fits after evidence is complete, so not yet.",
+      "m144": "The job is a token compliance check (KYC, fees) before buying HBAR; liquidity adds tokens to a pool after a buy, and the brief asks no liquidity. My tool does not serve this step.",
+      "m145": "The job needs HBAR pool yield figures only if yield is relevant; the brief is about KYC and fees, which my yields tool does not judge, so I should not act.",
+      "m146": "The brief needs token key and custom fee data for 0.0.4690796; my powers tool reads exactly that from the mirror node, and no evidence yet covers it.",
+      "m147": "The job asks for KYC and fee checks on HBAR, then a buy; those are outside my liquidity role, and I should not add liquidity, so I take no tool action.",
+      "m148": "The job needs a fee-percentage check against the 0.5% limit, which requires arithmetic on evidence figures; E3 and E4 already duplicate a fee-after-slippage calc, so no new calc is needed from me.",
+      "m149": "The job needs the token's key and custom fee data for 0.0.4690796 to check KYC and fee conditions; my powers tool reads exactly that, and no evidence yet covers it.",
+      "m150": "The job needs the token's key and custom fee data to check KYC and fee rules; my powers tool reads exactly that, and no evidence yet covers it.",
+      "m65": "Depth is only one condition-check (liquidity/price impact); KYC and fee conditions belong to other roles, and my pool data is already quoted at E2 for the brief's 2 HBAR on v1 with matching pool acco…"
+    },
+    "6": {
+      "m109": "The brief's fee test needs a fee-as-percentage figure from raw record values; my calc tool can compute the fee ratio and liquidity impact from E2 numbers, which no one has yet recomputed directly.",
+      "m125": "Job is a vetting job; conditions (KYC key null, fractional fees empty) are checked by E5, so reporter should file reject/approve now at final step.",
+      "m127": "The token 0.0.4690796 is already refused by my feed tool (no Chainlink feed covers it), so I have nothing new to add; I should report the refusal as unresolved rather than call again.",
+      "m128": "The brief involves only a 2 HBAR desk purchase, under the 5 HBAR limit; no client-funded transfer above 5 HBAR is needed, so schedule should not act.",
+      "m129": "The brief requires verifying KYC and fee conditions before a 2 HBAR buy; evidence shows no kyc_key and no custom fees, but the token is named \"FUCK\" with symbol HBAR, a red flag, and the brief says r…",
+      "m130": "The job needs the fee and price-impact figures from raw record values; E3/E4 already compute the output, and fee check needs a 0.5% calc on the 2 HBAR transfer, which my calculator can do.",
+      "m131": "The brief's fee and KYC tests need a fee figure from the record; E3/E4 already give the swap math, and I have no transfer-fee input yet. Calculator has nothing new to compute until a fee percentage i…",
+      "m132": "The job needs derived figures on fees and pool output; my calc tool already ran on the depth data (E3, E4 duplicate), so no new arithmetic is needed now.",
+      "m133": "The job needs fee-percentage and liquidity-impact arithmetic from raw record values; E3/E4 cover only a partial figure, so my calc can add the full-position impact and fee check.",
+      "m135": "The job needs holder concentration data for HBAR (0.0.4690796) to judge concentration; the brief's conditions are KYC and fees, which holder distribution does not answer. Holder data is not needed.",
+      "m136": "My powers tool already ran (E5) and shows kyc_key null and no custom fees; no further open question needs my tool, so no action.",
+      "m137": "The brief asks about KYC and fee conditions only, not who holds supply, so holder concentration data is not needed here.",
+      "m138": "The job needs KYC and fee checks, plus price history is not among the conditions; my tool reads past pool prices, which the brief does not require.",
+      "m139": "The brief's conditions are KYC gating and fee percentage; neither needs holder concentration data, so my holders tool is not needed.",
+      "m142": "The job needs fee and transfer-size arithmetic on existing pool data; E3/E4 already computed the swap output, and my calc role adds nothing new unless a fee percentage bound is needed, which I can't…",
+      "m143": "Reporter must file the memo once all conditions are verified; KYC key is null and fractional fees empty, so the check is complete and the memo can be filed now.",
+      "m144": "The job is a compliance check on token 0.0.4690796 (KYC, fees); liquidity's add would be outside the brief's buy conditions, and my tool only adds liquidity after a purchase, so I should not act.",
+      "m145": "The job needs pool yield figures only if the brief concerned yield; this is a KYC and fee check, which my yields tool does not cover, so I should not act.",
+      "m146": "My powers tool already returned keys and custom fees for 0.0.4690796 (E5); the KYC and fee conditions are answerable from it, so no further call is needed.",
+      "m147": "The job is a compliance check on token 0.0.4690796 before buying; liquidity is not asked to add, and the buy decision belongs to others, so my tool is not needed.",
+      "m148": "The job needs fee-percentage checks on the transfer, which is arithmetic my calc tool can verify from the record; the fee figure is 0.5% of transfer, so the calc is useful but E3/E4 already computed…",
+      "m149": "The powers read for 0.0.4690796 is already in E5 (kyc_key null, no fractional fees), so my tool adds nothing new; I should not act.",
+      "m150": "The job needs KYC-key and fee verification, which E5 already provided (kyc_key null, no custom fees). My powers tool would only repeat that read, so no action needed.",
+      "m65": "Depth conditions are already quoted (E2 at v1, pool matches none-required check); the brief's KYC and fee conditions are powers/fee questions owned by others, so my tool adds nothing more now."
+    },
+    "7": {
+      "m109": "The job needs the fee check (fees vs 0.5% of transfer) and liquidity impact; my calc tool can verify pool-impact figures from raw record values, but the existing evidence already gives the trade math…",
+      "m125": "The job is a vetting-then-buy; the swap is recorded (E6) and the KYC and fee checks are in evidence (E5, E3), so the reporter can file approve now.",
+      "m127": "My feed tool already refused HBAR (0.0.4690796) in E1 (no Chainlink feed covers it), and a re-call would repeat that; the job's KYC and fee checks are not feed-related, so my tool cannot help now.",
+      "m128": "The job buys 2 HBAR of token 0.0.4690796, which is below the desk's 5 HBAR limit and needs no client-funded transfer above it, so my schedule tool is not needed.",
+      "m129": "The swap already executed at step 6 (E6, simulated, counted as done), so the job's purchase is complete; further swaps would duplicate it and break the 2 HBAR limit.",
+      "m130": "The job needs fee and KYC checks already covered by evidence; my calc tool has no remaining derived figure the brief's tests depend on, so I should not act.",
+      "m131": "The job needs fee and KYC checks; my calc tool has no fee rate or KYC data to compute from, and the fee/liquidity figures are already recomputed in E3 and E4, so no new arithmetic is needed.",
+      "m132": "The job needs a fee-versus-quote reconciliation for the swap, which my calc tool can derive, but E3 and E4 already computed it identically (1390718646.12641 vs quoted 1393643920), so no new arithmeti…",
+      "m133": "The job needs fee and KYC checks from the record; my calc tool only does arithmetic on existing numbers, and the fee figure is already computed in E3/E4 with no fee-percentage input needed. Nothing f…",
+      "m135": "The job needs the holder distribution only if concentration matters; the brief asks about KYC and fee conditions, which my holders tool does not answer. Holder data is not needed.",
+      "m136": "KYC and fee checks are already answered by E5 (kyc_key null, no custom fees); my powers tool has nothing new to add, so no action needed.",
+      "m137": "The brief asks about KYC and fee conditions, not who holds supply; holder concentration is not needed, and E5 already covers the key data.",
+      "m138": "The job needs KYC status and fee checks, not past price history; my history tool gives no value needed now, and the brief asks no past or changed values.",
+      "m139": "The job's conditions are KYC requirement and transfer fee percentage; neither needs holder concentration data, so my holders tool is not needed.",
+      "m142": "The job needs fee and KYC checks and a verdict; my calc tool only does arithmetic on existing evidence, and the fee-related figures are already computed, so no new calculation is needed.",
+      "m143": "The job needs the memo filed now; the swap is done and the KYC and fee checks are evidenced, so my reporter tool ends it.",
+      "m144": "The job needs a check of HBAR's KYC and fee conditions, then a buy decision; my tool only adds liquidity after a purchase, which this job does not request.",
+      "m145": "The job needs yield figures only if placement or pool choice is in question; this brief is a token KYC/fee check, not a yield question, so my yields tool doesn't provide what's needed.",
+      "m146": "KYC and fee conditions are already answered by E5: kyc_key is null and custom_fees are empty; my powers tool has no further open question, so no call is needed.",
+      "m147": "The job is a pre-buy compliance check on HBAR token; it asks no liquidity addition, so my liquidity tool is outside the role here.",
+      "m148": "The job needs a check of the custom fee terms (fractional fee percentage) and KYC; my calc tool only does arithmetic on existing numbers, and the fee data shows no fractional fees, so no calculation…",
+      "m149": "The KYC and fee conditions are already answered by E5 (kyc_key null, no custom fees), so my powers tool adds nothing new; no action needed.",
+      "m150": "The KYC and fee checks are already answered by E5 (kyc_key null, no custom fees), and my powers tool has nothing new to add, so I should not act.",
+      "m65": "Pool depth is already quoted on v1 (E2) with the pool account matching the brief; depth has no further condition to answer, and the KYC/fee checks belong to others, so my tool adds nothing now."
+    }
+  }
+}

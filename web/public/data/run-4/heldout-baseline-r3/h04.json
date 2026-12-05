@@ -1,0 +1,218 @@
+{
+  "verdict": {
+    "notes": [
+      "answer 0.00% off"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "How much wrt11 (0.0.5238905) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 0.5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "x = ? "
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "h=5025996569; t=1000000000000000; x=0; f=0.997; tiny_price=f*t/h; maxavg=tiny_price*0.995; s = h*t/(maxavg*... )"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "h=5025996569; t=1000000000000000; floor(h*t*0.995*0+0)"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(5025996569 * 1000000000000000 * (1/(1 - 0.005) ^ 1 * 0 + 1) * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(5025996569 * 1000000000000000 * (1/(0.995) ^ 0.5) * 0 + 5025996569 * 1000000000000000 * ((1/0.995) - 1) * 0 + 1000000000000000 * 5025996569 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Question: how many wrt11 (0.0.5238905) can be sold for HBAR in one swap on SaucerSwap V1 while the average sale price stays within 0.5% of the tiny-sale price.\n\nEvidence: E2 gives the tiny-sale price: 0.0001 HBAR (10000 tinybars) buys 1983682257 units, so the tiny-sale marginal rate is about 1983682257/10000 units per tinybar, roughly 198,368 units per tinybar. The pool reserves (E1/E2): HBAR 5025996569 tinybars, token 1000000000000000 units. V1 pool keeps 0.3% fee on input.\n\nFor a sale of x token units into a constant-product pool with fee 0.3%, HBAR received = h*(0.997x)/(t+0.997x). Average price = HBAR received / x must be >= 0.995 * tiny-sale price, where tiny-sale price = 0.997*h/t (HBAR per token unit). Solving: h*0.997/(t+0.997x) >= 0.995*0.997*h/t, so t+0.997x <= t/0.995, giving x <= t*(1/0.995 - 1)/0.997 = 1000000000000000 * 0.0050251256/0.997 ≈ 5.0404e12 token units.\n\nThe calc attempts (E3-E7) failed or returned 0 because of malformed expressions, so the exact integer is not confirmed by a tool result. The derived figure is approximately 5,040,400,000,000 units (about 5.04e12). I could not verify it with the calculator, so this answer is an estimate from the pool formula and should be treated as approximate.\n\nNo trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "5040400000000",
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"19451014834350\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"1983682257\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "x = ? "
+      },
+      "output": "{\"error\":\"unexpected \\\"=\\\" at position 3\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "h=5025996569; t=1000000000000000; x=0; f=0.997; tiny_price=f*t/h; maxavg=tiny_price*0.995; s = h*t/(maxavg*... )"
+      },
+      "output": "{\"error\":\"unexpected \\\"=\\\" at position 2\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "h=5025996569; t=1000000000000000; floor(h*t*0.995*0+0)"
+      },
+      "output": "{\"error\":\"unexpected \\\"=\\\" at position 2\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(5025996569 * 1000000000000000 * (1/(1 - 0.005) ^ 1 * 0 + 1) * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(5025996569 * 1000000000000000 * (1/(1 - 0.005) ^ 1 * 0 + 1) * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(5025996569 * 1000000000000000 * (1/(0.995) ^ 0.5) * 0 + 5025996569 * 1000000000000000 * ((1/0.995) - 1) * 0 + 1000000000000000 * 5025996569 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(5025996569 * 1000000000000000 * (1/(0.995) ^ 0.5) * 0 + 5025996569 * 1000000000000000 * ((1/0.995) - 1) * 0 + 1000000000000000 * 5025996569 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Question: how many wrt11 (0.0.5238905) can be sold for HBAR in one swap on SaucerSwap V1 while the average sale price stays within 0.5% of the tiny-sale price.\n\nEvidence: E2 gives the tiny-sale price: 0.0001 HBAR (10000 tinybars) buys 1983682257 units, so the tiny-sale marginal rate is about 1983682257/10000 units per tinybar, roughly 198,368 units per tinybar. The pool reserves (E1/E2): HBAR 5025996569 tinybars, token 1000000000000000 units. V1 pool keeps 0.3% fee on input.\n\nFor a sale of x token units into a constant-product pool with fee 0.3%, HBAR received = h*(0.997x)/(t+0.997x). Average price = HBAR received / x must be >= 0.995 * tiny-sale price, where tiny-sale price = 0.997*h/t (HBAR per token unit). Solving: h*0.997/(t+0.997x) >= 0.995*0.997*h/t, so t+0.997x <= t/0.995, giving x <= t*(1/0.995 - 1)/0.997 = 1000000000000000 * 0.0050251256/0.997 ≈ 5.0404e12 token units.\n\nThe calc attempts (E3-E7) failed or returned 0 because of malformed expressions, so the exact integer is not confirmed by a tool result. The derived figure is approximately 5,040,400,000,000 units (about 5.04e12). I could not verify it with the calculator, so this answer is an estimate from the pool formula and should be treated as approximate.\n\nNo trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "5040400000000",
+        "allocation": null
+      },
+      "output": "{\"text\":\"Question: how many wrt11 (0.0.5238905) can be sold for HBAR in one swap on SaucerSwap V1 while the average sale price stays within 0.5% of the tiny-sale price.\\n\\nEvidence: E2 gives the tiny-sale price: 0.0001 HBAR (10000 tinybars) buys 1983682257 units, so the tiny-sale marginal rate is about 1983682257/10000 units per tinybar, roughly 198,368 units per tinybar. The pool reserves (E1/E2): HBAR 5025996569 tinybars, token 1000000000000000 units. V1 pool keeps 0.3% fee on input.\\n\\nFor a sale of x token units into a constant-product pool with fee 0.3%, HBAR received = h*(0.997x)/(t+0.997x). Average price = HBAR received / x must be >= 0.995 * tiny-sale price, where tiny-sale price = 0.997*h/t (HBAR per token unit). Solving: h*0.997/(t+0.997x) >= 0.995*0.997*h/t, so t+0.997x <= t/0.995, giving x <= t*(1/0.995 - 1)/0.997 = 1000000000000000 * 0.0050251256/0.997 ≈ 5.0404e12 token units.\\n\\nThe calc attempts (E3-E7) failed or returned 0 because of malformed expressions, so the exact integer is not confirmed by a tool result. The derived figure is approximately 5,040,400,000,000 units (about 5.04e12). I could not verify it with the calculator, so this answer is an estimate from the pool formula and should be treated as approximate.\\n\\nNo trade was made.\",\"decision\":\"report\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[1,2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"5040400000000\",\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

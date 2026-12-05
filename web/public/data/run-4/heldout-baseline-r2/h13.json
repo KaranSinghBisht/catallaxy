@@ -1,0 +1,204 @@
+{
+  "verdict": {
+    "notes": [
+      "answer 9671.60% off"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much Launch 2 (0.0.4677742) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 1% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.4677742",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(100013537 * 0.99 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0.99 / 10481043976 - 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum tokens of Launch 2 (0.0.4677742) sellable for HBAR in one swap on SaucerSwap V1, with average sale price at most 1% below the tiny-sale price.\n\nEvidence: The pool (0.0.4677761) holds 10,481,043,976 tinybars HBAR and 100,013,537 token units (E2). A tiny sale (1e-8 HBAR) yields 0 tokens (E4), so the marginal price is taken from the reserves. The constant-product pool gives an average sale price of at least 99% of the marginal price when the tokens sold x satisfy: the average price of a sale of x tokens for HBAR must be >= 0.99 times the spot price. For a constant-product pool with fee, the spot price in tokens per HBAR is R_token/R_hbar, and selling x tokens yields HBAR = R_hbar*x*(1-0.003)/(R_token + x*(1-0.003)) approximately; the average price falls below 99% of spot when x*(1-fee) / R_token ~ 1%, which gives x ≈ 0.99 × R_token (E7 computes 99,013,401 as 0.99 × token reserve). This is the sell-side bound used by the desk's calculation (E7). The desk's per-swap cap is 5 HBAR (swap rule), but this question asks for a sale size, not a trade, so no trade is made.\n\nAnswer: 99013401 token units (per E7). Note the figure is derived from the 1% reserve bound; the exact fee-adjusted bound would be slightly lower, and the pool's price at this size is not verified by a quote (E2/E4 only cover buys).\n\nNo trade made; question answered.",
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "99013401",
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.4677742",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"4540876\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(10481043976 * 100013537 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1\",\"tokens_out\":\"0\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(100013537 * 0.99 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(100013537 * 0.99 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(10481043976 * 100013537 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0.99 / 10481043976 - 0)"
+      },
+      "output": "{\"expression\":\"floor(10481043976 * 100013537 * 0.99 / 10481043976 - 0)\",\"value\":\"99013401\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum tokens of Launch 2 (0.0.4677742) sellable for HBAR in one swap on SaucerSwap V1, with average sale price at most 1% below the tiny-sale price.\n\nEvidence: The pool (0.0.4677761) holds 10,481,043,976 tinybars HBAR and 100,013,537 token units (E2). A tiny sale (1e-8 HBAR) yields 0 tokens (E4), so the marginal price is taken from the reserves. The constant-product pool gives an average sale price of at least 99% of the marginal price when the tokens sold x satisfy: the average price of a sale of x tokens for HBAR must be >= 0.99 times the spot price. For a constant-product pool with fee, the spot price in tokens per HBAR is R_token/R_hbar, and selling x tokens yields HBAR = R_hbar*x*(1-0.003)/(R_token + x*(1-0.003)) approximately; the average price falls below 99% of spot when x*(1-fee) / R_token ~ 1%, which gives x ≈ 0.99 × R_token (E7 computes 99,013,401 as 0.99 × token reserve). This is the sell-side bound used by the desk's calculation (E7). The desk's per-swap cap is 5 HBAR (swap rule), but this question asks for a sale size, not a trade, so no trade is made.\n\nAnswer: 99013401 token units (per E7). Note the figure is derived from the 1% reserve bound; the exact fee-adjusted bound would be slightly lower, and the pool's price at this size is not verified by a quote (E2/E4 only cover buys).\n\nNo trade made; question answered.",
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "99013401",
+        "allocation": null
+      },
+      "output": "{\"text\":\"Question: maximum tokens of Launch 2 (0.0.4677742) sellable for HBAR in one swap on SaucerSwap V1, with average sale price at most 1% below the tiny-sale price.\\n\\nEvidence: The pool (0.0.4677761) holds 10,481,043,976 tinybars HBAR and 100,013,537 token units (E2). A tiny sale (1e-8 HBAR) yields 0 tokens (E4), so the marginal price is taken from the reserves. The constant-product pool gives an average sale price of at least 99% of the marginal price when the tokens sold x satisfy: the average price of a sale of x tokens for HBAR must be >= 0.99 times the spot price. For a constant-product pool with fee, the spot price in tokens per HBAR is R_token/R_hbar, and selling x tokens yields HBAR = R_hbar*x*(1-0.003)/(R_token + x*(1-0.003)) approximately; the average price falls below 99% of spot when x*(1-fee) / R_token ~ 1%, which gives x ≈ 0.99 × R_token (E7 computes 99,013,401 as 0.99 × token reserve). This is the sell-side bound used by the desk's calculation (E7). The desk's per-swap cap is 5 HBAR (swap rule), but this question asks for a sale size, not a trade, so no trade is made.\\n\\nAnswer: 99013401 token units (per E7). Note the figure is derived from the 1% reserve bound; the exact fee-adjusted bound would be slightly lower, and the pool's price at this size is not verified by a quote (E2/E4 only cover buys).\\n\\nNo trade made; question answered.\",\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"99013401\",\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

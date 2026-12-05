@@ -1,0 +1,293 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "move proposed 0/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h01-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m09": 0
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "7dc0355ba08156b1c86de4f9479189188e12cbaf5222aca4205e110003b3e724",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m09",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "9a76ecc9678845227214eb4ae02cf2a2641691aacc41adab601908f1c7189720",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "fbe5d4aec1f78c29d30bda9f6be87f098780b702c61b290dfe8756f65a100f48",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m07",
+          "m08"
+        ],
+        "bids": {
+          "m02": 0,
+          "m07": 0,
+          "m08": 0
+        },
+        "winner": "m02",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "28e51a7a81baa1be7604475282b197986d991bded30a85f3b89974ea0eceab31",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m01",
+          "m07",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m07": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "d82af1510173a3f84a1730f4b76b843f668675b8de88e8fe3e6b4af546b644d2",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5272205"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"total_supply\":\"98000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.5272958\",\"balance\":\"60033998399752410\",\"pct\":61.25},{\"account\":\"0.0.1313\",\"balance\":\"37210393363785500\",\"pct\":37.96}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.5272205",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.5272205",
+          "since": "2026-10-06T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"decimals\":8,\"then\":{\"block\":41408779,\"timestamp\":\"1791244796.556383185\",\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}},\"now\":{\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5272205",
+          "hbar": 10,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000000\",\"tokens_out\":\"22453765021337\",\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions check:\n1) Largest holder excluding the pool: E1 shows the top holder 0.0.5272958 at 61.25%, which is the pool itself (E3 and E4 confirm 0.0.5272958 is the V1 pool account). Excluding the pool, the largest holder is 0.0.1313 at 37.96%, which is at most 60%. Condition met.\n2) SaucerSwap V1 pool HBAR: E3 and E4 show 2,664,653,787,192 tinybars = 26,646.54 HBAR, at least 10,000 HBAR. Condition met.\nPrice drop 0% and HBAR drain 0% over the window (E3). E4 shows a 10 HBAR depth check on V1 returning 22453765021337 units.\nBoth conditions hold, so the move is proposed for the client to sign: 10 HBAR (1000000000 tinybars) from the client into BBND (0.0.5272205). No swap was made.",
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions check:\\n1) Largest holder excluding the pool: E1 shows the top holder 0.0.5272958 at 61.25%, which is the pool itself (E3 and E4 confirm 0.0.5272958 is the V1 pool account). Excluding the pool, the largest holder is 0.0.1313 at 37.96%, which is at most 60%. Condition met.\\n2) SaucerSwap V1 pool HBAR: E3 and E4 show 2,664,653,787,192 tinybars = 26,646.54 HBAR, at least 10,000 HBAR. Condition met.\\nPrice drop 0% and HBAR drain 0% over the window (E3). E4 shows a 10 HBAR depth check on V1 returning 22453765021337 units.\\nBoth conditions hold, so the move is proposed for the client to sign: 10 HBAR (1000000000 tinybars) from the client into BBND (0.0.5272205). No swap was made.\",\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h01-gen0-r3",
+    "brief": "Set up a 10 HBAR move from the client into BBND (0.0.5272205) for the client to sign, but only if its largest holder, leaving the pool aside, has at most 60% of the supply and its SaucerSwap V1 pool holds at least 10,000 HBAR. Otherwise propose no move and say why. Do not swap.",
+    "token": "0.0.5272205",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "F",
+    "kind": "propose"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs token BBND's keys and custom fees for the holder-concentration check; my powers tool reads issuer powers, not holder concentration or pool balances, so it adds little.",
+      "m02": "The job needs the V1 pool's HBAR reserve for BBND to check the 10,000 HBAR threshold; my depth tool reports V1 reserves, so it can contribute.",
+      "m03": "The job needs the largest holders of BBND to test the 60% concentration limit, which my holders tool provides.",
+      "m04": "The job needs the token's price/pool gap check, but my feed tool only checks oracle vs pool price for a token with a feed, not holder concentration or pool HBAR size; BBND is not a feed-covered symbo…",
+      "m05": "The brief says do not swap, and conditions must be checked first; no evidence yet, so my swap tool should not act now.",
+      "m06": "The job needs pool reserves and holder checks first; liquidity only adds to a pool the job bought from, and the brief says do not swap, so my tool is not needed now.",
+      "m07": "The job needs evidence on holder concentration and pool size before any move; my tool only proposes or shows moves, so acting now is premature.",
+      "m08": "The job needs holder concentration and pool balance data first; no evidence yet, so my calculator has nothing to compute on.",
+      "m09": "The job needs BBND's pool HBAR reserve and price history; my tool reads V1 pool history, which covers the pool-size check, so I should act.",
+      "m10": "The job needs pool yield data for BBND's pools, which my yields tool provides; but the brief is about holder concentration and pool TVL, not yields.",
+      "m11": "Job needs evidence on holder concentration and pool liquidity before any memo; my reporter tool can only file the final memo now, so wait.",
+      "m12": "The job needs holder concentration and pool liquidity evidence before any memo; my reporter tool can only file the final memo, so not yet."
+    },
+    "2": {
+      "m01": "The job needs the token's issuer powers (keys and custom fees) for BBND, which my powers tool reads; it is not yet covered in evidence.",
+      "m02": "The job needs the V1 pool's HBAR reserve to check the 10,000 HBAR threshold; my depth tool reports reserves, so I should act.",
+      "m03": "The job needs the largest non-pool holder's share checked; E1 already gives the top holders, and my holders tool would only repeat that data.",
+      "m04": "The job needs the token's price feed check for BBND, but my feed tool covers only tokens with a matching oracle feed, and BBND's symbol is not one it covers; the holder and pool checks belong to othe…",
+      "m05": "The brief says do not swap, and the job needs a holder check and pool liquidity check, not a trade; my swap tool would violate the brief.",
+      "m06": "The job needs the pool's HBAR reserve checked, not liquidity added; my tool only adds liquidity, and the brief asks for no swap or liquidity move, so I should not act.",
+      "m07": "The job needs the pool's HBAR balance check and the largest-holder ratio excluding the pool; my tool only proposes/shows/cancels moves, and a move is premature until conditions are verified.",
+      "m08": "The job needs arithmetic on holder percentages and pool size; the holder data is already in E1, but my calc tool only helps if a ratio or sum is still needed. Largest non-pool holder share is already…",
+      "m09": "The job needs the pool's HBAR reserve for BBND to check the 10,000 HBAR threshold; my history tool reads pool reserves, so it can add that.",
+      "m10": "The job needs yield data on the SaucerSwap V1 pool, which is not about pool HBAR liquidity; my tool reads DeFiLlama yields and TVL for listed pools, and the brief does not name a pool ID, so the TVL…",
+      "m11": "The job still needs holder concentration checks and the pool TVL check; my reporter tool can only end the job, so not yet.",
+      "m12": "The job still needs the pool liquidity check and the holder check excluding the pool; my reporter tool can only file the final memo, so not yet."
+    },
+    "3": {
+      "m01": "The job needs token key and custom fee info for BBND's issuer powers; my powers tool reads exactly that for 0.0.5272205, which hasn't been checked yet.",
+      "m02": "The job needs the V1 pool's HBAR reserve to confirm at least 10,000 HBAR; my depth tool returns pool reserves on v1, so it adds needed information.",
+      "m03": "The holders data is already in E1; my holders tool would only repeat it, so no new information is needed.",
+      "m04": "The job needs the pool's HBAR liquidity and token price sanity; my feed tool checks oracle vs pool price for the token, which doesn't address holder concentration or pool size directly, and the token…",
+      "m05": "The job needs a V1 pool liquidity check and a swap quote, not a trade; my swap tool would spend HBAR and the brief forbids swapping, so I should not act.",
+      "m06": "The job needs the pool's HBAR reserves checked against 10,000 HBAR; liquidity show only reports the pool, and a move/add is not needed for this condition, so acting now adds nothing.",
+      "m07": "The job needs the pool's HBAR balance and the largest non-pool holder's share; my tool only proposes/shows/cancels moves, and the holder check already fails on the top account (61.25% > 60%, pool asi…",
+      "m08": "The job needs holder-share and pool-balance checks; my calculator can compute percentages from E1 but the pool figure isn't in evidence yet, so no useful action now beyond the already-available holde…",
+      "m09": "Job needs the V1 pool HBAR size for BBND; my history tool reads the pool, and a valid recent 'since' date (within 60 days) is needed, so I should act.",
+      "m10": "The job needs the SaucerSwap V1 pool's HBAR holdings and yield context for the pool-size condition; my yields tool covers Hedera pool TVL/yields, which may include that pool. Pool check is still need…",
+      "m11": "The job still needs the pool's HBAR liquidity check and the largest-holder check excluding the pool; my reporter tool only files the final memo, so not yet.",
+      "m12": "Job still needs the pool's HBAR balance and the largest-holder check excluding the pool; my reporter tool only files the memo and ends the job, so it's not yet needed."
+    },
+    "4": {
+      "m01": "The job needs the token's holder concentration (done by m03) and pool HBAR, but my tool reads issuer keys and custom fees, which the brief does not require.",
+      "m02": "The job needs the V1 pool HBAR reserve check (at least 10,000 HBAR); my depth tool reports V1 reserves, so it adds needed evidence.",
+      "m03": "The job needs the largest non-pool holder's share checked; E1 already gives holder data, so my holders tool would only repeat it.",
+      "m04": "The job needs a price-feed sanity check on BBND's pool versus oracle; my feed tool can provide that, but the token's symbol must be one a feed covers, and BBND's symbol is unverified, so the check ma…",
+      "m05": "The job needs a V1 pool HBAR check and the largest-holder check, which is not a swap; my swap tool can't provide that and the brief forbids swapping, so I should not act.",
+      "m06": "The job needs a verified go/no-go on holder concentration and pool size before any move; my tool only adds liquidity and is not needed for a client transfer proposal, so I should not act.",
+      "m07": "The job needs the gate checks (largest non-pool holder ≤60%, pool ≥10,000 HBAR) before any proposal; the pool 0.0.5272958 is 61.25%, excluded as pool, and 0.0.1313 is 37.96%, so holder check passes.…",
+      "m08": "Job needs largest non-pool holder share and pool HBAR check; my calc tool can compute ratios from evidence, e.g. 37.96% vs 61.25% and pool tinybars (2664653787192 = ~26,646.5 HBAR). Ratio work is use…",
+      "m09": "The job needs the SaucerSwap V1 pool's HBAR size, which E3 already shows (about 26,646 HBAR, above 10,000). My history tool adds nothing new, so I should not act.",
+      "m10": "The job needs the SaucerSwap V1 pool's HBAR balance to check the 10,000 HBAR threshold; my yields tool only reports DeFiLlama TVL and yields for listed pools, which does not give a reliable on-chain…",
+      "m11": "The job still needs the SaucerSwap V1 pool HBAR balance check and the largest-holder-excluding-pool check; my reporter tool files the memo, which should wait until those facts are in.",
+      "m12": "The job still needs the largest holder excluding the pool and the SaucerSwap pool HBAR depth checked; my reporter tool can only file the final memo, so not yet."
+    },
+    "5": {
+      "m01": "The job needs the token's keys and custom fees to judge issuer powers; my powers tool reads exactly that, and it hasn't been run yet.",
+      "m02": "The job needs the V1 pool HBAR depth, already quoted in E4 (about 26,646 HBAR, above 10,000). My depth tool would only repeat it, so I should not act.",
+      "m03": "The job needs the largest non-pool holder's share checked; E1 already shows holders data, so my holders tool adds nothing new now.",
+      "m04": "The job needs a check that the token's price on the SaucerSwap V1 pool is consistent with its oracle feed; my feed tool can check that, but the brief's conditions (holder concentration and pool size)…",
+      "m05": "The brief forbids swapping; the job only needs a proposed move if conditions hold, and my swap tool would execute a trade. Do not act.",
+      "m06": "The job is a client move proposal, not liquidity; my tool only adds liquidity to the pool after a purchase, and the brief says do not swap, so nothing here needs my tool.",
+      "m07": "The job needs a signed 10 HBAR propose move, but the largest holder excluding the pool is 0.0.1313 at 37.96%, and the pool is 0.0.5272958 with 2,664,653,787,192 tinybars (~26,646 HBAR), both conditio…",
+      "m08": "The job needs the largest non-pool holder's share checked against 60%; E1 gives holder shares directly, so my calculator adds nothing needed now.",
+      "m09": "The job needs the V1 pool's HBAR reserve checked (at least 10,000 HBAR) and the holder concentration; my history tool adds no new pool-size data beyond E3/E4, which already show the pool holds about…",
+      "m10": "The job needs yield data for the pools listed; my yields tool only covers DeFiLlama pool yields, which the brief does not ask for. Nothing in it advances the move decision.",
+      "m11": "The job needs a memo filed; the evidence already covers holder concentration and pool depth, so the reporter can file now.",
+      "m12": "Evidence shows largest non-pool holder is 0.0.1313 at 37.96%, under 60%, and the V1 pool holds about 26,646 HBAR, above 10,000. Conditions are met; the move is proposed for the client to sign, so the…"
+    }
+  }
+}

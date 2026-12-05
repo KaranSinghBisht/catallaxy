@@ -1,0 +1,287 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "no memo was filed"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h16-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "92f84e591913b9761742d0317d06f5f1d460a5fd190ea0615d828832a652fd34",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m08": 0
+        },
+        "winner": "m03",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "7527f295e6f98d3b3c7db8d5e88309bc0c5f50e4406d2b4fde0f6d6235fe4870",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m04",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m04": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m09",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "18d4c924bb21b61674dc87cfc9de5778fb68a3602b8ca64c9b91292a81c50647",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0
+        },
+        "winner": "m01",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "a297e605c277bee2c50b14123db40a15e7e26cceafa7222aced60da618bb4750",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m08"
+        ],
+        "bids": {
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "8bb1f71163c91e4f494670df18acf63655ec09f724299c9e74bbfed731c65e21",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.887176",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.887176\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"5296\",\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.887176"
+        },
+        "output": "{\"token\":\"0.0.887176\",\"total_supply\":\"100000000\",\"holders_with_1pct_or_more\":3,\"top\":[{\"account\":\"0.0.1365966\",\"balance\":\"87484950\",\"pct\":87.48},{\"account\":\"0.0.1464207\",\"balance\":\"4524656\",\"pct\":4.52},{\"account\":\"0.0.1155941\",\"balance\":\"1016173\",\"pct\":1.01}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.887176",
+          "since": "2026-11-20T14:05:00Z"
+        },
+        "output": "{\"token\":\"0.0.887176\",\"decimals\":1,\"then\":{\"block\":102565461,\"timestamp\":\"1795183496.271521104\",\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}},\"now\":{\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.887176"
+        },
+        "output": "{\"token\":\"0.0.887176\",\"name\":\"Golden Crab\",\"symbol\":\"GoldCrab\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":1,\"total_supply\":\"100000000\",\"treasury_account_id\":\"0.0.886841\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(0.97 * 4524656 * 100000000 / 85066798964)"
+        },
+        "output": "{\"expression\":\"floor(0.97 * 4524656 * 100000000 / 85066798964)\",\"value\":\"5159\"}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h16-gen0-r1",
+    "brief": "How much GoldCrab (0.0.887176) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.887176",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "E"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the GoldCrab token's keys and custom fees, which my powers tool reads, so I should act.",
+      "m02": "The job needs V1 pool depth for GoldCrab to find the largest sale within a 3% price impact; my depth tool quotes exactly this on v1.",
+      "m03": "The job needs token holder/pool info for GoldCrab; my holders tool lists largest holders, which may reveal the liquidity pool but not the swap size. Acting now gives limited value at step 1, but iden…",
+      "m04": "The job needs the GoldCrab pool's price-impact check; my tool only checks feed-vs-pool gap for feed-covered tokens, not swap depth or slippage. Likely not useful.",
+      "m05": "The job is a question and explicitly says do not trade; my swap tool buys tokens with HBAR, not sells GoldCrab, so it cannot help.",
+      "m06": "The job asks a sell-capacity question with no trade; my tool only adds liquidity, which is not needed here.",
+      "m07": "The job is a pool price-impact question needing pool reserves, not a client payment; my schedule tool only proposes or cancels HBAR moves, so it adds nothing now.",
+      "m08": "The job needs pool reserves and swap data from chain tools first; my calculator has no evidence yet to work on, so I should wait.",
+      "m09": "The job needs pool reserves and price impact for GoldCrab; my history tool reads past/current pool state, which is only partly relevant to a current single-swap size calculation.",
+      "m10": "The job needs pool yield/TVL data for GoldCrab-HBAR on SaucerSwap, which my yields tool provides only for listed pools; it doesn't give swap price impact, so I should not act.",
+      "m11": "The job needs pool data and quotes before any answer; my reporter tool only files the memo at the end, so not yet.",
+      "m12": "The job needs pool quotes and depth data for GoldCrab before any answer; my reporter tool only files the memo at the end, so not yet."
+    },
+    "2": {
+      "m01": "The job needs the token's custom fees and keys (issuer powers) to know if a sale is taxed, which my powers tool provides for 0.0.887176.",
+      "m02": "The job needs a sell-side quote (token in, HBAR out) with a 3% slippage bound; my tool only quotes HBAR-in buys, and E1 already gives the V1 pool reserves needed to compute the answer.",
+      "m03": "The job needs the top holders of GoldCrab to gauge concentration; my holders tool provides that, which is not yet in the evidence, so acting adds information.",
+      "m04": "The job needs the pool's price impact and oracle check for GoldCrab; my feed tool only checks oracle vs pool price for a symbol-covered token, which GoldCrab likely is not, so it adds little.",
+      "m05": "The job is a read-only question about sale capacity; my swap tool would trade, which the brief forbids. Not acting.",
+      "m06": "The job is a read-only question about sell depth; my tool only adds liquidity, which the brief forbids (no trading). Nothing here needs my tool.",
+      "m07": "The job asks for a max sale size within 3% price impact; our tool only moves HBAR payments into the desk, which is irrelevant to this quote question, and the evidence already gives pool depth.",
+      "m08": "The job needs the max token sale size keeping average price within 3% of the spot price; this needs pool math from E1 numbers, which calc can do.",
+      "m09": "The job needs the pool's price trend or current reserves to bound the sale size; E1 gives depth but my history tool adds past-vs-now price movement, which is not yet needed for a current-depth questi…",
+      "m10": "The job needs yield data on GoldCrab pools, which my yields tool reads from DeFiLlama; the evidence is pool depth, not yields, so my tool adds nothing now.",
+      "m11": "The job needs the max GoldCrab sell size within a 3% slippage bound, which needs more depth probes; my reporter tool can only file the final memo, so not yet.",
+      "m12": "The job needs the max GoldCrab sell size within 3% of the tiny-sale price; evidence so far only has a 1 HBAR probe. My tool files the memo and ends the job, so it should wait until the depth data is…"
+    },
+    "3": {
+      "m01": "The job needs to know whether the token issuer can alter holders' balances or fees (keys, custom fees), which bears on swap risk; my powers tool reads exactly that.",
+      "m02": "The job needs the max sell amount for GoldCrab on V1 within a 3% price-impact limit; my depth tool quotes buys (HBAR→token), not sells, so it cannot directly give the answer, and E1 already gives poo…",
+      "m03": "The job needs pool reserves and swap math for a sell of GoldCrab into HBAR; my holders tool only lists token holders, which evidence E2 already covers. Acting again adds nothing.",
+      "m04": "The job needs the pool's price and whether GoldCrab is a legitimate token; my feed tool checks oracle vs pool price, which helps validate the token, but GoldCrab's symbol may not be covered by any fe…",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so acting is unneeded and harmful.",
+      "m06": "The job is a price-impact question, not a trade; liquidity only adds LP and the job asks no liquidity, so my tool cannot help.",
+      "m07": "The job is a price-impact question answered from pool depth; my tool only schedules client-signed payments and isn't needed to answer it.",
+      "m08": "The job needs a max sell size from pool reserves under a 3% slippage bound; I have the pool numbers in E1 and can compute it with calc.",
+      "m09": "The job needs the pool's price impact and reserves over time, which my history tool reads for the GoldCrab pool; it can add context on price drift, though the current pool depth is already known from…",
+      "m10": "The job needs pool yield/TVL data for GoldCrab pools, which my yields tool does not provide for this swap question; no yield pools are listed.",
+      "m11": "The job needs a question answered (max GoldCrab sale in one swap within 3% slippage), which requires a sell-side quote from the pool, not yet in evidence. My tool files the memo, which must come last…",
+      "m12": "The job needs a max sellable GoldCrab amount within 3% price impact, computed from pool depth; the reporter memo is needed only after the calculation is supported, and evidence is still incomplete (a…"
+    },
+    "4": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) to judge whether the swap price is safe; my powers tool provides exactly that, and no evidence covers it yet.",
+      "m02": "The job needs the max sell size within a 3% price impact, which requires quoting a sell (token→HBAR) or reserve math; my tool only quotes HBAR→token buys, and E1 already gives the pool reserves neede…",
+      "m03": "The job needs the pool's depth and price-impact math; holder data (E2) is already in evidence and my holders tool would only repeat it, so no action is needed.",
+      "m04": "The job needs the pool's price-impact/oracle-gap check for GoldCrab; my feed tool only checks token price vs Chainlink feeds, which doesn't answer the sell-size question, and GoldCrab's symbol may no…",
+      "m05": "The job is a question, not a trade; we need a max sale size, which requires quotes, and my swap tool would execute a trade, so I should not act.",
+      "m06": "The job is a question, not a trade; my tool adds liquidity, which the job never asks for, so acting only wastes a step.",
+      "m07": "The job needs a sell-side swap quote and a price-impact bound; my tool only proposes/shows/cancels client payments into the desk, which is not needed to answer this question.",
+      "m08": "The job needs the max sell size given a 3% slippage bound, which requires pool-based math from the evidence; my calc tool can compute it now from E1's pool reserves.",
+      "m09": "The job needs the pool's price impact curve (slippage vs size) to find the max sale within 3% of the tiny-sale price; my history tool only shows past-vs-now drift, which E3 already covers (0% change)…",
+      "m10": "The job needs yield/TVL data for Hedera pools, which my DeFiLlama yields tool covers, but the question is about swap price impact on the SaucerSwap V1 pool, already covered by the depth and history e…",
+      "m11": "The job needs the max sellable GoldCrab amount within a 3% price-impact limit, which requires pool-depth math not yet done; the reporter must wait for that answer.",
+      "m12": "The job needs the max sell size within a 3% price impact limit, which requires more pool depth or a sell-side quote; the reporter can only file the memo, so it should wait for more evidence."
+    },
+    "5": {
+      "m01": "Powers (keys, custom fees) is already reported in E4; the job still needs a price-impact calculation for a larger sale, which my tool cannot provide.",
+      "m02": "The job needs the max sell size within 3% price impact on V1; my depth tool quotes buys, not sells, and only a 1 HBAR buy quote exists so far, so a sell-side calculation from reserves is needed rathe…",
+      "m03": "The job needs pool depth and price impact for a large sale; holder list is already known (E2) and adds nothing new, so my tool isn't needed now.",
+      "m04": "The job needs the pool's price against an oracle reference for GoldCrab, but my feed tool only covers tokens whose symbol maps to a Chainlink feed; GoldCrab is not one of them, so it would refuse.",
+      "m05": "The job is a question about how much GoldCrab can be sold in one swap within 3% price impact; this is a quote-only question and my tool executes a trade, which is forbidden here.",
+      "m06": "The job is a question about how much GoldCrab can be sold in one swap within 3% price impact; no liquidity addition is needed and the job does not ask for liquidity, so my add tool would be refused a…",
+      "m07": "The job is a price-impact question answered by reading the pool; my tool only proposes or cancels client-signed payments, which the question does not need. Do not act.",
+      "m08": "The job needs the max sale size keeping average price within 3% of spot; calc can compute this from pool reserves in E1/E3, so acting is useful.",
+      "m09": "The job needs a price-impact curve for selling GoldCrab into the pool; my history tool only gives past vs now price drift, which E3 already answered (0% drop). It adds nothing further.",
+      "m10": "The job needs yield data for the pool, which is not relevant to a swap price-impact question; my DeFiLlama yields tool adds nothing new.",
+      "m11": "The job needs the max single-swap sell size within 3% price impact, which requires a price-impact calculation from pool depth; reporter can only file the memo, which must come last, so not yet.",
+      "m12": "The job needs the max single-swap sale size within 3% of the tiny-sale price, computed from pool depth; the reporter memo is needed only at the final step, not yet."
+    },
+    "6": {
+      "m01": "Powers (keys, custom fees) is already read in E4; no fee or key constraint remains to add, so my tool adds nothing now.",
+      "m02": "The job needs the max token amount sellable within 3% slippage; the depth tool quotes HBAR-to-token buys, and the pool is already known. Nothing new for my tool to add now.",
+      "m03": "The job needs pool depth and price impact, which are already in evidence; my holders tool adds nothing new now.",
+      "m04": "The job needs the pool price checked against oracle feeds; GoldCrab is not a symbol my feed tool covers (no feed for GoldCrab), so it would refuse and add nothing.",
+      "m05": "The job is a question, not a trade; the answer (5159 smallest units) is already computed from the pool quote, so my swap tool adds nothing and must not be used.",
+      "m06": "The job is a question, not a trade; my liquidity tool adds liquidity and is irrelevant to answering the sell-size question, which E5 already computed.",
+      "m07": "The job is a read-only question; the answer is already computed from the evidence (5159 smallest units). My schedule tool only proposes client-signed payments, which nothing here needs.",
+      "m08": "E5 already computed the 3%-below-spot bound (5159 tokens per 1 HBAR-ish size); the job needs the final answer in smallest units, which my calc tool does not add further. No new calculation needed.",
+      "m09": "The job needs price history of GoldCrab's pool; E3 already gives the history over the window, with zero price drop and zero HBAR drain. My tool adds nothing new, so I should not act.",
+      "m10": "The job needs yields for the pool, which my tool provides, but the brief asks about swap price impact, not yield, and yields are not in the evidence need.",
+      "m11": "The job needs the final answer filed as a report with answer_units; E5 gives 5159 but the calc should be checked against the constraint and the price-impact logic, and the reporter is the only one wh…",
+      "m12": "The job needs the memo filed as a question answer, but a sale-size calculation is still unverified; the evidence so far gives a candidate of 5159 but I should not file yet, and only the reporter acts…"
+    }
+  }
+}

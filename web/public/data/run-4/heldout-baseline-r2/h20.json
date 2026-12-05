@@ -1,0 +1,148 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 9903184 against a best quote of 9903184"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, with at most 2% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055495"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "9705120"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, max 2% slippage.\n\nChecks against evidence:\n- E1: token is LINK[hts], fungible, no freeze, wipe, or pause-enabled freeze key (pause_key exists but status UNPAUSED), kyc_key null, no custom fees. Nothing blocks the trade.\n- E2: V1 quote for 1 HBAR = 9,484,064 units; pool ~31,999 HBAR and ~3.04e11 token units, adequate depth.\n- E3: V2 quote for 1 HBAR = 9,903,184 units, better than V1 by ~4.4%.\n- E4: swap executed on V2 with min_tokens_out 9,705,120 (98% of the V2 quote, within the 2% slippage limit). Simulated at recorded prices; receipt shows tokens_out 9,903,184 on v2.\n\nDecision: approve. Trade made on V2, the better venue, receiving 9,903,184 smallest units of LINK[hts]. No liquidity added; no moves needed.",
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "9903184",
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055495"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"name\":\"ChainLink Token\",\"symbol\":\"LINK[hts]\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"2541667128405\",\"treasury_account_id\":\"0.0.540219\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9484064\",\"pool\":{\"account\":\"0.0.1859589\",\"hbar_tinybars\":\"3199095891113\",\"token_units\":\"304326752392\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9903184\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "9705120"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"9705120\",\"tokens_out\":\"9903184\",\"quotes\":{\"v1\":\"9484064\",\"v2\":\"9903184\"},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, max 2% slippage.\n\nChecks against evidence:\n- E1: token is LINK[hts], fungible, no freeze, wipe, or pause-enabled freeze key (pause_key exists but status UNPAUSED), kyc_key null, no custom fees. Nothing blocks the trade.\n- E2: V1 quote for 1 HBAR = 9,484,064 units; pool ~31,999 HBAR and ~3.04e11 token units, adequate depth.\n- E3: V2 quote for 1 HBAR = 9,903,184 units, better than V1 by ~4.4%.\n- E4: swap executed on V2 with min_tokens_out 9,705,120 (98% of the V2 quote, within the 2% slippage limit). Simulated at recorded prices; receipt shows tokens_out 9,903,184 on v2.\n\nDecision: approve. Trade made on V2, the better venue, receiving 9,903,184 smallest units of LINK[hts]. No liquidity added; no moves needed.",
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "9903184",
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Brief: swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, max 2% slippage.\\n\\nChecks against evidence:\\n- E1: token is LINK[hts], fungible, no freeze, wipe, or pause-enabled freeze key (pause_key exists but status UNPAUSED), kyc_key null, no custom fees. Nothing blocks the trade.\\n- E2: V1 quote for 1 HBAR = 9,484,064 units; pool ~31,999 HBAR and ~3.04e11 token units, adequate depth.\\n- E3: V2 quote for 1 HBAR = 9,903,184 units, better than V1 by ~4.4%.\\n- E4: swap executed on V2 with min_tokens_out 9,705,120 (98% of the V2 quote, within the 2% slippage limit). Simulated at recorded prices; receipt shows tokens_out 9,903,184 on v2.\\n\\nDecision: approve. Trade made on V2, the better venue, receiving 9,903,184 smallest units of LINK[hts]. No liquidity added; no moves needed.\",\"decision\":\"approve\",\"findings\":[],\"venue\":\"v2\",\"tokens_out\":\"9903184\",\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

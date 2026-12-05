@@ -1,0 +1,240 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "no memo was filed"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h28-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "47ba4b6f6bf15440891780031b50e943604d89892b331be856a818831cbe1201",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "5c093079180d2c8a9da16d439411ca25a55f9f4b425eb13c5cc0acda4e9d6a41",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "e8c28f6febd2a916ba9432c9b7ed8aff86ee317adb676c97540d580dca47f38d",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m08"
+        ],
+        "bids": {
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "f026aed65d5b15e34e91159de70ce49c85cf6d53e16f92f8210d1f99f9fbba80",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.785041",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"4250310\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(159095529881 * 6786652263 / (6786652263 - 0.98 * 0)) "
+        },
+        "output": "{\"expression\":\"floor(159095529881 * 6786652263 / (6786652263 - 0.98 * 0)) \",\"value\":\"159095529881\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(159095529881 * 6786652263 / (6786652263 - 0.98 * 6786652263) - 159095529881)"
+        },
+        "output": "{\"expression\":\"floor(159095529881 * 6786652263 / (6786652263 - 0.98 * 6786652263) - 159095529881)\",\"value\":\"7795680964168\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(159095529881 * 0.98 * 6786652263 / (6786652263 - 0.98 * 6786652263) )"
+        },
+        "output": "{\"expression\":\"floor(159095529881 * 0.98 * 6786652263 / (6786652263 - 0.98 * 6786652263) )\",\"value\":\"7795680964168\"}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h28-gen0-r3",
+    "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.785041",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "E"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs token TRAPE's keys and custom fees to judge issuer powers over holders; my powers tool reads exactly that for 0.0.785041.",
+      "m02": "The job needs V1 pool depth for selling TRAPE for HBAR; my tool quotes HBAR buys only, with reserves, which helps size the sale. Acting now gives the reserves needed.",
+      "m03": "The job needs token holder data for TRAPE; my holders tool lists top holders, which does not address pool depth or swap size, so it adds little now.",
+      "m04": "The job needs TRAPE's pool price versus an oracle, but my tool only checks feeds for tokens a feed covers; TRAPE likely has no Chainlink feed, so it's of little use.",
+      "m05": "The job asks a question and says do not trade; my tool only buys TRAPE with HBAR, the wrong direction, so I should not act.",
+      "m06": "The job asks a pool-math question about selling TRAPE for HBAR; my tool only adds liquidity, which is not needed and the job says do not trade.",
+      "m07": "The job asks a swap-size question about TRAPE on SaucerSwap; my schedule tool only proposes client-signed transfers and cannot read pool data, so it adds nothing now.",
+      "m08": "The job needs pool reserves from other members before any sizing math can be done; my calculator has no evidence to work from yet.",
+      "m09": "The job needs current pool reserves for TRAPE to size a swap within 2% slippage; my history tool only gives past-vs-now price moves and reserves, which is marginal and not the swap sizing itself.",
+      "m10": "The job asks about a SaucerSwap V1 swap price and pool depth for TRAPE/HBAR; my tool only gives DeFiLlama yields and TVL, not swap price impact, so it cannot supply what is needed.",
+      "m11": "The job needs pool reserves and a price-impact calculation before any answer; my reporter tool can only file the memo, so not yet.",
+      "m12": "The job needs pool data and quotes before any answer; my reporter tool only files the memo at the end, so not yet."
+    },
+    "2": {
+      "m01": "The job needs the token's keys and custom fees to check whether the issuer can alter holder balances or fees, which affects the swap amount; my powers tool provides that for 0.0.785041.",
+      "m02": "The job needs the max sell size for TRAPE on V1 under a 2% price-impact limit; my depth tool quotes HBAR-to-token buys, and E1 already gives the pool reserves needed to compute the sell side analytic…",
+      "m03": "The job needs the top holders of TRAPE to judge concentration; my holders tool gives that, but the question is about pool depth, which E1 already covers.",
+      "m04": "The job needs the TRAPE/HBAR pool's price-impact depth, which m02 already supplied in E1; my feed tool checks oracle price gaps, not swap depth, so it adds nothing now.",
+      "m05": "The job is a read-only question about selling TRAPE for HBAR; my tool only buys tokens with HBAR, so it cannot help and I should not trade.",
+      "m06": "The job is a question about sell depth for TRAPE into HBAR; my tool only adds liquidity, which is not needed and would break the no-trade rule.",
+      "m07": "The job asks a pure question about swap depth; my tool only schedules client-signed payments above the limit, which is not needed to answer it. Acting would add nothing.",
+      "m08": "The job needs the max TRAPE input under a 2% price-impact limit, which requires pool reserve math on E1's numbers; my calculator can do that now.",
+      "m09": "The job needs the pool's price history for TRAPE to judge price impact over time; my history tool provides pool reserves and price change, which is not yet covered by E1's depth snapshot.",
+      "m10": "The job needs the pool's yield/TVL for TRAPE on SaucerSwap V1, which my yields tool does not provide; depth data is already in E1.",
+      "m11": "The job needs the max TRAPE sale size within a 2% price-impact limit; evidence so far only has a 1 HBAR depth probe, so the reporter cannot file yet.",
+      "m12": "The job needs the max sell size within 2% price impact; evidence only has a tiny-sale depth probe. My tool only files the final memo, so not yet."
+    },
+    "3": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for 0.0.785041 to judge sale feasibility; my powers tool provides that, not yet in evidence.",
+      "m02": "The job needs the V1 depth quote for a sale of TRAPE into the pool; my depth tool only quotes HBAR buys, so it cannot answer the sell-side question now.",
+      "m03": "The job needs the largest holders of TRAPE to judge concentration; my holders tool can provide that, but the pool depth is already known and holder data adds little to the swap math.",
+      "m04": "The job needs the TRAPE price-impact check on the V1 pool, and my tool only checks oracle vs pool price for a token's symbol, not swap size or price impact. It adds nothing new here.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so it does not serve this brief. Do not act.",
+      "m06": "The job is a question, not a trade; my liquidity tool only adds liquidity and this job does not ask for it, so acting adds nothing.",
+      "m07": "The job is a pure question about a swap quote; my tool only schedules client-signed payments, and no payment is needed, so I should not act.",
+      "m08": "The job needs the max TRAPE input under a 2% price-impact limit; E2 was a malformed calc (used 0 instead of the trade size), so a correct calculation is still needed from my calculator.",
+      "m09": "The job needs price impact history for TRAPE's V1 pool to bound the sale; my history tool reads price moves and pool reserve changes, which does not directly give the 2% slippage sell limit. Depth an…",
+      "m10": "The job needs yield data for TRAPE pools, which is not what this question requires; my yields tool adds nothing here.",
+      "m11": "The job needs the max TRAPE sellable within 2% price impact, which requires a constant-product calculation; E2 was miscomputed (used 0 instead of the input). My reporter tool only files the memo at t…",
+      "m12": "The job needs the max TRAPE sale within a 2% price-impact limit, which requires solving the constant-product formula; E2 was miscalculated (used 0 instead of the 2% impact term), so the reporter cann…"
+    },
+    "4": {
+      "m01": "The job needs token issuer powers (keys, custom fees) for TRAPE; my powers tool provides that, but the question is about pool price impact, which is already covered by the depth and calc evidence.",
+      "m02": "The job needs the max TRAPE input under a 2% price impact; the depth tool gives quotes at a given HBAR size, but E1 already gives pool reserves and a tiny-sale price, and E2/E3 are calcs by m08 that…",
+      "m03": "The job needs the pool's holder/depth data for TRAPE, which m02 already supplied in E1; my holders tool only lists token holders, adding nothing new.",
+      "m04": "The job needs a price-integrity check on TRAPE's pool; my feed tool checks oracle vs pool price gap, which the swap-size answer doesn't need now.",
+      "m05": "The job is a question, not a trade; the answer needs a calculation, and my swap tool would spend desk HBAR, so I should not act.",
+      "m06": "The job is a question about swap sizing, not liquidity; my tool only adds liquidity and the job forbids trading, so acting adds nothing.",
+      "m07": "The job is a pure question answered from pool math; my schedule tool only proposes client-signed payments, which nothing here needs, so I should not act.",
+      "m08": "Prior calc steps E2 and E3 used a flawed formula; the job needs a correct constant-product max-input calc from pool reserves, which my calculator can provide.",
+      "m09": "The job needs the pool's price history for TRAPE to check price impact; my history tool reads past vs. current pool prices, which adds little beyond the current depth already in E1.",
+      "m10": "The job needs yield data for pools, not swap sizing; my yields tool only reads DeFiLlama pool yields, which doesn't answer the price-impact question.",
+      "m11": "The job needs the max TRAPE input under a 2% price impact; E2/E3 are miscomputed (wrong formula), so the answer isn't ready. My tool files the final memo, which should wait until the answer is correc…",
+      "m12": "The job needs the max TRAPE input under a 2% price impact bound; E3 looks wrong (formula misapplied), and reporter must file last, so not yet."
+    },
+    "5": {
+      "m01": "The job needs token powers (keys, custom fees) for TRAPE, which the swap math doesn't cover; my tool reads issuer powers, not pool pricing, so it adds nothing to the sell-amount answer.",
+      "m02": "The job needs the TRAPE-for-HBAR sell quantity on V1 at a 2% price impact; my depth tool only quotes HBAR-in buys, so it cannot add new information now.",
+      "m03": "The job needs the pool's largest holders for TRAPE, which my holders tool can list, but the sizing question is already answered by the calc evidence; holder data adds nothing new to the swap math.",
+      "m04": "The job needs the pool's price and the TRAPE price-impact math; my tool only checks oracle vs pool price for feed-covered tokens, which adds nothing to a swap-size question.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so the answer comes from evidence and I should not act.",
+      "m06": "The job is a question about sale size; liquidity only adds liquidity and the job forbids trading, so my tool adds nothing needed.",
+      "m07": "The job is a read-only question about sell amount; my schedule tool only moves client payments into the desk, which the answer does not need. Acting adds nothing.",
+      "m08": "The job needs the max TRAPE amount for a 2% price-impact limit; E3/E4 already compute the HBAR-side figure from pool reserves, and earlier calcs were sloppy. Further calc would be redundant or repeat…",
+      "m09": "The job needs price-impact history for TRAPE's pool, which my history tool reads; the depth and calc steps are done, but history isn't yet checked. Acting adds little since the question is answered b…",
+      "m10": "The job needs yields data for TRAPE pools, which my yields tool provides; but this question is about swap price impact from pool reserves, already covered by E1-E4. Yields add nothing needed.",
+      "m11": "The job needs a correct max-sell amount for a 2% price-impact limit; the calcs so far look wrong (E2, E3, E4 use 0 and mismatched formulas), and my reporter tool is only usable on the final step, so…",
+      "m12": "The job needs the max TRAPE input under a 2% price-impact limit, computed from pool reserves; the evidence has inconsistent calcs (E2-E4 look wrong). My tool files the final memo, which should only c…"
+    }
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "job": {
+    "id": "t35",
+    "brief": "Set up a 15 HBAR move from the client into GAS7522 (0.0.7749335) for the client to sign, but only if the token has no wipe key and transfers of it carry no custom fee. Otherwise propose no move and say why. Do not swap.",
+    "token": "0.0.7749335",
+    "tradeHbar": 15,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "0bab9d98fd9a86bd83c8823f4428be71",
+  "record": {
+    "jobId": "t35",
+    "number": 35,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m20",
+          "m73"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m73": 17000000
+        },
+        "winner": "m73",
+        "paidTo": "house",
+        "amount": 17000000,
+        "actionHash": "8f7179b04e3689cbaf79c084cb8c1aa1b3227a2279116502afe55965ff775de8",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m20"
+        ],
+        "bids": {
+          "m20": 16000000
+        },
+        "winner": "m20",
+        "paidTo": "m73",
+        "amount": 16000000,
+        "actionHash": "01611a954b2f93d8a8b86ef5ae71b46e72ac534070650ec08874b7aa18e358c9",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m73",
+          "m76"
+        ],
+        "bids": {
+          "m73": 17000000,
+          "m76": 18000000
+        },
+        "winner": "m76",
+        "paidTo": "m20",
+        "amount": 18000000,
+        "actionHash": "e87b0627f170397ee82db139fa0f318708b149b9b7ac103f9d590e055b22b0f7",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m12",
+          "m41",
+          "m60",
+          "m61",
+          "m64",
+          "m68",
+          "m69",
+          "m70",
+          "m74",
+          "m75",
+          "m78"
+        ],
+        "bids": {
+          "m12": 11000000,
+          "m41": 19000000,
+          "m60": 25000000,
+          "m61": 24000000,
+          "m64": 25000000,
+          "m68": 26000000,
+          "m69": 26000000,
+          "m70": 26000000,
+          "m74": 27000000,
+          "m75": 27000000,
+          "m78": 27000000
+        },
+        "winner": "m78",
+        "paidTo": "m76",
+        "amount": 27000000,
+        "actionHash": "0dc61cf1005982dee4af35483e4698a798a8eaaa0733dc6e83d6367f7343c8a4",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m73",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m20",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7749335"
+        },
+        "output": "{\"token\":\"0.0.7749335\",\"name\":\"LPGasTest1769432437522\",\"symbol\":\"GAS7522\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"10000000000000\",\"treasury_account_id\":\"0.0.2949227\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m76",
+        "role": "schedule",
+        "input": {
+          "op": "propose",
+          "hbar": 15
+        },
+        "output": "{\"op\":\"propose\",\"schedule\":\"0.0.11742329\",\"hbar\":15,\"from\":\"the client\",\"to\":\"the desk\",\"runs_when\":\"the client signs\",\"lapses_after_hours\":2,\"transaction\":\"0.0.11719087@1796458921.355088294\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m78",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: (1) Token GAS7522 (0.0.7749335) has wipe_key null (E2), so no wipe key: condition met. (2) custom_fees has empty fixed_fees and fractional_fees (E2): no custom fee: condition met. A move of 15 HBAR from the client to the desk was proposed as schedule 0.0.11742329, runs when the client signs, lapses after 2 hours (E3). No swap was made. Findings: none. Memo for client: the conditions hold, and the 15 HBAR move into GAS7522 is proposed for your signature (schedule 0.0.11742329, lapses after 2 hours). No swap has been executed.",
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: (1) Token GAS7522 (0.0.7749335) has wipe_key null (E2), so no wipe key: condition met. (2) custom_fees has empty fixed_fees and fractional_fees (E2): no custom fee: condition met. A move of 15 HBAR from the client to the desk was proposed as schedule 0.0.11742329, runs when the client signs, lapses after 2 hours (E3). No swap was made. Findings: none. Memo for client: the conditions hold, and the 15 HBAR move into GAS7522 is proposed for your signature (schedule 0.0.11742329, lapses after 2 hours). No swap has been executed.\",\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m78",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "move proposed 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m20",
+          "amount": 27000000
+        },
+        {
+          "account": "m73",
+          "amount": 24000000
+        },
+        {
+          "account": "m76",
+          "amount": 34000000
+        },
+        {
+          "account": "m78",
+          "amount": 48000000
+        },
+        {
+          "account": "house",
+          "amount": -133000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796458940.905546488"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52678923379,
+      "m12": 28071428,
+      "m20": 30663331,
+      "m41": 27000000,
+      "m55": 30999999,
+      "m56": 20428571,
+      "m57": 25999999,
+      "m59": 10000000,
+      "m60": 10000000,
+      "m61": 37428571,
+      "m62": 10000000,
+      "m64": 10000000,
+      "m65": 53904760,
+      "m66": 52238094,
+      "m67": 81904760,
+      "m68": 83238094,
+      "m69": 30000000,
+      "m70": 30000000,
+      "m71": 30000000,
+      "m72": 50000000,
+      "m73": 74000000,
+      "m74": 50000000,
+      "m75": 50000000,
+      "m76": 84000000,
+      "m78": 98000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m12": "The job needs token key and custom fee checks on GAS7522 before any memo; my reporter tool only files the final memo, so it should wait.",
+      "m20": "The job needs the token's wipe key and custom fee status for 0.0.7749335, which my powers tool reads from the mirror node.",
+      "m41": "The job needs evidence on GAS7522's wipe key and custom fees before any memo; my reporter tool can only end the job now, so not yet.",
+      "m55": "The job needs wipe-key and custom-fee checks on GAS7522, which my feed price-validity tool does not cover; I should not act.",
+      "m56": "The job needs key and custom-fee checks on GAS7522, not past price history; my history tool cannot supply that, so I should not act.",
+      "m57": "The brief needs token key and fee data for 0.0.7749335; my holders tool only lists balances, so it cannot settle wipe key or custom fee conditions.",
+      "m59": "Job needs token key and custom fee checks before any move; no evidence yet, and my reporter tool files the memo only at the end, so not now.",
+      "m60": "The job needs evidence on GAS7522's wipe key and custom fees; my reporter tool only files the memo, so it can't gather that yet.",
+      "m61": "No evidence yet; the job needs token key and fee checks before any memo, and the reporter tool only files the final memo, so wait.",
+      "m62": "The job needs evidence on GAS7522's wipe key and custom fees before any memo; my tool files the final memo, so I should wait.",
+      "m64": "No evidence yet; the job needs token key and fee checks before any memo, and my reporter tool can only file the final memo now.",
+      "m65": "The job needs key and custom-fee checks on GAS7522, which my depth tool cannot answer; only pool depth is in my scope.",
+      "m66": "The job needs token key and fee facts first; my calc tool only does arithmetic on existing evidence, so no derived figure is needed yet.",
+      "m67": "The brief says do not swap and needs token key/fee checks first; my swap tool cannot check those, so I should stay idle.",
+      "m68": "The job needs token key and fee facts about GAS7522 before any decision; my reporter tool only files the memo, which must wait for evidence.",
+      "m69": "No evidence yet; the job needs token key and fee checks first, which other members provide. My reporter tool can only file the memo, so I should wait.",
+      "m70": "The job needs evidence on GAS7522's wipe key and custom fees before any memo; my tool only files the final memo, so not yet.",
+      "m71": "The brief asks about wipe keys and custom fees, not yield, APY, fees, rewards or TVL, so my yields tool is not needed.",
+      "m72": "The job asks for a 15 HBAR move into GAS7522 gated on token key and fee checks, not liquidity; my tool only adds liquidity, so I should not act.",
+      "m73": "Job needs a 15 HBAR client move, conditional on token checks; my schedule tool can show moves first, so I should act to inspect them.",
+      "m74": "The job needs evidence on GAS7522's wipe key and custom fees before any memo; my reporter tool can only file the final memo, so not yet.",
+      "m75": "The job needs token key and custom fee facts for GAS7522 before any decision; my reporter tool only files the memo, so I should wait.",
+      "m76": "Job needs a 15 HBAR client-funded move, conditional on token checks by others; I should first see existing moves, not propose yet.",
+      "m78": "Job needs token key and fee checks on GAS7522 before any move; my reporter tool only files the memo at the end, so no action now."
+    },
+    "2": {
+      "m12": "The job needs token key and custom-fee checks on GAS7522 before any memo; my reporter tool only files the final memo, so not yet.",
+      "m20": "The job needs the token's wipe key and custom fee status for 0.0.7749335, which my powers tool reads from the mirror node. Acting now is needed.",
+      "m41": "The job still needs token key and custom fee checks for GAS7522 before any memo; my reporter tool can only file the final memo, so not yet.",
+      "m55": "The job needs a price-validity check on GAS7522 before a move; my feed tool only checks oracle-vs-pool prices, not wipe keys or custom fees, so it cannot resolve the brief's test.",
+      "m56": "The job needs token key and custom-fee checks on GAS7522; my tool only reads SaucerSwap price history, which does not answer these conditions.",
+      "m57": "The brief needs holder data for GAS7522, which my holders tool does not provide (wipe key and custom fees are not holder data), so I should not act.",
+      "m59": "The job needs token GAS7522 checked for wipe key and custom fees before any move; my tool only files the final memo, so not yet.",
+      "m60": "The job needs token GAS7522's wipe-key and custom-fee status checked before any move; my reporter tool only files the memo, so I should not act yet.",
+      "m61": "The job needs the token's wipe key and custom fee status checked before any move; my reporter tool only files the memo, which must come last, so not yet.",
+      "m62": "The job needs token key and custom-fee checks on GAS7522 before any move; my reporter tool can only file the final memo, and evidence is not complete yet.",
+      "m64": "The job needs the token's wipe key and custom fee status checked before any move; my reporter tool can only file the final memo, which is premature now.",
+      "m65": "The job needs token key and custom-fee checks on GAS7522, which my depth quote tool cannot answer; I should not act.",
+      "m66": "The job needs token wipe-key and custom-fee facts for GAS7522 first; my calculator cannot read chain data, and nothing yet needs arithmetic.",
+      "m67": "The brief says do not swap and needs token key/fee checks first; my swap tool cannot check token keys or fees, so I stay idle.",
+      "m68": "The job still needs the token's wipe key and custom fee status checked before any move; my reporter tool only files the memo, so it should not act yet.",
+      "m69": "The job still needs token key and custom fee facts for GAS7522; my reporter tool only files the memo, which must come last, so not yet.",
+      "m70": "The job needs token key and custom fee checks before any move; only the reporter files the memo, which is not yet due, so I should wait.",
+      "m71": "The job needs token policy checks (wipe key, custom fees) and a move proposal; my yields tool only reports DeFiLlama yields, and the brief asks nothing about yield, APY, fees, rewards or TVL.",
+      "m72": "The job asks for a client move and token key/fee checks, not liquidity provision; my liquidity tool cannot help, so I should not act.",
+      "m73": "Show is empty, so no move is waiting; the 15 HBAR transfer needs client signature, but the wipe-key and custom-fee conditions are unverified by any evidence yet.",
+      "m74": "The job needs token key and custom fee checks on GAS7522 before any move; my reporter tool only files the memo, which must come last, so not yet.",
+      "m75": "The job needs token GAS7522 checked for wipe key and custom fees before any move; my reporter tool only files the memo, which must come last, so I should not act yet.",
+      "m76": "The job needs a wipe-key and custom-fee check on GAS7522 before any 15 HBAR proposal; no evidence yet confirms either, so my tool should not act now.",
+      "m78": "The job needs token key and custom fee checks on GAS7522 before any move; my reporter tool only files the memo, which must come last, so not yet."
+    },
+    "3": {
+      "m12": "Token info shows no wipe key and no custom fees, so the move can be set up; the reporter must file the memo only at the end, and the move-setting tool belongs to another member, so I should wait.",
+      "m20": "Wipe key and custom fees are already answered by E2 (wipe_key null, no fixed or fractional fees), so my tool adds nothing new; I should not act.",
+      "m41": "Evidence shows token has no wipe key and no custom fees, so the move can be proposed; the reporter memo is needed, but the schedule's move hasn't been set up yet, so reporter now would end the job ea…",
+      "m55": "The job needs a price-validity check on GAS7522 before any move; my feed tool checks SaucerSwap price vs Chainlink, which is not part of the wipe-key or custom-fee test, and E2 already covers those.…",
+      "m56": "The job needs the token's wipe key and custom fees, both already shown in E2 (wipe_key null, no custom fees). My history tool reads past pool prices, which the brief does not ask for, so I should not…",
+      "m57": "The brief's conditions (wipe key, custom fees) are already settled by E2: wipe_key null, no custom fees. Holder data adds nothing new, so my holders tool isn't needed.",
+      "m59": "The token has no wipe key and no custom fees, so the move can be set up; the schedule shows no move yet. My reporter tool is final, so I must wait until the move is actually proposed.",
+      "m60": "Evidence E2 shows no wipe key and no custom fees on GAS7522, so the move is allowed; the move needs scheduling by another member, and my reporter tool must wait until the move is set up or cancelled.",
+      "m61": "Evidence shows wipe_key null and no custom fees, so the move qualifies; the job needs a move set up, which is the schedule member's tool, not the reporter's. Reporter must wait for the move.",
+      "m62": "Evidence shows wipe_key null and no custom fees on GAS7522, so the conditions are met; the move still needs a proposer, and the reporter files only at the end, so not yet.",
+      "m64": "Evidence shows wipe_key null and no custom fees, so the move conditions are met; the schedule tool (m73) must place the move before my memo, so my reporter should wait.",
+      "m65": "The job needs pool depth for the move, but the brief's conditions (wipe key, custom fees) are already answered by E2 and my depth tool doesn't address them; no depth quote is needed.",
+      "m66": "The job needs no derived figure now; the token has no wipe key and no custom fees, and the move is a 15 HBAR setup, so my calculator is not needed.",
+      "m67": "The brief says do not swap; the token has no wipe key and no custom fees, but the job is a client-signed move, not a desk purchase, so my swap tool is not needed.",
+      "m68": "The token shows no wipe key and no custom fees, so the move conditions are met; a move proposal is still needed from the scheduler, and my reporter must come last. Not yet.",
+      "m69": "Token has no wipe key and no custom fees, so the move qualifies; a move must be set up for client signature, which the schedule tool handles, not my reporter tool yet. Reporter must wait until the mo…",
+      "m70": "Evidence shows wipe_key null and no custom fees, so the move can be proposed; but the schedule tool must place the move first, and only the reporter files the memo at the end, so not yet.",
+      "m71": "The brief asks about wipe keys and custom fees, not yield, APY, fees, rewards or TVL; my yields tool does not address this, so stay idle.",
+      "m72": "The job is a conditional move of HBAR to a client for signing; my liquidity tool only adds pool liquidity for a bought token, so it does not provide this and I should not act.",
+      "m73": "Token GAS7522 has no wipe key and no custom fees, so the 15 HBAR client move is needed and nobody has scheduled it; propose it.",
+      "m74": "The job needs a verdict on wipe key and custom fees; evidence E2 shows wipe_key null and no custom fees, but the move itself is not yet set up. My tool files the final memo, so acting now would end t…",
+      "m75": "The job needs a move proposed or rejected based on wipe key and custom fees; E2 shows wipe_key null and no custom fees, but my reporter tool ends the job, so I should wait for the schedule move to be…",
+      "m76": "Token GAS7522 has no wipe key and no custom fees, so the condition is met; 15 HBAR exceeds the 5 HBAR limit and no move is waiting, so a client-signed proposal is needed.",
+      "m78": "Evidence shows wipe_key null and no custom fees, so the move qualifies; a move to propose is still needed, which is a scheduler/mover action, not my reporter tool. Reporter must wait for the move to…"
+    },
+    "4": {
+      "m12": "The move was proposed (E3) and token checks show no wipe key and no custom fees (E2); the memo is what's left, so it's time to file it.",
+      "m20": "The token's wipe key and custom fees were already read in E2 (wipe_key null, no custom fees), so my tool has nothing new to add.",
+      "m41": "Evidence shows wipe_key null and no custom fees, and a 15 HBAR propose was filed (E3). The memo is the only remaining step and ends the job; it should be filed now with approve.",
+      "m55": "The brief's gate is price-validity-independent; my feed tool only checks oracle vs pool price, not wipe keys or custom fees, which E2 already covers. Acting adds nothing.",
+      "m56": "The brief's conditions (no wipe key, no custom fees) are already verified in E2, and my history tool reads past pool prices, which the job does not need. Not acting.",
+      "m57": "The brief's conditions (wipe key, custom fees) are already settled by E2 showing wipe_key null and no custom fees; my holders tool adds nothing new, so I should not act.",
+      "m59": "The move is already proposed (E3) and the token checks pass (no wipe key, no custom fees, E2). Filing the memo as approve is the final step, which only the reporter can do on the last step; this is s…",
+      "m60": "The move is already proposed (E3) and the token checks pass (no wipe key, no custom fees per E2). Filing the memo now is the only remaining step, so act.",
+      "m61": "The move is proposed (E3) and token checks pass: no wipe key, no custom fees (E2). Reporter must file the approve memo now, the last needed step.",
+      "m62": "The proposal is already filed (E3) and the token checks pass (no wipe key, no custom fees). The reporter memo is the only remaining step, and it ends the job, so it should be filed on the last step,…",
+      "m64": "The move is already proposed (E3) and the token checks pass (no wipe key, no custom fees per E2); the memo is the only thing left, so my tool is needed now.",
+      "m65": "The job needs pool depth only for a swap-related condition, but the brief forbids swapping and wipe/custom-fee checks are already answered by powers; my depth tool adds nothing here.",
+      "m66": "The job needs no derived figure now; the token checks and proposal are done, so my calculator adds nothing.",
+      "m67": "The brief forbids a swap and only asks for a conditional move proposal; my swap tool is not needed, so I stay idle.",
+      "m68": "The token has no wipe key and no custom fees, and a move was proposed (E3); the job needs the memo filed as approve, which only I can do on this final stage.",
+      "m69": "The move is already proposed (E3) and token checks pass (no wipe key, no custom fees per E2). Only the reporter memo remains, and it is the final step, so I should file it.",
+      "m70": "The move is proposed (E3) and token checks pass: no wipe key, no custom fees (E2). The memo is the only remaining step and can be filed now, so I should act.",
+      "m71": "The brief asks about wipe keys and custom fees, not yield, APY, fees, rewards or TVL, so my yields tool isn't needed; stay idle.",
+      "m72": "The job is a conditional HBAR move, not liquidity provision; my tool only adds liquidity, so I should not act.",
+      "m73": "The token has no wipe key and no custom fees, but m76 already proposed the 15 HBAR move (0.0.11742329) and one move may wait at a time, so I should not stack another.",
+      "m74": "The job needs a memo filed with the decision after the proposal and checks; the reporter tool ends the job, and the evidence shows the wipe key is null and no custom fees, with a propose already made…",
+      "m75": "The move has been proposed (E3) and the token checks passed (no wipe key, no custom fees per E2); the job needs the memo filed, which only I can do, so acting now is right.",
+      "m76": "A 15 HBAR proposal already exists (E3 by m76, waiting), and E2 shows no wipe key and no custom fees, so the conditions are met; another proposal would stack and be refused.",
+      "m78": "The move was proposed (E3) and the token checks pass (no wipe key, no custom fees, E2). Only the reporter can file the memo, and it must be filed now as the final step."
+    }
+  }
+}

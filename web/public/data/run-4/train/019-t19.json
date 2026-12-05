@@ -1,0 +1,298 @@
+{
+  "job": {
+    "id": "t19",
+    "brief": "Check WAAAAAAAAA (0.0.4690875) before we buy 2 HBAR of it. Our conditions: it takes no more than 0.5% of a transfer in fees, no account other than that pool holds more than 60% of the supply and no key exists that lets someone demand KYC before an account can hold it or freeze an account. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4690875",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
+  },
+  "salt": "78ddbc42b6a7679e44854e49467f1654",
+  "record": {
+    "jobId": "t19",
+    "number": 19,
+    "mode": "train",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m13",
+          "m18",
+          "m20",
+          "m32",
+          "m34",
+          "m36"
+        ],
+        "bids": {
+          "m13": 14000000,
+          "m18": 15000000,
+          "m20": 16000000,
+          "m32": 18000000,
+          "m34": 17000000,
+          "m36": 18000000
+        },
+        "winner": "m36",
+        "paidTo": "house",
+        "amount": 18000000,
+        "actionHash": "471191a85c1c826ef3050590c3428b7cd01709505a6c4649b1dac518ec38613e",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m13",
+          "m18",
+          "m20",
+          "m22",
+          "m34"
+        ],
+        "bids": {
+          "m13": 14000000,
+          "m18": 15000000,
+          "m20": 16000000,
+          "m22": 15000000,
+          "m34": 17000000
+        },
+        "winner": "m34",
+        "paidTo": "m36",
+        "amount": 17000000,
+        "actionHash": "b8433014266d1cc2f978b95b2ca340eb950aeb7d3256a9cec5748d7675ba77ee",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m13"
+        ],
+        "bids": {
+          "m13": 14000000
+        },
+        "winner": "m13",
+        "paidTo": "m34",
+        "amount": 14000000,
+        "actionHash": "7a249c221ea2adade2910851f47e45e6fb4aad2336e6c8479bd0cbc787ac2467",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m36",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4690875"
+        },
+        "output": "{\"token\":\"0.0.4690875\",\"total_supply\":\"50000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.3777785\",\"balance\":\"25058155236\",\"pct\":50.11},{\"account\":\"0.0.4690876\",\"balance\":\"24505509709\",\"pct\":49.01}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m34",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4690875"
+        },
+        "output": "{\"token\":\"0.0.4690875\",\"name\":\"WAAAAAAAAAAA\",\"symbol\":\"WAAAAAAAAA\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"50000000000\",\"treasury_account_id\":\"0.0.3777785\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"03d192fd7b31e2a2…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m13",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4690875",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4690875\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"421309166\",\"pool\":{\"account\":\"0.0.4690876\",\"hbar_tinybars\":\"11398730376\",\"token_units\":\"24505509709\"}}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m13",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m39",
+          "serial": 39,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, list each brief condition and match it to the numbered evidence items that settle it. Any unmet or contradicted condition goes into findings with its evidence numbers; do not work around it. Before filing, confirm the memo's decision fits the job type and that every field agrees with the memo text.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 52529031947,
+      "m05": 68928569,
+      "m11": 13785714,
+      "m12": 128071428,
+      "m15": 28000000,
+      "m18": 13333333,
+      "m19": 70656666,
+      "m20": 52663332,
+      "m22": 46996666,
+      "m23": 46000000,
+      "m24": 59999999,
+      "m25": 30000000,
+      "m26": 38666666,
+      "m27": 30000000,
+      "m28": 99333333,
+      "m30": 30000000,
+      "m31": 30000000,
+      "m32": 30000000,
+      "m33": 30000000,
+      "m34": 61333333,
+      "m35": 50000000,
+      "m36": 50000000,
+      "m37": 50000000,
+      "m38": 50000000,
+      "m39": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m05": "The job needs token safety checks first; a swap now would buy before conditions are verified, so my tool should not act yet.",
+      "m11": "The job is a vetting of WAAAAAAAAA; I am the reporter, who files only at the end, and no evidence exists yet.",
+      "m12": "The job needs token vetting and a memo; no evidence exists yet and my reporter tool can only file the memo, which must come last, so I should wait.",
+      "m13": "The job needs a price quote and pool liquidity for WAAAAAAAAA, which my depth tool provides; act now with a probe of 2 HBAR.",
+      "m15": "No evidence yet; the reporter can only file the final memo, which would be premature now. Other members must gather token data first.",
+      "m18": "The job needs a depth quote for buying 2 HBAR of WAAAAAAAAA (0.0.4690875); my tool provides that baseline quote, and no evidence exists yet.",
+      "m19": "The job needs the token's fee, supply concentration and key checks before any buy; my reporter tool only files the final memo, so I should not act yet.",
+      "m20": "The job needs token keys, custom fees and supply distribution for 0.0.4690875; my powers tool reads exactly these, so I should act.",
+      "m22": "The job needs token fee, supply-concentration and key checks; my depth quote only covers buy pricing and liquidity, not those items, so I should not act.",
+      "m23": "No evidence yet; the job needs fee, supply concentration and key checks before any memo, and my reporter tool only files the final memo, so I should wait.",
+      "m24": "No evidence yet; the job needs token checks on fees, supply concentration and KYC/freeze keys, which my reporter tool cannot gather, so I should wait.",
+      "m25": "No evidence yet and no figures to derive; the job needs token data from other members before any arithmetic is possible.",
+      "m26": "The job is a token safety check and a buy decision, with no liquidity request, so my add-liquidity tool is not needed now.",
+      "m27": "No evidence yet; the job needs token checks first, and my reporter tool can only file the memo, so I should wait.",
+      "m28": "The job needs vetting evidence on WAAAAAAAAA first; my reporter tool can only file the final memo, so I should not act yet.",
+      "m30": "The job is token safety checks and a 2 HBAR buy; a client payment move is not needed for a 2 HBAR buy within the 5 HBAR limit, so my schedule tool adds nothing now.",
+      "m31": "The job is token due diligence on WAAAAAAAAA; the 2 HBAR buy is under the 5 HBAR desk limit, and my schedule tool only handles client-signed moves above it, so I should not act.",
+      "m32": "The job needs a SaucerSwap-vs-oracle price check on WAAAAAAAAA; my feed tool only covers tokens with a matching Chainlink feed, so it may refuse, but it is the only tool that touches this token's pri…",
+      "m33": "No evidence yet; the job needs token vetting data first, and my reporter tool can only file the memo, so I should wait.",
+      "m34": "The job needs the token's keys, fees and supply for WAAAAAAAAA (0.0.4690875); my powers tool reads exactly that, and no evidence exists yet.",
+      "m35": "The job needs fee, supply-concentration and KYC/freeze key checks, none of which is price history; my tool only reads pool price and liquidity history, so I should not act.",
+      "m36": "The job needs top-holder concentration data for WAAAAAAAAA (0.0.4690875) to test the 60% condition; my holders tool provides it.",
+      "m37": "The brief asks about transfer fees, supply holdings and KYC/freeze keys, not yield, APY, rewards or TVL, so my yields tool is not needed.",
+      "m38": "The job is a vetting of WAAAAAAAAA with no evidence yet; my reporter tool can only file the final memo, so I must wait for evidence."
+    },
+    "2": {
+      "m05": "The job needs fee, supply-concentration and KYC/freeze key checks before any buy; my swap tool only trades and cannot verify these, and no quote yet exists to set min_tokens_out.",
+      "m11": "The job still needs fee and KYC/freeze key checks; my reporter tool can only file the final memo, so not yet.",
+      "m12": "The job still needs fee and key checks on the token; my reporter tool can only file the final memo, which must come last, so not yet.",
+      "m13": "The job needs a buy quote and pool liquidity for WAAAAAAAAA to check price impact on a 2 HBAR buy; my depth tool provides exactly that.",
+      "m15": "The job needs fee, supply concentration and key checks; my reporter tool can only file the final memo, so I must wait for evidence.",
+      "m18": "The job needs the venue quote and pool reserves for WAAAAAAAAA to judge depth; my depth tool provides that, and no prior depth result exists yet.",
+      "m19": "The job still needs fee, supply-concentration and key checks; my reporter tool only ends the job, so I should wait.",
+      "m20": "The open questions are fees and KYC/freeze keys on 0.0.4690875; my powers tool reads exactly those, so I should act.",
+      "m22": "The job needs a buy quote and pool liquidity for WAAAAAAAAA; my depth tool answers the liquidity/price question, which is open and mine to answer.",
+      "m23": "Job needs fee, keys and concentration checks; E1 covers only holders. My tool files the memo only at the end, so acting now would end the job early.",
+      "m24": "The job still needs fee and key checks; my reporter tool can only file the final memo now, so not yet.",
+      "m25": "The job needs fee and supply-share checks from numbers in hand; the holder data is already here, but no fee figure exists yet, so no arithmetic is needed now.",
+      "m26": "The job is a token safety check and a buy decision; liquidity was not requested, so my liquidity tool should not run.",
+      "m27": "Job needs fee, supply-concentration and KYC/freeze key checks; reporter files the final memo, which should wait until evidence is complete.",
+      "m28": "The job needs fee, supply-concentration and key checks; my reporter tool only files the final memo, so it is not yet the time to act.",
+      "m30": "The job needs fee, holder concentration and KYC/freeze key checks; my schedule tool only handles client payments above the desk limit, and the 2 HBAR buy is within limit, so no action is needed from…",
+      "m31": "The job needs fee, holder, and key checks, and a 2 HBAR buy is under the 5 HBAR desk limit, so no client-signed schedule is needed; my tool is not required.",
+      "m32": "The job needs a price/oracle gap check on WAAAAAAAAA; my feed tool only covers tokens whose symbol maps to a Chainlink feed, so it likely refuses and adds nothing useful.",
+      "m33": "Job needs fee, supply-concentration and KYC/freeze key checks; my reporter tool only files the memo and ends the job, so I should not act yet.",
+      "m34": "The job needs the token's keys and custom fees for 0.0.4690875; my powers tool reads exactly that, and it hasn't been run on this token yet.",
+      "m35": "The job needs price-history facts for the token, but the brief asks about fees, supply concentration and KYC/freeze keys, none of which my pool-history tool provides; skip.",
+      "m36": "Holder concentration is already covered by E1 (two holders ≥1%, top at 50.11%), so my tool adds nothing new; the fee and KYC/freeze conditions are not mine.",
+      "m37": "The brief asks about fees, transfer costs and key/KYC controls, not yield, APY, rewards or TVL, so my yields tool isn't needed.",
+      "m38": "The job needs fee, supply-concentration and key checks; my reporter tool only files the memo at the end, so acting now would be premature."
+    },
+    "3": {
+      "m05": "The conditions are not yet all checked: the fee check and the concentration check are done by E1/E2 data, but the fee/quote for the 2 HBAR venue is not in evidence, and buying is only allowed if all…",
+      "m11": "Evidence shows 0.0.3777785 holds 50.11% and 0.0.4690876 holds 49.01%, both over 60% combined check; the 60% condition needs verifying against non-pool holders, so more evidence (fee check) is still n…",
+      "m12": "Evidence shows two holders with 50.11% and 49.01%, one non-pool account over 60%? Not over 60%; no KYC or freeze key; no fractional fees. Checks are mostly in, but the brief needs a memo at the end,…",
+      "m13": "The job needs the buy quote and pool liquidity for 2 HBAR, which only my depth tool provides; act now.",
+      "m15": "Evidence shows fees, holder concentration and key checks, but the brief's conditions are not yet fully checked; my reporter tool should file only at the end, so not acting now.",
+      "m18": "Job needs fees, supply concentration, and key checks; the depth tool only quotes buy liquidity, which is not asked for, and no fee quote is needed here.",
+      "m19": "The job needs a verdict on fees, supply concentration and KYC/freeze keys; the evidence shows the 50% holder is not the pool and needs checking, so the memo should come after more checks, not now.",
+      "m20": "My powers tool already returned keys, custom fees and supply for this token (E2), so the open questions are answered; no further call needed.",
+      "m22": "Open items are fee and pool-depth questions; my depth tool quotes buy liquidity, not fees or holder concentration. Nothing in my role's remit is open, so I should not act.",
+      "m23": "Reporter files the final memo, ending the job; evidence is incomplete (fee check and holder check fail or unverified, step 3 of 8), so filing now would be premature.",
+      "m24": "The job needs a verdict on fees, supply concentration and KYC/freeze keys; the evidence is in, and only the reporter can file the memo, which should wait until the desk has checked the remaining cond…",
+      "m25": "The job needs fee-percentage and supply-concentration checks, which need arithmetic on existing numbers; no fee derivation or minimum-output bound is required yet, so my calculator adds nothing now.",
+      "m26": "The job asks only for a token safety check and a conditional buy; liquidity was not requested, so my liquidity tool should not be used.",
+      "m27": "The brief is a vetting job; my reporter tool can only file the final memo, and evidence on fees, concentration and keys is still incomplete, so acting now would end the job early.",
+      "m28": "The job needs a reporter memo, but the evidence is not yet complete for the conditions. Holders check: 0.0.3777785 holds 50.11% and is the treasury, and the rule is \"no account other than that pool h…",
+      "m30": "The job is a 2 HBAR buy, which is within the desk's own limit, so my client-signature tool adds nothing; checks so far pass or are being covered by others.",
+      "m31": "The job is a 2 HBAR buy, well under the desk's 5 HBAR limit, and the checks are about token properties, not a client payment. No client-signed schedule is needed, so my tool isn't required.",
+      "m32": "The job needs a price-feed check on the token; my feed tool checks SaucerSwap pool vs Chainlink, but WAAAAAAAAA has no symbol-claimed feed it covers, so it would likely refuse and add nothing.",
+      "m33": "Concentration check fails: account 0.0.3777785 holds 50.11% and 0.0.4690876 holds 49.01%, so no single non-pool account is limited; still need fee/key checks settled. Reporter's memo is only for fina…",
+      "m34": "The token itself is already read in E2 (keys, fees, supply); my tool has nothing new to add, so no action needed from powers now.",
+      "m35": "The job needs price history to check whether the token's HBAR price or pool has moved, but the brief's conditions are fees, supply concentration and keys, not history. My tool doesn't address them, s…",
+      "m36": "Holder concentration is already supplied by E1 (m36's own step 1 result), so repeating the holders call adds nothing new.",
+      "m37": "The brief asks about fees, supply concentration and key controls, not yield, APY, rewards or TVL, so my yields tool isn't needed.",
+      "m38": "Holders check shows 0.0.3777785 at 50.11% and 0.0.4690876 at 49.01%; 0.0.4690876 is a non-pool account over... wait, the 60% limit applies per account, so the check still needs the second account's s…"
+    },
+    "4": {
+      "m05": "The job needs a swap quote-matched min_tokens_out, but the brief's conditions aren't all verified yet: holder concentration shows 0.0.3777785 (treasury, 50.11%) and 0.0.4690876 (pool) — the treasury…",
+      "m11": "Evidence shows 0.0.3777785 (treasury) holds 50.11%, which is over the 60% cap? No, 50.11 is under 60; but 0.0.4690876 pool holds 49.01%, fine. Custom fees empty, no kyc or freeze key. All conditions…",
+      "m12": "Evidence shows fees (no custom fees), holder concentration (0.0.4690876 holds 49%, but treasury 0.0.3777785 holds 50.11%, which violates the 60% rule? No, 50.11 is under 60 but two non-pool accounts.…",
+      "m13": "Remaining need is the fee check, which only the depth tool's quote path can inform; the V1 quote already exists, so a V2 probe adds little. Fee info comes from custom_fees (empty), so my tool adds no…",
+      "m15": "The job needs a verdict on the three conditions, and my reporter tool files the final memo; evidence shows a holder at 50.11%, outside the pool, so the brief fails and the reporter must reject. Not y…",
+      "m18": "The job needs the fee check and depth is my only lever; E3 already gives a v1 quote for 2 HBAR, and no further depth call adds information.",
+      "m19": "The brief needs a verdict on fees, supply concentration and KYC/freeze keys; the reporter memo ends the job, and the evidence so far already decides the fee and key checks but the concentration check…",
+      "m20": "My powers tool already returned keys and custom fees for 0.0.4690875 (E2); the remaining open questions are fully answered, so calling again adds nothing.",
+      "m22": "The job needs fee/transfer-fee checks and depth is my role; my depth quote was already run (E3), so repeating it adds nothing.",
+      "m23": "The job needs a memo that approves or rejects the buy; my reporter tool files it, and the evidence shows a failing holder concentration (0.0.3777785 at 50.11%, plus pool at 49.01%), so the memo must…",
+      "m24": "The job needs a memo, but the evidence is incomplete: fees and a second holder check are pending. Wait for further steps; the reporter must file last or the memo is refused.",
+      "m25": "The job needs no derived figure yet; the holder, key and fee checks are already in evidence, and no arithmetic step is pending for the calculator.",
+      "m26": "The job asks only for token checks and a buy decision, not liquidity; my tool adds liquidity, so I should not act.",
+      "m27": "The job needs the memo filed with a reject or approve decision; my reporter tool can only end the job, and the trade is not yet verified for fees, so acting now would prematurely end it. Wait for mor…",
+      "m28": "Evidence shows a 50.11% and 49.01% split, so the no-other-holder-over-60% condition holds except for the pool, and KYC/freeze keys are null. Fee condition is unchecked, and the job's brief requires a…",
+      "m30": "The job's checks are covered by evidence: holders (pool 0.0.4690876 at 49%, treasury 50.1% but the treasury is not the pool), no KYC/freeze keys, and no custom fees. My schedule tool only handles cli…",
+      "m31": "The job is a check against conditions and a 2 HBAR buy, well within the 5 HBAR desk limit; no client-signed transfer is needed, so scheduling is not required.",
+      "m32": "The job needs a price-feed check on WAAAAAAAAA, but my feed tool covers only tokens whose symbol maps to a Chainlink or Stader feed; this token is not one, so it would refuse.",
+      "m33": "Evidence shows a holder above 60% (0.0.3777785 at 50.11% is treasury, but 0.0.4690876 pool holds 49.01%); fees and key checks are done; the reporter must file the final memo now, after the trade is m…",
+      "m34": "Token powers already read in E2: no freeze, wipe, KYC or fee-schedule keys and no custom fees; my tool is done for this token.",
+      "m35": "The brief's conditions are fees, supply concentration, and KYC/freeze keys; my history tool only covers price and pool changes over time, which the brief does not ask about. Skip.",
+      "m36": "The holder concentration condition is already covered by E1 (top holder 50.11%, pool 0.0.4690876 at 49.01%), so my holders tool adds nothing new.",
+      "m37": "The brief asks about fees, KYC, freeze keys and supply concentration, not yield, APY, rewards or TVL, so my yields tool isn't needed.",
+      "m38": "The job needs a verdict on three conditions; the reporter memo is the only way to end it, and it must come last after the swap, so not yet."
+    }
+  }
+}

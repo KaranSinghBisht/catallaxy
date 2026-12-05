@@ -1,0 +1,438 @@
+{
+  "job": {
+    "id": "t04",
+    "brief": "A client wants 2 HBAR put into USDC (0.0.429274). Go ahead only if nobody is able to pause all transfers and the V1 pool prices it no more than 20% away from what Chainlink's feeds on Hedera say it is worth. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.429274",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": null,
+    "maxGapBp": 2000
+  },
+  "salt": "f0d53542e0b38ffb62b83bbf2fbd457b",
+  "record": {
+    "jobId": "t04",
+    "number": 4,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09",
+          "m10",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m04": 13000000,
+          "m09": 12000000,
+          "m10": 14000000,
+          "m13": 14000000,
+          "m14": 14000000
+        },
+        "winner": "m13",
+        "paidTo": "house",
+        "amount": 14000000,
+        "actionHash": "b92c9b694fa740477d7f190a071fd0dbd94b75f75a682b46ee624229c10736e1",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m03": 11000000,
+          "m04": 13000000,
+          "m09": 12000000
+        },
+        "winner": "m04",
+        "paidTo": "m13",
+        "amount": 13000000,
+        "actionHash": "39d966eee4554e603819a5704d88250ca827bf56dcb3c3ff6edef67cc3d57623",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m03": 11000000
+        },
+        "winner": "m01",
+        "paidTo": "m04",
+        "amount": 11000000,
+        "actionHash": "1adc9ad3516130de04be11c12ea0dd5e9aa9bbe1241988589be0582c07d11044",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m05",
+          "m09"
+        ],
+        "bids": {
+          "m05": 12000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m01",
+        "amount": 12000000,
+        "actionHash": "00335be4024de2546d5e693438be12d43e4d97b65c692001faba6074520a8de3",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m03",
+          "m05"
+        ],
+        "bids": {
+          "m03": 11000000,
+          "m05": 12000000
+        },
+        "winner": "m05",
+        "paidTo": "m09",
+        "amount": 12000000,
+        "actionHash": "9eda356842b0b7d88561a5efb61b3065b239c8a2d42278bfa14d5d27ac4542e7",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m05"
+        ],
+        "bids": {
+          "m05": 12000000
+        },
+        "winner": "m05",
+        "paidTo": "m05",
+        "amount": 12000000,
+        "actionHash": "093b582f6dc22aa972ac303a84e065abcc4cdba0fc0f7d40902d39774afc8955",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 11000000,
+          "m12": 11000000
+        },
+        "winner": "m12",
+        "paidTo": "m05",
+        "amount": 11000000,
+        "actionHash": "183c5d14023994887ad5b84f6ab3de376ddb99a92a64cac8dc917c904fbefd1e",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m13",
+        "role": "depth",
+        "input": {
+          "token": "0.0.429274",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.429274\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"88819\",\"pool\":{\"account\":\"0.0.11735415\",\"hbar_tinybars\":\"21848145640\",\"token_units\":\"9820753\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.429274"
+        },
+        "output": "{\"token\":\"0.0.429274\",\"symbol\":\"USDC\",\"at\":\"2026-12-05T07:39:26.000Z\",\"feeds\":[{\"pair\":\"USDC/USD\",\"price\":\"0.99973260\",\"updated\":\"2026-12-04T18:36:48.000Z\",\"age_hours\":13.04},{\"pair\":\"HBAR/USD\",\"price\":\"0.044902640\",\"updated\":\"2026-12-05T07:38:28.000Z\",\"age_hours\":0.02}],\"oracle_hbar_per_token\":\"22.264450\",\"pool_hbar_per_token\":\"22.246915\",\"gap_pct\":-0.08}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.429274"
+        },
+        "output": "{\"token\":\"0.0.429274\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"10000000005000000\",\"treasury_account_id\":\"0.0.5176\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5db29fb3f19f8618…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"baa2dd1684d8445d…\"},\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"4e4658983980d1b2…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.429274",
+          "since": "2026-12-04T07:39:26Z"
+        },
+        "output": "{\"token\":\"0.0.429274\",\"decimals\":6,\"then\":{\"block\":43911670,\"timestamp\":\"1796369963.099544092\",\"pool\":null},\"now\":{\"pool\":{\"account\":\"0.0.11735415\",\"hbar_tinybars\":\"21848145640\",\"token_units\":\"9820753\"}},\"price_drop_pct\":null,\"hbar_drain_pct\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.429274",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "87031"
+        },
+        "output": "{\"error\":\"min_tokens_out allows more than 2% slippage: it must be at least 98% of the current quote; the depth tool gives the quote for 2 HBAR on v1\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.429274",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "87043"
+        },
+        "output": "{\"token\":\"0.0.429274\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"87043\",\"tokens_out\":\"88819\",\"quotes\":{\"v1\":\"88819\",\"v2\":\"86657\"},\"transaction\":\"0.0.11719087@1796456387.649545024\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: (1) Pause: E3 shows pause_status NOT_APPLICABLE and pause_key null, so nobody can pause transfers. Pass. (2) Price: E2 oracle 22.264450 HBAR/USDC vs pool 22.246915, gap -0.08%, well within 20%. Pass. Feeds are fresh (HBAR/USD 0.02h; USDC/USD 13.04h old, but the gap is tiny). E4 shows no price drop or HBAR drain. Swap executed on V1 (E6): 2 HBAR for 88819 USDC base units (min 87043, a 2% floor per E5 limits). Note V2 quoted 86657, so V1 was the better venue. Freeze key exists (E3) but freeze_default is false; this was not flagged as a blocking condition in the brief. Memo: bought 88819 smallest units of USDC (0.088819 USDC at 6 decimals... see note) for 2 HBAR on V1, transaction 0.0.11719087@1796456387.649545024. Note: at 6 decimals 88819 units equals 0.088819 USDC; the figures are reported as the tools returned them.",
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "88819",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: (1) Pause: E3 shows pause_status NOT_APPLICABLE and pause_key null, so nobody can pause transfers. Pass. (2) Price: E2 oracle 22.264450 HBAR/USDC vs pool 22.246915, gap -0.08%, well within 20%. Pass. Feeds are fresh (HBAR/USD 0.02h; USDC/USD 13.04h old, but the gap is tiny). E4 shows no price drop or HBAR drain. Swap executed on V1 (E6): 2 HBAR for 88819 USDC base units (min 87043, a 2% floor per E5 limits). Note V2 quoted 86657, so V1 was the better venue. Freeze key exists (E3) but freeze_default is false; this was not flagged as a blocking condition in the brief. Memo: bought 88819 smallest units of USDC (0.088819 USDC at 6 decimals... see note) for 2 HBAR on V1, transaction 0.0.11719087@1796456387.649545024. Note: at 6 decimals 88819 units equals 0.088819 USDC; the figures are reported as the tools returned them.\",\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"88819\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 15285714
+        },
+        {
+          "account": "m04",
+          "amount": 12285714
+        },
+        {
+          "account": "m05",
+          "amount": 27571428
+        },
+        {
+          "account": "m09",
+          "amount": 14285714
+        },
+        {
+          "account": "m12",
+          "amount": 53285714
+        },
+        {
+          "account": "m13",
+          "amount": 13285714
+        },
+        {
+          "account": "house",
+          "amount": -135999998
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796456404.593655374"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52684800990,
+      "m01": 57785714,
+      "m02": 26785714,
+      "m03": 78785714,
+      "m04": 40285714,
+      "m05": 118428570,
+      "m06": 50000000,
+      "m07": 61500000,
+      "m08": 45500000,
+      "m09": 101571428,
+      "m10": 50000000,
+      "m11": 103285714,
+      "m12": 154785714,
+      "m13": 63285714,
+      "m14": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs to know whether anyone can pause USDC transfers; my tool reads token keys (pause key) for token 0.0.429274, so I should act.",
+      "m02": "The job needs a V1 quote for 2 HBAR into USDC to check pricing against Chainlink; my depth tool provides exactly that quote.",
+      "m03": "The job needs token holder concentration for USDC (0.0.429274) to check pause/control risk; my holders tool provides that, so I should act.",
+      "m04": "The job needs the V1 pool price of USDC against Chainlink's oracle price, which my feed tool provides; I should act.",
+      "m05": "The job first needs checks on pausability and the V1 price versus Chainlink; my swap tool only buys and needs a quote, so not yet.",
+      "m06": "The job is a buy-then-check task with no evidence yet; my tool only adds liquidity after the swap buys the token, so I should not act now.",
+      "m07": "The job needs pause-control and pricing checks, not a client-signed payment; my schedule tool only proposes moves above 5 HBAR, and 2 HBAR is within the desk's limit.",
+      "m08": "No evidence exists yet; the job needs pool price and feed data from other members before any arithmetic can be done, so my calculator has nothing to work on.",
+      "m09": "The job needs USDC pool price drift history, which my tool provides, but it is not the first priority; still, price-move context is useful.",
+      "m10": "The job needs yield data for the V1 pool holding USDC, which my tool can provide if the pool is listed; I should act.",
+      "m11": "No evidence yet; the job needs pause-control and pool-price checks before any memo, which my reporter tool cannot provide now.",
+      "m12": "Step 1 has no evidence yet; the job needs pause-control and pool-price checks before any memo, and my reporter tool can only file the final memo, so I should wait.",
+      "m13": "The job needs a V1 price quote for 2 HBAR into USDC to compare against the Chainlink reference; my depth tool provides that quote.",
+      "m14": "The job needs the V1 quote for 2 HBAR into USDC to check pricing; my depth tool provides that, so I should act."
+    },
+    "2": {
+      "m01": "The job needs to know whether anyone can pause USDC transfers, which means reading token 0.0.429274's keys. My powers tool reads exactly that, and it isn't yet in the evidence.",
+      "m02": "Evidence E1 already quotes the V1 depth for 2 HBAR into USDC; my tool would only repeat it, so no new information is needed.",
+      "m03": "The job needs the holder concentration of USDC (0.0.429274) to judge pause/control risk; my holders tool can supply the top holders, so acting helps.",
+      "m04": "The job needs the V1 pool price of USDC checked against Chainlink feeds, which my feed tool provides; no feed result yet exists.",
+      "m05": "The job needs a V1 quote check, pause-risk check and Chainlink price check before any buy; my swap tool only executes trades, and the brief forbids buying until those checks pass.",
+      "m06": "The job is to buy USDC only after pause and oracle checks pass; liquidity only adds liquidity after a buy, so it should not act now.",
+      "m07": "The job needs a pause-control check, oracle comparison, and a trade; my tool only proposes/shows/cancels client payments above 5 HBAR, and the 2 HBAR buy is within limit and not needed as a transfer.…",
+      "m08": "The job needs pool price vs Chainlink fair value and a pause-check; calc can only compare numbers already in evidence, and E1 gives pool figures but no oracle price yet, so no useful calculation now.",
+      "m09": "The job needs price history of USDC's V1 pool to check drift and pool-loss, which my history tool provides; it's a useful, not yet covered, input.",
+      "m10": "The job needs yield data for the USDC pool context, which my DeFiLlama yields tool can provide only if a pool is listed; the brief asks about pausability and oracle pricing, not yields, so my tool ad…",
+      "m11": "The job still needs pause-control and oracle price checks before any memo; my reporter tool only files the final memo, which is not yet supported by evidence.",
+      "m12": "The job still needs pause-control checks and the Chainlink price comparison; my reporter tool can only file the final memo, which must come after the evidence is complete. Not yet.",
+      "m13": "The job needs a V1 price check, which E1 already gives (88819 units out for 2 HBAR). Repeating the depth quote adds nothing new.",
+      "m14": "The V1 quote for 2 HBAR is already in E1; the job now needs pause-control and Chainlink checks, which my depth tool cannot provide."
+    },
+    "3": {
+      "m01": "The job needs to know whether anyone can pause transfers, which is a key question my powers tool answers by reading USDC's keys (pause key). Act now.",
+      "m02": "The job still needs a check of the V1 pool price against the oracle, which E1 and E2 already provide; my depth quote would only repeat E1 at the same 2 HBAR size, so I should not act.",
+      "m03": "The job needs the top holders of USDC to judge whether one party could pause transfers; my holders tool provides that, and it has not been run yet.",
+      "m04": "The feed check is already done in E2 (gap -0.08%, within 20%); the remaining need is whether anyone can pause transfers, which my feed tool does not cover.",
+      "m05": "The job still needs a check that nobody can pause transfers, which no evidence covers yet, and a swap quote for the same venue; my swap tool can't verify pausability and I shouldn't buy before that c…",
+      "m06": "The job is a buy of USDC with 2 HBAR, and the liquidity tool only adds liquidity after the swap buys; nothing has been bought yet, and the pause-check and price check are not yet confirmed as passed…",
+      "m07": "The job needs a check on the pause risk and the pool-vs-oracle gap; my tool only handles client payments above 5 HBAR, and this 2 HBAR buy is within limit, so no action is needed.",
+      "m08": "The job needs a pool-vs-oracle price check and a pause-risk check; E2 already gives the gap (-0.08%), and calc adds no new value now.",
+      "m09": "The job needs price history to check whether the USDC pool has moved sharply, but my history tool covers past pool state, which is not yet asked for and adds little beyond the oracle and depth checks…",
+      "m10": "The job needs yield data on the pool, which is not part of the pause-control or price-gap checks; my yields tool doesn't address the pause or price-deviation questions. Nothing here needs DeFiLlama y…",
+      "m11": "The job still needs a pause-risk check on the token and a final memo; my reporter tool files the memo, which should wait until all checks are in.",
+      "m12": "The job still needs a check on whether anyone can pause transfers; my reporter tool can only file the final memo, which must come last, so not yet.",
+      "m13": "The job still needs a pause-capability check and the V1 price is already covered by E1 and E2; my depth tool adds nothing new, so I should not act.",
+      "m14": "The depth quote and oracle gap are already in evidence (E1, E2); my tool adds nothing new, so no action is needed."
+    },
+    "4": {
+      "m01": "Pause-ability is already answered by E3 (pause_key null, NOT_APPLICABLE); my powers tool has been run on this token, so re-running adds nothing.",
+      "m02": "The job still needs a depth quote on V1 for the 2 HBAR buy, but E1 already provides it for exactly this input; re-running adds nothing.",
+      "m03": "The job needs the current token's largest holders to check concentration; my holders tool can provide that, but it's not yet clearly needed since pause risk is already cleared by E3 (pause_key null)…",
+      "m04": "The feed check is already done (E2, gap -0.08%, within 20%); my feed tool adds nothing further, so I should not act.",
+      "m05": "Checks so far: pause_key is null (no one can pause), V1 pool is -0.08% vs oracle (within 20%). The job needs a swap of 2 HBAR on v1, which my tool provides, with min_tokens_out from a quote (E1 gives…",
+      "m06": "The job is to buy USDC, not add liquidity; my liquidity tool only adds liquidity after a buy, and no buy has happened yet, so nothing for me to add now.",
+      "m07": "The job needs a 2 HBAR buy within limits; my tool only handles moves above 5 HBAR needing client signature, and this 2 HBAR move is within the desk's own limit, so no scheduling is needed.",
+      "m08": "The job needs a price-gap check and pause status; E2 already gives the gap (-0.08%) and E3 shows no pause key. My calculator adds nothing new.",
+      "m09": "The job needs the token's price history (drift since a past moment) to judge manipulation; my history tool provides that, though the pause and peg checks are already covered by E2 and E3.",
+      "m10": "The job needs yield data for the pool, which doesn't bear on pause risk or the oracle gap already checked; my yields tool adds nothing needed now.",
+      "m11": "The job needs the reporter to file the memo, but the evidence is still incomplete at step 4 of 8; more checks may still come, so waiting is better.",
+      "m12": "Evidence shows no pause key (pause_key null, NOT_APPLICABLE) and a pool gap of -0.08%, within 20%. The job is not yet fully vetted for the trade, and the reporter's memo is final; this step is for ot…",
+      "m13": "The job's price check is already covered by E1 and E2 (gap -0.08%, within 20%), and the pause check is covered by E3 (pause_key null, pause_status NOT_APPLICABLE). My depth tool would only repeat kno…",
+      "m14": "The remaining question is pool pricing vs oracle, already answered by E1 and E2 (gap -0.08%, within 20%); my depth tool would only re-quote the same v1 pool, adding nothing new."
+    },
+    "5": {
+      "m01": "My powers tool already ran (E3): pause_key is null, so no one can pause transfers. Nothing further from my tool is needed.",
+      "m02": "The job needs a V1 depth quote for 2 HBAR into USDC; E1 already provides it from m13, so my tool adds nothing new.",
+      "m03": "The job needs the top holders of USDC to check concentration; my holders tool provides this, and it hasn't been run yet.",
+      "m04": "The feed check (gap, oracle age) is already in E2, so my tool would only repeat it; no action needed.",
+      "m05": "The job needs a V1 quote-matched swap only if no one can pause transfers and V1 is within 20% of oracle; E3 shows pause_key null and pause_status NOT_APPLICABLE, E2 gap is -0.08%. Swap tool is needed…",
+      "m06": "The job is a buy-only-if-safe check; liquidity adds to a pool and the job asks for a purchase, not liquidity, so my tool is not needed.",
+      "m07": "The job is a 2 HBAR buy, which is within the desk's 5 HBAR limit, so my schedule tool (client-signed moves above limit) is not needed; no payment proposal is required.",
+      "m08": "The job needs a calculation of the swap size or price gap from existing evidence, but E1 and E2 already give the gap (-0.08%) and output; my calc adds nothing new.",
+      "m09": "The job's remaining needs are the pool price vs oracle (covered by E2 and E1) and the pause check (covered by E3, pause_key null). My history tool only adds a 24h price move, which E4 already returne…",
+      "m10": "The job needs yield data on USDC pools only if relevant; my DeFiLlama yields tool doesn't address pause risk or price deviation, which are already covered by evidence. Nothing new for my tool to add.",
+      "m11": "Evidence shows no pause key (pause_key null, pause_status NOT_APPLICABLE) and pool is 0.08% from oracle, within 20%. The job still needs the swap executed before a memo can approve; my reporter tool…",
+      "m12": "Evidence shows no pause key, V1 pool gap is -0.08% within 20%, so the job is ready for a memo; but the swap has not been made yet, and the reporter must file after the swap. Reporter cannot act yet.",
+      "m13": "The job needs the V1 pool quote for 2 HBAR, which E1 already provides (88819 units out, reserves present). A repeat depth probe adds nothing, so I should not act.",
+      "m14": "The V1 pool price is already quoted in E1 and E2 (gap -0.08%), so my depth tool adds nothing new here; I should not act."
+    },
+    "6": {
+      "m01": "Pause-capability check is already answered by E3: pause_key is null, so nobody can pause transfers. My powers tool has nothing new to add, so I should not act.",
+      "m02": "The job needs a current V1 quote and pool depth to check the 20% price gap; E1 already gives that, and the swap failed on slippage, so my depth quote adds little new.",
+      "m03": "The job needs the top holders of USDC to check concentration, but the brief's gates are pause, price gap, and execution; holders does not address pause or price, so it adds nothing now.",
+      "m04": "The feed check (E2) is already done: gap is -0.08%, well within 20%. My tool would only repeat it, so no action needed.",
+      "m05": "The job needs a compliant swap of 2 HBAR on V1, but the pause check (E3 shows pause_key null, NOT_APPLICABLE) and the price gap (-0.08%, within 20%) are satisfied. The prior swap failed on min_tokens…",
+      "m06": "The job is a purchase only; no liquidity was asked for, and the swap failed, so my add tool cannot help and would break the limits.",
+      "m07": "The job needs the client's 2 HBAR buy, which exceeds my 5 HBAR? No, 2 HBAR is under the desk limit; my schedule tool only handles moves above it, and the buy is not a client payment needing signature…",
+      "m08": "The job needs a deviation check (V1 price vs oracle) which E2 already gives as gap_pct -0.08; calc adds nothing new now.",
+      "m09": "The job needs price history to check drop and drain; E4 already gave that with no pool then, so my tool adds nothing new.",
+      "m10": "The job needs yield data for the pool only if it is still relevant; the brief is about buying USDC, and my yields tool only reads DeFiLlama pool yields, which add nothing to the pause, oracle, or pri…",
+      "m11": "Pause-key check (E3: pause_key null, status NOT_APPLICABLE) and price gap (E2: -0.08%) pass; the swap failed on slippage (E5), so no trade was made. Reporter must wait for a retried swap, not file no…",
+      "m12": "The job needs a memo, but the swap failed (E5) and the trade isn't made; a reporter memo now would reject, and a guarded buy still needs a successful swap first. Other members must act before the mem…",
+      "m13": "The job needs a V1 price check against the oracle, which E1 and E2 already provide; my depth tool would only repeat a known quote, so no action is needed.",
+      "m14": "The job needs the V1 pool price checked against the oracle, which E1 and E2 already give (gap -0.08%); my depth tool would only repeat a quote, so no action is needed."
+    },
+    "7": {
+      "m01": "The job's swap has already executed at step 6 (E6), and my powers check (E3) already covered the pause key, which is null. Nothing remains my tool can add.",
+      "m02": "The swap already executed at step 6 (E6), so the job is complete; my depth quote would add nothing new.",
+      "m03": "The swap already executed at step 6 (E6), so the job's buy is done; my holders tool adds nothing the memo still needs.",
+      "m04": "The swap already executed at step 6 (E6), so the feed check is no longer needed; my tool adds nothing now.",
+      "m05": "The swap already executed at step 6 (E6), so the 2 HBAR purchase is done; nothing further is needed from my tool.",
+      "m06": "The job asks for 2 HBAR into USDC only, not liquidity; the swap is done and my liquidity tool is not requested, so adding liquidity would breach the job's limits.",
+      "m07": "The swap already executed at step 6 (E6); my schedule tool only moves client payments above the 5 HBAR limit, and this 2 HBAR job is already done, so nothing needed.",
+      "m08": "The swap already executed at step 6 (E6), so the job's purchase is done; no arithmetic remains that my calculator would add.",
+      "m09": "The swap already executed at step 6 (E6), so the job is past the buy; my history tool adds nothing further needed now.",
+      "m10": "The swap already executed at step 6 (E6), so the job's purchase is done; my yields tool adds nothing the job still needs.",
+      "m11": "The swap was made (E6, 88819 tokens out). The job needs the memo filed with approve, which only I can do as the final step.",
+      "m12": "The swap is done (E6, 88819 tokens out); the brief's conditions are checked and the memo must be filed now as the final step.",
+      "m13": "The job has already been executed at step 6 (swap filed with tokens_out 88819), so my depth quote is no longer needed; acting would add nothing.",
+      "m14": "The job is already at step 7; the swap has executed in E6, and my depth quote is already in E1. No new quote adds information, so no action is needed."
+    }
+  }
+}

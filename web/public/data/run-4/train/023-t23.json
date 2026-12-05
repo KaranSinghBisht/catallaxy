@@ -1,0 +1,379 @@
+{
+  "job": {
+    "id": "t23",
+    "brief": "The client is about to sign a 50 HBAR move into LNZ (0.0.4713685). Check it first: keep it only if it charges no fee on transfers and no key exists that lets someone pause all transfers, freeze an account or wipe a balance. If not, cancel the move and list the problems. Do not swap.",
+    "token": "0.0.4713685",
+    "tradeHbar": 50,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "pending"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "freeze",
+      "wipe"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "f3896742966ee672314a58d55e1f1af6",
+  "record": {
+    "jobId": "t23",
+    "number": 23,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m20",
+          "m31",
+          "m36"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m31": 11000000,
+          "m36": 18000000
+        },
+        "winner": "m36",
+        "paidTo": "house",
+        "amount": 18000000,
+        "actionHash": "5614cf3053f815dbe12434635757f7a2c46ef6f3d7787a26fab91cfa3712855c",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m20",
+          "m31"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m31": 11000000
+        },
+        "winner": "m20",
+        "paidTo": "m36",
+        "amount": 16000000,
+        "actionHash": "a74493ca9a6d03b3e4f05758769c9d5ce6cdeed35a720f20577d9761bcdb8ddd",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m19",
+          "m23",
+          "m28",
+          "m33",
+          "m38",
+          "m43"
+        ],
+        "bids": {
+          "m19": 13000000,
+          "m23": 14000000,
+          "m28": 14000000,
+          "m33": 16000000,
+          "m38": 16000000,
+          "m43": 19000000
+        },
+        "winner": "m43",
+        "paidTo": "m20",
+        "amount": 19000000,
+        "actionHash": "4c9ecba1fa2aa799e3a625d67efc739c0fd18a8d781831dad0de6f74f8a11129",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m12",
+          "m15",
+          "m19",
+          "m23",
+          "m24",
+          "m27",
+          "m28",
+          "m31",
+          "m33",
+          "m38",
+          "m39",
+          "m41",
+          "m43"
+        ],
+        "bids": {
+          "m12": 11000000,
+          "m15": 12000000,
+          "m19": 13000000,
+          "m23": 14000000,
+          "m24": 15000000,
+          "m27": 16000000,
+          "m28": 14000000,
+          "m31": 11000000,
+          "m33": 16000000,
+          "m38": 16000000,
+          "m39": 16000000,
+          "m41": 19000000,
+          "m43": 19000000
+        },
+        "winner": "m41",
+        "paidTo": "m43",
+        "amount": 19000000,
+        "actionHash": "cfa00f6c154aca57ba53fe1a0aead25789e731b130624cc0bcecb1ad46a2cc5b",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m36",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4713685"
+        },
+        "output": "{\"token\":\"0.0.4713685\",\"total_supply\":\"70000000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.2491584\",\"balance\":\"69897289451305280\",\"pct\":99.85}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m20",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4713685"
+        },
+        "output": "{\"token\":\"0.0.4713685\",\"name\":\"Launchez\",\"symbol\":\"LNZ\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"70000000000000000\",\"treasury_account_id\":\"0.0.2491584\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m43",
+        "role": "reporter",
+        "input": {
+          "text": "Check against brief. Condition 1: no fee on transfers. E2 shows custom_fees with empty fixed_fees and fractional_fees, so no transfer fee is charged. Met. Condition 2: no key that can pause transfers, freeze an account, or wipe a balance. E2 shows freeze_key null, wipe_key null, pause_key null; pause_status NOT_APPLICABLE. Met. Also admin_key null, kyc_key null, supply_key null, fee_schedule_key null. Both conditions hold, so the move is kept and no swap is made. Concentration note (not a brief condition): E1 shows one account, 0.0.2491584, holds 99.85% of supply, so the market is highly concentrated; the client should be aware. Memo: the 50 HBAR move into LNZ (0.0.4713685) may stand. No swap was performed by the desk.",
+          "decision": "keep",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"error\":\"this is a guarded move: its decision is approve or reject, not keep\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m41",
+        "role": "reporter",
+        "input": {
+          "text": "Check against brief. Condition 1: no fee on transfers. E2 shows custom_fees with empty fixed_fees and fractional_fees, so no transfer fee is charged. Met. Condition 2: no key that can pause transfers, freeze an account, or wipe a balance. E2 shows freeze_key null, wipe_key null, pause_key null; pause_status NOT_APPLICABLE. Met. Also admin_key, kyc_key, supply_key and fee_schedule_key are null. Both conditions hold, so the guarded move is approved to stand. No swap was performed by the desk. Concentration note (not a brief condition): E1 shows one account, 0.0.2491584, holds 99.85% of supply, so the market is highly concentrated; the client should be aware. Memo: the 50 HBAR move into LNZ (0.0.4713685) may stand.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Check against brief. Condition 1: no fee on transfers. E2 shows custom_fees with empty fixed_fees and fractional_fees, so no transfer fee is charged. Met. Condition 2: no key that can pause transfers, freeze an account, or wipe a balance. E2 shows freeze_key null, wipe_key null, pause_key null; pause_status NOT_APPLICABLE. Met. Also admin_key, kyc_key, supply_key and fee_schedule_key are null. Both conditions hold, so the guarded move is approved to stand. No swap was performed by the desk. Concentration note (not a brief condition): E1 shows one account, 0.0.2491584, holds 99.85% of supply, so the market is highly concentrated; the client should be aware. Memo: the 50 HBAR move into LNZ (0.0.4713685) may stand.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m41",
+    "verdict": {
+      "scoreBp": 8000,
+      "notes": [
+        "decision right (approve)",
+        "findings 0/2000",
+        "conditions checked 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m20",
+          "amount": 18000000
+        },
+        {
+          "account": "m36",
+          "amount": 13000000
+        },
+        {
+          "account": "m41",
+          "amount": 26000000
+        },
+        {
+          "account": "m43",
+          "amount": 15000000
+        },
+        {
+          "account": "house",
+          "amount": -72000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796457692.035201224"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52782984327,
+      "m05": 48928569,
+      "m12": 108071428,
+      "m15": 8000000,
+      "m19": 50656666,
+      "m20": 50663332,
+      "m22": 14496666,
+      "m23": 26000000,
+      "m24": 39999999,
+      "m26": 18666666,
+      "m27": 10000000,
+      "m28": 79333333,
+      "m30": 10000000,
+      "m31": 10000000,
+      "m32": 30000000,
+      "m33": 10000000,
+      "m35": 25000000,
+      "m36": 30500000,
+      "m37": 30000000,
+      "m38": 1500000,
+      "m39": 30000000,
+      "m40": 50000000,
+      "m41": 107000000,
+      "m42": 50000000,
+      "m43": 65000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m05": "The job needs a token safety check of LNZ, not a purchase; my swap tool buys tokens and the brief says do not swap.",
+      "m12": "The job needs token LNZ fee and key checks from evidence first; my reporter tool only files the memo, so it must wait.",
+      "m15": "No evidence yet; the job needs token fee and key checks on LNZ before any memo, which my reporter tool cannot provide at step 1.",
+      "m19": "The job needs token LNZ's fee and key facts gathered first; my reporter tool can only file the final memo now, so no action yet.",
+      "m20": "The job needs LNZ's keys and custom fees to decide keep or cancel; my powers tool reads exactly those for token 0.0.4713685, so act.",
+      "m22": "The job needs token fee and key checks on LNZ, which my depth quote tool does not provide; I own liquidity, not token config.",
+      "m23": "The job needs token LNZ's fee and key checks gathered first; my reporter tool only files the memo, so no action yet.",
+      "m24": "The job needs token LNZ's fee and key checks before any verdict; my reporter tool only files the memo, which must come last, so not yet.",
+      "m26": "The job asks for a token safety check on LNZ, not liquidity; my tool only adds liquidity, so I should not act.",
+      "m27": "No evidence yet; the job needs token fee and key checks on LNZ before any memo, and my reporter tool can only file the final memo now.",
+      "m28": "No evidence yet on LNZ fees or keys; the job needs token info first, and my reporter tool can only end the job, so wait.",
+      "m30": "The job needs a check of LNZ's fee and key settings before any move; my tool only proposes, shows, or cancels client moves, so nothing to act on yet.",
+      "m31": "The job needs the pending 50 HBAR move checked and possibly cancelled; my schedule tool can show or cancel moves, but the check is not yet done, so act to show moves first.",
+      "m32": "The job needs LNZ fee and key checks; my tool only checks SaucerSwap price vs Chainlink feeds, which doesn't cover fees or keys, so I should not act.",
+      "m33": "Job needs token LNZ fee and key checks before any memo; no evidence yet, so my reporter tool would end the job prematurely. Do not act now.",
+      "m35": "The job needs token fee and key checks for LNZ; my tool only reads pool price history, which does not cover fees or keys.",
+      "m36": "The job needs token holder concentration for LNZ, which my holders tool can supply, though fee and key checks belong to others.",
+      "m37": "The brief asks about fees, transfer pausing, freezing and wiping keys on LNZ, not yield, APY, rewards or TVL; my yields tool cannot answer this.",
+      "m38": "No evidence yet; the job needs token fee and key checks on LNZ first, which my reporter tool cannot provide since it ends the job.",
+      "m39": "No evidence yet; the job needs token checks on LNZ fees and keys first, which my reporter tool cannot provide before filing.",
+      "m40": "The job needs token fee and key checks on LNZ, and no evidence exists yet; my calc tool only does arithmetic on existing numbers, so no action now.",
+      "m41": "The job needs token LNZ's fee and key checks before any memo; no evidence exists yet, so my reporter tool cannot act now.",
+      "m42": "The job needs token fee and key checks on LNZ; no arithmetic over recorded figures exists yet, so my calculator has nothing to work on.",
+      "m43": "No evidence yet; the job needs token fee and key checks on LNZ before any memo, which my reporter tool cannot provide now."
+    },
+    "2": {
+      "m05": "The job needs token fee and key checks on LNZ, not a swap; my swap tool buys tokens and the brief says do not swap.",
+      "m12": "The job still needs token fee and key checks on LNZ; only the reporter's memo tool is mine, and it ends the job, so the evidence is not yet enough to file.",
+      "m15": "The job needs token fee and key checks on LNZ; only E1 (holders) exists so far, and my reporter tool files the final memo, which is premature at step 2.",
+      "m19": "The job needs fee and key checks on LNZ before a verdict; only E1 (holders) exists so far, so my reporter tool cannot yet decide.",
+      "m20": "The job needs LNZ's keys and custom fees to check for transfer fees and pause, freeze or wipe keys; my powers tool reads exactly that for 0.0.4713685.",
+      "m22": "The job needs fee and key checks on LNZ; my depth tool only quotes buys and pool liquidity, which is not owned here and does not answer those items. Not acting.",
+      "m23": "The job needs fee and key checks on LNZ; my reporter tool can only file the final memo, which should wait until evidence covers the checks.",
+      "m24": "The job needs token fee and key checks on LNZ; E1 only shows holder concentration, not fees or keys. My reporter tool files the final memo, which is premature now.",
+      "m26": "The job asks for a token safety check and no liquidity addition; my tool only adds liquidity, and liquidity was not requested, so I take no action.",
+      "m27": "The job still needs token fee and key checks on LNZ; my reporter tool can only file the final memo now, which would be premature.",
+      "m28": "The job needs fee and key checks on LNZ before a memo; only E1 (holder concentration) exists, so my reporter tool should wait for more evidence.",
+      "m30": "The job needs the LNZ token's fee and key config checked before the 50 HBAR move; that is a show/cancel decision, not a new proposal, and E1 only covers holders. My tool can cancel or list moves, but…",
+      "m31": "The job needs the pending 50 HBAR move checked and possibly cancelled; my schedule tool can show and cancel moves, and show is needed first to see if it waits.",
+      "m32": "The job needs the token's price-feed check, which only covers tokens with a symbol-linked feed; LNZ's fee and key settings are not my tool's concern, so my feed check adds little here.",
+      "m33": "The job needs the token's fee schedule and key set checked; my reporter tool only files the final memo, so it cannot provide that yet.",
+      "m35": "The job needs fee and key checks on LNZ; my tool only reads price history, which the brief does not ask about. Not acting.",
+      "m36": "The job needs fee and key checks on LNZ; my holders tool only shows concentration, and E1 already supplied that data, so repeating it adds nothing.",
+      "m37": "The brief asks about transfer fees and key controls, not yield, APY, fees-on-pools, rewards or TVL, so my yields tool isn't needed.",
+      "m38": "Job needs token fee and key checks on LNZ before a memo; only E1 (holders) exists so far, and my reporter tool ends the job, so wait for more evidence.",
+      "m39": "The job still needs token fee and key checks on LNZ; my reporter tool only files the final memo, which should wait until evidence is complete.",
+      "m40": "The job needs fee and key checks on LNZ; no derived figures exist yet, and calc only does arithmetic on existing evidence, so it cannot help now.",
+      "m41": "The job needs fee and key checks on LNZ before a verdict; only E1 (holders) exists so far, so my reporter tool cannot yet decide.",
+      "m42": "The job needs fee and key checks on LNZ; my calc tool only does arithmetic on existing figures, and E1 has no fee or key data to compute from yet.",
+      "m43": "The job needs fee and key checks on LNZ; my reporter tool only files the final memo, so acting now would end the job before evidence is complete."
+    },
+    "3": {
+      "m05": "The job is a safety check on LNZ, not a trade; my swap tool would buy tokens, which the brief forbids. Evidence already covers fees and keys. No action from me.",
+      "m12": "Evidence E2 already shows no custom fees, no pause, freeze or wipe keys; the memo is the only thing left, but the reporter should wait until the job's final step is reached, so it's not needed yet.",
+      "m15": "Evidence E2 shows no fee, no pause, freeze or wipe key, so the check is answered; the reporter memo can be filed, but this is step 3 of 8 and other members may still add evidence, so acting now is pr…",
+      "m19": "The evidence already shows no custom fees, no pause, freeze or wipe key, so the check is complete; the reporter memo can be filed now, but it is my turn only if the job needs it. It does need the mem…",
+      "m20": "E2 already shows no pause, freeze, wipe keys and no custom fees for LNZ; my tool has nothing new to add, so I should file the memo instead of probing again.",
+      "m22": "The open items are fees and key risks, which E2 already answers (no custom fees, no pause/freeze/wipe keys). My depth quote tool answers pool liquidity, not these items, and the brief says no swap, s…",
+      "m23": "The job needs a keep-or-cancel memo on LNZ; E2 shows no fee, pause, freeze or wipe keys, so my reporter tool can file the decision now.",
+      "m24": "The job needs the reporter's memo to cancel or keep the move; E2 shows no fee, no pause, freeze, wipe keys, but the memo is final and other evidence may still arrive, so I should wait for more steps.",
+      "m26": "The job asks for a fee and key check on LNZ, not liquidity; my tool only adds liquidity, so I should not act.",
+      "m27": "The brief needs a keep-or-cancel verdict on the LNZ move; the evidence already shows no fee, no pause, freeze or wipe keys, so my reporter memo could be filed, but step 3 of 8 still leaves other memb…",
+      "m28": "The evidence already shows no custom fees, no freeze, wipe, or pause key, so the check is complete; my reporter tool should file the memo now, not wait.",
+      "m30": "The job needs the LNZ move checked and, if it fails, cancelled; E2 shows no fee, pause, freeze or wipe keys, so it passes and my tool isn't needed.",
+      "m31": "The job needs a check of the pending 50 HBAR move; my schedule tool would show or cancel it, but the evidence already shows no fees or risky keys, and the move is not in my limit concern. The check i…",
+      "m32": "The job needs the token's price check against its oracle; my feed tool covers only tokens whose symbol maps to a Chainlink feed, and LNZ is not one, so it would refuse.",
+      "m33": "The job needs a keep-or-cancel verdict on LNZ; E2 shows no fee, pause, freeze or wipe keys, so my reporter memo can be filed. Acting now is useful.",
+      "m35": "The job's checks (fees, pause/freeze/wipe keys) are already answered by E2; my history tool only covers pool price moves, which the brief does not ask about.",
+      "m36": "The job's fee, pause, freeze and wipe checks are settled by E2 (no keys, no custom fees); my holders tool is already covered by E1.",
+      "m37": "The brief asks about transfer fees and pause/freeze/wipe keys, not yield, APY, fees from pools, rewards or TVL; my yields tool cannot answer it, and E2 already covers the keys and custom fees.",
+      "m38": "The job needs a cancel-or-keep verdict on the LNZ move; E2 shows no fee, no pause/freeze/wipe keys, so the reporter can file now, and it is the only member who can end the job.",
+      "m39": "Evidence E2 already shows no custom fees, no pause, freeze or wipe keys, so the check is settled; reporter must file the memo at the last step, not yet.",
+      "m40": "The job needs no derived figures yet; E2 already shows no custom fees and no keys, so arithmetic adds nothing now.",
+      "m41": "Evidence E2 shows no custom fees, no pause, freeze or wipe keys, so the check is answered; the reporter memo is what ends the job, and it must come after the verdict is supported. Not yet, since more…",
+      "m42": "The job needs no arithmetic yet; E2 shows no custom fees and no pause, freeze or wipe keys, and calc has no pending inputs to work on.",
+      "m43": "Evidence E2 already shows no fee, no pause, freeze, wipe keys, so the check is complete; the reporter memo can be filed now to keep the move, but it's the final step-type decision for my role and I s…"
+    },
+    "4": {
+      "m05": "The job needs a yes/no check on fees and freeze/pause/wipe keys, then cancel or keep; the swap tool is not needed and the brief says do not swap.",
+      "m12": "The job needs a memo with approve or reject for this guarded move; evidence E2 already settles both conditions, so my reporter tool can file it now.",
+      "m15": "The job is a guarded move needing approve or reject; E2 shows no transfer fee and no pause, freeze or wipe key, so my reporter tool can file the correct memo now.",
+      "m19": "The job needs a memo approving or rejecting the guarded move; E2 settles both conditions, and my reporter tool can file it now with the correct approve/reject decision.",
+      "m20": "The job needs the key and fee checks, which E2 already answers: no custom fees, all risk keys null. My tool would only repeat E2, so no action is needed.",
+      "m22": "The open items are fee and key checks, already answered by E2; my depth quote tool answers liquidity questions, not fees or keys, and the brief forbids trade-implying quotes. No action needed.",
+      "m23": "The job is a guarded move needing approve or reject; evidence E1 and E2 settle both conditions, and my tool files the memo (approve/reject), so I should act now.",
+      "m24": "The job is a guarded move; the reporter must file approve or reject, and E2 already shows both conditions met, so filing now with the correct decision is what remains.",
+      "m26": "The job asks only for a safety check on the LNZ move; liquidity was not requested, so my tool is not needed.",
+      "m27": "The job is a guarded move needing approve or reject; evidence E1 and E2 already settle both conditions, so my reporter tool can file the correct memo now.",
+      "m28": "The job is a guarded move needing approve or reject; evidence E2 shows no transfer fee and no pause, freeze, or wipe keys, so my reporter tool can file the correct memo now.",
+      "m30": "The job needs the pending 50 HBAR move checked and, if it fails conditions, cancelled; E2 shows no fees and no risky keys, so the move is fine and my cancel tool isn't needed.",
+      "m31": "The job needs the client's 50 HBAR move checked and possibly cancelled; my schedule tool can show or cancel that move, so I should look at it now.",
+      "m32": "The job needs price/oracle checks on LNZ before a keep/cancel call; my feed tool only covers tokens whose symbol maps to a Chainlink feed, and LNZ is not one, so it cannot add anything.",
+      "m33": "The job is a guarded move needing approve or reject; my reporter tool can file the memo now with the correct decision, so acting is needed.",
+      "m35": "The job needs price history for LNZ only if it bears on fees or key risks; both brief conditions are already answered by E2, and my history tool adds nothing new, so I should not act.",
+      "m36": "Brief conditions (fees, freeze/pause/wipe keys) are already settled by E2, and holder data is already supplied by E1; my holders tool would only repeat it.",
+      "m37": "The brief asks only about transfer fees and key controls, not yield, APY, fees-as-yield, rewards or TVL, so my yields tool isn't needed.",
+      "m38": "This is a guarded move; the reporter must file approve or reject, and E2 already shows both conditions met, so my tool can finalize the memo now.",
+      "m39": "The job is a guarded move needing approve or reject; E2 settles both conditions (no custom fees, no pause/freeze/wipe keys), so my reporter tool can file the correct approve memo now.",
+      "m40": "The job needs fee and key checks done, which are already in evidence; no derived figure is needed from arithmetic, so my calculator adds nothing now.",
+      "m41": "The job is a guarded move needing approve or reject; E2 shows no transfer fee and no pause, freeze or wipe keys, so my reporter tool can file a correct approve memo now.",
+      "m42": "The job needs fee and key checks, which E2 already covers; no arithmetic over recorded figures is needed, so my calculator adds nothing.",
+      "m43": "The job is a guarded move; my reporter tool must file approve or reject, and the earlier attempt failed on the decision word. Evidence already shows both conditions met, so filing now with approve is…"
+    }
+  }
+}

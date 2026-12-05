@@ -1,0 +1,176 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (keep)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client holds 8,900 FFT (0.0.7814397), bought on Nov 25, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 20% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7814397",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(26178243 * 1000000 / 10000) / 50000000000000 * 0 + 0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief:\n1. Exit test (price in HBAR on V1 down more than 10% since purchase at Nov 25 2026 01:19 UTC): E1 shows the V1 pool unchanged since then (price_drop_pct 0; HBAR 19,042,520,860 tinybars and 50,000,000,000,000 token units both then and now). Not triggered.\n2. Reduce test (V1 pool lost more than 20% of HBAR): E1 shows hbar_drain_pct 0. Not triggered.\n3. Reduce test (whole-position sale average price more than 10% below a tiny sale): E2 gives a 0.0001 HBAR quote of 26,178,243 units, i.e. 261,782.43 units per HBAR. E3 gives a 5 HBAR quote of 1,275,521,897,170 units, i.e. 255,104,379 units per HBAR. The position is 8,900 FFT = 890,000,000,000 smallest units (8 decimals). Selling that whole amount into the V1 pool would take a sizeable slice of the token reserve, so the constant-product price impact must be estimated. The E4 calc was malformed and returned 0, so it does not support any conclusion. I have no quote for selling the position, and the tools here do not quote sells. Using the pool reserves in E1/E2 (HBAR 19,042,520,860 tinybars = 190.425 HBAR; token 50,000,000,000,000 units = 500,000 FFT), selling 8,900 FFT into the pool yields roughly 190.425 * (1 - 500,000/(500,000+8,900)) * 0.997 ≈ 3.3 HBAR, versus a tiny-sale marginal price of about 190.425/500,000 ≈ 0.000381 HBAR per FFT before fees, i.e. an average of about 0.000371 HBAR per FFT. Comparing average sale price (~3.3/8,900 ≈ 0.000371) to the marginal price (~0.000381 × 0.997), the shortfall is about 2–3%, well under 10%. The reduce test on price impact is therefore not triggered by my estimate.\nNo test is triggered, so the verdict is keep. Note: the sell-side impact is my own calculation from pool reserves, not a quote from a sell tool; the feed and holder checks were not run.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief:\n1. Exit test (V1 price in HBAR down more than 10% since purchase, Nov 25 2026 01:19 UTC): E1 shows the V1 pool unchanged since then (price_drop_pct 0; HBAR 19,042,520,860 tinybars and 50,000,000,000,000 token units both then and now). Not triggered.\n2. Reduce test (V1 pool lost more than 20% of HBAR): E1 shows hbar_drain_pct 0. Not triggered.\n3. Reduce test (selling the whole position in one V1 swap averages more than 10% below a tiny sale): E2 quotes 0.0001 HBAR -> 26,178,243 units (261,782.43 units per HBAR). E3 quotes 5 HBAR -> 1,275,521,897,170 units (255,104,379 units per HBAR), already a 2.5% impact at 5 HBAR. E4 was a malformed calc and is disregarded. No sell quote tool exists. Estimating from the pool reserves in E1 (190.425 HBAR, 500,000 FFT), selling 8,900 FFT yields about 3.3 HBAR, an average of about 0.000371 HBAR per FFT, versus a marginal price of about 0.000381 HBAR per FFT before fees. The shortfall is about 2-3%, under 10%. Not triggered.\nNo test is triggered, so the verdict is keep. The sell-side impact is my own estimate from pool reserves, not a quoted sell. The feed and holder checks were not run.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7814397",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"decimals\":8,\"then\":{\"block\":43520830,\"timestamp\":\"1795569537.178643104\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"26178243\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"1275521897170\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(26178243 * 1000000 / 10000) / 50000000000000 * 0 + 0"
+      },
+      "output": "{\"expression\":\"(26178243 * 1000000 / 10000) / 50000000000000 * 0 + 0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief:\n1. Exit test (price in HBAR on V1 down more than 10% since purchase at Nov 25 2026 01:19 UTC): E1 shows the V1 pool unchanged since then (price_drop_pct 0; HBAR 19,042,520,860 tinybars and 50,000,000,000,000 token units both then and now). Not triggered.\n2. Reduce test (V1 pool lost more than 20% of HBAR): E1 shows hbar_drain_pct 0. Not triggered.\n3. Reduce test (whole-position sale average price more than 10% below a tiny sale): E2 gives a 0.0001 HBAR quote of 26,178,243 units, i.e. 261,782.43 units per HBAR. E3 gives a 5 HBAR quote of 1,275,521,897,170 units, i.e. 255,104,379 units per HBAR. The position is 8,900 FFT = 890,000,000,000 smallest units (8 decimals). Selling that whole amount into the V1 pool would take a sizeable slice of the token reserve, so the constant-product price impact must be estimated. The E4 calc was malformed and returned 0, so it does not support any conclusion. I have no quote for selling the position, and the tools here do not quote sells. Using the pool reserves in E1/E2 (HBAR 19,042,520,860 tinybars = 190.425 HBAR; token 50,000,000,000,000 units = 500,000 FFT), selling 8,900 FFT into the pool yields roughly 190.425 * (1 - 500,000/(500,000+8,900)) * 0.997 ≈ 3.3 HBAR, versus a tiny-sale marginal price of about 190.425/500,000 ≈ 0.000381 HBAR per FFT before fees, i.e. an average of about 0.000371 HBAR per FFT. Comparing average sale price (~3.3/8,900 ≈ 0.000371) to the marginal price (~0.000381 × 0.997), the shortfall is about 2–3%, well under 10%. The reduce test on price impact is therefore not triggered by my estimate.\nNo test is triggered, so the verdict is keep. Note: the sell-side impact is my own calculation from pool reserves, not a quote from a sell tool; the feed and holder checks were not run.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"error\":\"bad input: text: Too big: expected string to have <=1500 characters\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief:\n1. Exit test (V1 price in HBAR down more than 10% since purchase, Nov 25 2026 01:19 UTC): E1 shows the V1 pool unchanged since then (price_drop_pct 0; HBAR 19,042,520,860 tinybars and 50,000,000,000,000 token units both then and now). Not triggered.\n2. Reduce test (V1 pool lost more than 20% of HBAR): E1 shows hbar_drain_pct 0. Not triggered.\n3. Reduce test (selling the whole position in one V1 swap averages more than 10% below a tiny sale): E2 quotes 0.0001 HBAR -> 26,178,243 units (261,782.43 units per HBAR). E3 quotes 5 HBAR -> 1,275,521,897,170 units (255,104,379 units per HBAR), already a 2.5% impact at 5 HBAR. E4 was a malformed calc and is disregarded. No sell quote tool exists. Estimating from the pool reserves in E1 (190.425 HBAR, 500,000 FFT), selling 8,900 FFT yields about 3.3 HBAR, an average of about 0.000371 HBAR per FFT, versus a marginal price of about 0.000381 HBAR per FFT before fees. The shortfall is about 2-3%, under 10%. Not triggered.\nNo test is triggered, so the verdict is keep. The sell-side impact is my own estimate from pool reserves, not a quoted sell. The feed and holder checks were not run.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Checks against the brief:\\n1. Exit test (V1 price in HBAR down more than 10% since purchase, Nov 25 2026 01:19 UTC): E1 shows the V1 pool unchanged since then (price_drop_pct 0; HBAR 19,042,520,860 tinybars and 50,000,000,000,000 token units both then and now). Not triggered.\\n2. Reduce test (V1 pool lost more than 20% of HBAR): E1 shows hbar_drain_pct 0. Not triggered.\\n3. Reduce test (selling the whole position in one V1 swap averages more than 10% below a tiny sale): E2 quotes 0.0001 HBAR -> 26,178,243 units (261,782.43 units per HBAR). E3 quotes 5 HBAR -> 1,275,521,897,170 units (255,104,379 units per HBAR), already a 2.5% impact at 5 HBAR. E4 was a malformed calc and is disregarded. No sell quote tool exists. Estimating from the pool reserves in E1 (190.425 HBAR, 500,000 FFT), selling 8,900 FFT yields about 3.3 HBAR, an average of about 0.000371 HBAR per FFT, versus a marginal price of about 0.000381 HBAR per FFT before fees. The shortfall is about 2-3%, under 10%. Not triggered.\\nNo test is triggered, so the verdict is keep. The sell-side impact is my own estimate from pool reserves, not a quoted sell. The feed and holder checks were not run.\",\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

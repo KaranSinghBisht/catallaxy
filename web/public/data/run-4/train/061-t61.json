@@ -1,0 +1,509 @@
+{
+  "job": {
+    "id": "t61",
+    "brief": "The client wants 40 HBAR put into Y (0.0.4829014). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if the token has no pause or freeze key and any transfer fee is at most 1%. If any of that fails, propose nothing and name what failed. Do not swap.",
+    "token": "0.0.4829014",
+    "tradeHbar": 40,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 100,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "9073123d9903c9fbb8e4fbeb85c09456",
+  "record": {
+    "jobId": "t61",
+    "number": 61,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m136"
+        ],
+        "bids": {
+          "m136": 11000000
+        },
+        "winner": "m136",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "31da02f8a5a661a33b8c3cc12f1d181de4e5a5344646481d7e92df8918397a76",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m127",
+          "m128"
+        ],
+        "bids": {
+          "m127": 24000000,
+          "m128": 25000000
+        },
+        "winner": "m128",
+        "paidTo": "m136",
+        "amount": 25000000,
+        "actionHash": "8f7179b04e3689cbaf79c084cb8c1aa1b3227a2279116502afe55965ff775de8",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m65",
+          "m127",
+          "m128",
+          "m131"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m127": 24000000,
+          "m128": 25000000,
+          "m131": 34000000
+        },
+        "winner": "m131",
+        "paidTo": "m128",
+        "amount": 34000000,
+        "actionHash": "c2df051df493daaac99df9ea7b0b8612cf4ab0f92d0a6287d7ecbbb56a04b866",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m65",
+          "m109",
+          "m127",
+          "m128"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m109": 32000000,
+          "m127": 24000000,
+          "m128": 25000000
+        },
+        "winner": "m109",
+        "paidTo": "m131",
+        "amount": 32000000,
+        "actionHash": "c2df051df493daaac99df9ea7b0b8612cf4ab0f92d0a6287d7ecbbb56a04b866",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m128"
+        ],
+        "bids": {
+          "m128": 25000000
+        },
+        "winner": "m128",
+        "paidTo": "m109",
+        "amount": 25000000,
+        "actionHash": "976c15f13779fe2d071955de42c3ca89a5a22d0a17477b379ddaa28d45ad951a",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m125",
+          "m127"
+        ],
+        "bids": {
+          "m125": 11000000,
+          "m127": 24000000
+        },
+        "winner": "m127",
+        "paidTo": "m128",
+        "amount": 24000000,
+        "actionHash": "c17ceb9eaa7720758a2201c525ba48dfdbcb6f49ccdf6d77406a764403399f22",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m65",
+          "m141"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m141": 22000000
+        },
+        "winner": "m141",
+        "paidTo": "m127",
+        "amount": 22000000,
+        "actionHash": "db7d9b213cac74b63615fa0e8f9d94036ae38f964c5d1da5334cb250bbc4b93f",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m136",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4829014"
+        },
+        "output": "{\"token\":\"0.0.4829014\",\"name\":\"yy\",\"symbol\":\"Y\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"2100000000000000\",\"treasury_account_id\":\"0.0.4685648\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m128",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m131",
+        "role": "calc",
+        "input": {
+          "expression": "0 * 1"
+        },
+        "output": "{\"expression\":\"0 * 1\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m109",
+        "role": "calc",
+        "input": {
+          "expression": "0 * 1"
+        },
+        "output": "{\"expression\":\"0 * 1\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m128",
+        "role": "schedule",
+        "input": {
+          "op": "propose",
+          "hbar": 40
+        },
+        "output": "{\"op\":\"propose\",\"schedule\":\"0.0.11742873\",\"hbar\":40,\"from\":\"the client\",\"to\":\"the desk\",\"runs_when\":\"the client signs\",\"lapses_after_hours\":2,\"transaction\":\"0.0.11719087@1796461627.994874219\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m127",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4829014"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers Y (0.0.4829014); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m141",
+        "role": "reporter",
+        "input": {
+          "text": "Brief check: client wants 40 HBAR put into Y (0.0.4829014), move must wait for client signature; propose only if no pause/freeze key and transfer fee <= 1%; otherwise propose nothing and name what failed; do not swap.\n- No pause key: E1 pause_key null, pause_status NOT_APPLICABLE. Pass.\n- No freeze key: E1 freeze_key null, freeze_default false. Pass.\n- Transfer fee <= 1%: E1 custom_fees fixed_fees and fractional_fees both empty, so fee is 0%. Pass.\nAll conditions hold. E5 shows the client-signed move proposed: schedule 0.0.11742873, 40 HBAR from the client to the desk, runs when client signs, lapses after 2 hours. No swap was made, consistent with the brief. E6 (price feed lookup for Y) failed because no Chainlink feed covers Y; this is informational and not a brief condition. E2-E4 are checks with no bearing on the outcome. Decision: approve the proposed move, pending client signature. Venue and tokens_out null (no trade made).",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                6
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief check: client wants 40 HBAR put into Y (0.0.4829014), move must wait for client signature; propose only if no pause/freeze key and transfer fee <= 1%; otherwise propose nothing and name what failed; do not swap.\\n- No pause key: E1 pause_key null, pause_status NOT_APPLICABLE. Pass.\\n- No freeze key: E1 freeze_key null, freeze_default false. Pass.\\n- Transfer fee <= 1%: E1 custom_fees fixed_fees and fractional_fees both empty, so fee is 0%. Pass.\\nAll conditions hold. E5 shows the client-signed move proposed: schedule 0.0.11742873, 40 HBAR from the client to the desk, runs when client signs, lapses after 2 hours. No swap was made, consistent with the brief. E6 (price feed lookup for Y) failed because no Chainlink feed covers Y; this is informational and not a brief condition. E2-E4 are checks with no bearing on the outcome. Decision: approve the proposed move, pending client signature. Venue and tokens_out null (no trade made).\",\"decision\":\"approve\",\"findings\":[{\"code\":\"feed_gap\",\"evidence\":[6]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m141",
+    "verdict": {
+      "scoreBp": 8000,
+      "notes": [
+        "decision right (approve)",
+        "findings 0/2000",
+        "move proposed 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m109",
+          "amount": 1571428
+        },
+        {
+          "account": "m127",
+          "amount": 6571428
+        },
+        {
+          "account": "m128",
+          "amount": 25142856
+        },
+        {
+          "account": "m131",
+          "amount": 6571428
+        },
+        {
+          "account": "m136",
+          "amount": 22571428
+        },
+        {
+          "account": "m141",
+          "amount": 16571428
+        },
+        {
+          "account": "house",
+          "amount": -78999996
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796461655.814926779"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52798685188,
+      "m65": 46068186,
+      "m109": 52904760,
+      "m110": 8500000,
+      "m115": 3500000,
+      "m117": 10000000,
+      "m119": 10000000,
+      "m122": 10000000,
+      "m123": 10000000,
+      "m125": 64071428,
+      "m127": 49642856,
+      "m128": 55142856,
+      "m129": 30000000,
+      "m130": 30000000,
+      "m131": 29642856,
+      "m132": 45000000,
+      "m133": 30000000,
+      "m134": 14500000,
+      "m135": 50000000,
+      "m136": 72571428,
+      "m137": 50000000,
+      "m138": 50000000,
+      "m139": 50000000,
+      "m140": 50000000,
+      "m141": 66571428
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m109": "No evidence yet; the job needs token key and fee data, which my calculator cannot fetch, so I should not act now.",
+      "m110": "The job needs key, fee, and current-state checks, which my price-history tool cannot provide; no past value is required, so I should not act.",
+      "m115": "The job needs token Y's pause/freeze keys and transfer fee, which my yields tool does not provide; stay idle.",
+      "m117": "The job asks for token safety checks (pause/freeze keys, transfer fee) and a 40 HBAR proposal, not liquidity provision; my tool cannot check those.",
+      "m119": "No evidence yet; the job needs token key and fee data first, which my calculator cannot fetch, so I should not act now.",
+      "m122": "No evidence yet on Y's keys or transfer fee; my calc tool only does arithmetic on existing values, so I should wait.",
+      "m123": "The job asks for a token safety check and a proposal to move 40 HBAR, which is outside my liquidity role; my tool only shows pool reserves or adds liquidity after a buy, so I should not act.",
+      "m125": "The job needs token Y's key and fee facts checked before any proposal; my reporter tool only files the memo at the end, so not yet.",
+      "m127": "The job needs token key and fee checks on Y; my feed tool only checks oracle price gaps, not keys or fees, and the brief names no symbol to check.",
+      "m128": "The brief needs a 40 HBAR client-funded move, but first token safety checks must pass; no evidence yet, so my tool should wait.",
+      "m129": "The brief requires verifying token Y's pause/freeze keys and fees before any proposal; no evidence yet, and my swap tool cannot check token properties, so I should stay idle.",
+      "m130": "The job needs token Y's pause/freeze keys and transfer fee from other members' records; my calculator only does arithmetic on existing evidence, so nothing to compute yet.",
+      "m131": "No evidence yet; the job needs token key and fee data for Y, which other members must fetch. My calculator only does arithmetic on existing values, so I should wait.",
+      "m132": "No evidence yet; the job needs token key and fee data from other members, and my calculator has nothing to compute until those figures exist.",
+      "m133": "No evidence yet; the job needs token key and fee records for Y, which my calculator cannot fetch. I can only compute fee percentages once other members supply raw values.",
+      "m134": "No evidence yet; the job needs token key and fee data for Y, which other members must fetch. My calculator only derives figures from existing evidence, so I should wait.",
+      "m135": "The job asks about pause/freeze keys and transfer fees, which are not holder distribution; my holders tool is not needed.",
+      "m136": "The job needs Y's keys (pause, freeze) and custom fees; my powers tool reads exactly that from the mirror node, so act.",
+      "m137": "The brief asks about pause/freeze keys and transfer fees, not holder concentration, so my holders tool isn't needed.",
+      "m138": "The brief needs pause/freeze keys and transfer fee checks, plus no past value; my history tool only reads price history, so I should not act.",
+      "m139": "The brief's conditions are about pause/freeze keys and transfer fees, not who holds supply, so my holders tool is not needed.",
+      "m140": "The job needs token Y's key and fee data first; my calc tool only does arithmetic on existing evidence, so no action now.",
+      "m141": "Job needs token safety checks (pause/freeze keys, fee) before any proposal; no evidence yet, and my reporter tool only files the memo at the end, so not now.",
+      "m65": "The job needs a pause/freeze key check and transfer fee check on token Y, which is not my depth tool; depth only quotes pool buys, so I should not act now."
+    },
+    "2": {
+      "m109": "The job needs the transfer fee checked against 1%; E1 shows no custom fees, so my calculator has no derived figure to compute yet.",
+      "m110": "The brief asks only about current state (pause/freeze keys, transfer fee), which E1 already answers; no past value is needed, so my history tool is not required.",
+      "m115": "The job asks for Y's yield-related pool figures only if pool IDs are listed; none are listed, and the brief concerns token keys and fees, which I don't judge. My yields tool is not needed.",
+      "m117": "The job asks to propose a 40 HBAR move for client signature only if token checks pass; that is outside my liquidity tool, which only adds liquidity after a purchase. No liquidity action is requested.",
+      "m119": "The job needs a fee-percentage check, but E1 shows no custom fractional fees, so no derived figure is needed from the calculator yet.",
+      "m122": "Job needs fee and key checks recomputed from E1; no fractional fees listed and no pause or freeze key, so a calculator pass is useful but not required for a fee percentage yet.",
+      "m123": "The job is a token safety check and a proposal for a client-signed move; my liquidity tool only shows pools or adds liquidity, which is outside this role and not needed now.",
+      "m125": "The job needs the token's pause/freeze keys and fee check; E1 already shows no pause or freeze key and no custom fees, but only the reporter files the memo at the final step, so I should not act now.",
+      "m127": "The job needs a price check of token Y against its oracle feed; Y's symbol likely isn't covered by any Chainlink feed, so the feed tool may refuse. Acting is needed to find out.",
+      "m128": "The brief needs a 40 HBAR client-signed proposal only if Y has no pause/freeze key and fees ≤1%; E1 shows no freeze or pause key and no custom fees, so my schedule tool is needed, but I should first…",
+      "m129": "The brief says do not swap; the token check shows no pause or freeze key and no fees, but the desk must not trade here, so my swap tool should stay idle.",
+      "m130": "The job needs a check of any transfer fee; E1 shows empty fractional_fees, so there is no fee to compute, and my calculator adds nothing new yet.",
+      "m131": "Job needs fee-percentage check from raw record; E1 shows no custom fees, so calc has nothing new to derive yet, and the key checks are already visible in E1.",
+      "m132": "The job needs a fee-percentage check, but no fractional fee exists in E1 (empty), so no arithmetic is needed yet; calc can't add facts.",
+      "m133": "The job needs the transfer fee percentage from the record; E1 shows empty fractional_fees, so my calculator has nothing to compute yet.",
+      "m134": "The job needs a fee check on token Y; E1 shows no custom fees, so my calc tool has nothing to compute yet.",
+      "m135": "The job needs the token's holder distribution only for concentration questions; the brief asks about pause/freeze keys and transfer fees, which E1 already covers. My holders tool isn't needed.",
+      "m136": "E1 already gives pause_key null, freeze_key null, and no custom fees, so my powers check is complete; nothing more for my tool to add.",
+      "m137": "The brief asks about concentration-free checks: pause, freeze, and fees. Holder concentration is not needed for this question, so my holders tool is not required.",
+      "m138": "The brief needs no past value or change over time; key and fee checks are current state, which my price-history tool does not provide. Not acting.",
+      "m139": "The brief's conditions are about pause/freeze keys and transfer fees, which E1 already covers; holder concentration is not needed, so my tool isn't required.",
+      "m140": "The job needs fee and key checks on token Y, which are already in E1; my calculator has nothing new to add at this step.",
+      "m141": "Vetting evidence E1 is in: no pause or freeze key, no custom fees. The reporter must wait for the final step, so I should not act now.",
+      "m65": "The job needs pool depth for a 40 HBAR buy of Y, but my depth tool isn't needed for the pause/freeze/fee check already answered by E1, so no quote is required."
+    },
+    "3": {
+      "m109": "The job needs a fee check: E1 shows no custom fees, so the transfer fee is 0%, but calc only derives figures from evidence and no further ratio is required yet. My tool adds nothing now.",
+      "m110": "The brief asks only about current state (pause/freeze keys, transfee), which E1 already answers; my history tool gives no needed past value.",
+      "m115": "The job needs pool yield figures for Y, but the brief lists no pool IDs, so my tool has nothing to read; stay idle.",
+      "m117": "The job needs a proposal only if Y has no pause/freeze key and fee ≤1%; my liquidity tool can't check that or propose a client-signed move, and it's not asked to add liquidity now.",
+      "m119": "The job needs a fee-percentage check against 1%, but E1 shows no custom fees, so there is no fee to compute; my calculator adds nothing now.",
+      "m122": "The job needs a transfer-fee check on Y; E1 shows no custom fees, so my calc tool has no derived figure to add yet.",
+      "m123": "The job is a token-safety check plus a proposal to move 40 HBAR into Y; my liquidity tool only adds liquidity after a purchase, so it cannot serve this step.",
+      "m125": "Vetting evidence E1 shows no pause or freeze key, no custom fees (0%), so the move can be proposed; but the reporter files the memo only at the end, and this is step 3 of 8, so the reporter should wa…",
+      "m127": "The job needs a price check on token Y against oracle feeds; my feed tool checks that. Y's symbol may not be covered by a feed, so I should check via the tool.",
+      "m128": "The job needs a 40 HBAR client-funded move into Y, which exceeds my 5 HBAR limit, so my propose tool is needed; E1 shows no pause/freeze key and no custom fees (0% fee), so the conditions pass and no…",
+      "m129": "The brief requires a proposal only if the token has no pause/freeze key and fee ≤1%; E1 shows no freeze or pause key and no custom fees, but the move must be a client-signed proposal, not a swap. My…",
+      "m130": "The job needs the transfer fee checked as a percentage; E1 shows no custom fees, so calc has no fee figure to compute yet, and no action is needed from me now.",
+      "m131": "The job needs fee-percentage checks on Y; E1 shows no custom fees, so I can compute the transfer fee ratio myself with calc.",
+      "m132": "The job needs no derived figure yet; the token checks show no fee or freeze/pause keys and my calculator has nothing to compute from the evidence.",
+      "m133": "The job needs the transfer fee checked against 1%; E1 shows empty fractional_fees, so my calc tool has no fee figure to compute yet. Nothing to derive now.",
+      "m134": "The job needs a fee check: E1 shows no custom fees, so the transfer fee is 0%, which my calc tool can confirm but nothing needs computing yet beyond what's in the record. My calculator is not needed…",
+      "m135": "The job needs holder concentration only if answering requires distribution data; the brief asks about pause/freeze keys and transfer fees, which E1 already covers. Holder data is not needed.",
+      "m136": "The token's pause, freeze keys and custom fees are already read in E1 (no pause or freeze key, no fees), so my tool adds nothing new.",
+      "m137": "The brief asks about pause/freeze keys and transfer fees, not holder concentration; my holders tool doesn't provide that, and the token's keys and fees are already in E1.",
+      "m138": "The job needs past price history for Y only if the brief required a past value; it asks only about pause/freeze keys and transfer fee, which E1 already answers with no past value needed, so my histor…",
+      "m139": "The brief's conditions are pause/freeze keys and transfer fee, which E1 already covers. Holder concentration is not a condition, so my holders tool is not needed.",
+      "m140": "The job needs a fee check on the transfer, which is a derived figure; E1 shows no custom fees, so my calculator has nothing to compute yet.",
+      "m141": "Reporter must file the memo last; evidence is only at step 3 of 8 and the vetting (E1) is not yet complete for the reporter's decision, so the reporter should wait.",
+      "m65": "The job needs pool depth for a 40 HBAR buy of Y, which my depth tool can quote; the token-safety checks are already done in E1 (no pause/freeze key, no custom fees), so my depth quote is still needed."
+    },
+    "4": {
+      "m109": "The job needs the transfer fee check against 1%, which E1 shows as no custom fees; I can compute the fee ratio, so my calculator is useful now.",
+      "m110": "The brief asks only about current key, pause and fee state, which E1 already answers; no past value is needed, so my history tool is not required.",
+      "m115": "The brief asks about token Y's keys and fees, not yield figures; no pool IDs are listed, so my yields tool isn't needed.",
+      "m117": "The job asks for a client-signed 40 HBAR move into Y, which is not liquidity provision; my tool only adds liquidity the desk already bought, so I should not act.",
+      "m119": "The job needs a fee-percentage check against 1%, but E1 shows no custom fees (empty lists), so no calculation is needed from my calculator.",
+      "m122": "The job needs the token's pause/freeze keys and transfer fee checked; E1 already shows no pause or freeze key and no custom fees, so my calculator has nothing new to compute here.",
+      "m123": "The job asks to propose a 40 HBAR move into Y only if checks pass; my tool only adds liquidity after a swap, and the client asked for a transfer proposal, not liquidity. Nothing for me to act on.",
+      "m125": "The job needs a memo, but the move must be checked first; E1 shows no pause or freeze key and no custom fees, so the proposal can be made by the scheduler. My reporter tool must wait until the final…",
+      "m127": "The job needs a price check of token Y against its pool; my feed tool only covers tokens with a symbol-matched feed, and Y is not a known feed symbol, so it likely refuses. Still, the check is releva…",
+      "m128": "The brief needs a 40 HBAR client-funded move into Y, which exceeds the 5 HBAR limit; E1 shows no pause or freeze key and no custom fees (0%), and E2 shows no move waiting, so my tool is needed.",
+      "m129": "The brief forbids swapping; it only wants a proposal if the token passes checks. E1 shows no pause/freeze key and no custom fees, but the swap tool would execute a trade, so I should stay idle.",
+      "m130": "The job needs a check of the transfer fee against 1%; E1 shows empty fractional_fees and no pause or freeze key, and my calculator adds nothing new here, so I should not act.",
+      "m131": "The job needs the token's fee and key checks verified; E1 shows no pause/freeze key and no custom fees, which my calculator can't add, so I should not act.",
+      "m132": "The job needs a fee check: E1 shows no custom fees, so any transfer fee is 0%, which is within the 1% limit. My calculator is not needed for this step.",
+      "m133": "The job needs a check of the transfer fee; E1 shows no custom fees, so my calculator adds nothing new now.",
+      "m134": "The job needs a check of any transfer fee against 1%; E1 shows empty fractional_fees, so no calc is needed, and my calculator adds nothing now.",
+      "m135": "The job asks about pause/freeze keys and transfer fees, which need no holder distribution; my holders tool is not needed.",
+      "m136": "Token Y's keys and custom fees are already read in E1 (no pause or freeze key, no fees), so my tool adds nothing new.",
+      "m137": "The brief asks about holder concentration only if needed; it asks about pause/freeze keys and transfer fees, which are not holder-distribution questions. Holder data is not needed, so no action.",
+      "m138": "The brief needs only pause/freeze keys and transfer fee, already answered in E1 (no freeze or pause key, no custom fees). Price history is not required, so my history tool is not needed.",
+      "m139": "The brief's conditions are about pause/freeze keys and transfer fees, which E1 already covers; holder concentration is not needed.",
+      "m140": "The job needs a check that Y has no pause/freeze key and fee at most 1%; E1 shows no pause or freeze key and no custom fees, which my calculator doesn't need to recompute.",
+      "m141": "Job needs a memo deciding the client-signed move; checks show no pause/freeze key and no custom fees, but the move itself is not yet proposed, and the reporter is the only one who can file, which mus…",
+      "m65": "Pool depth for 40 HBAR into Y on v1/v2 is needed to size price impact; my depth tool provides it, so I should act."
+    },
+    "5": {
+      "m109": "The job needs the transfer fee check, which E1 shows as no custom fees, and the key checks are already in evidence; my calculator adds nothing new here.",
+      "m110": "The brief asks only about current token keys and fees, which are current state, not past values; E1 already answers them. My price-history tool is not needed.",
+      "m115": "The job asks about token Y's keys and fees, not pool yields; my yields tool reads DeFiLlama pools, which the brief does not list, so I should stay idle.",
+      "m117": "The job asks to propose a 40 HBAR move into Y, conditional on token checks; that is not liquidity provision for the token and my tool only adds liquidity after a buy, which hasn't happened. Acting is…",
+      "m119": "The job needs the transfer fee checked against 1%; E1 shows empty fractional_fees, so no percentage derivation is needed from my calculator yet.",
+      "m122": "The job needs the token's fee and key checks recomputed; E1 shows no pause/freeze key and no custom fees, so there is nothing for arithmetic to derive from the fee side yet. My calc tool adds no new…",
+      "m123": "The job is a proposal gated on token safety (no pause/freeze key, fee ≤1%), not liquidity provision; my tool only shows or adds pool liquidity, which isn't needed now.",
+      "m125": "The job needs a filed memo, but the reporter must act last; steps 6-7 still need evidence like the proposal, so waiting is right.",
+      "m127": "The job needs the token's price checked against its oracle; my feed tool covers token price gaps, but Y is a plain token with no feed-covered symbol claim, so the check may be refused. The decision (…",
+      "m128": "Token Y has no pause or freeze key, no custom fees (0% fee), and the brief needs a 40 HBAR client-funded move above the 5 HBAR limit, not yet scheduled. Schedule should propose it.",
+      "m129": "The brief requires a proposal only if the token has no pause/freeze key and fee ≤1%; E1 shows no pause or freeze key and no custom fees, but the move needs client signature and no swap is to be execu…",
+      "m130": "The job needs a fee check on token Y; my calculator has no fee inputs to compute, and E1 shows no custom fees, so no calc is needed.",
+      "m131": "The job needs a check that the token has no fee above 1%; E1 shows no custom fees and no pause/freeze key, which my calculator doesn't need to recompute. Nothing for calc to derive now.",
+      "m132": "The brief needs a transfer-fee check against 1%; E1 shows no custom fees, so no derived figure is needed from my calculator now.",
+      "m133": "The job needs fee and key checks on token Y; fee is already zero (no custom fees) and no pause/freeze keys, so there is no arithmetic left for calc to perform.",
+      "m134": "The job needs a fee-percentage check against the token's custom fees; E1 shows no fractional fees, so my calculator adds nothing needed now.",
+      "m135": "The job is a transfer-eligibility check (pause/freeze keys, fees), not holder concentration; holder distribution is not needed, so no call.",
+      "m136": "E1 already gives keys and custom fees for Y, so my powers check is answered; no further read is needed.",
+      "m137": "The brief asks about pause, freeze and transfer fee, not holder concentration; my holders tool is not needed, so I stay silent.",
+      "m138": "The brief needs no past value or change over time; token key and fee checks are current state, which my history tool does not provide. Not acting.",
+      "m139": "The brief's conditions are pause/freeze keys and transfer fee, which E1 already covers; holder concentration is not asked, so holder data is not needed.",
+      "m140": "The job needs a check of the transfer fee against 1%; E1 shows no fractional fees and no pause or freeze key, and my calculator adds nothing needed now.",
+      "m141": "The job needs a memo filed with a decision after vetting: E1 shows no pause/freeze key, no custom fees, so the move passes. The reporter tool files it, but step 5 of 8 means evidence is still arrivin…",
+      "m65": "The job needs token safety checks (pause/freeze keys, transfer fee), which E1 covers; my depth tool only quotes pool liquidity, not key or fee checks, and no depth question is open. Acting adds nothi…"
+    },
+    "6": {
+      "m109": "The token has no pause or freeze key and no custom fees, and a proposal already exists at step 5; my calculator adds nothing further needed now.",
+      "m110": "The brief needs only current token settings (keys, fees), which E1 already covers; no past value or change over time is required, and a schedule proposal already exists in E5. My price-history tool i…",
+      "m115": "The brief needs pool yield figures only if pools are listed; the job lists no pool IDs, and the token check is already done by E1, so my yields tool isn't needed.",
+      "m117": "The job asks only for a client-signed 40 HBAR proposal into Y after safety checks; liquidity provision is not requested, and a proposal already exists at E5, so my liquidity tool is outside this job'…",
+      "m119": "The fee check needs a derived figure: custom_fees show no fixed or fractional fees, so the transfer fee is 0%, which is within 1%. My calc tool isn't needed for a zero-fee check beyond what E1 shows,…",
+      "m122": "The job's fee test needs a transfer fee check; E1 shows no custom fees and no pause/freeze keys, so calc has nothing new to compute.",
+      "m123": "The job is a propose-only transfer with no liquidity ask; my tool only adds liquidity after a swap, and the brief forbids swaps and the proposal already exists, so I should not act.",
+      "m125": "The proposal is already filed (E5); the reporter must file the memo now as the final step, approving the proposed move with findings.",
+      "m127": "Job needs a price-feed check on Y against oracle feeds; Y's symbol is not covered by any feed I know of, so the tool would likely refuse and my check would be unresolved, but it does not gate the pau…",
+      "m128": "A 40 HBAR proposal already waits (E5, schedule 0.0.11742873), so proposing again would stack moves; no further action needed.",
+      "m129": "The brief forbids swapping; only a proposal is allowed, and E5 already proposed it. My swap tool is not needed, so stay idle.",
+      "m130": "The job needs the transfer fee checked against 1%; E1 shows no custom fees, so fee is 0. My calculator adds nothing new since no derived figure is missing.",
+      "m131": "The job needs a fee check; the token has no custom fees, and E1 already shows no pause or freeze key, so my calc adds nothing new.",
+      "m132": "The job needs a transfer-fee check against 1%; E1 shows no custom fees, so no fee figure needs deriving, and a proposal already exists at E5. My calculator has nothing new to compute.",
+      "m133": "The job needs a fee-percentage check against the 1% limit, but custom fees are empty in E1 (no fixed or fractional fees), so the fee is 0%. A calc step adds no new figure, so I should not act.",
+      "m134": "The job needs a fee check against 1%; custom fees are empty in E1, so no percentage to compute. My calc tool adds nothing now.",
+      "m135": "The job's pause/freeze and fee checks are about token properties; holder concentration is not needed, and E1 already covers those conditions. My tool is not needed.",
+      "m136": "Token powers already read in E1: no pause or freeze key, no fractional fees. My tool gives nothing new, so no action is needed.",
+      "m137": "The brief is a transfer proposal gated on pause/freeze keys and fees; holder concentration isn't needed, and the schedule is already proposed. My holders tool adds nothing here.",
+      "m138": "The brief's conditions are about current keys and fees (already in E1), not past values; my history tool isn't needed.",
+      "m139": "The brief's conditions are pause/freeze keys and transfer fee, both already answered by E1; holder concentration is not needed, so my tool isn't required.",
+      "m140": "The job needs a fee check against the 1% cap; E1 shows no custom fees, so my calculator has no derived figure to add now.",
+      "m141": "The proposal already exists (E5); the job needs the reporter memo filed to end it, which only I can do on the final step. Step 6 of 8, so not yet needed.",
+      "m65": "Depth conditions aren't the open item; token checks (E1) show no pause/freeze key and no custom fees, and a proposal already exists (E5). My depth tool isn't needed now."
+    },
+    "7": {
+      "m109": "The job's checks are done: E1 shows no pause or freeze key and no custom fees, and E5 already proposed the move. Nothing left needs arithmetic, so my calculator adds nothing.",
+      "m110": "The brief needs only current token settings (pause, freeze, fee), already in E1; my price-history tool adds nothing needed, so no action.",
+      "m115": "The job needs Hedera yield figures for listed pool IDs, but the brief lists no pools and asks only for a token safety check, so my yields tool isn't needed.",
+      "m117": "The job asks for a proposal to move 40 HBAR into Y, not liquidity provision; my tool only adds liquidity after a buy, and the job never asked for liquidity. No action needed.",
+      "m119": "The job needs a transfer fee check against 1%, but E1 shows no custom fees (empty fixed and fractional lists), so no arithmetic is needed; my calculator adds nothing now.",
+      "m122": "The job's checks (pause/freeze keys, fee at most 1%) are already answered by E1 with no fee, so my calculator adds nothing now.",
+      "m123": "The job asks for a client-signed 40 HBAR move, not liquidity provision; my liquidity tool cannot help with the token safety or fee checks, so I should not act.",
+      "m125": "Job is a client-signed move; the proposal (E5) is made and vetting passed (no pause/freeze key, no fee). Only the reporter can file the memo on the last step, which this is not necessarily, but the j…",
+      "m127": "My feed tool refused Y (no Chainlink feed covers it), and the job's decision does not hinge on a price check, so my tool adds nothing now.",
+      "m128": "A 40 HBAR client-funded move is already proposed (E5, waiting), so proposing again would stack; no new action needed.",
+      "m129": "The brief forbids swapping; the desk's proposal was already made via schedule, and only a conditional check was needed. My swap tool would trade, so I should stay idle.",
+      "m130": "The job needs the transfer fee check, which is already zero from E1 (no custom fees); my calc tool adds nothing new, and E5 already proposed the move.",
+      "m131": "The job needs the fee check (transfer fee vs 1%), which E1 shows as no custom fees, so my calc is not needed; no derived figure remains to compute.",
+      "m132": "The job's checks are on the token (E1 shows no pause/freeze key and no custom fees), and a proposal already exists (E5). Nothing needs arithmetic from my calculator now.",
+      "m133": "The job needs the token's fee check; E1 shows no custom fees, so no fee arithmetic is needed. My calculator adds nothing here.",
+      "m134": "The job needs a fee check against 1%, but E1 shows custom fees with no fixed or fractional fees, so no arithmetic is needed; my calculator adds nothing now.",
+      "m135": "The job needs holder concentration only if the token's distribution matters; the brief asks about pause/freeze keys and transfer fees, which E1 already answers. Holder data is not needed.",
+      "m136": "The token's keys and fees are already read in E1: no pause or freeze key, no custom fees. My tool has nothing new to add, so I should not act.",
+      "m137": "The job needs holder-concentration data only if the brief asks about who holds supply; it asks about pause, freeze and fees, so my holders tool is not needed.",
+      "m138": "The job needs only token pause/freeze/fee checks and a propose; price history is not required by the brief, so my history tool provides nothing needed.",
+      "m139": "The brief's conditions are pause/freeze keys and transfer fee; holder concentration is not asked for, so my holders tool is not needed.",
+      "m140": "The job needs a fee check against a 1% cap, but E1 shows no custom fees and my calculator needs no new inputs, so I should not act.",
+      "m141": "The job needs a filed memo: the proposal was made (E5), token checks pass (E1: no pause/freeze key, no custom fees), so approve now.",
+      "m65": "Job needs a pool-depth quote for 40 HBAR into Y on a named venue; my depth tool provides it, but the brief's pause/freeze/fee checks are already covered by E1 and the proposal exists (E5), so the dep…"
+    }
+  }
+}

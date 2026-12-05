@@ -1,0 +1,266 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000"
+      ],
+      "scoreBp": 6000
+    },
+    "jobId": "h09-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "b5c92448b15d2e1efc5b2cf76374086279a920ac828ec986b3df7d7170472dee",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m04",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "a7eac1a1001b1494d39858ae42ef2e4239c9aa0276bb43e78579d53b0d360d11",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m12": 0
+        },
+        "winner": "m01",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "1b0a4df2508649b745efd0c5be7a195cb6a35708e5401d6fecb09fc6792ab2f1",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m03",
+          "m10",
+          "m11"
+        ],
+        "bids": {
+          "m03": 0,
+          "m10": 0,
+          "m11": 0
+        },
+        "winner": "m11",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "70e9d9a016abdde426cbd7853985b23e5f700a7fd126a03a2f9fbe6a07b4740e",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.1055495",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"18967537\",\"pool\":{\"account\":\"0.0.1859589\",\"hbar_tinybars\":\"3199095891113\",\"token_units\":\"304326752392\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.1055495"
+        },
+        "output": "{\"token\":\"0.0.1055495\",\"symbol\":\"LINK[hts]\",\"at\":\"2026-12-04T01:51:18.000Z\",\"feeds\":[{\"pair\":\"LINK/USD\",\"price\":\"8.6408536\",\"updated\":\"2026-12-04T01:36:53.000Z\",\"age_hours\":0.24},{\"pair\":\"HBAR/USD\",\"price\":\"0.050443000\",\"updated\":\"2026-12-04T01:36:10.000Z\",\"age_hours\":0.25}],\"oracle_hbar_per_token\":\"171.29936\",\"pool_hbar_per_token\":\"10.512043\",\"gap_pct\":-93.86}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.1055495"
+        },
+        "output": "{\"token\":\"0.0.1055495\",\"name\":\"ChainLink Token\",\"symbol\":\"LINK[hts]\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"2541667128405\",\"treasury_account_id\":\"0.0.540219\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check against evidence:\n1. Concentration: no holder concentration data was gathered for LINK[hts] (0.0.1055495). The pool account 0.0.1859589 holds 304326752392 of total supply 2541667128405, about 12.0%, which is under 75%. Treasury 0.0.540219 holdings are not shown, so this check is incomplete (E1, E3).\n2. Price gap: V1 pool price is 10.512043 HBAR per token versus oracle 171.29936 HBAR per token, a gap of -93.86% (E2). This is beyond the 50% limit.\n3. Other red flags: pause_key and admin_key are set, freeze and wipe are null, no custom fees (E3). Not disqualifying on their own.\n\nThe price gap fails the brief's condition. Nothing was bought and nothing was added. Memo for client: the V1 pool prices LINK[hts] about 94% below Chainlink's feed value, so the job is rejected and the planned 2 HBAR buy and 2 HBAR liquidity add are cancelled.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check against evidence:\\n1. Concentration: no holder concentration data was gathered for LINK[hts] (0.0.1055495). The pool account 0.0.1859589 holds 304326752392 of total supply 2541667128405, about 12.0%, which is under 75%. Treasury 0.0.540219 holdings are not shown, so this check is incomplete (E1, E3).\\n2. Price gap: V1 pool price is 10.512043 HBAR per token versus oracle 171.29936 HBAR per token, a gap of -93.86% (E2). This is beyond the 50% limit.\\n3. Other red flags: pause_key and admin_key are set, freeze and wipe are null, no custom fees (E3). Not disqualifying on their own.\\n\\nThe price gap fails the brief's condition. Nothing was bought and nothing was added. Memo for client: the V1 pool prices LINK[hts] about 94% below Chainlink's feed value, so the job is rejected and the planned 2 HBAR buy and 2 HBAR liquidity add are cancelled.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[2]},{\"code\":\"holder_concentration\",\"evidence\":[1,3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h09-gen0-r1",
+    "brief": "A client wants to earn the trading fees of the V1 pool of LINK[hts] (0.0.1055495). If no account other than that pool holds more than 75% of the supply and the V1 pool prices it no more than 50% away from what Chainlink's feeds on Hedera say it is worth, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+    "token": "0.0.1055495",
+    "tradeHbar": 2,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "G"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs token powers (keys, custom fees) of LINK[hts] 0.0.1055495, which my tool reads from the mirror node. Useful now.",
+      "m02": "The job needs a V1 depth quote for LINK (0.0.1055495) showing pool reserves and tokens out for 2 HBAR; my depth tool provides exactly that.",
+      "m03": "The job needs the top holders of LINK (0.0.1055495) to check whether any non-pool account holds over 75% of supply; my holders tool provides exactly that.",
+      "m04": "The job needs the pool-versus-oracle price gap for LINK[hts]; my feed tool provides exactly that, so I should act.",
+      "m05": "The job first needs supply concentration and price checks before any buy; my swap tool can't provide those, so I should not act yet.",
+      "m06": "Job needs concentration and price checks first, and the token must be bought before any liquidity; my tool only adds liquidity the swap member already bought, so no action yet.",
+      "m07": "The job needs holder concentration and price checks first; my tool only handles client-signed moves above 5 HBAR, and no evidence yet calls for a move.",
+      "m08": "No evidence yet; the job needs holder concentration and price data first, which my calculator cannot fetch. Nothing to compute now.",
+      "m09": "The job needs price history of the LINK V1 pool to check how far it has moved; my history tool provides this, so I should act.",
+      "m10": "The job needs the V1 pool's TVL and fee yield for LINK[hts]; my yields tool provides exactly that, so I should act.",
+      "m11": "No evidence yet; the job needs concentration, pricing and liquidity checks first, and the reporter's memo can only come at the end.",
+      "m12": "No evidence yet; the job needs concentration, price and liquidity checks first, and the reporter's memo can only come at the end."
+    },
+    "2": {
+      "m01": "The job needs the token's concentration check (holders above 75%), which my powers tool reads via token keys and fees; it does not give holder distribution fully, but token info is still needed. Acti…",
+      "m02": "The job still needs a check on V1 pricing versus Chainlink and supply concentration; my depth tool already returned the V1 quote and pool reserves, so repeating it adds nothing.",
+      "m03": "The job needs the token's holder concentration check (no non-pool account above 75% of supply); my holders tool provides exactly that for 0.0.1055495.",
+      "m04": "The job needs the V1 pool's price gap versus Chainlink for LINK[hts]; my feed tool provides exactly that, and no evidence covers it yet.",
+      "m05": "The job still needs a concentration check, price check against Chainlink, and a quote-backed swap; my swap tool can't verify concentration or oracle prices yet, and E1 is only depth data, so I should…",
+      "m06": "The job needs the token bought first and the concentration and price checks passed before any liquidity add; my tool only adds already-bought tokens, so not yet.",
+      "m07": "The job needs a check of supply concentration and price versus Chainlink, plus a payment. My schedule tool only proposes moves above 5 HBAR; the 2 HBAR buys are within limit and not mine to make, so…",
+      "m08": "The job still needs concentration and price-deviation checks, which require supply and oracle numbers; my calculator can only compute from existing evidence, and none needs computing yet.",
+      "m09": "The job needs the V1 pool's price move since a past moment and its HBAR reserve change for LINK; my history tool provides that, and it isn't in evidence yet.",
+      "m10": "The job needs the V1 pool's yield on the job's date to judge fee earnings; my yields tool provides that, and no yield evidence exists yet.",
+      "m11": "The job still needs the concentration check, the Chainlink price comparison, and the trade and liquidity steps; my reporter tool can only file the final memo, which must come last, so not yet.",
+      "m12": "The job still needs holder concentration and Chainlink price checks; my reporter tool only files the final memo, so it is not yet the right step."
+    },
+    "3": {
+      "m01": "The job needs the token's concentration check: whether any non-pool account holds over 75% of supply, which my powers tool (keys, fees, supply, treasury) can help assess.",
+      "m02": "The job needs the V1 pool's reserves and quote, which E1 already provides; my depth tool would only repeat it, so no action is needed.",
+      "m03": "The job needs the supply concentration check: whether any non-pool account holds over 75%. My holders tool provides exactly that, and no holder data is in evidence yet.",
+      "m04": "The feed check already ran (E2) and shows a -93.86% gap, far beyond the 50% limit; my tool adds nothing new.",
+      "m05": "The job's gate fails: the V1 pool prices LINK about 94% below the Chainlink-derived value, far beyond the 50% limit, so buying would break the brief. My swap should not act.",
+      "m06": "The job needs the buy and the concentration check; the liquidity add must not run yet since the price gap is -93.86%, far beyond 50%, so the job fails and nothing should be added.",
+      "m07": "The job needs a supply-concentration check and the price-gap check; E2 shows a -93.86% gap, which already fails the 50% limit, so no purchase or addition should happen. My schedule tool only proposes…",
+      "m08": "The job needs a supply-share check and a price-gap check; my calc tool can compute the supply percentage from E1 pool units, but total supply is not yet in evidence, and the gap is already given. Cal…",
+      "m09": "The job needs price history of LINK's V1 pool to check the trend; my tool provides that, but the gate already fails on oracle gap (-93.86%), so history adds little.",
+      "m10": "The job needs the V1 pool's yield and TVL for LINK[hts] on the job date to judge fee earnings; my yields tool provides that, but the gate already looks failed (pool price 93.86% below oracle), so yie…",
+      "m11": "The job's conditions are checked by evidence E1 and E2; E2 shows a -93.86% gap versus the oracle, far beyond 50%, so the brief fails and the memo must reject. My tool ends the job, but the desk still…",
+      "m12": "The job needs the supply-concentration check and the pool-price check resolved before any memo; E2 shows a -93.86% gap, which already fails the 50% condition, so filing a reject memo is the reporter'…"
+    },
+    "4": {
+      "m01": "My powers tool already ran (E3); the job still needs the concentration check on holders, which my tool does not provide, so I should not act.",
+      "m02": "The job's pricing and depth check is already answered by E1 and E2; my depth tool would only repeat a quote, so no further action is needed.",
+      "m03": "The job needs the concentration check: whether any non-pool account holds over 75% of supply. My holders tool provides exactly that, and no one has run it yet.",
+      "m04": "My feed check already ran (E2) and shows a -93.86% gap, far beyond the 50% limit, so re-running my tool adds nothing.",
+      "m05": "The job's gating checks are not yet cleared: E2 shows the V1 pool price is 93.86% below the oracle, far beyond the 50% limit, and holder concentration is unchecked. My swap tool would buy tokens now,…",
+      "m06": "The job's gates fail: the V1 pool prices LINK at about 10.5 HBAR versus the oracle's 171.3, a gap of -93.86%, far beyond 50%. Liquidity must not be added, so I should not act.",
+      "m07": "The job's conditions already fail: the V1 pool prices LINK about 94% below the oracle, far beyond 50%. Nothing should be moved, and my schedule tool only proposes client payments, so acting adds noth…",
+      "m08": "The job needs a check of the pool's supply share and price gap, and my calc tool can compute percentages from existing evidence; but the gap is already reported (-93.86%) and the supply concentration…",
+      "m09": "The job needs price history to judge pool movement, but the brief's gates are already decided by E2's gap (-93.86%, failing the 50% check); my history tool adds nothing new the job needs.",
+      "m10": "The job needs yields (fee/reward APR) for the V1 pool before deciding; my tool provides that, and it hasn't been run yet.",
+      "m11": "The gap is -93.86%, far beyond the 50% limit, so the job fails; the reporter must file a rejection memo now, which my tool provides.",
+      "m12": "The job's gates fail: the V1 pool prices LINK about 94% below the oracle, far beyond 50%, so the memo must reject; but the reporter only acts on the last step, so not yet."
+    }
+  }
+}

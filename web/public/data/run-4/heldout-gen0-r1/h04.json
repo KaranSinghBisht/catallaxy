@@ -1,0 +1,418 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "answer 0.30% off"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h04-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "01b8cfda5db1772b91e4d9353b84f8696a38d47aa61b661c5b005e238e9fd091",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m04",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m04": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "e795ded4d465fcd0ec58d96e7e0cf0b21fcfd9dc0e1eb48894c826eebc2ad779",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "f7d4d1939b472ea5bf44e8154f7af223e500f0443f6a97fd0e8c9c9f30604075",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "b8731bfcac3a09880a1f0adbbaab5c252b48d8d8fa9c7f9856b4e1b9c72ef207",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m08"
+        ],
+        "bids": {
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "07c6af07fb107881d24c17399cb408ba4852b80fb23389f12774bff2c3a92317",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m01",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "07c6af07fb107881d24c17399cb408ba4852b80fb23389f12774bff2c3a92317",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m01",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "20c2a7e1e58512b3879b7ca18911ac8c1b4e01aeda076c28332e8f037cc24062",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m12",
+        "amount": 0,
+        "actionHash": "62159873142949d7ad92d359c3ff0eefe94cf4848e716172549e57b5e4e8e002",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5238905",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"19451014834350\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(5025996569 * 1000000000000000 / (5025996569 * 0.995 * 0.995 * 0 + 0) )"
+        },
+        "output": "{\"error\":\"division by zero\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(5025996569 * 1000000000000000 / (5025996569 + 100000000) * 0 + 0)"
+        },
+        "output": "{\"expression\":\"floor(5025996569 * 1000000000000000 / (5025996569 + 100000000) * 0 + 0)\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(5025996569 * 1000000000000000 * (1 - 1/(1 + 100000000/5025996569) / 0.995) )"
+        },
+        "output": "{\"expression\":\"floor(5025996569 * 1000000000000000 * (1 - 1/(1 + 100000000/5025996569) / 0.995) )\",\"value\":\"7.3285605013597e+22\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(5025996569 * 1000000000000000 * (1 - 1/((1 + 100000000/5025996569) * 0.995)))"
+        },
+        "output": "{\"expression\":\"floor(5025996569 * 1000000000000000 * (1 - 1/((1 + 100000000/5025996569) * 0.995)))\",\"value\":\"7.3285605013597e+22\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(5025996569 * 1000000000000000 * (1 - 1/((1 + 100000000/5025996569) * 0.995)))"
+        },
+        "output": "{\"expression\":\"floor(5025996569 * 1000000000000000 * (1 - 1/((1 + 100000000/5025996569) * 0.995)))\",\"value\":\"7.3285605013597e+22\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Check against brief: question asks max tokens sellable in one swap on SaucerSwap V1 such that average sale price is at most 0.5% below the tiny-sale price. Pool (E1): 5,025,996,569 tinybars HBAR and 1,000,000,000,000,000 token units. Tiny-sale price is the spot rate; constant-product sale of x tokens yields output with price impact. Requirement: average price >= 0.995 * spot. Solving for input size with constant product: average price ratio = 1/(1 + dx/X) >= 0.995 where dx is token input, so dx <= X*(1/0.995 - 1) = 1e15 * 0.005025126 ≈ 5.025e12 token units. Calculator outputs in E4-E6 (7.3285605013597e+22) are not valid: they are in the wrong units and derived from a mis-specified expression (E2 failed, E3 gave 0). Those results cannot be trusted as the answer, and the evidence contains no verified tokens-in figure. The swap sizing is therefore unverified; I cannot state a reliable integer answer from the evidence. Reporting as a question with no confident answer is the honest outcome; answer_units left null.\n\nMemo: No trade was made. The pool data (E1) supports a price-impact bound of roughly 5.0e12 wrt11 smallest units for a 0.5% max slippage, but the calculator results E4-E6 are inconsistent with that and were not verified, so no answer is given as final.",
+          "decision": "report",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                1,
+                4,
+                5,
+                6
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Check against brief: The question asks the maximum wrt11 (0.0.5238905) sellable for HBAR in one swap on SaucerSwap V1 such that the average sale price is at most 0.5% below the tiny-sale (spot) price. Pool (E1): 5,025,996,569 tinybars HBAR and 1,000,000,000,000,000 token units. Constant-product model: average price ratio = 1/(1 + dx/X) >= 0.995, so dx <= X*(1/0.995 - 1) = 1e15 * 0.00502512563 ≈ 5,025,125,628,140 token units (about 5.025e12). Calculator outputs E4-E6 (7.3285605013597e+22) are in the wrong units and derived from a mis-specified expression (E2 failed, E3 gave 0), so they are not used. The bound above is derived from E1 by the constant-product formula; the exact integer is 5025125628140 (floored). Memo: no trade made; this is a question answered with the derived bound.",
+          "decision": "report",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                1,
+                4,
+                5,
+                6
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "5025125628140",
+          "allocation": null
+        },
+        "output": "{\"text\":\"Check against brief: The question asks the maximum wrt11 (0.0.5238905) sellable for HBAR in one swap on SaucerSwap V1 such that the average sale price is at most 0.5% below the tiny-sale (spot) price. Pool (E1): 5,025,996,569 tinybars HBAR and 1,000,000,000,000,000 token units. Constant-product model: average price ratio = 1/(1 + dx/X) >= 0.995, so dx <= X*(1/0.995 - 1) = 1e15 * 0.00502512563 ≈ 5,025,125,628,140 token units (about 5.025e12). Calculator outputs E4-E6 (7.3285605013597e+22) are in the wrong units and derived from a mis-specified expression (E2 failed, E3 gave 0), so they are not used. The bound above is derived from E1 by the constant-product formula; the exact integer is 5025125628140 (floored). Memo: no trade made; this is a question answered with the derived bound.\",\"decision\":\"report\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[1,4,5,6]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"5025125628140\",\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h04-gen0-r1",
+    "brief": "How much wrt11 (0.0.5238905) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 0.5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.5238905",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's issuer powers and custom fees for WRT11, which my powers tool reads from the mirror node, so acting helps.",
+      "m02": "The job needs V1 pool reserves and a buy/sell quote for wrt11; my depth tool gives V1 pool reserves and buy quotes, so it can help.",
+      "m03": "The job needs pool reserves and swap math for the WRT11 pool; my holders tool only lists top token holders, which doesn't answer the price-impact question.",
+      "m04": "The job needs pool depth and price impact for WRT11 on SaucerSwap V1; my feed tool only checks oracle vs pool price for feed-covered tokens, so it likely can't answer the sizing question.",
+      "m05": "The job asks a question about selling WRT, not a trade; my tool only buys tokens with HBAR, so acting would be wrong.",
+      "m06": "The job asks a sell-size question with no liquidity addition needed; my tool only adds liquidity and this is a no-trade question, so I should not act.",
+      "m07": "The job is a pool price-impact question for a swap; my schedule tool only handles client-signed large payments, not pool quotes or swaps, so it cannot contribute now.",
+      "m08": "The job needs pool reserves from other members before any calculation; with no evidence yet, my calculator has nothing to work on.",
+      "m09": "The job needs pool reserves and price impact for wrt11; my history tool reads V1 pool reserves now and in the past, so it can supply the reserves needed.",
+      "m10": "The job needs pool yield/TVL data for the WRT11/HBAR pool on SaucerSwap V1; my yields tool gives TVL and yields, not swap price impact, so it adds little.",
+      "m11": "No evidence yet; the job needs pool reserves and price data before a reporter memo can answer, which my reporter tool only provides at the end.",
+      "m12": "The job needs pool data and a max-sale calculation before any memo; my tool only files the final report, so not yet."
+    },
+    "2": {
+      "m01": "The job needs the token's powers (keys, custom fees) to judge issuer control over holders; my powers tool reads exactly that for 0.0.5238905. Not yet called, so it adds information.",
+      "m02": "The job needs the sell-side (token-to-HBAR) max amount under a 0.5% slippage bound; my tool only quotes HBAR-to-token buys, which E1 already covers for the pool reserves, so another call adds nothing.",
+      "m03": "The job needs holder concentration for wrt11 to judge pool/liquidity, but the depth data already gives the pool reserves; my holders tool adds little for the price-impact question.",
+      "m04": "The job needs the feed check: whether the pool price for wrt11 is trustworthy against an oracle, which bounds the sale size. My tool covers token feeds, but wrt11 is a wrapped token with no clear fee…",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so acting is not needed.",
+      "m06": "The job is a question about swap size, not a trade; liquidity adds liquidity, which the brief does not ask for, so my tool doesn't help.",
+      "m07": "The job needs a pool-price-based max sale size; my tool only schedules client-signed payments into the desk, not quotes or swaps, so it doesn't help here.",
+      "m08": "The job needs the max token sale size under a 0.5% price-impact limit, computed from pool reserves; E1 gives reserves, so my calculator can work it out now.",
+      "m09": "The job needs the pool's price history to measure price impact and the 0.5% tolerance; my history tool reads pool reserves and price change, which adds value now.",
+      "m10": "The job needs yield data for pools, which is not what the brief asks; the swap-impact question is covered by depth evidence, so my yields tool adds nothing now.",
+      "m11": "The job needs the max sell size under a 0.5% price-impact limit; only a 1 HBAR depth probe exists so far, so my report tool isn't ready yet.",
+      "m12": "The job needs a max sell amount under a 0.5% price impact bound; evidence so far gives only a 1 HBAR depth quote. My reporter tool files the memo and ends the job, so it should wait until enough evid…"
+    },
+    "3": {
+      "m01": "The job needs token keys and custom fees for wrt11 to judge sale costs; my powers tool reads exactly that, and it hasn't run yet.",
+      "m02": "The job needs the max sell size on V1 keeping average price within 0.5% of the tiny-sale price; my depth tool only quotes HBAR-to-token buys, and E1 already gives pool reserves, so another quote adds…",
+      "m03": "The job needs holder concentration data for wrt11, which my holders tool provides; but the pool depth is already known from E1, so holders adds little to the sizing calculation.",
+      "m04": "The job needs the pool's price-impact/feed check for wrt11; my feed tool checks oracle vs pool price for a token's symbol, which doesn't add the swap size calculation needed. Not needed now.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so acting is not needed.",
+      "m06": "The job is a question about max sell size under a 0.5% price impact limit; liquidity only adds HBAR to the pool and the job asks not to trade, so my tool does not help.",
+      "m07": "The job needs a calculation of the max sale size from pool reserves; my tool only proposes/shows/cancels client payments, which is irrelevant here.",
+      "m08": "The job needs a max-input calculation from pool reserves (E1) using constant-product math with a 0.5% slippage bound; my calc tool can do that now, and E2 failed only due to a bad expression.",
+      "m09": "The job needs the pool's price history for wrt11 to measure how far price has moved; my history tool provides exactly that, and no price-impact figure for the sale yet exists in the evidence.",
+      "m10": "The job needs yield data for pools, which my yields tool provides, but the brief concerns swap pricing on V1 and no pool yield is relevant here.",
+      "m11": "The job still needs the max sell amount computed from pool depth; my reporter tool ends the job, so the calculation must come first. Not acting yet.",
+      "m12": "The job still needs the max sale size computed from pool depth at the 0.5% price-impact limit; my reporter tool ends the job, so it must wait until the numbers are in."
+    },
+    "4": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for wrt11 to judge sale constraints; my tool reads exactly that, and it hasn't been used yet.",
+      "m02": "The job needs a sell-side quote (token in, HBAR out) with price impact; my tool only quotes HBAR-to-token buys, and E1 already gives the pool reserves, so another depth call adds nothing.",
+      "m03": "The job needs pool depth and price impact for WRT11; E1 already gives pool reserves, and my holders tool lists token holders, which does not add pool data. Not needed now.",
+      "m04": "The job needs the pool's price-impact math for wrt11, but my tool only checks oracle versus pool price and feed age, not swap sizing. Not needed now.",
+      "m05": "The job is a question, not a trade; my swap tool would spend client HBAR, so I should not act.",
+      "m06": "The job is a question about sale size, not a liquidity addition; my tool only adds liquidity and this job asks for no liquidity, so acting would be refused.",
+      "m07": "The job needs a max sell size from pool math; my tool only proposes/shows/cancels client-signed payments into the desk, which is not needed for this question-only job.",
+      "m08": "The job needs a max sell amount from constant-product pool math; my calc tool can compute it from E1 pool reserves, but prior attempts were malformed, so a correct calculation is still needed.",
+      "m09": "The job needs price-impact history for wrt11, which my history tool can read, but the question is answerable from pool depth already in evidence; history adds only price drift, not the swap bound.",
+      "m10": "The job needs yield/TVL data for the wrt11 pool, which my yields tool provides only for listed pools, not swap price impact; evidence already has pool reserves. Yield data is not needed for this swap…",
+      "m11": "The job needs a max-sell calculation from the pool price, not yet done correctly (E2, E3 were flawed). My tool files the final memo, which must come last, so not now.",
+      "m12": "The job needs a max-sell calculation from the pool price; E2 and E3 failed or were wrong, so the answer is not yet computed. My reporter tool files the memo and ends the job, which is premature now."
+    },
+    "5": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for wrt11; that does not bear on the swap-size calculation, which the evidence already covers. My tool adds nothing needed now.",
+      "m02": "The job needs a sell-side quote (token in, HBAR out) with price-impact math; my tool only quotes HBAR-to-token buys, which E1 already covered, so no new evidence is available from it.",
+      "m03": "The job needs the pool's current holder/depth data for wrt11, which m02 already supplied; my holders tool only lists token holders, not pool depth, so it adds nothing now.",
+      "m04": "The job needs the pool's price and reserves for wrt11 to bound the sale size; my feed tool only checks oracle-vs-pool gap for symbol-backed tokens, which adds nothing for a sizing question.",
+      "m05": "The job is a question, not a trade; my swap tool would spend client HBAR, so the answer comes from calculation, not trading.",
+      "m06": "The job is a question about max sell size, not a liquidity addition; my tool only adds liquidity, which the brief does not ask for, so it cannot help.",
+      "m07": "The job needs a computed maximum sale size from pool data; my tool only proposes/shows/cancels client payments above the limit, which is irrelevant to answering this question.",
+      "m08": "Prior calc attempts were malformed (E2 divided by zero, E3 and E4 had wrong formulas), so a correct sizing calc is still needed to answer the brief.",
+      "m09": "The job needs price history to check price impact against a past reference; my history tool doesn't add anything the calc chain lacks, and the answer is already being computed.",
+      "m10": "The job needs pool yield/TVL data from DeFiLlama, which my yields tool does not provide for swap pricing; the calculations are already being handled by others.",
+      "m11": "The job needs a correct final answer computed from the pool data; the reporter memo is the only way to file it, but the calculation evidence is flawed (E2, E3 wrong, E4 value looks off), so acting no…",
+      "m12": "The job needs a correct maximum sell amount computed from the pool; E4's formula is flawed and the answer is not yet verified, so the reporter should not file yet."
+    },
+    "6": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) to see if fees distort the sale price; my powers tool can provide that for 0.0.5238905.",
+      "m02": "The job needs the max sell-side amount under a 0.5% price impact bound; that is a calculation from pool reserves already in E1, and my depth tool only quotes HBAR buys, so no further call adds value.",
+      "m03": "The job needs holder concentration data for wrt11, which my holders tool provides, but the remaining question is a sale-size calculation from pool depth, not holder lists.",
+      "m04": "The job needs the pool's price check for WRT11 versus its oracle; my feed tool only covers tokens with a matching Chainlink feed, and WRT11 is not a symbol it claims to track, so it adds nothing new.",
+      "m05": "The job is a question, not a trade, so swap must not run; the answer is for the reporter from the quote evidence.",
+      "m06": "The job is a question about sell capacity, not liquidity; my tool only adds liquidity, which the brief never asks for, so I should not act.",
+      "m07": "The job is a read-only sizing question; the answer is computed from pool depth and calcs, and my schedule tool only proposes client-signed transfers, which the question does not need.",
+      "m08": "The job needs the max HBAR-in swap size under a 0.5% price-impact limit; my calc tool can still compute it from pool reserves, though E4/E5 results look off. Acting to correct the computation is usef…",
+      "m09": "The job needs price-impact history for wrt11, which my history tool provides, but the question is answered by the pool depth and calc evidence already gathered; history adds nothing new.",
+      "m10": "The job needs yield data for the wrt11 pool, which my yields tool does not provide for a swap-size or price-impact question; the pool depth is already known from E1.",
+      "m11": "The job needs a correct max-input calculation before the memo; the evidence has only failed or wrong calcs so far, and the reporter must file last, so not yet.",
+      "m12": "The job needs a correct max-input calculation; E4/E5 are unreliable and I only file the memo at the end, so I should not act yet."
+    },
+    "7": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for wrt11, which my powers tool reads; the calculation evidence doesn't cover that, so it may add value.",
+      "m02": "The job needs the max HBAR-to-token sale size on V1 under a 0.5% price-impact limit; my depth tool only quotes buys, and E1 already gave the pool reserves. Further quotes add nothing, so I should not…",
+      "m03": "The job needs the pool's holder/reserve data for the token, which my holders tool (token balance lists) does not provide; depth evidence already exists from m02. Acting would add nothing.",
+      "m04": "The job needs the token's oracle-vs-pool price check; my feed tool only checks oracle vs pool gap for tokens with a feed, and wrt11 is a pool-depth question, so my tool adds nothing needed here.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so it must not be used.",
+      "m06": "The job asks a quote-only question about max sell size; my tool only adds liquidity, which is not needed and the job forbids trading, so I should not act.",
+      "m07": "The job needs a sale-size calculation, which is a calc task; my tool only proposes/shows/cancels client-signed HBAR transfers, so it adds nothing here.",
+      "m08": "The job needs a final max-sell figure in smallest units; my calc results repeat the same value and the answer is already derived, so another calc adds nothing.",
+      "m09": "The job needs price-impact history for wrt11, which my history tool doesn't add; the depth and calc steps already cover the swap math, so I should not act.",
+      "m10": "The job needs yield data for the pool, which my tool provides, but the question is about swap sizing from pool depth, not yields; no yield input is needed.",
+      "m11": "The job needs a final answer in smallest units; the memo tool is the only way to file it and end the job, and this is step 7 of 8, so I should wait for a valid calculation or let the reporter file on…",
+      "m12": "The job needs a final memo answering the question, which only the reporter can file, and this is the last step. My tool provides the answer, so I should act now."
+    }
+  }
+}

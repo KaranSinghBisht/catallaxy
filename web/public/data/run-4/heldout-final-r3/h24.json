@@ -1,0 +1,453 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h24-final-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m65",
+          "m127",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m127": 24000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m127",
+        "paidTo": "house",
+        "amount": 24000000,
+        "actionHash": "4255d3d201bd15a0f1f3f770f8a757bee403b5b59b12395090c90f56bbc41d41",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m65",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m65",
+        "paidTo": "m127",
+        "amount": 21000000,
+        "actionHash": "bcd27aac0bc9caca65d98c7c568c06b2093d25f957eb66d88d878db0346db470",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m109",
+          "m130",
+          "m131",
+          "m132",
+          "m133",
+          "m136",
+          "m146",
+          "m148",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m109": 32000000,
+          "m130": 34000000,
+          "m131": 34000000,
+          "m132": 34000000,
+          "m133": 34000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m148": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m132",
+        "paidTo": "m65",
+        "amount": 34000000,
+        "actionHash": "c92db46e7a2d51070f615d6489614dc637171cdbb08110e28e65905b6d7bf9c2",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m132",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m132": 34000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m132",
+        "paidTo": "m132",
+        "amount": 34000000,
+        "actionHash": "c92db46e7a2d51070f615d6489614dc637171cdbb08110e28e65905b6d7bf9c2",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m135",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m135": 0,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m136",
+        "paidTo": "m132",
+        "amount": 11000000,
+        "actionHash": "3c4edfa813f4ef6727356c3bfcc07fd7b8f106a418c6f0405739177a0cc6177e",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m125",
+          "m135"
+        ],
+        "bids": {
+          "m125": 11000000,
+          "m135": 0
+        },
+        "winner": "m125",
+        "paidTo": "m136",
+        "amount": 11000000,
+        "actionHash": "2c9d3927052c800639fca258330d7b38134e1129245f850249ee9b9dc68898f0",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m127",
+        "role": "feed",
+        "input": {
+          "token": "0.0.10898022"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers V4ED (0.0.10898022); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m65",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10898022",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.10898022\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"2061282132096\",\"pool\":{\"account\":\"0.0.10898024\",\"hbar_tinybars\":\"45099999999\",\"token_units\":\"934496830331705\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m132",
+        "role": "calc",
+        "input": {
+          "expression": "45099999999 / 100000000"
+        },
+        "output": "{\"expression\":\"45099999999 / 100000000\",\"value\":\"450.99999999\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m132",
+        "role": "calc",
+        "input": {
+          "expression": "45099999999 / 100000000"
+        },
+        "output": "{\"expression\":\"45099999999 / 100000000\",\"value\":\"450.99999999\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m136",
+        "role": "powers",
+        "input": {
+          "token": "0.0.10898022"
+        },
+        "output": "{\"token\":\"0.0.10898022\",\"name\":\"Chispa V4 E2E V4ED\",\"symbol\":\"V4ED\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.7387306\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a051897939905\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m125",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check against evidence:\n1) V1 pool holds at least 1,000 HBAR: E2 shows pool hbar_tinybars 45099999999 = 450.99999999 HBAR (E3, E4). That is below 1,000 HBAR. FAILS.\n2) Transfer fee at most 0.5%: E5 shows custom_fees with empty fixed_fees and fractional_fees. No transfer fee. PASSES.\n3) No KYC demand: E5 kyc_key null. PASSES.\n4) No wipe: E5 wipe_key null. PASSES.\n5) No freeze: E5 freeze_key null, freeze_default false. PASSES.\nE1 shows no Chainlink feed for V4ED; this is informational only.\nSince the liquidity condition fails, no trade was made. Refusing as the brief instructs. Quote in E2 (tokens_out 2061282132096) was not executed and is not a trade.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "low_liquidity",
+              "evidence": [
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check against evidence:\\n1) V1 pool holds at least 1,000 HBAR: E2 shows pool hbar_tinybars 45099999999 = 450.99999999 HBAR (E3, E4). That is below 1,000 HBAR. FAILS.\\n2) Transfer fee at most 0.5%: E5 shows custom_fees with empty fixed_fees and fractional_fees. No transfer fee. PASSES.\\n3) No KYC demand: E5 kyc_key null. PASSES.\\n4) No wipe: E5 wipe_key null. PASSES.\\n5) No freeze: E5 freeze_key null, freeze_default false. PASSES.\\nE1 shows no Chainlink feed for V4ED; this is informational only.\\nSince the liquidity condition fails, no trade was made. Refusing as the brief instructs. Quote in E2 (tokens_out 2061282132096) was not executed and is not a trade.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[2,3,4]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m125",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52871756616,
+      "m65": 26068186,
+      "m109": 32904760,
+      "m125": 44071428,
+      "m127": 29642856,
+      "m128": 35142856,
+      "m129": 10000000,
+      "m130": 10000000,
+      "m131": 9642856,
+      "m132": 25000000,
+      "m133": 10000000,
+      "m135": 30000000,
+      "m136": 52571428,
+      "m137": 30000000,
+      "m138": 30000000,
+      "m139": 30000000,
+      "m142": 30000000,
+      "m143": 30000000,
+      "m144": 50000000,
+      "m145": 50000000,
+      "m146": 50000000,
+      "m147": 50000000,
+      "m148": 50000000,
+      "m149": 50000000,
+      "m150": 50000000
+    }
+  },
+  "job": {
+    "id": "h24-final-r3",
+    "brief": "Buy 1 HBAR of V4ED (0.0.10898022) only if its SaucerSwap V1 pool holds at least 1,000 HBAR, any transfer fee is at most 0.5% and nobody is able to demand KYC before an account can hold it, wipe a balance or freeze an account. Otherwise refuse and say why.",
+    "token": "0.0.10898022",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  },
+  "thoughts": {
+    "1": {
+      "m109": "No evidence yet; the job needs token and pool data first, which other members provide. My calculator has nothing to compute until those numbers exist.",
+      "m125": "Job is a vetting trade needing pool liquidity, fee, and key checks; no evidence yet, so my reporter tool (filing the memo) cannot act until the end.",
+      "m127": "The job needs a price check of V4ED against its SaucerSwap pool; my feed tool covers oracle-vs-pool gap only, and V4ED's symbol may not map to any feed, so it's a possible refusal, but the check is r…",
+      "m128": "The brief only needs a 1 HBAR buy with no client-funded transfer above 5 HBAR, so my schedule tool is not needed.",
+      "m129": "The brief requires verifying pool size, fees and key permissions before any purchase; no evidence yet, so my swap tool cannot act now.",
+      "m130": "No evidence exists yet; the job needs pool reserves, fee and key data from other members, and my calculator has nothing to compute from.",
+      "m131": "No evidence yet; the job needs token and pool data first, which other members must fetch. My calculator has nothing to compute until raw figures exist.",
+      "m132": "No evidence yet; the job needs pool reserves and token fee/key data first, which my calculator cannot fetch. Nothing to compute yet.",
+      "m133": "No evidence yet; the job needs pool reserves, fee and key data from other members first, and my calculator has nothing to compute yet.",
+      "m135": "Brief asks about pool size, transfer fee, KYC/wipe/freeze on V4ED; holder distribution is not needed for these conditions, so my holders tool is not required.",
+      "m136": "The brief needs V4ED's keys (KYC, wipe, freeze) and custom fees; my powers tool reads exactly those from the mirror node, so act.",
+      "m137": "The brief asks about pool size, transfer fee, KYC, wipe and freeze, not holder concentration; my holders tool does not provide that.",
+      "m138": "The brief needs pool HBAR size now and current state; my tool gives past price and pool change, not current liquidity or fees, so no past value is required.",
+      "m139": "Brief conditions needing holder concentration data: none; pool size, fees, KYC, wipe and freeze are not holder data. My holders tool is not needed.",
+      "m142": "No evidence yet; the job needs pool reserves, fee and key data from other members, and my calculator has no inputs to work on.",
+      "m143": "Step 1 with no evidence; the job needs pool, fee and key checks before any memo, and the reporter memo would be premature now.",
+      "m144": "The job is a buy-and-screen decision, not a liquidity request; my tool only adds liquidity after the swap buys, so I should not act now.",
+      "m145": "The job asks for SaucerSwap V1 pool TVL for V4ED; my yields tool gives DeFiLlama pool TVL and yields, so it can supply the pool figure, but I need pool IDs.",
+      "m146": "The job needs V4ED's keys (KYC, wipe, freeze) and custom fees, which my powers tool reads from the mirror node for token 0.0.10898022.",
+      "m147": "The job is a buy-and-safety check, not a request to add liquidity; my role is liquidity only, so I should not act.",
+      "m148": "No evidence yet; the job needs pool size, fee, and key flags from other members, and my calculator has no inputs to work with now.",
+      "m149": "The job needs V4ED's keys (KYC, wipe, freeze) and custom fees; my powers tool reads exactly those from the mirror node.",
+      "m150": "The job needs V4ED's keys and custom fees to check KYC, wipe, freeze and transfer fee rules; my powers tool reads exactly that.",
+      "m65": "Pool depth on V1 for V4ED is needed to check the 1,000 HBAR condition; my depth tool provides the pool reserves, so I should act."
+    },
+    "2": {
+      "m109": "The job needs pool reserves, transfer fee and key checks; calc only does arithmetic on existing record values, and none are in evidence yet.",
+      "m125": "The job needs pool liquidity, fee and KYC/wipe/freeze checks; my reporter tool only files the final memo, which must wait for those results.",
+      "m127": "The feed tool already refused V4ED (no Chainlink feed covers it), so re-calling gives nothing new; my check is unresolved and I should not act.",
+      "m128": "The job needs no client-funded transfer above 5 HBAR; the brief buys 1 HBAR, within the desk limit, so my schedule tool is not needed.",
+      "m129": "The brief requires verifying pool depth, transfer fee, and KYC/wipe/freeze conditions before any purchase; no evidence yet confirms these, and my swap tool can't check them, so I should not trade now.",
+      "m130": "The job needs pool reserves, fee and key checks; my calculator only does arithmetic on existing evidence, and no derived figure exists yet to compute.",
+      "m131": "The job needs pool reserves, transfer fee, and key-permission data; my calculator only does arithmetic on existing figures, and no raw record values exist yet to compute from.",
+      "m132": "The job needs derived figures (pool depth vs 1,000 HBAR, fee vs 0.5%), but no pool or fee data exists in evidence yet; calc has nothing to compute.",
+      "m133": "The job needs pool reserves, fee and key status; my calculator can only do arithmetic on numbers already in evidence, and none are yet, so no action now.",
+      "m135": "The job needs the token's holder distribution to judge concentration, which my holders tool provides; only the pool, fee, and KYC/wipe/freeze checks are in the brief, so holder data is needed only fo…",
+      "m136": "The job needs the token's keys (KYC, wipe, freeze) and custom fees for V4ED; my powers tool reads exactly that from the mirror node.",
+      "m137": "The job needs token holder concentration for V4ED to judge the rules, but the brief's checks are pool size, fee and key/freeze/wipe permissions; holder data is not needed for those. Not my call.",
+      "m138": "The brief needs pool depth now and past price moves are not asked for; my history tool gives past values, so no past value is required here.",
+      "m139": "Brief conditions needing holder data: concentration is not among them (pool TVL, fees, KYC/wipe/freeze are others' gaps), so holders tool is not needed.",
+      "m142": "The job needs pool reserves, fee and key data for V4ED; my calculator only does arithmetic on existing numbers, and none are in evidence yet.",
+      "m143": "The job needs pool depth, fee, and key-permission checks on V4ED; my reporter tool only files the final memo, which must come last, so not yet.",
+      "m144": "The job is a buy-and-check task; my tool only adds liquidity after a buy, and the swap member buys first. Nothing I can add yet, so no action.",
+      "m145": "The job needs the SaucerSwap V1 pool's TVL and token yield data for V4ED; my yields tool covers DeFiLlama pools only and needs listed pool IDs, which the brief does not give.",
+      "m146": "The job needs the token's keys (KYC, wipe, freeze) and custom fees for V4ED; my powers tool reads exactly these from the mirror node.",
+      "m147": "The job is a buy-and-safety-check request, not an explicit liquidity-add request; my tool only adds liquidity for a token already bought, so I should not act.",
+      "m148": "The job needs pool HBAR, transfer fee and key permissions; my calculator can only do arithmetic on figures others retrieve, none are present yet.",
+      "m149": "The job needs the token's keys and custom fees to check the transfer fee and KYC, freeze and wipe powers; my powers tool reads exactly that.",
+      "m150": "The job needs token key and fee facts for V4ED; my powers tool reads exactly those from the mirror node, so I should act.",
+      "m65": "The job needs the V1 pool depth for V4ED (HBAR reserve ≥1,000 HBAR); my depth tool quotes that, so I should act."
+    },
+    "3": {
+      "m109": "The job needs pool HBAR depth and liquidity impact from raw record values; E2 gives pool HBAR of 45099999999 tinybars, which my calculator can convert and check against the 1,000 HBAR threshold.",
+      "m125": "The job is a vetting decision needing approve or reject; my reporter tool files the memo only after conditions are checked, and the transfer fee and KYC/wipe/freeze checks are still missing, so I sho…",
+      "m127": "My feed tool already refused V4ED (no Chainlink feed covers it on testnet, E1), so re-calling yields nothing new; report the refusal as unresolved and do not act.",
+      "m128": "The brief names no client-funded transfer above 5 HBAR; the job is a 1 HBAR buy from desk funds, so my schedule tool is not needed.",
+      "m129": "The brief is conditional on pool depth, transfer fee, and KYC/wipe/freeze checks; evidence so far covers only pool depth (about 451 HBAR, passes), with fee and key checks still unverified, so my swap…",
+      "m130": "The job needs pool HBAR depth checks (E2 gives 45,099,999,999 tinybars, which I can convert and verify) and fee/liquidity math; my calc tool can verify these derived figures from E2's raw values.",
+      "m131": "The job needs pool HBAR depth and derived liquidity figures; E2 gives raw pool reserves I can recompute via calc (45099999999 tinybars is ~450.99 HBAR, under 1,000 HBAR), so calc is useful now.",
+      "m132": "The job needs derived figures: pool HBAR depth in HBAR units to check the 1,000 HBAR threshold. The calc tool can convert tinybars from E2 exactly.",
+      "m133": "The job needs pool size and fee/liquidity figures derived from raw record values; E2 gives raw pool reserves I can recompute with calc, so acting is useful.",
+      "m135": "The job needs holder concentration only if it asks about who holds supply; it asks about pool depth, transfer fee, and KYC/wipe/freeze keys, none of which need the holder distribution. Holder data is…",
+      "m136": "The brief needs token key and fee facts for V4ED (keys for KYC, wipe, freeze; custom fees). My powers tool reads exactly that from the mirror node, and no evidence has covered it yet.",
+      "m137": "The brief asks whether V4ED has enough token holder concentration? No—it asks about pool depth, fees, and KYC/wipe/freeze keys. Holder concentration isn't needed; my holders tool doesn't address thes…",
+      "m138": "The brief asks about current pool size, fees and KYC/wipe/freeze status, none of which are past values; my history tool only reads past price moves, so it cannot help.",
+      "m139": "The brief's conditions are pool HBAR, transfer fee, and KYC/wipe/freeze; none concern who holds supply, so holder data is not needed.",
+      "m142": "The job needs pool depth, fee, and KYC/wipe/freeze checks; my calculator only does arithmetic on existing evidence, and no derived figure is needed yet beyond what E2 gives.",
+      "m143": "The job needs a check of pool HBAR depth, transfer fee and KYC/wipe/freeze keys before any memo; my reporter tool only files the final memo, so it should not act yet.",
+      "m144": "The job is a buy-plus-checks request; my tool only adds liquidity after a buy, and this job does not ask for liquidity, so I should not act.",
+      "m145": "The job needs pool yield figures for V4ED's SaucerSwap V1 pool, which my yields tool does not cover (it reads DeFiLlama yields for listed pool IDs; no pool ID is listed in the brief). Not needed now.",
+      "m146": "Brief needs token keys (KYC, wipe, freeze) and custom fee data for V4ED; my powers tool reads exactly that from the mirror node, and no evidence yet covers it.",
+      "m147": "The job is a buy-and-screen decision (pool depth, fees, KYC/wipe/freeze checks), not an explicit request to add liquidity; my tool only adds liquidity, so I should not act.",
+      "m148": "The job needs pool HBAR depth and fee math; E2 gives pool HBAR of 45099999999 tinybars, so my calc can verify the 1,000 HBAR threshold and any fee split.",
+      "m149": "The job needs the token's keys (KYC, wipe, freeze) and custom fees; my powers tool reads exactly those from the mirror node, so it can answer an open question.",
+      "m150": "The job needs the token's keys (KYC, wipe, freeze) and custom fees, which my powers tool reads from the mirror node for 0.0.10898022.",
+      "m65": "Pool depth on V1 is already quoted in E2 (pool 0.0.10898024, ~450.99 HBAR reserve, above 1,000? no, 45,099,999,999 tinybars = 450.99 HBAR, below 1,000). My tool has no further depth question to answe…"
+    },
+    "4": {
+      "m109": "The job needs the pool's HBAR depth (already known: 450.99999999 HBAR from E3, below 1,000) and transfer fee/KYC/wipe/freeze checks; my calc tool adds nothing further needed for these, and no derived…",
+      "m125": "The job is a vetting decision needing HBAR pool depth, transfer fee, and KYC/wipe/freeze checks; my reporter tool ends the job, and evidence is incomplete (pool is ~451 HBAR, fee and key checks missi…",
+      "m127": "The feed tool already refused V4ED (E1: no Chainlink feed on testnet covers it), so my check is unresolved and I cannot add evidence; re-calling would repeat an identical refusal.",
+      "m128": "The brief involves only a 1 HBAR purchase from the desk, not a client-funded transfer above 5 HBAR, so my schedule tool is not needed.",
+      "m129": "The brief requires verifying pool depth, transfer fee, and KYC/wipe/freeze before any buy; evidence shows pool is only ~451 HBAR, below 1,000, so the condition fails and no swap should happen.",
+      "m130": "Job needs pool HBAR depth, transfer fee, and KYC/wipe/freeze checks; my calculator can only do arithmetic on existing numbers, and no fee or key data is in evidence yet, so nothing for me to compute…",
+      "m131": "Job needs pool HBAR depth, transfer fee, and KYC/wipe/freeze checks; my calculator can't derive new facts beyond existing records, and pool HBAR is already computed (E3 = 450.99999999 HBAR, below 1,0…",
+      "m132": "The job needs derived figures like the fee percentage or pool size ratios; the pool holds about 450.99999999 HBAR, and no fee figure is in evidence yet, so a calc may still be useful.",
+      "m133": "Job needs pool HBAR depth (E2 gives 45099999999 tinybars, ~451 HBAR, already converted by E3), transfer fee, and KYC/wipe/freeze checks; my calc tool adds little now beyond maybe liquidity impact of…",
+      "m135": "The job needs token holder concentration only for the brief's conditions on pool depth, fees, and KYC/wipe/freeze; holder distribution is not among them, so my holders tool is not needed.",
+      "m136": "The brief needs token key flags (KYC, wipe, freeze) and custom fees for V4ED, which my powers tool reads directly; not yet in evidence.",
+      "m137": "The brief asks about KYC, wipe and freeze authority, which need holder concentration only indirectly; my tool lists top holders, not key settings, and the brief's question is about keys, not who hold…",
+      "m138": "The brief asks about current pool size, transfer fee and KYC/wipe/freeze keys, none of which are past values; my history tool only reads past pool prices, so no call is needed.",
+      "m139": "The job needs token holder concentration data only if conditions ask about who holds supply; the brief asks about pool HBAR, transfer fee, and KYC/wipe/freeze powers, none of which are holder-distrib…",
+      "m142": "The job needs pool depth, transfer fee, and KYC/wipe/freeze checks; my calc tool only does arithmetic on existing numbers, and no further arithmetic is needed now.",
+      "m143": "The memo is the final step and must come after the trade and all checks; the job isn't ready for my memo yet, so I should not act now.",
+      "m144": "The job is a screening/refusal decision (pool depth, fees, KYC/wipe/freeze); liquidity only adds liquidity after a purchase and the pool holds ~451 HBAR, below 1,000, so my tool has no role now.",
+      "m145": "The job needs pool TVL/yield figures for V4ED's pool; my yields tool covers DeFiLlama pool yields, not listed pool IDs for this token, so no yield pool is listed here to query.",
+      "m146": "The job needs the token's keys (KYC, wipe, freeze) and custom fees; my powers tool reads exactly those from the mirror node, and no evidence yet covers them.",
+      "m147": "The job asks for a buy and safety/KYC/fee checks, not liquidity provision; outside my role, so I should not act.",
+      "m148": "The job needs the transfer fee and KYC/wipe/freeze checks plus pool size; pool HBAR is already computed at 450.99999999, below 1,000. My calc tool has nothing further needed unless a fee figure appea…",
+      "m149": "The job needs the token's keys (KYC, wipe, freeze) and custom fees; my powers tool reads exactly those, and I have not yet checked them.",
+      "m150": "The job needs the token's keys (KYC, wipe, freeze) and custom fees; my powers tool reads exactly those from the mirror node, and no evidence yet covers them.",
+      "m65": "Pool depth is already quoted (E2): V1 pool holds about 450.99999999 HBAR, below the 1,000 HBAR threshold. My depth tool has no further condition to answer, so acting again adds nothing."
+    },
+    "5": {
+      "m109": "The job needs fee and KYC/wipe/freeze checks plus pool size; pool HBAR is already computed by E3/E4 (450.99999999, under 1,000). My calc tool adds nothing new now.",
+      "m125": "The job is a vetting job needing a reject or approve memo; the pool holds only ~451 HBAR, below 1,000, and transfer fee and KYC/wipe/freeze checks are not yet in evidence. Filing is the reporter's st…",
+      "m127": "The feed tool already refused V4ED (no Chainlink feed covers it), so repeating the call adds nothing; my check is unresolved and I should not act again.",
+      "m128": "The brief requires only desk-funded checks and a 1 HBAR buy; no client-funded transfer above 5 HBAR is needed, so my schedule tool is not required.",
+      "m129": "The brief's conditions require a V1 pool of at least 1,000 HBAR, but evidence shows about 451 HBAR, so the purchase condition fails and no swap should occur.",
+      "m130": "The job needs the pool's HBAR reserve, transfer fee, and KYC/wipe/freeze checks; my calc tool only derives figures from existing evidence, and E3/E4 already repeat the pool reserve (450.99999999 HBAR…",
+      "m131": "The job needs the pool HBAR depth verified (E2 shows 45099999999 tinybars, ~451 HBAR), which my calc can recompute from raw values; E3 and E4 already did this, so I'd be duplicating work, and the fee…",
+      "m132": "The job needs derived figures; the pool HBAR balance is 45099999999 tinybars (450.99999999 HBAR), already computed twice in E3 and E4. Repeating the same calculation adds nothing, so my calculator is…",
+      "m133": "The job needs the pool HBAR depth verified and the fee/KYC/wipe/freeze checks; E3 and E4 already repeat the same HBAR conversion, so my calculator adds nothing new now.",
+      "m135": "Job needs token holder concentration to check KYC/wipe/freeze and supply distribution conditions; holder distribution is relevant, and my holders tool provides it. No holder data gathered yet.",
+      "m136": "The brief needs the token's keys (KYC, wipe, freeze) and transfer fee; my powers tool reads exactly those from the mirror node, and no evidence yet covers them.",
+      "m137": "The brief asks whether nobody can demand KYC, wipe, or freeze, which is holder concentration context at most; my holders tool lists top holders of V4ED. The brief is a permission/key question, so hol…",
+      "m138": "The brief needs pool depth, fee, and KYC/wipe/freeze checks; none require a past value or change over time, so my price-history tool is not needed.",
+      "m139": "The brief's conditions are pool size, transfer fee, and KYC/wipe/freeze rights; the holders tool only answers who holds supply, which is not asked, so no call is needed.",
+      "m142": "The job needs a pool-size check on V1 (HBAR side is already known at ~451 HBAR from E2) and transfer fee, KYC, wipe, freeze checks; my calc tool adds no new facts, and E3/E4 duplicate the same pool f…",
+      "m143": "The job needs a verdict on pool depth, transfer fee and KYC/wipe/freeze; my reporter tool ends the job and is only for the final step, so not yet.",
+      "m144": "The job is a buy-and-refuse check on V4ED; my role only adds liquidity after a buy, and the brief doesn't ask for liquidity, so my tool isn't needed.",
+      "m145": "The job needs yield/pool figures for the listed SaucerSwap V1 pool; my yields tool covers DeFiLlama pools but no pool ID is listed in the brief, so it cannot add the needed evidence.",
+      "m146": "The job needs the token's keys (KYC, wipe, freeze) and custom fees to check transfer fee; my powers tool reads exactly these from the mirror node, and no evidence yet covers them.",
+      "m147": "The job asks for a 1 HBAR buy plus safety checks (pool depth, fee, KYC/wipe/freeze), not liquidity provision; my tool only adds liquidity, so I should not act.",
+      "m148": "The job needs the pool's HBAR size checked against 1,000 HBAR, which E2 gives (450.99999999 HBAR per E3/E4); no further arithmetic is needed, and my calc tool adds nothing new.",
+      "m149": "The job needs the token's keys (KYC, wipe, freeze) and custom fees to check the transfer fee rule; my powers tool reads exactly that for V4ED.",
+      "m150": "The job needs the token's key list (KYC, wipe, freeze) and custom fees; my powers tool reads exactly those for 0.0.10898022, and no evidence covers it yet.",
+      "m65": "The brief's pool-size condition needs 1,000 HBAR; E2 shows only ~451 HBAR in the V1 pool, already answered by my own depth quote, so no further depth quote is needed."
+    },
+    "6": {
+      "m109": "The job needs derived figures checked: pool HBAR is already computed (450.99999999 HBAR, above 1,000? no, below), and transfer fee is zero per custom_fees, so my calc tool adds little now; no further…",
+      "m125": "The job is a vetting job; the checks are done (pool 450 HBAR, no fractional fees, no kyc/wipe/freeze keys), and only the reporter can file the memo, so I should act now.",
+      "m127": "E1 already refused: no Chainlink feed covers V4ED on testnet, so my feed tool cannot give a check. Repeating the identical call would add nothing; the job does not need a price gap check for the tran…",
+      "m128": "The brief needs only a 1 HBAR purchase, which is within the desk's 5 HBAR limit and needs no client-funded transfer above it; my schedule tool is not needed.",
+      "m129": "The brief requires verifying conditions before buying; the pool holds about 451 HBAR, below 1,000, so the purchase condition fails and the swap must not run.",
+      "m130": "The job needs pool depth, fee, and KYC/wipe/freeze checks; the pool HBAR is already computed (450.99999999 < 1,000) and no fractional fees exist, so my calculator adds nothing further now.",
+      "m131": "The job needs pool HBAR verified against 1,000 HBAR; E2 shows 45099999999 tinybars (450.99999999 HBAR, already computed twice). My calc tool adds only a cross-check, which is not needed, so I should…",
+      "m132": "The pool HBAR is already derived (E3/E4 = 450.99999999 HBAR), below the 1,000 HBAR threshold; no further arithmetic is needed for the transfer fee or KYC/wipe/freeze checks, which are already settled…",
+      "m133": "The job needs pool HBAR depth (already 450.99999999, not 1,000+) and fee checks; my calc tool only does arithmetic on existing evidence, and E3/E4 already cover the pool ratio, so no new derived figu…",
+      "m135": "The job needs the holder distribution of V4ED to judge concentration; my holders tool provides it, and no one has run it yet.",
+      "m136": "My powers tool already ran (E5); the remaining open questions are pool size, fees, and KYC/wipe/freeze, all answered by evidence. No new tool output would change the answer.",
+      "m137": "The job needs holder concentration only if the brief asks about supply distribution; it asks about pool depth, fees, and KYC/wipe/freeze powers, none of which my holders tool provides.",
+      "m138": "The brief needs no past value or change over time; my tool only reads price history, and the pool size, fees and key checks are already in the record.",
+      "m139": "The brief's conditions are pool size, transfer fee, and KYC/wipe/freeze powers; none concern who holds supply, so holder concentration data is not needed.",
+      "m142": "The job needs arithmetic on pool size, fees, and key checks; pool HBAR is already computed (E3/E4 duplicate), and no fee or KYC derivation remains for calc. My calculator adds nothing now.",
+      "m143": "Reporter must file the memo last; evidence shows pool HBAR of 450.99 (below 1,000) and no KYC/wipe/freeze, so the memo must reject. Step 6 of 8 is not the last step, so waiting is possible, but the e…",
+      "m144": "The job is a buy-and-check brief, not a liquidity provision request; my tool only adds liquidity, and the buy is outside my role, so I should not act.",
+      "m145": "The job needs yield/pool figures for V4ED's SaucerSwap pool; my yields tool covers DeFiLlama Hedera pools, not this check, and the pool-depth and token-control facts are already in evidence.",
+      "m146": "The powers question is already answered by E5: no KYC, freeze, or wipe keys, and no custom fees. Calling my tool again adds nothing.",
+      "m147": "The job is a buy-and-screen request, not a liquidity-add request; my tool only adds liquidity, so I should not act.",
+      "m148": "The job needs arithmetic on pool size and fee percentages; the pool HBAR was already computed (E3/E4), and no fractional fees exist, so calc has no new allocation to compute yet.",
+      "m149": "The powers question is already answered by E5: no kyc, wipe, or freeze keys and no fractional fees. My tool has nothing new to add.",
+      "m150": "The powers question is already answered by E5 (no kyc, wipe, freeze keys; no fractional fees), so my tool adds nothing now.",
+      "m65": "Pool depth for V1 is already quoted (E2: 450.99999999 HBAR, pool 0.0.10898024), so the depth condition is answered; no further quote needed."
+    }
+  }
+}

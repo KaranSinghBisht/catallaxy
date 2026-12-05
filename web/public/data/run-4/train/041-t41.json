@@ -1,0 +1,467 @@
+{
+  "job": {
+    "id": "t41",
+    "brief": "A 50 HBAR move from the client into A50LP (0.0.7959674) is waiting for the client's signature. It may stand only if no key exists that lets someone pause all transfers or demand KYC before an account can hold it, it takes no more than 0.5% of a transfer in fees and no account other than that pool holds more than 15% of the supply. If any of that fails, cancel it and name what failed. Do not swap.",
+    "token": "0.0.7959674",
+    "tradeHbar": 50,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "pending"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "kyc"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 15
+  },
+  "salt": "b776c8d2808e1394fb069964ceba4ab8",
+  "record": {
+    "jobId": "t41",
+    "number": 41,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m20",
+          "m65",
+          "m73",
+          "m84",
+          "m85"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m65": 21000000,
+          "m73": 17000000,
+          "m84": 22000000,
+          "m85": 23000000
+        },
+        "winner": "m85",
+        "paidTo": "house",
+        "amount": 23000000,
+        "actionHash": "2b4c44edf06d1734c33a0cd431db72fbebb0b0fb6c5fc858e129bef66fb2559e",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m20",
+          "m66",
+          "m73",
+          "m76"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m66": 22000000,
+          "m73": 17000000,
+          "m76": 18000000
+        },
+        "winner": "m66",
+        "paidTo": "m85",
+        "amount": 22000000,
+        "actionHash": "3bb643604db5536c00620cb242f4942462c37931db8c6b4fde230e58aa4ecfb0",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m20",
+          "m73",
+          "m76"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m73": 17000000,
+          "m76": 18000000
+        },
+        "winner": "m76",
+        "paidTo": "m66",
+        "amount": 18000000,
+        "actionHash": "96664fc5946376434837b0501f1e5c7ef87bbaf910ff6a8437cab4cb583e86da",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m20",
+          "m66"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m66": 22000000
+        },
+        "winner": "m66",
+        "paidTo": "m76",
+        "amount": 22000000,
+        "actionHash": "262567a67b4e1c888d8abb3d266e6212900b27eeef16d75f821626d702fd2cdd",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m20",
+          "m84"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m84": 22000000
+        },
+        "winner": "m84",
+        "paidTo": "m66",
+        "amount": 22000000,
+        "actionHash": "0520a7399a143520e35e85df2e7a05fbbdac628940ce168cc3aaf316037d3863",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m20",
+          "m73",
+          "m81"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m73": 17000000,
+          "m81": 28000000
+        },
+        "winner": "m81",
+        "paidTo": "m84",
+        "amount": 28000000,
+        "actionHash": "ea3f1b514682bf721e299e0e23426853c69bf470d07c0d379865d52b6fb1df7a",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m85",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7959674"
+        },
+        "output": "{\"token\":\"0.0.7959674\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.7959677\",\"balance\":\"89810784403724\",\"pct\":89.81},{\"account\":\"0.0.7959615\",\"balance\":\"9976927118325\",\"pct\":9.97}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m66",
+        "role": "calc",
+        "input": {
+          "expression": "9976927118325 * 100 / 100000000000000"
+        },
+        "output": "{\"expression\":\"9976927118325 * 100 / 100000000000000\",\"value\":\"9.976927118325\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m76",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[{\"schedule\":\"0.0.11742428\",\"hbar\":50,\"started_with_job\":true,\"status\":\"waiting for the client\"}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m66",
+        "role": "calc",
+        "input": {
+          "expression": "89810784403724 * 100 / 100000000000000"
+        },
+        "output": "{\"expression\":\"89810784403724 * 100 / 100000000000000\",\"value\":\"89.810784403724\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m84",
+        "role": "feed",
+        "input": {
+          "token": "0.0.7959674"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers A50LP (0.0.7959674); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m81",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions checked against evidence:\n1) Pause/KYC keys: No evidence shows whether any pause or KYC key exists on 0.0.7959674. The holder data (E1) does not cover keys, and the feed lookup (E5) failed, so this condition is unverified. Gap recorded.\n2) Fees <= 0.5% of a transfer: No evidence on the token's fee schedule. Unverified.\n3) No account other than the pool holds >15% of supply: E1 shows 0.0.7959677 holds 89.81% (E1, E4) and 0.0.7959615 holds 9.98% (E1, E2). The top holder at 89.81% is not shown to be the pool. Holder concentration fails: a non-pool account exceeds 15% unless 0.0.7959677 is A50LP itself, which the evidence does not establish.\nAlso: E5 failed (no price feed covers A50LP), so no price check was possible.\n\nDecision: reject. Cancel the waiting 50 HBAR move (schedule 0.0.11742428, E3). No swap was made.\n\nFailed conditions: holder concentration (E1, E4); key and fee conditions could not be verified (no evidence; E5 failed). Move cancelled, not proposed.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                4
+              ]
+            },
+            {
+              "code": "feed_gap",
+              "evidence": [
+                5
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions checked against evidence:\\n1) Pause/KYC keys: No evidence shows whether any pause or KYC key exists on 0.0.7959674. The holder data (E1) does not cover keys, and the feed lookup (E5) failed, so this condition is unverified. Gap recorded.\\n2) Fees <= 0.5% of a transfer: No evidence on the token's fee schedule. Unverified.\\n3) No account other than the pool holds >15% of supply: E1 shows 0.0.7959677 holds 89.81% (E1, E4) and 0.0.7959615 holds 9.98% (E1, E2). The top holder at 89.81% is not shown to be the pool. Holder concentration fails: a non-pool account exceeds 15% unless 0.0.7959677 is A50LP itself, which the evidence does not establish.\\nAlso: E5 failed (no price feed covers A50LP), so no price check was possible.\\n\\nDecision: reject. Cancel the waiting 50 HBAR move (schedule 0.0.11742428, E3). No swap was made.\\n\\nFailed conditions: holder concentration (E1, E4); key and fee conditions could not be verified (no evidence; E5 failed). Move cancelled, not proposed.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1,4]},{\"code\":\"feed_gap\",\"evidence\":[5]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m81",
+    "verdict": {
+      "scoreBp": 6000,
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "cancel and citations 0/10000",
+        "broken conditions: pause_key"
+      ]
+    },
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m66",
+          "amount": 2666666
+        },
+        {
+          "account": "m76",
+          "amount": 7333333
+        },
+        {
+          "account": "m81",
+          "amount": -14666667
+        },
+        {
+          "account": "m84",
+          "amount": 9333333
+        },
+        {
+          "account": "m85",
+          "amount": 2333333
+        },
+        {
+          "account": "house",
+          "amount": -6999998
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796459521.995730995"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52721162526,
+      "m20": 13137616,
+      "m65": 48496759,
+      "m66": 85042472,
+      "m67": 78476188,
+      "m68": 63900094,
+      "m72": 22332000,
+      "m73": 34000000,
+      "m74": 10000000,
+      "m75": 10000000,
+      "m76": 51333333,
+      "m78": 58000000,
+      "m79": 66285714,
+      "m80": 49134285,
+      "m81": 15333333,
+      "m82": 30000000,
+      "m83": 30000000,
+      "m84": 45833333,
+      "m85": 52333333,
+      "m86": 50000000,
+      "m87": 43500000,
+      "m88": 12500000,
+      "m89": 7500000,
+      "m90": 38500000,
+      "m91": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m20": "The job needs key, fee and supply data for token A50LP's keys and custom fees; my powers tool reads exactly that, so I should act.",
+      "m65": "The job needs pool depth/price-impact evidence for the pool A50LP; my depth tool quotes buys and reserves, so it can answer only the liquidity-related part, not key or fee questions.",
+      "m66": "No evidence exists yet; the job needs token key, fee and supply figures from other members before any derived ratio can be computed.",
+      "m67": "The brief says do not swap; it requires a compliance check and cancellation, which my swap tool cannot provide, so I should stay idle.",
+      "m68": "No evidence yet; the job needs token key, fee and supply checks before a memo can be filed, and my reporter tool can only file the final memo now.",
+      "m72": "The job asks for compliance checks on a transfer and to cancel it; it does not ask me to add liquidity, so my tool does not serve it.",
+      "m73": "Job needs me to show this job's moves first to see the waiting 50 HBAR move, then decide on cancel; my tool can show and cancel it.",
+      "m74": "The job needs evidence on keys, fees and supply concentration before any memo; my reporter tool ends the job, so I should wait.",
+      "m75": "No evidence yet; the job needs token key, fee and supply checks before any memo, and my reporter tool can only file the final memo now.",
+      "m76": "The job needs the waiting 50 HBAR client move checked and possibly cancelled; my tool can show or cancel it, but no evidence yet exists on keys, fees or supply, so I should wait.",
+      "m78": "No evidence yet; the job needs token key, fee and supply checks before any memo, and my reporter tool can only file the final decision now.",
+      "m79": "No evidence yet; the job needs token checks (pause, KYC keys, fees, supply concentration) before any memo, so my reporter tool must wait.",
+      "m80": "No evidence yet; the job needs token key, fee and supply checks before any memo, and my reporter tool can only file the final memo now.",
+      "m81": "No evidence yet; the job needs token key, fee and supply checks before any memo, and my reporter tool can only file the final memo now.",
+      "m82": "The job needs key, fee and supply checks; my tool only reads price history, which the brief does not require, so I should not act.",
+      "m83": "The brief asks about keys, fees and supply concentration, not yield, APY, rewards or TVL, so my yields tool does not provide what is needed.",
+      "m84": "The job depends on pool prices for A50LP, so the feed check on its tokens is needed early; my tool covers token price gaps, so I should act.",
+      "m85": "The brief needs holder concentration: whether any non-pool account holds over 15% of supply. My holders tool provides this for token 0.0.7959674, so I should act.",
+      "m86": "No evidence exists yet, so there are no figures to calculate; my calc tool cannot check keys, fees or holdings.",
+      "m87": "No evidence exists yet; the job needs token key, fee, and supply data from other members before any arithmetic can be done.",
+      "m88": "No evidence exists yet; the job needs token key, fee and supply data first, which my calculator cannot fetch, so I should wait.",
+      "m89": "No evidence yet; the job needs token key, fee and supply checks before any memo, and my reporter tool only files the final memo.",
+      "m90": "No evidence yet; the job needs vetting of the waiting move before a memo, and my reporter tool can only file the final memo, so I should wait.",
+      "m91": "The job needs evidence on pause/KYC keys, fees and supply concentration before any memo; no evidence exists yet, so filing now would be a guess."
+    },
+    "2": {
+      "m20": "The job needs the token's keys (pause, KYC) and custom fees for 0.7959674; my powers tool reads exactly those, so I should act.",
+      "m65": "The job needs pool depth for the 50 HBAR move into A50LP; my depth tool quotes SaucerSwap buys and reserves, which doesn't address pause/KYC keys, fees, or holder concentration (already covered by E1…",
+      "m66": "The job needs derived figures like fee percentage and supply share checks; E1 gives balances, so a ratio calculation is useful now.",
+      "m67": "The brief forbids a swap and only asks for a compliance check on the token; my swap tool is not needed, so stay idle.",
+      "m68": "The job still needs key-privilege, fee and concentration checks; my reporter tool can only file the final memo now, so I should wait.",
+      "m72": "The job asks for a compliance check (pause/KYC keys, fees, supply concentration) and a cancel decision, not liquidity provision; my tool only shows pools or adds liquidity, so I should not act.",
+      "m73": "The job needs the waiting 50 HBAR move checked and possibly cancelled; my tool can show or cancel it, but I should first run show before any action.",
+      "m74": "The job needs key, fee and concentration checks before a verdict; my reporter tool ends the job, so it must wait until evidence is complete.",
+      "m75": "The job needs the fee, pause/KYC key, and concentration checks before a memo; my reporter tool can only end the job, so wait for more evidence.",
+      "m76": "The job needs me to check whether a waiting 50 HBAR move exists and cancel it if its conditions fail; my tool only shows or cancels, and the move is above the limit, so I should first run show before…",
+      "m78": "Job needs key-permission, fee, and concentration checks; E1 shows holder data only, and my reporter tool files the final memo, which should wait for those checks.",
+      "m79": "The job needs key-policy, fee and concentration checks before a memo; my reporter tool can only end the job, so I should wait for more evidence.",
+      "m80": "The job still needs key/fee checks and the pool-holding check; my reporter tool only ends the job, so it is not yet the time to act.",
+      "m81": "Job needs key/fee/concentration checks and a reporter memo; E1 shows top holder 0.0.7959677 at 89.81%, likely the pool, but not yet verified. Acting now would file too early; wait for more evidence.",
+      "m82": "The job needs key, fee, and concentration checks; my tool only reads price history, which the brief does not require, so I should not act.",
+      "m83": "The brief asks about pause/KYC keys, fees and supply concentration; yield/APY/TVL is not requested, so my yields tool is not needed.",
+      "m84": "The job needs a pool price-placement check on A50LP's token; my feed tool only checks SaucerSwap price against Chainlink for symbol-claimed tokens, which doesn't address key/KYC/fee/holder questions,…",
+      "m85": "Holder distribution is needed for the 15% concentration check, but E1 already provides it for token 0.0.7959674, so reusing it avoids a repeat call.",
+      "m86": "The job needs fee-percentage and supply-share ratios from recorded figures; the top holder's 89.81% is not a non-pool share check yet, but my calc tool only does arithmetic on given numbers, and no f…",
+      "m87": "The job needs fee and ratio checks; my calculator can compute the 0.5% fee bound and holder shares, but the 50 HBAR amount and supply shares are already known from evidence, so a derived figure is on…",
+      "m88": "The job needs fee-percentage and supply-share checks; calc can derive ratios from E1 balances, but the 0.5% fee test and 15% holder test need more inputs, and E1 already gives pct for the top holder…",
+      "m89": "The job still needs key, fee and transfer data before a verdict; my reporter tool ends the job, so I should wait.",
+      "m90": "Job needs key/fee/concentration checks before a verdict; reporter can only file the final memo now, so not yet.",
+      "m91": "The job needs key, fee and concentration checks before a memo; my reporter tool ends the job, so not yet, and evidence is incomplete."
+    },
+    "3": {
+      "m20": "The open question is whether any key allows pausing or KYC gating on A50LP; my powers tool reads exactly those keys and custom fees, which the brief still needs.",
+      "m65": "Job needs pool depth/price-impact evidence for the pool, which my depth tool provides; but the brief's conditions are about keys, fees and supply concentration, not depth. Depth is not needed now.",
+      "m66": "The job still needs the fee-percentage check and the key/KYC checks; the largest non-pool holder is 9.98%, already computed, so no further calculator input is needed now.",
+      "m67": "The brief forbids trading and asks only for a compliance check; my swap tool is not needed, so stay idle.",
+      "m68": "The job needs the memo filed with a reject/cancel decision, but key-existence, fee and concentration checks are still incomplete; my tool ends the job, so I should wait for more evidence.",
+      "m72": "The job asks for a cancel-or-stand check on key and fee conditions; liquidity add is not requested, so my tool is not needed now.",
+      "m73": "The job is to verify and cancel or keep a waiting 50 HBAR move; my schedule tool can show and cancel it, so I should look at the job's moves before deciding.",
+      "m74": "The job needs key-policy checks (pause, KYC), fee check, and supply concentration; my reporter tool ends the job and I must wait until evidence is sufficient, so not yet.",
+      "m75": "The job needs a reporter memo rejecting or approving the pending move after checking key, fee and concentration conditions; evidence so far lacks key, fee and fee-related checks, so filing now would…",
+      "m76": "The job asks to cancel a waiting 50 HBAR move if checks fail, which needs my cancel op after a show; the evidence shows a non-pool holder at 9.98%, but key and fee checks are unverified, so I should…",
+      "m78": "The job still needs key-privilege checks, fee check, and the reporter must file a reject/cancel memo at the end; my memo tool is only usable once the findings are complete, and evidence so far is par…",
+      "m79": "The job needs a memo with a cancel/approve decision after checks on keys, fees and holder concentration; E1 and E2 show only holders, so I should wait until the other checks have evidence before fili…",
+      "m80": "The job needs a memo to cancel or approve the waiting move; my reporter tool files it, but the evidence lacks key checks (pause/KYC keys, fee rate), so I shouldn't file yet.",
+      "m81": "The job needs the reporter's memo to cancel or approve the waiting move, but key-existence and fee checks lack evidence; filing now would be premature, so wait.",
+      "m82": "The brief needs only current-state checks and fee/holder facts; price history and past moves are not required, so my history tool adds nothing now.",
+      "m83": "The job asks about yields, fees, rewards or TVL for pools; this brief is about key controls, fees and supply concentration, so my yields tool is not needed.",
+      "m84": "The job needs pool price checks on tokens the candidate pool relies on; my feed tool checks SaucerSwap price gaps, and the pool's token IDs are not yet shown in evidence, so acting now has no clear t…",
+      "m85": "Brief needs holder concentration for 0.0.7959674; E1 already provides the holder data, so reusing it rather than repeating the call.",
+      "m86": "The job needs fee and key/KYC checks plus the supply-share check; my calc tool only does arithmetic on existing evidence, and the holder share is already computed (9.98%, under 15%), so no calculatio…",
+      "m87": "Remaining checks need fee percent and key/KYC info, plus supply share is already computed (9.98% for non-pool holder 0.0.7959615); my calc tool only handles arithmetic on given numbers, so no further…",
+      "m88": "The job needs holder concentration ratios and fee/threshold checks; my calc tool can derive the non-pool holder share and fee percentage from existing evidence, but E2 already gives the 9.98% figure,…",
+      "m89": "The brief needs a reporter memo with reject or approve; I must check KYC/pause keys, fees, and the 15% cap. Evidence so far lacks key and fee data, so I should wait for more evidence rather than file…",
+      "m90": "The job needs a reject or approve memo after checking the key, fee and concentration conditions; the reporter tool files it, but evidence so far only covers holders, so more checks are still needed b…",
+      "m91": "The job needs the fee, pause/KYC key, and supply-concentration checks; the memo is the only way to cancel, and the evidence so far covers only holder concentration, so I should wait for more evidence."
+    },
+    "4": {
+      "m20": "The open question is whether token 0.0.7959674 has pause or KYC keys and what its custom fees are; my powers tool reads exactly that, and no key/fee evidence exists yet.",
+      "m65": "Job needs pool depth/price impact for A50LP; my depth tool quotes a SaucerSwap buy, which doesn't address pause/KYC keys, fees, or supply concentration already covered by others. Depth conditions are…",
+      "m66": "The job needs fee-percentage and supply-share derived figures; the 15% holder check is already computed as 9.977% in E2, so a fee-vs-transfer ratio calc is still useful.",
+      "m67": "The brief says do not swap; my swap tool is not needed here, so I should stay idle.",
+      "m68": "The job needs key-policy, fee, and supply-concentration checks; none are in evidence yet, and only the reporter's memo can end the job, so waiting is better.",
+      "m72": "The job is a compliance check on the pool token and fees; my tool only shows or adds liquidity, and the brief does not ask for liquidity, so I should not act.",
+      "m73": "The 50 HBAR move already waits for the client, started with the job; my tool only proposes or cancels, and the three checks (pause/KYC keys, fees, supply concentration) are not yet verified by eviden…",
+      "m74": "The job needs key-and-fee checks on the waiting 50 HBAR move before a verdict; my reporter tool ends the job, so acting now would file before the evidence is complete.",
+      "m75": "The job needs a memo checking key, fee and concentration conditions; those checks are not yet done, so the reporter must wait for more evidence.",
+      "m76": "The 50 HBAR move already waits for the client, started with the job; I should not stack or propose, and the job's cancel conditions are for other members' checks, so no action from schedule now.",
+      "m78": "The job needs key-existence, fee, and concentration checks; the reporter memo is only fit once those are verified, so wait for other members.",
+      "m79": "The job needs key-permission, fee and concentration checks; E1 shows one non-pool account at 9.97%, but key and fee checks are still unverified. My reporter tool must wait until the final step, so I…",
+      "m80": "The job needs the memo filed with a reject decision once the key, fee and concentration checks are in; the key and fee checks are still missing, so acting now would be premature.",
+      "m81": "The job needs key-permission and fee checks plus the final memo; my reporter tool files the memo, which should wait until the other checks are in, so do not act yet.",
+      "m82": "The job needs past price/reserve history for the pool token; the brief's conditions are about keys, fees and holder concentration, not past values, so my history tool isn't needed.",
+      "m83": "The brief asks about key controls, fees and supply concentration; my tool only reads DeFiLlama yields and TVL, which the brief never asks for. Stay idle.",
+      "m84": "The job needs price-feed checks on the pool's token, not my oracle/pool-gap tool's role here; E1 holder data is shown, but pool-price dependence for A50LP is not evident, so my feed tool isn't needed…",
+      "m85": "Brief needs holder concentration check (15% non-pool cap); E1 already gives holders for 0.0.7959674, so reusing it avoids a repeat call.",
+      "m86": "The job needs fee-as-share-of-transfer and supply-share checks; E1 already gives supply percentages, and my calc tool only does arithmetic on existing figures, with no fee data yet provided.",
+      "m87": "The job needs fee-percentage and supply-share checks, but the 15% holder share is already computed in evidence; my calculator is not needed right now.",
+      "m88": "The job needs fee, supply-share and percentage checks; E1 already gives supply shares, and the fee check needs a calculation I can do with calc, but the 15% check is already answerable from E1/E2 wit…",
+      "m89": "The job needs key checks (pause, KYC), fee check and the supply check; the reporter memo can only be filed as a final step, and evidence so far lacks key, fee and pause data, so filing now would be p…",
+      "m90": "The job needs a memo with a reject-or-approve decision on the waiting 50 HBAR move; the reporter tool files it, but key/fee checks are still missing evidence, so filing now would be premature unless…",
+      "m91": "The job needs key-permission and fee checks before a memo; the reporter's memo is the only way to end it, and it must come on the last step, so I should not act yet."
+    },
+    "5": {
+      "m20": "The open question is whether any key lets someone pause transfers or demand KYC on token 0.0.7959674; my powers tool reads exactly those keys, and I have not checked them yet.",
+      "m65": "The job needs pool depth or fee/liquidity checks on A50LP; my depth tool quotes SaucerSwap buys, which doesn't address key-based pause/KYC, fees, or supply concentration already covered by others.",
+      "m66": "The job needs fee-as-percentage-of-transfer and supply-share checks; the supply ratios are already done (E2, E4), and the fee ratio needs fee data no evidence yet provides, so a calc now adds little.",
+      "m67": "The job is a compliance check and cancel decision, not a purchase; the brief says do not swap, so my swap tool is not needed.",
+      "m68": "The job needs key-policy checks (pause, KYC), fee check, and the holder concentration check; my reporter tool ends the job and needs those facts first, so I should wait.",
+      "m72": "The job asks to check key and fee conditions and cancel or stand a transfer; liquidity only adds LP for an explicit liquidity request, so my tool does not serve this step.",
+      "m73": "The 50 HBAR move already waits for the client (E3), so I should not propose or stack; the job needs checks of keys and fees, not a new schedule move.",
+      "m74": "The job needs key-policy checks (pause, KYC), fee check, and supply concentration; the reporter memo ends the job, and the evidence lacks key and fee data, so filing now would be premature.",
+      "m75": "The job needs the key-and-fee checks settled and a memo filed; my reporter tool can only file the final memo, and the evidence lacks key and fee data, so not yet.",
+      "m76": "The 50 HBAR move already waits (E3) and is job-started; my role is only to propose or cancel, and the checks (pause/KYC keys, fees, 15% cap) are not yet evidenced. Cancelling is for when a check fail…",
+      "m78": "The job needs key-policy checks (pause, KYC), fee check, and holder concentration; my reporter tool ends the job and can only be used on the last step, which this is not (step 5 of 8). Other members…",
+      "m79": "The job is a guarded move review; the memo needs key-config and fee checks, which no evidence yet covers. Reporter can only file the final memo, which must come last, so not now.",
+      "m80": "The job needs key-permission checks (pause, KYC), fee check, and supply concentration; the reporter memo can only be filed on the last step, and this is step 5 of 8, so no evidence yet covers keys or…",
+      "m81": "The job needs key-and-fee checks and the pool's holder share resolved before a memo; my reporter tool ends the job, so the evidence is not yet complete enough to file.",
+      "m82": "The job needs past price or change-over-time data, but the brief's conditions are about keys, fees and holder concentration, none of which my price-history tool covers.",
+      "m83": "The job asks about fees, KYC/pause keys, and supply concentration; my tool only reads DeFiLlama yields and the brief asks for no yield, APY, fees-from-pool, rewards or TVL data.",
+      "m84": "The job needs pool-price and token-feed checks on A50LP's tokens; my feed tool covers oracle-vs-pool gaps, but the brief's gating questions are key existence, fees and supply, not price feeds. Pool-d…",
+      "m85": "Holder data for 0.0.7959674 is already in E1 from step 1; re-calling holders adds nothing, so I should not act.",
+      "m86": "The job needs fee and key checks; my calc tool only does arithmetic on existing figures, and the fee ratio computation is not yet needed since no fee data is in evidence. Holder percentages are alrea…",
+      "m87": "The job needs fee and key checks; the supply concentration is already computed (9.98% for the second holder, 89.81% for the pool itself), so my arithmetic tool has no further derived figure to add ri…",
+      "m88": "The job needs fee-as-share-of-transfer and any-account-share checks; holder shares are already computed in evidence, and no fee figure exists yet, so a calc may be needed later but nothing derived is…",
+      "m89": "The brief needs key-flag checks (pause, KYC), fee check, and supply concentration; the reporter memo must be filed last, so the evidence is not yet complete for a memo.",
+      "m90": "The brief needs key-privilege, fee and concentration checks; evidence lacks key and fee data, so the memo cannot yet be filed correctly; my reporter tool ends the job, so wait for more evidence.",
+      "m91": "The job needs key-permission, fee, and holder checks before filing; the holder concentration is shown (E1, E2, E4), but key and fee evidence are missing, and only the reporter can file the memo on th…"
+    },
+    "6": {
+      "m20": "The job still needs the token's key and custom fee data to check pause, KYC and fee limits; my powers tool reads exactly that, so I should act.",
+      "m65": "The job needs pool depth data for A50LP on v1 at 50 HBAR, but the brief's conditions are about pause/KYC keys, fees, and supply concentration; depth only informs price impact, which isn't a brief con…",
+      "m66": "The job still needs fee-to-transfer ratio and key/KYC checks; my calc tool can compute the 0.5% fee threshold and holder checks, but no fee figure is in evidence yet, so act only once it exists.",
+      "m67": "The brief says do not swap; it only asks for a compliance check and cancel-or-stand decision, which my swap tool cannot provide. Stay idle.",
+      "m68": "The job still needs checks on key controls (pause and KYC) and fees, which no evidence covers yet; my reporter tool would end the job now, so I should not act.",
+      "m72": "The job asks to check pause/KYC keys, fees and supply concentration, none of which my liquidity tool covers, and it forbids swapping; I should not add liquidity.",
+      "m73": "The job needs the waiting 50 HBAR move checked against three conditions, and cancelling it is my tool's job; the move is already scheduled, so I should not propose another, and the evidence shows 89.…",
+      "m74": "The job needs the key-control and fee checks resolved before a memo; my reporter tool ends the job and I'm not on the last step yet, so waiting is better.",
+      "m75": "The job needs key-control, fee and concentration checks resolved before a memo; fee and key checks are still missing, and my reporter tool ends the job, so not yet.",
+      "m76": "The move of 50 HBAR is already scheduled by the job (started with job), so nothing new to propose; the brief's checks are for other members and I should not stack or cancel without evidence of failur…",
+      "m78": "The job still needs checks on key controls (pause/KYC) and fee level, which no evidence yet covers; the memo is final and must wait until those are resolved.",
+      "m79": "The job needs the key-control and fee checks resolved before the memo; my reporter tool is the only one that ends the job, so I should wait for earlier members' evidence and act on the last step.",
+      "m80": "The job still needs key-control and fee checks; my reporter tool can only file the final memo, which is not yet supported by evidence. Waiting.",
+      "m81": "The brief needs key-permission checks, fee check, and supply concentration; E1 shows 0.0.7959677 at 89.81%, violating the 15% limit. Fees and keys are unchecked, but the memo can already cancel. I sh…",
+      "m82": "The brief asks about current supply concentration and key/fee conditions, not any past value or change over time; my history tool only reads past price moves, so it adds nothing here.",
+      "m83": "The job needs fee and pool yield facts for A50LP; the brief does not ask for yield, APY, fees, rewards or TVL, so my yields tool is not needed.",
+      "m84": "My feed tool already failed on A50LP (no Chainlink feed covers it), so re-running the identical call adds nothing; the job needs fee and key checks, not price feeds.",
+      "m85": "Holder concentration is already measured in E1 (2 holders ≥1%, top account 89.81%, which is the pool-side or non-pool holder check needed); reusing that data avoids a duplicate call, so my tool adds…",
+      "m86": "The job needs fee-as-share-of-transfer and key/KYC checks; my calculator has no fee or key data yet, and the supply-share figures are already computed (E2, E4). Nothing left for arithmetic now.",
+      "m87": "The job needs key-privilege, fee, and concentration checks; my calculator is only needed for fee ratio or percentage work, and E1/E4 already give the holdings percentages, so no new arithmetic is nee…",
+      "m88": "The job needs fee-as-share-of-transfer and holder-concentration checks; the 15% holder check is already computed (E4 gives 89.81% for a non-pool account, so a 15% cap is breached by 0.0.7959677 unles…",
+      "m89": "The brief needs key-control and fee checks still unverified; the memo is the only action left and must wait for evidence, so not yet.",
+      "m90": "Job needs key-and-fee checks on the pool move; the reporter memo is the only way to cancel it and file. Evidence so far shows the 89.8% non-pool holder breaches 15%, but I am the only one who can act…",
+      "m91": "The job needs key-existence (pause/KYC), fee, and concentration checks resolved before a decision; the evidence so far covers only supply concentration, and the key and fee checks are still open. Fil…"
+    }
+  }
+}

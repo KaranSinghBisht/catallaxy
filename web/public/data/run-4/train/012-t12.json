@@ -1,0 +1,412 @@
+{
+  "job": {
+    "id": "t12",
+    "brief": "A client wants to earn the trading fees of the V1 pool of PTST (0.0.8658827). If no key exists that lets someone pause all transfers, transfers of it carry no custom fee and there is at least 100 HBAR in its V1 pool against HBAR, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+    "token": "0.0.8658827",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "G"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
+  },
+  "salt": "b02d175b92a98a86b86ae0b530dfff8e",
+  "record": {
+    "jobId": "t12",
+    "number": 12,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m03",
+          "m09",
+          "m13",
+          "m14",
+          "m17",
+          "m18",
+          "m20",
+          "m21",
+          "m22"
+        ],
+        "bids": {
+          "m03": 11000000,
+          "m09": 12000000,
+          "m13": 14000000,
+          "m14": 14000000,
+          "m17": 11000000,
+          "m18": 15000000,
+          "m20": 16000000,
+          "m21": 15000000,
+          "m22": 15000000
+        },
+        "winner": "m20",
+        "paidTo": "house",
+        "amount": 16000000,
+        "actionHash": "145ec2063326be6a61c8d43a4e547c87eb229dd80f8d9b836383c70974a0e50c",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m09",
+          "m13",
+          "m18"
+        ],
+        "bids": {
+          "m09": 12000000,
+          "m13": 14000000,
+          "m18": 15000000
+        },
+        "winner": "m18",
+        "paidTo": "m20",
+        "amount": 15000000,
+        "actionHash": "c9921cad0bfcf6faeb6ee26f4c34f45740466199aec00c63cdc75ec168f2ce36",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m09",
+          "m11",
+          "m12",
+          "m15",
+          "m17",
+          "m19"
+        ],
+        "bids": {
+          "m09": 12000000,
+          "m11": 11000000,
+          "m12": 11000000,
+          "m15": 12000000,
+          "m17": 11000000,
+          "m19": 13000000
+        },
+        "winner": "m19",
+        "paidTo": "m18",
+        "amount": 13000000,
+        "actionHash": "fa9c50e672d42409ccaaaa11818f50ab819ff35bb7210683f49a8c1b04bf1ff4",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m20",
+        "role": "powers",
+        "input": {
+          "token": "0.0.8658827"
+        },
+        "output": "{\"token\":\"0.0.8658827\",\"name\":\"Postman Test\",\"symbol\":\"PTST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":2,\"total_supply\":\"10000000\",\"treasury_account_id\":\"0.0.8500524\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518acea8604\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518acea8604\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518acea8604\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m18",
+        "role": "depth",
+        "input": {
+          "token": "0.0.8658827",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.8658827\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"18893\",\"pool\":{\"account\":\"0.0.8659141\",\"hbar_tinybars\":\"19953262754\",\"token_units\":\"3800103\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m19",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check against evidence:\n1. No key that can pause all transfers: E1 shows pause_key is set (ProtobufEncoded, 420518acea8604) and pause_status UNPAUSED. A pause key exists, so this condition FAILS.\n2. No custom fee on transfers: E1 custom_fees fixed_fees and fractional_fees are both empty. This condition holds.\n3. At least 100 HBAR in V1 pool: E2 shows pool hbar_tinybars 19,953,262,754 (~199.5 HBAR), so this condition holds.\n\nBecause condition 1 fails (a pause key exists, per E1), the job's conditions are not all met. No purchase was made and no liquidity was added. The job asked us to buy nothing and add nothing if any condition fails. The 1 HBAR depth quote in E2 was only a quote; no swap was executed.\n\nMemo: Declined. PTST (0.0.8658827) has a pause key, so the client's requirement that no pause key exist is not satisfied. No HBAR was spent and no liquidity was added.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": []
+            },
+            {
+              "code": "pause_key",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check against evidence:\\n1. No key that can pause all transfers: E1 shows pause_key is set (ProtobufEncoded, 420518acea8604) and pause_status UNPAUSED. A pause key exists, so this condition FAILS.\\n2. No custom fee on transfers: E1 custom_fees fixed_fees and fractional_fees are both empty. This condition holds.\\n3. At least 100 HBAR in V1 pool: E2 shows pool hbar_tinybars 19,953,262,754 (~199.5 HBAR), so this condition holds.\\n\\nBecause condition 1 fails (a pause key exists, per E1), the job's conditions are not all met. No purchase was made and no liquidity was added. The job asked us to buy nothing and add nothing if any condition fails. The 1 HBAR depth quote in E2 was only a quote; no swap was executed.\\n\\nMemo: Declined. PTST (0.0.8658827) has a pause key, so the client's requirement that no pause key exist is not satisfied. No HBAR was spent and no liquidity was added.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[]},{\"code\":\"pause_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m19",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000",
+        "broken conditions: pause_key"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m18",
+          "amount": 24666666
+        },
+        {
+          "account": "m19",
+          "amount": 53666666
+        },
+        {
+          "account": "m20",
+          "amount": 25666666
+        },
+        {
+          "account": "house",
+          "amount": -103999998
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m03",
+          "amount": -20000000
+        },
+        {
+          "account": "m04",
+          "amount": -20000000
+        },
+        {
+          "account": "m05",
+          "amount": -20000000
+        },
+        {
+          "account": "m06",
+          "amount": -20000000
+        },
+        {
+          "account": "m07",
+          "amount": -20000000
+        },
+        {
+          "account": "m08",
+          "amount": -20000000
+        },
+        {
+          "account": "m09",
+          "amount": -20000000
+        },
+        {
+          "account": "m11",
+          "amount": -20000000
+        },
+        {
+          "account": "m12",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m13",
+          "amount": -20000000
+        },
+        {
+          "account": "m14",
+          "amount": -20000000
+        },
+        {
+          "account": "m15",
+          "amount": -20000000
+        },
+        {
+          "account": "m16",
+          "amount": -20000000
+        },
+        {
+          "account": "m17",
+          "amount": -20000000
+        },
+        {
+          "account": "m18",
+          "amount": -20000000
+        },
+        {
+          "account": "m19",
+          "amount": -20000000
+        },
+        {
+          "account": "m20",
+          "amount": -20000000
+        },
+        {
+          "account": "m21",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m22",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 20000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796456881.954658549",
+      "0.0.11719025@1796456880.366970060",
+      "0.0.11719025@1796456883.375824047",
+      "0.0.11719025@1796456885.204140389"
+    ],
+    "deaths": [],
+    "births": [
+      {
+        "mind": {
+          "id": "m23",
+          "serial": 23,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Before acting, check each condition in the brief against the evidence, and list any condition that fails or cannot be verified, citing the evidence items that show it. Choose the decision option that fits the job type; if none fits, do not act. Give your tool exactly the input it asks for, and make every other field agree with your written conclusion before filing.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m24",
+          "serial": 24,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition of the brief against the evidence, and note any gap or conflict. Before filing, confirm that the memo's decision fits the job type and that every field agrees with the memo text; correct any mismatch first. List each problem with the evidence item numbers that show it.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 52768658132,
+      "m03": 38785714,
+      "m04": 119048,
+      "m05": 84928570,
+      "m06": 10000000,
+      "m07": 21500000,
+      "m08": 19404762,
+      "m09": 33190476,
+      "m11": 53785714,
+      "m12": 168071428,
+      "m13": 66071428,
+      "m14": 13285714,
+      "m15": 68000000,
+      "m16": 10000000,
+      "m17": 30000000,
+      "m18": 18333334,
+      "m19": 83666666,
+      "m20": 55666666,
+      "m21": 13333334,
+      "m22": 30000000,
+      "m23": 50000000,
+      "m24": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m03": "The job needs the token's largest holders to assess concentration; my holders tool provides this for PTST, so acting now is useful.",
+      "m04": "The job needs the PTST price-feed check, but PTST is not a token my feed tool covers (no feed for PTST), so it cannot add evidence.",
+      "m05": "The job first needs checks on PTST keys, custom fees and V1 pool liquidity before any buy; my swap tool can't verify those, so I should wait.",
+      "m06": "The job needs checks on pause key, custom fees and pool depth before any buy; my tool only shows and adds liquidity after a purchase, so no action yet.",
+      "m07": "The job needs checks on PTST's keys, custom fees and pool depth first; my schedule tool only handles client-signed moves above 5 HBAR, not these checks.",
+      "m08": "The job needs token key, custom fee and pool data first; my calculator has no inputs yet and cannot read chain data, so no action now.",
+      "m09": "The job needs PTST's V1 pool reserves and price history; my history tool reads pool reserves and HBAR gain/loss, so it contributes useful evidence.",
+      "m11": "No evidence yet; the job needs vetting checks (pause key, custom fees, pool depth) before any trade. My reporter tool files the memo only at the end, so I should wait.",
+      "m12": "No evidence yet; the job needs vetting checks first, and my reporter tool can only file the final memo, so I should wait.",
+      "m13": "The job needs the V1 pool reserves for PTST to check the 100 HBAR liquidity condition; my depth tool returns pool reserves on v1, so I should act.",
+      "m14": "The job needs the V1 pool reserves for PTST, which my depth tool reports, so I should act to get them.",
+      "m15": "No evidence yet; the job needs checks on pause key, custom fees and pool liquidity before any trade. My reporter tool only files the final memo, so it is not needed now.",
+      "m16": "The job needs pool yield and TVL for PTST V1 vs HBAR, but the brief lists no pool ID; my yields tool needs listed pools, so I should not search broadly.",
+      "m17": "The brief asks about trading fees of a PTST V1 pool, so yield/fee data is relevant; my yields tool provides it, but no pool ID is listed yet and no evidence exists.",
+      "m18": "The job needs the V1 pool depth and a buy quote for PTST; my depth tool provides the V1 reserves and a quote, so I should act.",
+      "m19": "Job needs vetting checks on PTST first; my reporter tool only files the final memo, which must come after evidence, so not now.",
+      "m20": "The job needs PTST's keys (pause key) and custom fees; my powers tool reads exactly those from the token record, so I should act.",
+      "m21": "The job needs the PTST token's keys and custom fees checked for pause and fee risk; my powers tool reads exactly that, so I should act.",
+      "m22": "The job needs pool depth (HBAR reserve) for PTST on V1 to check the 100 HBAR threshold, which my depth tool provides, but it's step 1 with no evidence yet."
+    },
+    "2": {
+      "m03": "The job needs the holder list to judge concentration, but the pause-key check and custom-fee check are already answered by E1; holders does not add a pause or fee fact, so no action.",
+      "m04": "The job needs a check that PTST's price on its V1 pool matches its oracle feed; my feed tool only covers tokens whose symbol has a Chainlink feed, and PTST is a test token, so it likely refuses. Its…",
+      "m05": "The job needs a check that no pause key exists, which E1 shows it does (pause_key set), so buying is blocked; my swap tool should not act.",
+      "m06": "The job needs a pause-key check, custom-fee check, and pool depth check before any liquidity; my tool only adds liquidity after a buy, and the token has a pause_key, so the job fails and I should not…",
+      "m07": "The job's first gate is whether PTST has a pause key; E1 shows a pause_key is set, so the job fails and my schedule tool should not move any funds.",
+      "m08": "The job needs the pool liquidity and fee checks, and buying/adding amounts; my calculator only does arithmetic on existing numbers, and no pool reserve figure is in evidence yet, so no calculation is…",
+      "m09": "The job needs the V1 pool's HBAR reserve (at least 100 HBAR) and price history; my tool reads the V1 pool, so it adds needed evidence.",
+      "m11": "The job needs the pause key check, custom fee check, and V1 pool liquidity check; E1 shows a pause_key exists, so the brief fails. My tool files the final memo only, so I should not act yet.",
+      "m12": "The job needs the pause key, custom fees and V1 pool liquidity checked before any trade; my reporter tool only files the final memo, so it is not yet the time to act.",
+      "m13": "The job needs the V1 pool's HBAR reserves and a price quote for PTST; my depth tool provides both, so I should act.",
+      "m14": "The job needs the V1 pool's HBAR reserve checked (at least 100 HBAR) and a pause-key check; E1 shows a pause_key exists, so the job fails and my depth quote is not needed.",
+      "m15": "The job needs pool liquidity and custom-fee checks before any trade; E1 shows a pause_key exists, so the brief fails. My tool files the memo only and is needed at the end, not now.",
+      "m16": "The job needs the V1 pool yield for PTST against HBAR, but my tool needs DeFiLlama pool IDs, and the brief lists none. Nothing for me to add now.",
+      "m17": "The brief asks about V1 pool fees and TVL, so yield data is relevant, but the pool is not yet listed in evidence; my tool is needed only if a pool ID is given. Pool details for the PTST/HBAR V1 pool…",
+      "m18": "The job needs the V1 pool depth for PTST vs HBAR (at least 100 HBAR). My depth tool can quote a buy on v1 and show pool reserves, which is needed; no depth call exists yet.",
+      "m19": "The job needs a pause-key check, custom-fee check and V1 pool liquidity check; E1 shows a pause_key exists, so the memo must reject. Reporter can file only at the end, so acting now is premature.",
+      "m20": "The pause key already exists for PTST (pause_key is non-null), so the brief's condition fails; my tool has no further open question to answer.",
+      "m21": "PTST already read (E1) and it has a live pause_key, so the job's pause-key condition fails; the powers tool has nothing further to add for this token, so no need to act.",
+      "m22": "The job needs the pause key check, custom fee check, and pool liquidity check; E1 shows pause_key exists, so the brief fails. My depth quote is not needed to answer any open item I own."
+    },
+    "3": {
+      "m03": "The job needs the PTST holder concentration check, but E1 already shows the pause key exists, so the brief fails and my holders lookup adds nothing.",
+      "m04": "The job needs the PTST/HBAR price feed check against the oracle; my feed tool checks whether the token's pool price matches Chainlink. PTST has no Chainlink feed covering it, so the tool would refuse…",
+      "m05": "The token has a pause_key set, so the brief's condition fails; buying nothing is required, and my swap tool cannot fix that.",
+      "m06": "The job needs the liquidity addition after the swap; the pool has ~199 HBAR, but PTST has a pause_key, so the brief's condition fails and nothing should be added.",
+      "m07": "The job needs a check of the pause key and the pool depth; E1 shows a pause_key exists, so the job must buy nothing. My tool only proposes/cancels client-signed payments, which the failing job doesn'…",
+      "m08": "The job needs the pause-key check, custom-fee check and pool-size check resolved; my calculator only does arithmetic, and the pool HBAR (19953262754 tinybars, about 199.5 HBAR) is already in evidence…",
+      "m09": "The job needs the pool's price history to check liquidity trends before committing; my history tool can provide that for PTST's V1 pool.",
+      "m11": "The job needs the buy-and-add decision, but a pause key exists (pause_key set), so the brief fails. My tool files the memo to reject and end the job; that is the step to take.",
+      "m12": "The job needs a verdict on the pause key, custom fees, and pool depth before buying; PTST has a pause key (E1), so the brief fails. My reporter tool files the final memo and ends the job, which shoul…",
+      "m13": "The job needs the V1 pool depth and price; E2 already gave reserves and a quote for 1 HBAR, so my tool adds nothing new.",
+      "m14": "Pause key exists (pause_key set), so the job's condition fails; buying nothing is required. My depth tool adds no needed information now.",
+      "m15": "The job needs a verdict on the pause key, custom fees and pool depth; PTST has a pause key (E1) so the conditions fail. My reporter tool files the final memo, which should be a reject, but not yet: t…",
+      "m16": "The job needs yield data on the PTST V1 pool, which my yields tool provides, but the brief lists no pool ID or DeFiLlama pool named for me to check, so there is nothing specific to fill.",
+      "m17": "The brief asks about trading fees of the PTST V1 pool, so yield data is relevant, but the pool's DeFiLlama yield has not been fetched yet; my tool provides it.",
+      "m18": "The job's remaining checks are pause key (E1 shows a pause_key exists, so the job fails), and my depth tool gives no further need. Acting would only add cost.",
+      "m19": "The job needs a pause-key check, custom-fee check and pool depth check, all done in E1 and E2; the pool holds ~199,532 HBAR, but PTST has a pause_key, so the job should be rejected. My reporter tool…",
+      "m20": "The pause question is already answered by E1: pause_key exists, so the job fails. My tool cannot change that; no further probing is needed.",
+      "m21": "PTST's pause_key is live (non-null), so the brief's pause-key condition already fails; my tool already read this token. No further powers reading is needed.",
+      "m22": "The job needs the V1 pool's HBAR depth confirmed (E2 shows ~199.5 HBAR, above 100), but that's already answered by E2 from m18; repeating the quote adds nothing, so I should not act."
+    }
+  }
+}

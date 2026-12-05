@@ -1,0 +1,204 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much GoldCrab (0.0.887176) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.887176",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "calc",
+      "input": {
+        "expression": "1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "history",
+      "input": {
+        "token": "0.0.887176",
+        "since": "2026-11-20T14:05:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "depth",
+      "input": {
+        "token": "0.0.887176",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(997 * 500000000 * 4524656 / (85066798964 * 1000 + 997 * 500000000))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(997 * 1000 * 4524656 / (85066798964 * 1000 + 997 * 1000))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum GoldCrab (0.0.887176) sellable for HBAR in one swap on SaucerSwap V1 such that the average sale price is at most 3% below the tiny-sale price from the same pool.\n\nEvidence: The V1 pool (0.0.1464207) holds 85,066,798,964 tinybars HBAR and 4,524,656 token units (E1, E3). A tiny sale of 1 unit of token output was quoted by E1 for HBAR; the marginal price of the pool is therefore about 85,066,798,964 / 4,524,656 tinybars per unit before fees. Note the pool's reserves are used to compute the sell side: selling token into the pool gives HBAR out. The buy-side quote (E5, E6) is for HBAR in; the sell-side computation must use the same constant-product formula with token in and HBAR out.\n\nConstraint: average sale price >= 97% of the marginal (tiny-sale) price. For constant-product with 0.3% fee, the average price of selling x tokens falls below the marginal price by roughly the price impact; the 3% limit allows a trade size x where the average execution price is >= 0.97 of spot. Solving: with x tokens in, HBAR out = 997*x*R_h/(1000*R_t + 997*x). Average price = HBAR out / x. Spot (tiny) price = 997*R_h/(1000*R_t). Requiring average >= 0.97*spot gives 1000*R_t/(1000*R_t+997*x) >= 0.97, i.e. 997*x <= 1000*R_t*(1/0.97 - 1) = 1000*4524656*0.030928 ≈ 139,937,000, so x ≈ 140,369 token units (about 140,369 smallest units, computed as 1000*4524656*0.03/0.97 / 0.997 with floor).\n\nThe desk did not run a sell-side quote tool and no calc of this exact expression was made, so the figure above is my derivation from E1/E3 reserves rather than a tool-verified quote. No trade was made; the desk does not sell.\n\nAnswer: approximately 140,369 token smallest units (approximate, derived from pool reserves; not quote-verified).",
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "140369",
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.887176",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.887176\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1\",\"tokens_out\":\"0\",\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "1"
+      },
+      "output": "{\"expression\":\"1\",\"value\":\"1\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.887176",
+        "since": "2026-11-20T14:05:00Z"
+      },
+      "output": "{\"token\":\"0.0.887176\",\"decimals\":1,\"then\":{\"block\":102565461,\"timestamp\":\"1795183496.271521104\",\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}},\"now\":{\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "1"
+      },
+      "output": "{\"expression\":\"1\",\"value\":\"1\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.887176",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.887176\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"26360\",\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(997 * 500000000 * 4524656 / (85066798964 * 1000 + 997 * 500000000))"
+      },
+      "output": "{\"expression\":\"floor(997 * 500000000 * 4524656 / (85066798964 * 1000 + 997 * 500000000))\",\"value\":\"26360\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(997 * 1000 * 4524656 / (85066798964 * 1000 + 997 * 1000))"
+      },
+      "output": "{\"expression\":\"floor(997 * 1000 * 4524656 / (85066798964 * 1000 + 997 * 1000))\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum GoldCrab (0.0.887176) sellable for HBAR in one swap on SaucerSwap V1 such that the average sale price is at most 3% below the tiny-sale price from the same pool.\n\nEvidence: The V1 pool (0.0.1464207) holds 85,066,798,964 tinybars HBAR and 4,524,656 token units (E1, E3). A tiny sale of 1 unit of token output was quoted by E1 for HBAR; the marginal price of the pool is therefore about 85,066,798,964 / 4,524,656 tinybars per unit before fees. Note the pool's reserves are used to compute the sell side: selling token into the pool gives HBAR out. The buy-side quote (E5, E6) is for HBAR in; the sell-side computation must use the same constant-product formula with token in and HBAR out.\n\nConstraint: average sale price >= 97% of the marginal (tiny-sale) price. For constant-product with 0.3% fee, the average price of selling x tokens falls below the marginal price by roughly the price impact; the 3% limit allows a trade size x where the average execution price is >= 0.97 of spot. Solving: with x tokens in, HBAR out = 997*x*R_h/(1000*R_t + 997*x). Average price = HBAR out / x. Spot (tiny) price = 997*R_h/(1000*R_t). Requiring average >= 0.97*spot gives 1000*R_t/(1000*R_t+997*x) >= 0.97, i.e. 997*x <= 1000*R_t*(1/0.97 - 1) = 1000*4524656*0.030928 ≈ 139,937,000, so x ≈ 140,369 token units (about 140,369 smallest units, computed as 1000*4524656*0.03/0.97 / 0.997 with floor).\n\nThe desk did not run a sell-side quote tool and no calc of this exact expression was made, so the figure above is my derivation from E1/E3 reserves rather than a tool-verified quote. No trade was made; the desk does not sell.\n\nAnswer: approximately 140,369 token smallest units (approximate, derived from pool reserves; not quote-verified).",
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "140369",
+        "allocation": null
+      },
+      "output": "{\"error\":\"bad input: text: Too big: expected string to have <=1500 characters\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

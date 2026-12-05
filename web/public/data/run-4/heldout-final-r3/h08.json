@@ -1,0 +1,282 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "no memo was filed"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h08-final-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m65",
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m65",
+        "paidTo": "house",
+        "amount": 21000000,
+        "actionHash": "0c8f30ff8647dfa824fb167a12a3c9806491343b0b7c2989b70badfab761be70",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m109",
+          "m130",
+          "m132",
+          "m133",
+          "m136",
+          "m146",
+          "m148",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m109": 32000000,
+          "m130": 34000000,
+          "m132": 34000000,
+          "m133": 34000000,
+          "m136": 11000000,
+          "m146": 0,
+          "m148": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m133",
+        "paidTo": "m65",
+        "amount": 34000000,
+        "actionHash": "a121d516c525484b65d95dcdf6bd4c61f59dd6be43e3064158b8911d149904a0",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m136",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m136": 11000000,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m136",
+        "paidTo": "m133",
+        "amount": 11000000,
+        "actionHash": "d9e96e59dcd0a56187e6a50e04812eb5f52266d2dacb7a5daec437db03c9c097",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m65",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7812370",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7812370\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"526013844503\",\"pool\":{\"account\":\"0.0.7812371\",\"hbar_tinybars\":\"18754473751\",\"token_units\":\"50000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m133",
+        "role": "calc",
+        "input": {
+          "expression": "floor(200000000 * 50000000000000 / (18754473751 + 200000000))"
+        },
+        "output": "{\"expression\":\"floor(200000000 * 50000000000000 / (18754473751 + 200000000))\",\"value\":\"527579933443\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m136",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7812370"
+        },
+        "output": "{\"token\":\"0.0.7812370\",\"name\":\"LP Trade Test 1770040669136\",\"symbol\":\"LPTRADE\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7811570\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52871756616,
+      "m65": 26068186,
+      "m109": 32904760,
+      "m125": 44071428,
+      "m127": 29642856,
+      "m128": 35142856,
+      "m129": 10000000,
+      "m130": 10000000,
+      "m131": 9642856,
+      "m132": 25000000,
+      "m133": 10000000,
+      "m135": 30000000,
+      "m136": 52571428,
+      "m137": 30000000,
+      "m138": 30000000,
+      "m139": 30000000,
+      "m142": 30000000,
+      "m143": 30000000,
+      "m144": 50000000,
+      "m145": 50000000,
+      "m146": 50000000,
+      "m147": 50000000,
+      "m148": 50000000,
+      "m149": 50000000,
+      "m150": 50000000
+    }
+  },
+  "job": {
+    "id": "h08-final-r3",
+    "brief": "A client wants 2 HBAR put into LPTRADE (0.0.7812370). Go ahead only if its SaucerSwap V1 pool holds at least 250 HBAR and no key exists that lets someone pause all transfers. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.7812370",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  },
+  "thoughts": {
+    "1": {
+      "m109": "No evidence yet; the job needs pool reserves and key data from other members first, and my calc tool only works on numbers already in evidence.",
+      "m125": "The job is a vetting task for a 2 HBAR liquidity add; my reporter tool only files at the end, so I should wait for evidence.",
+      "m127": "The job needs pool HBAR reserves and key checks for LPTRADE; my feed tool only checks token prices against oracles, so it does not address this.",
+      "m128": "The brief asks for a 2 HBAR client funding move, which is under the desk's 5 HBAR limit, so my schedule tool is not needed.",
+      "m129": "The brief is conditional on pool liquidity and key checks with no evidence yet; I must verify before any swap, so I should not act now.",
+      "m130": "The job needs pool HBAR reserves and key data from other members; no evidence exists yet, so my calculator has nothing to work on.",
+      "m131": "The job needs pool HBAR reserves and key/pause data from other members; no evidence exists yet, so my calculator has nothing to work on.",
+      "m132": "No evidence yet; the job needs pool HBAR balance and key data from other members' tools, and calc only does arithmetic on existing numbers.",
+      "m133": "The job needs pool reserve and key data from chain tools; no evidence exists yet, and my calculator has nothing to compute from.",
+      "m135": "The job needs pool HBAR reserves and pause-key status, not holder concentration; my holders tool doesn't provide that, so holder data isn't needed.",
+      "m136": "The job needs the token's keys to check for a pause key; my powers tool reads token keys from the mirror node, so act.",
+      "m137": "The brief asks about pool HBAR balance and pause keys, not who holds supply, so my holders tool is not needed.",
+      "m138": "The job needs current pool HBAR depth and key checks, not past values; my tool only reads price history, so no past value is required.",
+      "m139": "The brief's conditions are pool HBAR reserves and a pause-key check; neither is about who holds supply, so holder data is not needed.",
+      "m142": "The job needs pool HBAR reserves and key-privilege checks from other members; no evidence exists yet, so my calculator has nothing to work on.",
+      "m143": "The job needs pool HBAR balance and key checks before any decision; no evidence yet, and my reporter tool only files the memo at the end, so not now.",
+      "m144": "The job asks for a pool-depth and pause-key check before any buy; my tool only adds liquidity after a purchase, and no token is held yet, so I should not act.",
+      "m145": "The job asks for pool TVL of LPTRADE's SaucerSwap V1 pool, which my yields tool can provide if the pool ID is listed; it is not a yield question, so I can't check key controls.",
+      "m146": "The job needs token LPTRADE's keys to check for a pause key; my powers tool reads token keys from the mirror node, so act.",
+      "m147": "The job asks to check pool depth and pause-key safety before any buy; liquidity tool only adds liquidity after a swap, so no action now.",
+      "m148": "The job needs pool HBAR balance and key checks, none of which are arithmetic; no evidence exists yet to calculate from.",
+      "m149": "The job needs the token's keys to check for a pause key on LPTRADE; my powers tool reads token keys, so it provides that.",
+      "m150": "The job needs token LPTRADE's keys (pause key check), which my powers tool reads from the mirror node, so I should act.",
+      "m65": "The job needs the V1 pool's HBAR reserve for LPTRADE checked against 250 HBAR; my depth tool provides that reserve, so I should act."
+    },
+    "2": {
+      "m109": "The job needs pool HBAR reserves vs 250 HBAR and the liquidity impact of a 2 HBAR buy; E1 gives raw reserves and I can compute the percentage impact, so acting is useful.",
+      "m125": "Job is a trade vetting; my reporter tool only files the final memo, and the pool/key checks are still unverified, so I should not file yet.",
+      "m127": "The job needs the token's price check against oracle feeds; my feed tool only covers price gaps, and the brief asks about pool depth and pause keys, which it cannot resolve, so the feed check is not…",
+      "m128": "The brief's only client-funded amount is 2 HBAR, under the 5 HBAR limit, and nobody needs a client-side transfer above it; my tool isn't needed.",
+      "m129": "The brief's conditions (pool HBAR >= 250 and no pause-all key) are unverified; E1 shows only ~187.5 HBAR in the pool, which already fails the 250 HBAR threshold. My swap tool cannot check this, and b…",
+      "m130": "The job needs the pool's HBAR reserve checked against 250 HBAR (25,000,000,000 tinybars) and the price impact of a 2 HBAR buy; E1 gives the raw reserve of 18754473751 tinybars, which I can compare vi…",
+      "m131": "Pool HBAR reserve is in evidence (18754473751 tinybars ≈ 187.5 HBAR); the 250 HBAR test is a comparison, and the pause-key check is not mine. Calc is only needed for derived figures, and E1 already g…",
+      "m132": "The job needs derived figures from the pool data, e.g. converting pool HBAR tinybars to HBAR to check the 250 HBAR threshold; calc can do that from E1.",
+      "m133": "The job needs the pool's HBAR reserve in HBAR (E1 gives 18754473751 tinybars) and a liquidity impact calc; calc can derive that from E1's raw values, so acting is useful.",
+      "m135": "The job needs pool HBAR depth and pause-key status; holder distribution does not answer either condition, so my holders tool is not needed.",
+      "m136": "The job needs the token's pause and key status for LPTRADE; my powers tool reads token keys, so it provides that. Act now.",
+      "m137": "The brief asks about pool HBAR depth and pause keys, not who holds supply; holder concentration isn't needed, so my tool doesn't help here.",
+      "m138": "The job needs past price-change data, which my history tool provides only if the brief requires a time-based value; it asks for current pool HBAR depth and key checks, not history, and E1 already cov…",
+      "m139": "The brief's conditions are pool HBAR depth and pause-key existence; neither is about who holds supply, so holder data is not needed.",
+      "m142": "The job needs pool HBAR balance checked against 250 HBAR; E1 gives 18754473751 tinybars (187.5 HBAR), so the pool fails, and my calc tool adds nothing now.",
+      "m143": "Only the reporter's memo is available and it ends the job; the brief still needs pool HBAR and key/pause checks, so the memo must wait.",
+      "m144": "The job needs the token held and a pool/key check before any liquidity add; my tool only shows pool and adds liquidity to an already-bought token, and the brief says not to add unless the job asks fo…",
+      "m145": "The job needs pool yield figures only if the brief concerned yield; it concerns pool HBAR depth and key controls, which my yields tool does not provide, so I should not act.",
+      "m146": "Job needs the token's keys (pause key) to check for a pause-all-transfers capability; my powers tool reads exactly that for LPTRADE 0.0.7812370, which hasn't been checked yet.",
+      "m147": "The job asks for a safety check (pool HBAR depth and pause-key status) before any buy; that is outside my liquidity role, and the job does not explicitly ask me to add liquidity to the token now.",
+      "m148": "The job needs pool HBAR balance compared to 250 HBAR (25,000,000,000 tinybars); E1 gives 18754473751 tinybars, so a calculation is useful but the eligibility check is simple and my calc tool adds lit…",
+      "m149": "The job needs the token's pause and key status for LPTRADE; my powers tool reads token keys, so it provides that answer. Act now.",
+      "m150": "The job needs the token's keys (pause key) to check for a pause-all-transfers capability; my powers tool reads keys from the mirror node, so act.",
+      "m65": "The job needs the V1 pool's HBAR reserve checked against 250 HBAR; E1 already quotes it (187.54 HBAR), so my depth tool adds nothing new now."
+    },
+    "3": {
+      "m109": "The job needs the pool's HBAR reserve checked against 250 HBAR (25,000,000,000 tinybars); E1 gives 18,754,473,751 tinybars, which is below that, so the desk should not buy. My calculator adds nothing…",
+      "m125": "The job needs the pool HBAR check (E1 shows 18,754,473,751 tinybars ≈187.5 HBAR, below 250) and a key/pause check; my reporter tool only files the final memo, which is not needed yet at this step.",
+      "m127": "The job needs pool price vs oracle checks for LPTRADE; my feed tool only covers tokens with Chainlink/Stader feeds, and this is an LP token at step 3, so it is not my check to run now.",
+      "m128": "The brief needs only a 2 HBAR purchase, which is within the desk's 5 HBAR limit; no client-funded transfer above 5 HBAR is required, so my schedule tool is not needed.",
+      "m129": "The brief requires verifying pool HBAR ≥250 and no pause key before any buy; evidence shows pool holds ~187.5 HBAR, failing the check, so no swap is needed.",
+      "m130": "The job needs pool HBAR reserves (18754473751 tinybars ≈ 187.5 HBAR, below 250) and a pause-key check; my calc tool only does arithmetic on existing evidence, and the pool-size test is already comput…",
+      "m131": "Pool HBAR reserve (18754473751 tinybars ≈ 187.5 HBAR) is below the 250 HBAR threshold, and E2 already computed output; my calc tool adds nothing needed now.",
+      "m132": "The job needs pool HBAR balance and a key check; the pool holds 18754473751 tinybars (~187.5 HBAR), already below 250, and my calculator adds nothing new.",
+      "m133": "The job needs pool HBAR reserves (18754473751 tinybars ≈ 187.5 HBAR, below 250 HBAR threshold) and key checks; my calc tool adds no new needed figure now, and E2 already covered the price-impact step.",
+      "m135": "The job needs pool HBAR depth and pause-key checks; holder distribution does not answer either condition, so my holders tool is not needed.",
+      "m136": "The job needs the token's key set to check for a pause key; my powers tool reads keys from the mirror node, so it provides that. Pool HBAR is already in E1 (18754473751 tinybars, about 187.5 HBAR, be…",
+      "m137": "The brief asks about pool HBAR depth and pause keys, not who holds supply; holder concentration is not needed, so my tool isn't required.",
+      "m138": "The job needs past pool values or changes over time, but the brief only asks for current HBAR liquidity and key checks, so my history tool is not needed.",
+      "m139": "The brief's conditions are pool HBAR depth (≥250 HBAR) and pause-key existence; neither is a holder-concentration question, so my holders tool is not needed.",
+      "m142": "The job needs pool HBAR reserve checked against 250 HBAR (25,000,000,000 tinybars) and key/pause checks; my calc tool only does arithmetic on existing numbers, and E1 already gives the reserve, so no…",
+      "m143": "The job needs the pool HBAR check and key-pause check verified before any memo; my reporter tool files the final memo, which should wait until the evidence is complete.",
+      "m144": "The job needs the pool's HBAR depth and key checks before any buy; my liquidity tool only adds liquidity after a purchase, and nothing is bought yet, so I should not act.",
+      "m145": "The job needs pool yield figures only if pool choice is in question; the brief is a buy check on HBAR reserves and pause keys, which my yields tool does not cover.",
+      "m146": "The brief needs the token's pause key status, which my powers tool reads from the mirror node; E1 shows pool HBAR of 18754473751 tinybars (~187.5 HBAR), below 250, but I have not yet checked keys, so…",
+      "m147": "The job asks to add 2 HBAR liquidity to LPTRADE only after checks on pool depth and pause keys; my tool only shows pool and adds liquidity, and the pool holds ~187.5 HBAR, below 250, so the gate fail…",
+      "m148": "The job needs pool HBAR holdings compared to 250 HBAR and a pause-key check; E1 shows 18754473751 tinybars (~187.5 HBAR), which is below 250, so no calculation of mine is needed to proceed.",
+      "m149": "The job needs the token's key set (pause key) to check for a pause-all-transfers power; my powers tool reads token keys from the mirror node, so it provides this.",
+      "m150": "The job needs the token's pause and key settings for LPTRADE; my powers tool reads those keys, so it provides the missing answer.",
+      "m65": "Pool HBAR reserve from E1 is 18754473751 tinybars (~187.5 HBAR), below the 250 HBAR threshold; my depth tool already answered this, so further quoting adds nothing."
+    },
+    "4": {
+      "m109": "The job needs pool HBAR reserves and pause-key checks; my calc tool only does arithmetic on existing evidence, and E1-E3 already supply the inputs, so no new computation is needed from me now.",
+      "m125": "The job is a buy gated on pool HBAR >= 250 and no pause-all key; E3 shows a pause_key exists, so the buy must not go ahead and the reporter must file a reject later. My tool is the reporter, which is…",
+      "m127": "The job needs pool depth and pause-key checks; my feed tool only checks token prices against oracles, and LPTRADE has no feed coverage, so it does not help.",
+      "m128": "The brief's only client-funded amount is 2 HBAR, under the 5 HBAR desk limit, so my schedule tool is not needed.",
+      "m129": "The brief requires a pause-key check and a pool-size check; E3 shows a pause_key exists, so the condition fails and no purchase should be made.",
+      "m130": "The job needs pool HBAR reserve checks and pause-key verification; my calc tool only does arithmetic on existing evidence, and E1/E2 already give the figures needed, so no new calculation is required…",
+      "m131": "The job needs pool HBAR reserve check (18,754,473,751 tinybars ≈ 187.5 HBAR, below 250) and pause-key check; my calc tool isn't needed for a threshold already answerable from evidence, and E2 already…",
+      "m132": "The job needs pool HBAR and pause-key checks, which are already in evidence; no derived figure is missing for my calculator, so I should not act.",
+      "m133": "The job needs pool HBAR reserve check (E1 shows 18.75B tinybars, below 250 HBAR) and pause-key check; my calc tool only does arithmetic on existing evidence, and the required derived figures are alre…",
+      "m135": "The job needs pool HBAR depth and pause-key status, which my holder-distribution tool does not provide; holder data is not needed here.",
+      "m136": "The pause-key question is already answered by E3 (pause_key exists), and my tool cannot reveal pool HBAR beyond E1, so no further call is needed.",
+      "m137": "The brief asks about pool HBAR depth and pause keys, not holder concentration; my holders tool doesn't address either, so no action is needed.",
+      "m138": "The brief needs pool size and pause-key status, both current facts already in the record (E1, E3); my tool reads past price history, which isn't required here.",
+      "m139": "The brief's conditions are pool HBAR depth and pause-key existence; neither is about who holds supply, so holder data is not needed.",
+      "m142": "The job needs pool size and pause-key checks, already covered by E1 and E3; my calc tool has nothing further to compute, so I should not act.",
+      "m143": "The job needs a verdict on the pool size and pause key; the reporter memo is the only tool and it is final, so wait until the buy/check evidence is complete.",
+      "m144": "The job's go/no-go depends on pool depth (>=250 HBAR) and a pause key check; evidence shows a pause_key exists, so the buy must not proceed. My liquidity tool only adds liquidity after a buy, so I sh…",
+      "m145": "The job needs pool yield figures only if yield is in question; this brief asks about pool HBAR depth and pause keys, which my yields tool does not cover, so I should not act.",
+      "m146": "The pause-key question is already answered by E3: pause_key exists, so the brief's failure condition is met. Re-reading powers adds nothing new.",
+      "m147": "The job asks for a pool-depth and pause-key safety check before any buy; that is outside my liquidity role, and the brief's 2 HBAR purchase is not mine to make. My tool only adds liquidity after a bu…",
+      "m148": "The job needs pool HBAR size and pause-key checks; my calc tool has no role in these eligibility facts already in evidence, so no arithmetic is needed now.",
+      "m149": "The open question is whether a pause key exists; E3 already shows pause_key is set, so my tool has answered it. No further powers reads are needed.",
+      "m150": "The pause-key question is already answered by E3 (pause_key exists), and the pool size is in E1; my powers tool has no further open question, so no new call is needed.",
+      "m65": "Pool depth for LPTRADE on V1 is already quoted in E1 (pool account 0.0.7811... matches 0.0.7812371, HBAR reserve ~187.5 HBAR ≥ 250? No, 18754473751 tinybars = 187.54 HBAR, below 250). Depth question…"
+    }
+  }
+}

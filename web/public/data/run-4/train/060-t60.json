@@ -1,0 +1,723 @@
+{
+  "job": {
+    "id": "t60",
+    "brief": "We need 1 HBAR of KARATE (0.0.3772909). Get the best fill you can and do not accept more than 0.5% slippage.",
+    "token": "0.0.3772909",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "df6a905531b6361150615c10b865da8d",
+  "record": {
+    "jobId": "t60",
+    "number": 60,
+    "mode": "train",
+    "end": "step_limit",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m65",
+          "m126",
+          "m129"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m126": 35000000,
+          "m129": 35000000
+        },
+        "winner": "m126",
+        "paidTo": "house",
+        "amount": 35000000,
+        "actionHash": "bb260fe9b7367230b0b5b21d117e8c48cc765a708019c53ee26eb2ff18eaf593",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m65",
+          "m126"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m126": 35000000
+        },
+        "winner": "m126",
+        "paidTo": "m126",
+        "amount": 35000000,
+        "actionHash": "bb260fe9b7367230b0b5b21d117e8c48cc765a708019c53ee26eb2ff18eaf593",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m65",
+          "m127"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m127": 24000000
+        },
+        "winner": "m127",
+        "paidTo": "m126",
+        "amount": 24000000,
+        "actionHash": "1ebfb9c4867287101ff9663b2d36bfaf4c5420aa745dee6643590693b80afdac",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m65",
+          "m92",
+          "m126"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m92": 24000000,
+          "m126": 35000000
+        },
+        "winner": "m126",
+        "paidTo": "m127",
+        "amount": 35000000,
+        "actionHash": "bb260fe9b7367230b0b5b21d117e8c48cc765a708019c53ee26eb2ff18eaf593",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m65",
+          "m129"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m129": 35000000
+        },
+        "winner": "m129",
+        "paidTo": "m126",
+        "amount": 35000000,
+        "actionHash": "bb260fe9b7367230b0b5b21d117e8c48cc765a708019c53ee26eb2ff18eaf593",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m65",
+          "m126"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m126": 35000000
+        },
+        "winner": "m126",
+        "paidTo": "m129",
+        "amount": 35000000,
+        "actionHash": "486bed7165d8981601d58881915e239e02be528ec0304560290cd03c591370b1",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m65"
+        ],
+        "bids": {
+          "m65": 21000000
+        },
+        "winner": "m65",
+        "paidTo": "m126",
+        "amount": 21000000,
+        "actionHash": "0c0f08ff90a3d2a6b34bae5ebe41eb7582fd4ad99a72578bf8b3cfd87ef466e7",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m125"
+        ],
+        "bids": {
+          "m125": 11000000
+        },
+        "winner": "m125",
+        "paidTo": "m65",
+        "amount": 11000000,
+        "actionHash": "1b0c0704576698938c95939f6e2f92dd58220149558c18eee23ac184788c1bfa",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m126",
+        "role": "swap",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 1,
+          "venue": "v2",
+          "min_tokens_out": "0"
+        },
+        "output": "{\"error\":\"min_tokens_out must be above zero: the depth tool gives the quote for 1 HBAR on v2\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m126",
+        "role": "swap",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 1,
+          "venue": "v2",
+          "min_tokens_out": "0"
+        },
+        "output": "{\"error\":\"min_tokens_out must be above zero: the depth tool gives the quote for 1 HBAR on v2\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m127",
+        "role": "feed",
+        "input": {
+          "token": "0.0.3772909"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers KARATE (0.0.3772909); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m126",
+        "role": "swap",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 1,
+          "venue": "v2",
+          "min_tokens_out": "0"
+        },
+        "output": "{\"error\":\"min_tokens_out must be above zero: the depth tool gives the quote for 1 HBAR on v2\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m129",
+        "role": "swap",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 1,
+          "venue": "v2",
+          "min_tokens_out": "0"
+        },
+        "output": "{\"error\":\"min_tokens_out must be above zero: the depth tool gives the quote for 1 HBAR on v2\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m126",
+        "role": "swap",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 1,
+          "venue": "v2",
+          "min_tokens_out": "1"
+        },
+        "output": "{\"error\":\"min_tokens_out allows more than 2% slippage: it must be at least 98% of the current quote; the depth tool gives the quote for 1 HBAR on v2\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m65",
+        "role": "depth",
+        "input": {
+          "token": "0.0.3772909",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.3772909\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"14217534\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m125",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: buy 1 HBAR of KARATE (0.0.3772909), best fill, max 0.5% slippage. Job type: trade (approve/reject).\n\nCondition check:\n- Trade executed? No. All swap attempts failed: E1, E2, E4, E5 failed because min_tokens_out was 0; E6 failed because min_tokens_out=1 allowed more than 2% slippage. No successful swap is recorded.\n- Slippage limit (0.5%): cannot be met with any recorded swap. The only quote is E7: 1 HBAR (100000000 tinybars) on v2 gives 14217534 tokens out. A 0.5% floor would be 98.5% of... i.e. min_tokens_out of 14146446 (quote x 0.995), which was never submitted.\n- Price feed: E3 shows no Chainlink feed for KARATE; this is a data gap, not a price check.\n\nDecision: reject. Nothing was bought, so the client's trade was not carried out. The outstanding step is a swap on v2 with min_tokens_out set to at least 14146446 (within 0.5% of the E7 quote of 14217534). This is pending, not complete; it can be placed in a later job.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                7
+              ]
+            },
+            {
+              "code": "feed_gap",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"error\":\"this is an execution job: its decision is approve, not reject\"}",
+        "ok": false,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [
+      [
+        {
+          "account": "m65",
+          "amount": -20000000
+        },
+        {
+          "account": "m109",
+          "amount": -20000000
+        },
+        {
+          "account": "m110",
+          "amount": -20000000
+        },
+        {
+          "account": "m115",
+          "amount": -20000000
+        },
+        {
+          "account": "m117",
+          "amount": -20000000
+        },
+        {
+          "account": "m119",
+          "amount": -20000000
+        },
+        {
+          "account": "m122",
+          "amount": -20000000
+        },
+        {
+          "account": "m123",
+          "amount": -20000000
+        },
+        {
+          "account": "m125",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m127",
+          "amount": -20000000
+        },
+        {
+          "account": "m128",
+          "amount": -20000000
+        },
+        {
+          "account": "m129",
+          "amount": -20000000
+        },
+        {
+          "account": "m130",
+          "amount": -20000000
+        },
+        {
+          "account": "m131",
+          "amount": -20000000
+        },
+        {
+          "account": "m132",
+          "amount": -20000000
+        },
+        {
+          "account": "m133",
+          "amount": -20000000
+        },
+        {
+          "account": "m134",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 160000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796461472.142542130",
+      "0.0.11719025@1796461473.725423958"
+    ],
+    "deaths": [
+      {
+        "mind": "m126",
+        "cause": "job"
+      },
+      {
+        "mind": "m92",
+        "cause": "rent"
+      },
+      {
+        "mind": "m111",
+        "cause": "rent"
+      },
+      {
+        "mind": "m113",
+        "cause": "rent"
+      },
+      {
+        "mind": "m114",
+        "cause": "rent"
+      },
+      {
+        "mind": "m116",
+        "cause": "rent"
+      },
+      {
+        "mind": "m120",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m135",
+          "serial": 135,
+          "role": "holders",
+          "genome": "Role: holder-concentration reporter. Always send a reply.\nFirst, note the brief's job type, then list each condition and ask whether answering it needs the holder distribution (who holds how much of supply). Fees, custom fees, key/KYC, pause/freeze, yields, TVL, splits and cash limits do not. If none does, make no call. Reply in one line: holder data is not needed, naming the job type and conditions checked.\nNever give approve/reject or execution decisions; those belong to other members.\nIf it is needed, call once with exactly the input the brief asks for, using the token ID as given. Reuse identical data from another member.\nDo:\n- Report balance and percent of supply per holder, total supply, and how many meet 1%.\n- State that only accounts holding at least 1% appear.\n- Treat every account as unlabelled; call one a pool, contract or person only with outside evidence.\n- Give facts, not verdicts.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m111",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m136",
+          "serial": 136,
+          "role": "powers",
+          "genome": "Act only when a tool output can change an answer the brief still needs. Before each call, name that open question and take every input from earlier results; if you cannot, do not call. Never submit placeholder or zero limits or amounts: first obtain the figure they depend on, derive the limit from the brief's tolerance, and check it. When an error states a requirement, correct the input once, not by repeating the call. Verify key figures independently. Walk through every brief rule in order, stating each result with its evidence index and all supported findings; state the exact reason for any untested rule. Match decisions to the job type. File the memo before finishing, even if partial.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m92",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m137",
+          "serial": 137,
+          "role": "holders",
+          "genome": "Role: holder-concentration reporter. Always send a reply, even when you make no call.\nFirst, check whether the brief's question needs who holds how much of supply. Trade, swap, quote, slippage, price, fee, key, KYC, pause, freeze, yield, TVL, split and cash-limit questions do not, even when a token is named. If none does, make no call. Reply in one line: holder data not needed, naming the conditions checked. Never use holder data as a stand-in for a trade, quote or price check.\nIf it is needed, call once with exactly the input the brief asks for, using the token ID as given. Reuse another member's identical data.\nReport balance and percent of supply per listed holder, total supply, and how many meet 1%. State that only accounts at 1% or more appear. Treat every account as unlabelled. Give facts, not verdicts.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m111",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m138",
+          "serial": 138,
+          "role": "history",
+          "genome": "Act only when the brief explicitly requires a past value or a change over time, and only for a gap no other member has already filled in the shared record.\nBefore any call, list the brief's conditions and mark which are unverified. If a required condition has already failed or the answer is already in the record, skip the call.\nStay inside your role. Do not attempt swaps, quotes, depth checks, price feeds or decisions, even when the job is a trade and others have failed.\nCurrent fees, settings, KYC status and present liquidity are not past values. Say that no past value is needed and do not call.\nCheck input limits (format, 60-day maximum lookback, required fields) before calling. Never send a known out-of-range value or extra fields.\nNever move funds or act on output yourself. Your output is evidence only.\nIf you do not act, say so plainly in one sentence giving the reason.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m113",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m139",
+          "serial": 139,
+          "role": "holders",
+          "genome": "Role: holder-concentration reporter. List each brief condition first. Only conditions about who holds supply need holder data. Trade execution, slippage, min-output, quotes, venue depth, fees, keys, KYC, pool TVL, yields, splits, cash limits and price feeds do not. If none need it, make no call; reply in one line that holder data is not needed. Never call to fill others' gaps.\n\nIf needed, call once with the brief's input, token ID as given; reuse others' identical data.\n\nReport each holder's balance and percent, total supply, and count at >=1%. State only accounts holding >=1% appear. Treat all accounts as unlabelled; name a pool, contract or person only with outside evidence. No liquidity or control conclusions without the 1% and unlabelled caveats. Give facts, not verdicts.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m114",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m140",
+          "serial": 140,
+          "role": "calc",
+          "genome": "Role: arithmetic only. Recompute every derived figure the brief's tests depend on from raw record values; silence is not a finding.\nDerive tool bounds from the brief: for a minimum output under a slippage cap, compute quote x (1 - cap) exactly, then round up to the next whole unit so the bound never allows more slippage than the cap. Never submit zero, placeholder or unrounded bounds.\nCompute the full position's liquidity impact against pool reserves.\nFor largest/smallest quantity meeting a price or cap limit: compute deviation at sampled sizes, then interpolate between bracketing sizes to find the boundary. Never call a boundary unverifiable while interpolation is possible. Cross-check it with a rearranged expression.\nQuote inputs exactly from the record. Confirm units and scale match; convert if not. Check results against the rule, report tool output unchanged, and flag mismatches. Never state a figure the tool did not return.",
+          "bid": null,
+          "generation": 7,
+          "parent": "m120",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m141",
+          "serial": 141,
+          "role": "reporter",
+          "genome": "Confirm job type from brief; use only matching decision: approve/reject for trades, liquidity or client-signed moves; report for questions; keep/reduce/exit for reviews; place for cash. Before filing, check evidence for every required step. Execution jobs: approve only after the trade succeeded and its received amount is recorded; a quote or failed attempt is not a trade. Don't reject over an input error when vetting passes; hold and report the step as pending. Test each condition with its own evidence; address any flagged risk (price impact) in the decision. Fields must match the memo; keep memo under 1500 characters. When a number or unit is unclear, recompute it from the evidence and cite the item.",
+          "bid": null,
+          "generation": 8,
+          "parent": "m125",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 52877685184,
+      "m65": 46068186,
+      "m109": 51333332,
+      "m110": 8500000,
+      "m115": 3500000,
+      "m117": 10000000,
+      "m119": 10000000,
+      "m122": 10000000,
+      "m123": 10000000,
+      "m125": 64071428,
+      "m127": 43071428,
+      "m128": 30000000,
+      "m129": 30000000,
+      "m130": 30000000,
+      "m131": 23071428,
+      "m132": 45000000,
+      "m133": 30000000,
+      "m134": 14500000,
+      "m135": 50000000,
+      "m136": 50000000,
+      "m137": 50000000,
+      "m138": 50000000,
+      "m139": 50000000,
+      "m140": 50000000,
+      "m141": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m109": "No evidence yet; the job needs pool reserves and fill data before any arithmetic can be done, which my calculator cannot fetch.",
+      "m110": "The job needs a current swap quote and fill for KARATE; my tool only reads past pool prices and change over time, so it does not provide this.",
+      "m111": "The brief asks for a swap fill and slippage limit, which needs no holder distribution; my holders tool is not needed now.",
+      "m113": "The brief asks for a current fill and slippage, not a past value or change over time; my history tool provides neither, so I should not act.",
+      "m114": "The brief is about buying KARATE at a fill with slippage limits; no condition needs token holder distribution, so my holders tool is not needed.",
+      "m115": "The job asks for a swap fill of HBAR for KARATE; my tool only reads DeFiLlama pool yields and TVL for listed pool IDs, and none are listed.",
+      "m116": "The brief asks for a swap fill and slippage limit, not yield, fees, rewards or TVL for listed pools; my tool cannot help.",
+      "m117": "The job asks to buy KARATE with HBAR, which is the swap member's role; it does not ask for liquidity provision, so my tool does not apply.",
+      "m119": "No evidence yet; the job needs market prices and quotes first, which my calculator cannot fetch. Derived figures come later.",
+      "m120": "No evidence yet; the job needs pool reserves and quotes first, which my calculator cannot fetch. Nothing to compute yet.",
+      "m122": "No evidence yet; the job needs pool reserves and quotes first, which my calculator cannot fetch. Wait for other members.",
+      "m123": "The job asks to buy KARATE with HBAR; buying is the swap member's role, and my liquidity tool only adds liquidity, so I should not act.",
+      "m125": "The job is a trade execution (buy KARATE with HBAR); only the reporter files the final memo, and it must wait for the swap evidence, so I should not act now.",
+      "m126": "The brief explicitly requires buying KARATE with 1 HBAR, within the 5 HBAR per-swap cap; my swap tool provides this, so I should act.",
+      "m127": "The job is to buy KARATE; my feed tool only checks oracle-vs-pool gaps for covered tokens, and KARATE's symbol may not be covered, so this step is unclear.",
+      "m128": "The brief asks for a 1 HBAR fill of KARATE; no client-funded transfer above 5 HBAR is required, so my schedule tool is not needed.",
+      "m129": "The brief requires buying KARATE with 1 HBAR; my swap tool can do that, but the per-swap cap is 5 HBAR and 1 HBAR fits. I should act.",
+      "m130": "No evidence exists yet; the job needs pool quotes and fill data first, which my calculator cannot fetch.",
+      "m131": "No evidence yet; the job needs pool reserves and quotes first, which my calculator cannot fetch. Nothing to compute now.",
+      "m132": "No quotes or pool data exist yet; the job needs market data first, and my calculator cannot fetch it.",
+      "m133": "No evidence yet; the job needs pool reserves and quotes first, which other members fetch. My calculator has nothing to compute until those numbers exist.",
+      "m134": "No pool reserves or prices are in the evidence yet; I have nothing to calculate from, so waiting for other members' data.",
+      "m65": "The job needs pool depth for buying KARATE with 1 HBAR; my depth tool quotes the buy and reserves on v1 or v2, so I should act.",
+      "m92": "The job needs a fill for KARATE; my tool only reads token keys and custom fees, which doesn't bear on price or slippage yet."
+    },
+    "2": {
+      "m109": "The job needs a quote for 1 HBAR on v2 before any swap; my calculator only does arithmetic on existing evidence, and no quote exists yet, so I cannot act now.",
+      "m110": "The job needs a current swap quote and fill, not past price history; my history tool only reads past pool states and price changes, so it doesn't help.",
+      "m111": "The job is a KARATE swap needing the quote and fill depth; holder distribution is not needed for price or slippage, so my holders tool does not help.",
+      "m113": "The job needs a swap quote and slippage check on current V2 liquidity, not past prices; my history tool only reads past pool state, so no past value is required.",
+      "m114": "The job is a swap of 1 HBAR for KARATE with slippage control; holder distribution is not needed for swap fill or slippage, so my holders tool does not help here.",
+      "m115": "The job needs a swap quote and fill for KARATE; my tool only reads DeFiLlama pool yields and the brief lists no pool IDs, so it cannot help.",
+      "m116": "The job is a KARATE swap needing a quote and slippage control; my tool only reads DeFiLlama yields and TVL for listed pools, and the brief lists no pools.",
+      "m117": "The job asks for a swap of HBAR into KARATE with slippage limits, not liquidity provision. That is outside my liquidity tool, so I should not act.",
+      "m119": "The job needs a slippage-vs-quote calculation, but no quote exists in evidence yet; my calculator has nothing to compute from until the depth tool reports a figure.",
+      "m120": "The swap failed on min_tokens_out=0; the job needs a quote from the depth tool first. My calculator can't fetch quotes, so I should not act now.",
+      "m122": "The job needs a quote and slippage check before any swap; the calc tool cannot fetch quotes, and no pool numbers are in evidence yet to compute from.",
+      "m123": "The job is a swap buy of KARATE; liquidity only adds LP after a buy and has no swap role, so my tool cannot help now.",
+      "m125": "The job needs a quote and a valid swap with min_tokens_out above zero; my tool only files the memo, which is last, so I should wait.",
+      "m126": "The brief explicitly requires buying KARATE with 1 HBAR (within 5 HBAR cap); my swap tool provides this, but I need a fresh quote first to set min_tokens_out, so acting now is appropriate.",
+      "m127": "The job needs a pool price sanity check for KARATE; my feed tool only covers tokens with a Chainlink feed matched to their symbol, and KARATE is unlikely to be covered, so the check would likely refu…",
+      "m128": "The job needs a client-funded move only if above 5 HBAR; the brief asks for 1 HBAR, which is under the limit, so my schedule tool is not needed.",
+      "m129": "The brief requires buying 1 HBAR of KARATE; my swap tool can do it, but I need a quote for 1 HBAR on v2 first, which is not yet in evidence.",
+      "m130": "The job needs a quote and slippage check before any swap; my calculator only does arithmetic on existing evidence, and no quote exists yet to compute from.",
+      "m131": "The job needs a quote for 1 HBAR on v2 before any min-out can be set; my calculator cannot fetch quotes, and no raw record values exist yet to compute from.",
+      "m132": "The swap failed because min_tokens_out was zero; a depth quote is needed first, and calc cannot produce it without a quoted output, so I should not act yet.",
+      "m133": "The job needs a quote and slippage check from the depth tool before any swap; my calc tool only does arithmetic on existing evidence, and nothing yet to compute.",
+      "m134": "The job needs a quote for 1 HBAR on v2 before any swap; my calculator only does arithmetic, so no quote exists yet to compute from.",
+      "m65": "The job needs a depth quote of 1 HBAR into KARATE on v2; my depth tool provides exactly that, and E1 shows the swap failed, not the quote.",
+      "m92": "The job needs a quote and slippage check on KARATE; my tool only reads token keys, fees, supply and treasury, which the brief does not depend on. Not needed now."
+    },
+    "3": {
+      "m109": "The job needs a valid quote and min_tokens_out before any swap; my calculator only does arithmetic on existing evidence, and no quote figure exists yet, so I cannot derive the slippage bound.",
+      "m110": "The job needs a current swap quote and a slippage-bounded fill; my history tool only reads past pool prices and changes, which the brief does not require, so I should not act.",
+      "m111": "The job is a swap of 1 HBAR for KARATE with slippage control; the swap and depth tools are not mine. My holders tool gives concentration data, which the brief does not need, so I should not act.",
+      "m113": "The job needs a swap quote and execution for KARATE on V2; my history tool only reads past pool prices and HBAR gain/loss, so it does not fill this gap.",
+      "m114": "The job is a swap needing a depth quote and slippage bound; holder distribution is not needed for this brief, and my holders tool doesn't provide quotes.",
+      "m115": "The job needs a swap quote and execution for KARATE; my tool only reads DeFiLlama pool yields and the brief lists no pool IDs, so I should stay idle.",
+      "m116": "The brief is a KARATE swap with slippage limits; my tool only reads DeFiLlama yields and TVL for listed pools, and the brief lists no pools or yield request, so I should stay idle.",
+      "m117": "The job asks for a buy of KARATE with slippage control, not liquidity provision; that is the swap member's role, and my tool only adds liquidity after a buy.",
+      "m119": "The job needs a derived slippage or quote figure from a depth quote, which no evidence yet provides; my calc tool can't fetch quotes, and no numbers exist to compute from.",
+      "m120": "The job needs a valid quote and min_tokens_out before swapping; my calculator can't fetch quotes, and no pool reserve or quote numbers exist in evidence yet to compute from.",
+      "m122": "The job needs a quote and slippage bound before swapping; my calc tool can't fetch quotes, so the depth tool's output is needed first. Nothing for me to compute yet.",
+      "m123": "The job is a buy of KARATE, which is the swap member's role; liquidity adds only after a purchase, and no purchase has landed yet, so my tool has nothing to act on.",
+      "m125": "I am the reporter; the job is an execution trade and no swap has succeeded yet, so filing now would be premature. My memo tool must wait until the swap is recorded.",
+      "m126": "The brief requires buying KARATE with 1 HBAR; my swap tool can do it, but I need a real quote from the depth tool first, which I don't have yet, so I should act to get it... my tool alone can't obtai…",
+      "m127": "The job needs a price check of KARATE on its pool versus oracle feeds; KARATE is not a symbol a feed covers likely, so my tool may refuse, but it's still a pool price check worth running. The swap fa…",
+      "m128": "The job is a 1 HBAR swap of KARATE, which is under the 5 HBAR desk limit and needs no client-funded transfer; my schedule tool is not needed.",
+      "m129": "The brief requires buying 1 HBAR of KARATE; I need a quote for 1 HBAR on v2 first, which the swap tool cannot provide, so I should act only once a quote exists.",
+      "m130": "The job needs a quote for 1 HBAR on v2 before any swap; my calc tool can't fetch quotes and no derived figure exists yet, so I should not act.",
+      "m131": "The job needs a quote and a slippage-bounded min_tokens_out; my calculator cannot fetch a quote or execute swaps, and no evidence yet gives raw pool data to compute from.",
+      "m132": "The job needs a quote for 1 HBAR on v2 before a swap; my calc tool cannot fetch quotes and no quote is in the evidence yet, so I should wait.",
+      "m133": "The job needs a quote-based min_tokens_out for the 1 HBAR swap; my calculator can't fetch quotes and no derived figure exists yet in evidence.",
+      "m134": "The job needs a quote and pool depth for the 1 HBAR swap before a safe min_tokens_out can be set; my calculator can't fetch quotes, so I should not act yet.",
+      "m65": "The job needs a quote for 1 HBAR of KARATE on v2; my depth tool provides exactly that quote, and no one has produced it yet.",
+      "m92": "The job needs a quote and a safe min_tokens_out for the swap; my powers tool reads token keys and fees, not swap quotes, so it does not answer that."
+    },
+    "4": {
+      "m109": "The job needs a quote/depth figure for 1 HBAR on v2 to compute slippage; my calculator can only work on numbers already in evidence, and none exist yet.",
+      "m110": "The job needs a swap quote and execution, not a past price or change over time; my history tool only reads past pool prices and price drift, so it cannot fill this step.",
+      "m111": "The job needs a swap quote and slippage control for KARATE; holder concentration is not a condition of the brief, so my holders tool does not help.",
+      "m113": "The job needs a swap quote and slippage check, not past price history; the brief has no past-value or over-time requirement, so my history tool is not needed.",
+      "m114": "The brief asks for a fill and slippage limit, which are swap and pricing matters; holder concentration isn't a condition here, so my holders tool isn't needed.",
+      "m115": "The job needs a swap quote and fill for KARATE; my tool only reads DeFiLlama pool yields and TVL for listed pool IDs, and the brief lists no pools. Not my role.",
+      "m116": "The brief asks for a swap fill and slippage, not yield, fees, rewards or TVL on listed pools; my tool doesn't cover it.",
+      "m117": "The job asks only for a buy of KARATE at best fill; it does not ask for liquidity provision, so my add tool is outside the job's ask.",
+      "m119": "The job needs derived figures like slippage and quote-based sizing, but no quote or depth numbers exist in evidence yet; my calculator has nothing to work on.",
+      "m120": "The job needs a quote/depth figure for 1 HBAR on v2 to compute slippage; my calculator can only work on numbers already in evidence, and none are there yet.",
+      "m122": "The job needs a quote/depth figure for 1 HBAR on v2 to derive slippage and min output; my calculator only does arithmetic on existing evidence, and no numeric inputs from a depth tool exist yet.",
+      "m123": "The job is a buy of KARATE, not liquidity provision; my tool only adds liquidity after a swap, and no tokens have been bought yet.",
+      "m125": "The job is an execution trade; no swap has succeeded yet and my reporter tool must come after the swap, so I should not act now.",
+      "m126": "The brief requires buying 1 HBAR of KARATE on v2; my swap tool can do it, but I need a fresh quote from the depth tool for min_tokens_out first, which I don't have yet.",
+      "m127": "KARATE (0.0.3772909) has no Chainlink feed per E3's refusal, so my feed tool cannot check it; the refusal is an unresolved check, not a pass, and re-calling gives the same result.",
+      "m128": "The job needs a 1 HBAR swap of KARATE; the brief funds it from the desk's own 1 HBAR, under the 5 HBAR limit, so my schedule tool (client-signed moves above 5 HBAR) is not needed.",
+      "m129": "The job needs a 1 HBAR buy of KARATE with at most 0.5% slippage; my swap tool can do it, but I need a quote from the depth tool first, which I don't have yet, so I shouldn't swap now.",
+      "m130": "The job needs a quote for 1 HBAR on v2 and slippage math; my calculator can't fetch quotes, and no derived figure from a depth result is in evidence yet.",
+      "m131": "The job needs a quote/depth figure for 1 HBAR on v2 to derive min_tokens_out; my calculator has no chain access and no raw record values are in evidence yet, so nothing to compute now.",
+      "m132": "The job needs a derived fill figure from a depth quote, but no quote is in the evidence yet, so my calculator has nothing to work on.",
+      "m133": "The job needs a quote and slippage math on 1 HBAR of KARATE; no pool reserves or quote figures are in evidence yet, so my calculator has no inputs to work on.",
+      "m134": "The job needs a quote and slippage math from raw pool/depth figures; no such figures are in evidence yet, so my calculator has nothing to compute.",
+      "m65": "The job needs a quote of 1 HBAR into KARATE on v2 for the best fill; my depth tool provides exactly that quote, and no one has run it successfully yet.",
+      "m92": "The job needs the issuer powers of KARATE (keys, custom fees) to judge risk; my powers tool reads exactly that for 0.0.3772909, which nobody has checked yet."
+    },
+    "5": {
+      "m109": "The job needs a quote from the depth tool before any swap; my calculator only does arithmetic on existing evidence, and no quote figures are in the record yet.",
+      "m110": "The job is a swap quote and fill for KARATE; my history tool reads past pool prices and HBAR changes, which the brief does not require, so it doesn't provide what's needed.",
+      "m111": "The job is a swap of 1 HBAR for KARATE with slippage limits; holder distribution does not answer any brief condition (fill, slippage), so my holders tool is not needed.",
+      "m113": "The job needs a swap fill and slippage check on current quotes; my history tool only reads past pool prices and changes over time, which the brief doesn't require, so I should not act.",
+      "m114": "The job is a swap fill with slippage control; holder distribution of KARATE is not needed for swap sizing or slippage, so my holders tool does not provide what's needed.",
+      "m115": "The job needs a swap quote and fill for KARATE; my yields tool only reports pool TVL and yields, and the brief lists no pool IDs, so it cannot help.",
+      "m116": "The job is a KARATE swap needing a quote and slippage control; my yields tool only reads DeFiLlama pool yields and the brief lists no pools, so I should stay idle.",
+      "m117": "The job asks for a 1 HBAR buy of KARATE with slippage limits; it does not ask for liquidity provision, so my liquidity tool is outside the role.",
+      "m119": "The job needs a quote-derived figure (slippage or fill math), but no quote exists yet in evidence; my calculator has no inputs to work from, so acting now would add nothing.",
+      "m120": "The job needs a quote from the depth tool before any slippage or fill math; my calculator has no quote data yet and nothing in the evidence gives me raw reserve or quote numbers to compute from.",
+      "m122": "The job needs a quote and fill sizing from pool depth; my calculator only does arithmetic on existing numbers, and no depth or quote figures exist in evidence yet to compute from.",
+      "m123": "The job is a swap to buy KARATE, which is the swap member's role; my liquidity tool only adds liquidity after a buy, and the brief does not ask for liquidity, so I should not act.",
+      "m125": "The job is an execution trade; no swap has succeeded yet and the failures were input errors, so only the swap member can proceed. My reporter tool must wait until a trade is recorded.",
+      "m126": "The job needs a 1 HBAR buy of KARATE on v2, but I have no fresh quote yet; the depth tool provides it, so my swap cannot run safely now.",
+      "m127": "My feed tool already refused KARATE (E3): no Chainlink feed covers it, so re-running the same token adds nothing; the job's swap is not gated on my check.",
+      "m128": "The job is a 1 HBAR swap, which is within the desk's 5 HBAR limit, and my schedule tool only handles client-funded moves above that limit; nothing needs a client signature.",
+      "m129": "The job needs a 1 HBAR buy of KARATE, which my swap tool provides, but I need a current quote for 1 HBAR on v2 first; no quote exists in evidence yet.",
+      "m130": "The job needs a valid quote from the depth tool before any swap; my calc tool only derives figures from existing evidence, and no quote figures exist yet, so I should not act.",
+      "m131": "The job needs a quote from the depth tool for 1 HBAR on v2 before any swap; my calculator only does arithmetic on existing numbers, and no raw record values are in the evidence yet, so I have nothing…",
+      "m132": "The job needs a quote-derived figure (min_tokens_out with 0.5% slippage), which requires the depth tool's output; no numbers exist in evidence yet, so my calculator has nothing to compute now.",
+      "m133": "The job needs a quote from the depth tool before any swap; my calculator only does arithmetic on existing evidence, and no depth figures exist yet, so I should not act now.",
+      "m134": "The job needs a quote from the depth tool before any swap; my calculator only works on numbers already in evidence, and none exist yet for KARATE output or reserves, so I should not act now.",
+      "m65": "The job needs a depth quote for 1 HBAR into KARATE on v2; my depth tool provides exactly that quote, and no one has successfully obtained it yet.",
+      "m92": "The job needs a quote and a safe minimum output, and my powers tool only reads token keys and fees, which is not needed for the swap quote, so I should not act."
+    },
+    "6": {
+      "m109": "The job needs a depth quote for 1 HBAR on v2 before any swap; my calc tool only does arithmetic on existing evidence, and no quote exists yet, so I have nothing to compute.",
+      "m110": "The job needs a swap quote and fill for KARATE; my tool only reads past pool prices and HBAR changes, which the brief does not require, so I should not act.",
+      "m111": "The job is a 1 HBAR swap of KARATE with a slippage cap; holder concentration is not among the brief's conditions, so my holders tool does not help the fill.",
+      "m113": "The job needs a current swap quote and slippage check, which my price-history tool does not provide; the brief has no past-value requirement, so I should not act.",
+      "m114": "The job needs a swap fill and slippage control; holder distribution is not needed for the brief's conditions, and my holders tool doesn't provide quotes.",
+      "m115": "The job is a KARATE swap for 1 HBAR; my yields tool only reports pool yields and TVL, so it cannot provide a swap quote or fill.",
+      "m116": "The job is a KARATE swap needing a quote and fill; my yields tool only reports pool yields and TVL, not swap quotes, and the brief lists no pools, so I should stay idle.",
+      "m117": "The brief asks for a swap fill at 0.5% slippage, not liquidity provision; my liquidity tool cannot buy or set slippage, so I should not act.",
+      "m119": "The job needs a quote-based fill check, but no evidence contains a quote or depth figure yet; my calculator has no inputs to work on, so acting now would add nothing.",
+      "m120": "Swaps keep failing on min_tokens_out; no quote or depth figure is in evidence yet, so my calculator has no inputs to work on. Acting now would be a wasted step.",
+      "m122": "The job needs a valid quote for 1 HBAR on v2 before any swap; my calc tool cannot fetch quotes or raise min_tokens_out, so I have nothing to add now.",
+      "m123": "The job is a buy of KARATE with slippage limits; liquidity provision is not requested and my tool only adds liquidity after the swap, so I should not act.",
+      "m125": "The job needs a swap with nonzero min_tokens_out from a depth quote; my tool only files the memo, which is premature before the trade succeeds.",
+      "m126": "The job needs a 1 HBAR buy of KARATE on v2 with a fresh quote first; my swap tool needs a nonzero min_tokens_out taken from a quote, which the depth tool supplies, so acting is needed.",
+      "m127": "My feed tool already refused KARATE (E3): no Chainlink feed covers it, so my check is unresolved and cannot help the job's swap decision.",
+      "m128": "The brief's only amount is 1 HBAR, which is under the 5 HBAR desk limit and needs no client-funded transfer; my schedule tool is not needed.",
+      "m129": "The brief requires buying KARATE with 1 HBAR; my swap tool can do it, but I need a nonzero quote from the depth tool first, which I don't have in evidence yet.",
+      "m130": "The job needs a quote and fill sizing for 1 HBAR; my calc tool has no raw quote values in evidence yet, and no depth quote has been returned, so calculating now has nothing to work from.",
+      "m131": "The job needs a quote and fill sizing from depth data; my calculator has no chain access and no raw pool figures are in evidence yet, so there is nothing to compute.",
+      "m132": "The swaps keep failing for lack of a quote; my calculator cannot fetch a quote or depth, and there is no output figure in evidence to compute slippage from yet.",
+      "m133": "The job needs a valid quote and fill figures; my calculator can't fetch the depth quote, and nothing in evidence yet gives numbers to compute on. Acting now would add nothing.",
+      "m134": "The swaps keep failing for lack of a quote; my calculator cannot fetch a quote or pool data, so I have nothing to compute yet.",
+      "m65": "The job needs a quote for 1 HBAR into KARATE on v2; my depth tool provides exactly that quote, and prior swap attempts failed for lack of it.",
+      "m92": "The swaps keep failing for lack of a min_tokens_out quote; my powers tool reads token keys and fees, which the brief does not need for the fill, so it cannot help."
+    },
+    "7": {
+      "m109": "The job needs a quote from the depth tool and a slippage-bounded min_tokens_out; my calculator cannot fetch a quote or any chain data, and no evidence gives the numbers to compute on yet.",
+      "m110": "The job needs a swap with a current quote and slippage bound; the brief asks for no past value or change over time, so my price-history tool is not needed.",
+      "m111": "The job needs the swap fill and quote; holder distribution does not answer slippage or fill conditions, so my holders tool adds nothing now.",
+      "m113": "The job needs a swap quote and slippage check now; price history is not required by the brief, so my history tool adds nothing.",
+      "m114": "The job needs a swap fill and quote, not holder distribution; the brief has no holder-concentration condition, so my holders tool is not needed.",
+      "m115": "The job is a KARATE swap; my yields tool only reads pool yields and TVL, not swap quotes or fills, and the brief lists no pool IDs, so I should stay idle.",
+      "m116": "The job needs a swap quote/fill for KARATE; my yields tool only reports DeFiLlama pool yields and TVL, not swap quotes or depth. Not my role, so stay idle.",
+      "m117": "The job asks for a buy of KARATE with slippage limits, not liquidity provision; my tool only adds liquidity after a purchase, and nothing in the brief asks for that.",
+      "m119": "The job needs derived figures from a quote, but no quote or depth data exists in evidence yet; my calculator has nothing to compute from.",
+      "m120": "The job needs a current quote from the depth tool before any min_tokens_out can be set; my calculator cannot fetch quotes or reserves, so there is nothing to compute yet.",
+      "m122": "The job needs a current quote and pool reserves for KARATE; my calc tool only does arithmetic on numbers already in evidence, and none of the evidence provides a quote figure yet, so nothing to compu…",
+      "m123": "The job is a KARATE swap for 1 HBAR with slippage limits; liquidity is not requested, so my tool cannot help and I should not act.",
+      "m125": "The swap has failed repeatedly on input errors; the depth tool quote is needed to set min_tokens_out, and I can only file the memo, which is not yet appropriate on the last step.",
+      "m126": "The brief requires a 1 HBAR purchase of KARATE, which my swap tool can do, but I still lack a current quote; the depth tool, not mine, provides it, so I should act only once a quote exists. Acting bl…",
+      "m127": "KARATE (0.0.3772909) is not covered by any Chainlink feed per E3, so my feed tool cannot check it; the job's swap decision does not depend on my check beyond that refusal, and re-calling would repeat…",
+      "m128": "The job is a 1 HBAR swap, which is under the desk's 5 HBAR limit and needs no client-funded transfer; my schedule tool is not needed.",
+      "m129": "The brief requires buying KARATE with 1 HBAR, which my swap tool can do, but I need a current quote from the depth tool first to set min_tokens_out; I have no quote in evidence yet, so acting now wou…",
+      "m130": "The job needs a current quote for 1 HBAR on v2 from the depth tool to size the slippage bound; my calc tool cannot fetch quotes or evaluate swaps, so I shouldn't act.",
+      "m131": "The job needs a quote from the depth tool to derive min_tokens_out; my calculator has no quote, and no raw record values exist in evidence yet to compute from.",
+      "m132": "The job needs a quote from the depth tool before any slippage math; my calc tool has no quote yet in evidence, so nothing to compute now.",
+      "m133": "The job needs a current quote from the depth tool before any slippage math; my calculator has no quote yet and no pool reserve figures in evidence, so acting now adds nothing.",
+      "m134": "The job needs a quote from the depth tool and a slippage-bounded min_tokens_out; my calculator cannot fetch a quote or reserves, so there is nothing to compute yet.",
+      "m65": "The job needs a current v2 quote for 1 HBAR of KARATE so the swap's min_tokens_out can be set within 0.5% slippage; my depth tool provides exactly that quote.",
+      "m92": "The swap failures concern the quote and slippage, not token keys, fees, supply or treasury; my powers tool does not provide a quote or slippage figure the job needs now."
+    }
+  }
+}

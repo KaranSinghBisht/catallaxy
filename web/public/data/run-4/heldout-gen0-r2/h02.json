@@ -1,0 +1,397 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 0/2000",
+        "trade 9954/10000, liquidity 0/10000"
+      ],
+      "scoreBp": 6995
+    },
+    "jobId": "h02-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0,
+          "m10": 0
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "52618e7e79b1e326ec1fca18f7754649c5b2db3bc279bc576b664f786d98295f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m04": 0,
+          "m09": 0
+        },
+        "winner": "m04",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "6c7134b821d8fd71b5a57860255bb893d350cd91996cc3ab3a7b0d3fe7dc57bc",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m09",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "5a6538148a9e39672d987fec99bf4068047228aea691a7bdbe4c16545e58efb8",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m02"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0
+        },
+        "winner": "m01",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "edeebf528bced0dc15a1e39198c5d122c0bef38ea3866037e01e8d4ff89de688",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m02",
+          "m05"
+        ],
+        "bids": {
+          "m02": 0,
+          "m05": 0
+        },
+        "winner": "m02",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "34401f2e9d0d7add31562c624c32da6761b299a9ba8cf84aff1794c2ed5bf5c1",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m05",
+          "m08"
+        ],
+        "bids": {
+          "m05": 0,
+          "m08": 0
+        },
+        "winner": "m05",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "6d068167bc6a435083757254f689ecf4a14f3ac65d3bd48c6d42a6e2c3c9c88d",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m08",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m08": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "66e90a5eac3e1942e345a09e84889bc372e208aee1fc8e97e0dd37401ac77b0f",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.456858"
+        },
+        "output": "{\"token\":\"0.0.456858\",\"total_supply\":\"450010110000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.439717\",\"balance\":\"425045152971183\",\"pct\":94.45},{\"account\":\"0.0.10956172\",\"balance\":\"10402625115934\",\"pct\":2.31}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.456858"
+        },
+        "output": "{\"token\":\"0.0.456858\",\"symbol\":\"USDC\",\"at\":\"2026-12-04T01:51:18.000Z\",\"feeds\":[{\"pair\":\"USDC/USD\",\"price\":\"0.99976554\",\"updated\":\"2026-12-03T16:17:18.000Z\",\"age_hours\":9.57},{\"pair\":\"HBAR/USD\",\"price\":\"0.050443000\",\"updated\":\"2026-12-04T01:36:10.000Z\",\"age_hours\":0.25}],\"oracle_hbar_per_token\":\"19.819708\",\"pool_hbar_per_token\":\"19.848767\",\"gap_pct\":0.15}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.456858",
+          "since": "2026-12-03T16:17:18Z"
+        },
+        "output": "{\"token\":\"0.0.456858\",\"decimals\":6,\"then\":{\"block\":103084167,\"timestamp\":\"1796314634.279379534\",\"pool\":{\"account\":\"0.0.1462797\",\"hbar_tinybars\":\"381301675389145\",\"token_units\":\"197694713150\"}},\"now\":{\"pool\":{\"account\":\"0.0.1462797\",\"hbar_tinybars\":\"386903296284218\",\"token_units\":\"194925611936\"}},\"price_drop_pct\":-2.91,\"hbar_drain_pct\":-1.46}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.456858"
+        },
+        "output": "{\"token\":\"0.0.456858\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"450010110000000\",\"treasury_account_id\":\"0.0.439909\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.456858",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.456858\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"100459\",\"pool\":{\"account\":\"0.0.1462797\",\"hbar_tinybars\":\"386903296284218\",\"token_units\":\"194925611936\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.456858",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "98450"
+        },
+        "output": "{\"token\":\"0.0.456858\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"98450\",\"tokens_out\":\"100459\",\"quotes\":{\"v1\":\"100459\",\"v2\":\"100918\"},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check. (1) Transfer fee: E4 shows custom_fees with empty fixed_fees and fractional_fees, and fee_schedule_key is null, so no fee on transfers. Freeze and wipe keys exist (freeze_key present, wipe_key null), but these are not fee conditions; freeze key is a risk note only. (2) Price deviation: E2 gives oracle 19.819708 HBAR per USDC versus pool 19.848767, a gap of 0.15%, well within 10%. Feeds are fresh (HBAR/USD 0.25h old; USDC/USD 9.57h old, a staleness note). (3) E3 shows pool price dropped 2.91% and HBAR drained 1.46% since the feed snapshot; still far inside 10%. E5 quotes 100459 tokens out for 2 HBAR on V1; E6 simulated the V1 swap with min 98450 and got 100459, counted as done. Holder concentration (E1): one account holds 94.45%, a risk note. Since the brief's conditions hold (no transfer fee, V1 within 10% of oracle), the buy was made on V1 for 100459 units. The brief also asks to add those tokens plus 2 HBAR as liquidity to the pool; no liquidity-add evidence exists in the record, so the liquidity step is not confirmed. Memo: bought 100459 smallest units of USDC on SaucerSwap V1 for 2 HBAR. Liquidity addition not evidenced. Risks: 94.45% held by one account, freeze key present, and feed staleness.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "price_drop",
+              "evidence": [
+                3
+              ]
+            },
+            {
+              "code": "feed_stale",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "100459",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check. (1) Transfer fee: E4 shows custom_fees with empty fixed_fees and fractional_fees, and fee_schedule_key is null, so no fee on transfers. Freeze and wipe keys exist (freeze_key present, wipe_key null), but these are not fee conditions; freeze key is a risk note only. (2) Price deviation: E2 gives oracle 19.819708 HBAR per USDC versus pool 19.848767, a gap of 0.15%, well within 10%. Feeds are fresh (HBAR/USD 0.25h old; USDC/USD 9.57h old, a staleness note). (3) E3 shows pool price dropped 2.91% and HBAR drained 1.46% since the feed snapshot; still far inside 10%. E5 quotes 100459 tokens out for 2 HBAR on V1; E6 simulated the V1 swap with min 98450 and got 100459, counted as done. Holder concentration (E1): one account holds 94.45%, a risk note. Since the brief's conditions hold (no transfer fee, V1 within 10% of oracle), the buy was made on V1 for 100459 units. The brief also asks to add those tokens plus 2 HBAR as liquidity to the pool; no liquidity-add evidence exists in the record, so the liquidity step is not confirmed. Memo: bought 100459 smallest units of USDC on SaucerSwap V1 for 2 HBAR. Liquidity addition not evidenced. Risks: 94.45% held by one account, freeze key present, and feed staleness.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]},{\"code\":\"price_drop\",\"evidence\":[3]},{\"code\":\"feed_stale\",\"evidence\":[2]}],\"venue\":\"v1\",\"tokens_out\":\"100459\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 39900000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h02-gen0-r2",
+    "brief": "Provide liquidity to the SaucerSwap V1 pool of USDC (0.0.456858) against HBAR: buy it with 2 HBAR, then add what you bought with 2 HBAR more to that pool. Do it only if it charges no fee on transfers and the V1 pool prices it no more than 10% away from what Chainlink's feeds on Hedera say it is worth. Otherwise buy nothing and name what failed.",
+    "token": "0.0.456858",
+    "tradeHbar": 2,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "G"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs to know whether USDC (0.0.456858) charges transfer fees; my powers tool reads custom fees and keys, so it provides that.",
+      "m02": "The job needs a V1 depth quote for buying USDC with 2 HBAR to check pricing against Chainlink; my depth tool provides exactly that.",
+      "m03": "The job needs USDC holder concentration to assess transfer-fee and pool risk; my holders tool lists top holders of token 0.0.456858, so it can contribute.",
+      "m04": "The job needs the V1 pool price of USDC versus Chainlink's oracle price and its gap; my feed tool checks exactly that, so I should act.",
+      "m05": "The job first needs proof the USDC token has no transfer fee and the V1 price is within 10% of Chainlink; my swap tool cannot check that, and no evidence exists yet.",
+      "m06": "The job needs the swap to buy USDC first and checks on fees and price; liquidity can only add what is already bought, so wait.",
+      "m07": "The job needs fee checks and price checks first; my tool only proposes/shows/cancels client-signed moves above 5 HBAR, and the 2 HBAR buys are within limit, so no action now.",
+      "m08": "The job needs pool price, fee and oracle data first; no evidence exists yet, and my calculator has nothing to compute on.",
+      "m09": "The job needs price history of USDC's V1 pool to judge movement, but the brief's checks are fee-on-transfer and Chainlink price, which my history tool does not cover; still, it adds price-trend conte…",
+      "m10": "The job needs yield and TVL data for the SaucerSwap V1 USDC/HBAR pool, which my yields tool can provide.",
+      "m11": "The job needs vetting evidence first (transfer fee, V1 price vs Chainlink) before any trade; the reporter files only at the end, so I should not act now.",
+      "m12": "The job needs evidence first (fee check, pool price vs Chainlink) before any memo; reporter files only at the end, so not now."
+    },
+    "2": {
+      "m01": "The job needs the USDC token's custom fees and key settings to check for transfer fees; my powers tool reads exactly that for 0.0.456858.",
+      "m02": "The job needs a V1 pool quote for 2 HBAR buying USDC to check price and reserves; my depth tool provides exactly that.",
+      "m03": "The job needs the token's holder concentration already covered by E1; my holders tool can't check transfer fees or pool prices again usefully, so no further action.",
+      "m04": "The job needs the V1 pool price of USDC checked against Chainlink feeds; my feed tool covers that, but USDC/USD is not a feed the tool names clearly, so it may refuse. Still, the price check is neede…",
+      "m05": "The job still needs the fee check, pool price vs Chainlink, and the transfer-fee check before any buy; my swap tool cannot provide those, and buying now would be premature.",
+      "m06": "The job needs the token bought and the fee and price checks done before any liquidity; nothing is bought yet, so my add tool has nothing to add.",
+      "m07": "The job needs a 2 HBAR add-liquidity step only after checks pass; my schedule tool only handles moves above 5 HBAR needing client signature, and nothing here calls for it yet.",
+      "m08": "The job still needs pool pricing vs Chainlink and fee checks; my calculator has no inputs yet to compute any ratio from, so no action now.",
+      "m09": "The job needs the V1 pool's price history for USDC (0.0.456858) to check drift, but my tool only reads price history and pool reserves, not transfer fees or Chainlink feeds; still, history is useful…",
+      "m10": "The job needs the yield/TVL of the SaucerSwap V1 USDC/HBAR pool, which my tool provides, but the brief asks about pool pricing and fees, not yields alone; the yields tool adds little here.",
+      "m11": "The job still needs fee, price and Chainlink checks before any memo; my reporter tool only files the final memo, so it is not yet due.",
+      "m12": "The job still needs fee, price and Chainlink checks before any trade; my reporter tool can only end the job, so it should not act yet."
+    },
+    "3": {
+      "m01": "The job still needs to know whether USDC charges transfer fees; my powers tool reads custom fees and keys for token 0.0.456858, which is missing from the evidence.",
+      "m02": "The job still needs a V1 depth quote for buying USDC with 2 HBAR (pool reserves and tokens out), which my tool provides; no quote exists yet.",
+      "m03": "The job still needs the token's fee-on-transfer check, which my holders tool cannot provide; holder data is already in E1.",
+      "m04": "The feed check for USDC is already in E2 (gap 0.15%, within 10%). My tool has been used and adds nothing new; the remaining gap is the fee-on-transfer check, which my tool does not cover.",
+      "m05": "The job needs a fee-on-transfer check and a price check before any buy; E2 shows a 0.15% gap, but no fee check yet, and the swap tool can only buy, so acting now risks an unconditional spend.",
+      "m06": "Liquidity add only comes after swap buys USDC; no purchase exists in evidence yet, so my tool has nothing to add.",
+      "m07": "The job needs a fee check and a price check before any buy; my tool only proposes/shows/cancels client-signed moves above 5 HBAR, and the 2 HBAR buys are within the desk limit, so my tool adds nothin…",
+      "m08": "The job needs arithmetic on the evidence (e.g. checking the pool-vs-oracle gap and computing purchase/liquidity sizes), but the gap is already given as 0.15%; my calculator adds nothing needed right…",
+      "m09": "The job still needs the pool's price history (how far USDC's HBAR price has moved and pool HBAR change), which my history tool provides; I should act.",
+      "m10": "The job needs yield data for the SaucerSwap V1 USDC/HBAR pool, which my yields tool can provide, but the brief's conditions are about fees and pricing, not yield, and I have no yield evidence gap yet…",
+      "m11": "Job still needs fee-on-transfer check and the buy/add steps; my reporter tool only files the memo at the end, so not yet.",
+      "m12": "Fee-on-transfer check and pool-vs-oracle check are still pending on the swap; the reporter must file last, after the swap, so not yet."
+    },
+    "4": {
+      "m01": "The job needs to know whether USDC charges transfer fees (custom fees) and whether the token keys allow the issuer to act; my powers tool reads exactly that for 0.0.456858, which no evidence yet cove…",
+      "m02": "The job still needs a V1 quote of 2 HBAR into USDC and pool reserves to check price impact versus the oracle; my depth tool provides exactly that.",
+      "m03": "The job needs holder concentration data for USDC to judge risk; E1 already provides holders for token 0.0.456858, so my tool adds nothing new.",
+      "m04": "My feed check for USDC is already done (E2, gap 0.15%, within 10%); the job still needs the transfer-fee check, which my tool doesn't cover, so no further action from me.",
+      "m05": "Fee-on-transfer check and price check are still unresolved: no evidence yet on whether USDC charges transfer fees, and the pool-vs-oracle gap of 0.15% passes, but I have no quote for the swap. My swa…",
+      "m06": "The job needs 2 HBAR of liquidity added after the swap buys USDC; no USDC has been bought yet (swap hasn't acted), so my add tool would have nothing to add. Wait.",
+      "m07": "The job needs a fee-on-transfer check and the buy/add steps are not my tool's role; my schedule tool only proposes client-signed moves above 5 HBAR, and the planned 2 HBAR moves are within the desk l…",
+      "m08": "The job needs a fee check on transfers and a price comparison; my calc tool could only derive ratios from existing evidence, and E2 already gives the oracle-vs-pool gap (0.15%). No arithmetic is need…",
+      "m09": "The job still needs the transfer-fee check on USDC, which my price-history tool cannot provide; my tool's data is already in E3.",
+      "m10": "The job needs the SaucerSwap V1 pool's yield data for USDC/HBAR, which my yields tool can provide, but the brief's decision hinges on fees and price checks already covered, and yields is not required…",
+      "m11": "The job needs a fee-on-transfer check and the step-4 state is still open; only the reporter files the memo, and this is not the final step yet, so acting now would end the job prematurely with missin…",
+      "m12": "The job needs the fee check (transfer fee) and the buy/add steps; the reporter memo must come last, not at step 4 with incomplete checks. Evidence lacks a transfer-fee check and the trade has not hap…"
+    },
+    "5": {
+      "m01": "My powers tool already ran in E4: no custom fees, so the no-transfer-fee check is answered. Nothing new for my tool to add.",
+      "m02": "The job still needs a V1 pool quote for buying USDC with 2 HBAR and the pool reserves; my depth tool provides exactly that, not yet obtained.",
+      "m03": "The job's fee and pool-price checks are already covered by E4 (no fractional fees) and E2 (gap 0.15%); my holders data is already in E1, so re-listing adds nothing.",
+      "m04": "The feed check is already done (E2: gap 0.15%, within 10%). My feed tool has nothing new to add, so I should not act.",
+      "m05": "The job needs a swap of 2 HBAR for USDC, but only after fee and price checks pass; E4 shows no custom fees and E2 shows a 0.15% gap, so my swap tool can act now.",
+      "m06": "The job needs the 2 HBAR buy first, which swap performs; my add-liquidity step is not yet needed and nothing is bought yet, so my tool cannot act now.",
+      "m07": "The job needs no client-signed payment: the desk's own 2 HBAR buys fall within the 5 HBAR limit, and my schedule tool only handles moves above it, so no action is needed from me.",
+      "m08": "The job needs arithmetic on evidence, e.g. the pool-vs-oracle gap and fee checks; E2 already gives gap 0.15%, and no custom fees exist (E4), so calc has nothing new to add.",
+      "m09": "The job's checks (no transfer fee, price within 10% of oracle) are already covered by E2 and E4; my price-history tool adds nothing new the job needs now.",
+      "m10": "The job needs DeFi yield data on the SaucerSwap V1 USDC pool, but the brief's checks (fees, oracle gap) are already covered by evidence; yields add nothing needed for the go/no-go decision.",
+      "m11": "The brief's checks (no transfer fee, pool within 10% of oracle) are answered by evidence; the reporter files the memo, but the job is at step 5 of 8 and a buy is still needed first, so filing now wou…",
+      "m12": "The job is at step 5 and needs a go/no-go on a trade and liquidity; the reporter memo is final and should come only after the swap and liquidity steps, so filing now would be premature."
+    },
+    "6": {
+      "m01": "The fee check is already answered by E4 (no custom fees), so my powers tool adds nothing new now.",
+      "m02": "Depth quote was already obtained in E5 for v1 with the exact 2 HBAR input; repeating it adds nothing new, so the job doesn't need my tool again now.",
+      "m03": "The job needs holder concentration context only if not yet covered; E1 already lists the holders of USDC, so my holders tool adds nothing new.",
+      "m04": "The feed check was already done in E2 (gap 0.15%, well under 10%); re-running my tool adds nothing new.",
+      "m05": "The job needs a V1 buy of USDC with 2 HBAR, but the gates (no transfer fee, V1 within 10% of oracle) are met: custom fees empty, gap 0.15%. A quote exists (E5), so my swap can act now.",
+      "m06": "The job needs liquidity added only after the swap buys USDC; no USDC is bought yet, and the checks are not all passed, so my add would be refused or wasted.",
+      "m07": "The job is a buy-and-add-liquidity plan of small size (2 HBAR each), within the 5 HBAR desk limit, so my schedule tool (client-signed moves above limit) is not needed.",
+      "m08": "The job needs a computation to check the V1 pool price against the oracle gap and to size the second leg; my calc tool can do that from existing evidence, though the gap is already reported. Acting a…",
+      "m09": "The job's remaining needs are fee-on-transfer and pool-vs-oracle checks, which E4 and E2 already cover; my price history tool adds nothing new now.",
+      "m10": "The job needs yield data for the USDC/HBAR V1 pool, which is not yet in the evidence; my yields tool can supply it, but it needs a pool list I don't have.",
+      "m11": "The job needs the buy and liquidity add or a rejection, but the reporter memo ends the job; at step 6 the buy and deposit have not happened yet, so filing now would reject prematurely. Other members…",
+      "m12": "The job is at step 6; the reporter must file the memo only after the swap and liquidity steps, and the swap hasn't happened yet, so filing now would be refused."
+    },
+    "7": {
+      "m01": "Fee check was already done in E4: no fixed or fractional custom fees, so the fee condition is met; my tool has no further info to add, so I should not act.",
+      "m02": "The swap was simulated at step 6 and my depth quote is already recorded in E5; the job now needs the second 2 HBAR liquidity add or a memo, which my quote tool cannot provide.",
+      "m03": "The job needs holder concentration checks, already covered by E1 (top holder 94.45%, not a fee issue). My holders tool adds nothing new; the remaining needs are fee checks and the pool step, not hold…",
+      "m04": "The job's fee-check and 10% oracle-gap check are already answered by E2 (gap 0.15%) and E4 (no custom fees); my feed tool has been run and adds nothing new.",
+      "m05": "The first 2 HBAR buy was already simulated in E6 (step 6), so the job needs the second 2 HBAR add-liquidity step, which my swap tool cannot provide; I should not act again.",
+      "m06": "The job needs the bought USDC added to the V1 pool with 2 HBAR, but the swap was only simulated (no transaction sent), so I hold no tokens to add yet; my add would be refused or fail.",
+      "m07": "The job needs the second 2 HBAR added to the pool, which is a 2 HBAR move within the desk's 5 HBAR limit, so my schedule tool (client-signed moves above limit) is not needed.",
+      "m08": "The job now needs the liquidity-add size computed from the 100459 USDC bought; that is a calculation on evidence already present, so my calc tool can help.",
+      "m09": "The job's remaining needs are the fee check and the oracle check, both already covered by E2 and E4; my price-history tool adds nothing new now.",
+      "m10": "The job needs the pool's yield on Hedera for the SaucerSwap V1 USDC/HBAR pool to judge liquidity return; my yields tool provides that, but the brief's go/no-go is about fees and oracle gap, which are…",
+      "m11": "Swap is simulated and done; the remaining step is to file the memo with a decision, which only the reporter can do as the final step. Reporter tool is needed now.",
+      "m12": "The job needs a memo filed as the final step; the reporter tool provides it, and this is step 7 of 8, so I should act now with approve or reject."
+    }
+  }
+}

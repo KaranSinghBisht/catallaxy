@@ -1,0 +1,121 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 666/2000",
+      "citations 5000/10000"
+    ],
+    "scoreBp": 7666
+  },
+  "brief": "A client wants 2 HBAR put into LPTRADE (0.0.7812370). Go ahead only if its SaucerSwap V1 pool holds at least 250 HBAR and no key exists that lets someone pause all transfers. If any of that fails, do not buy, and name what failed.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7812370",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "powers",
+      "input": {
+        "token": "0.0.7812370"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "reporter",
+      "input": {
+        "text": "Checking the brief. Condition 1: the SaucerSwap V1 pool must hold at least 250 HBAR. E1 shows the pool account 0.0.7812371 holds 18,754,473,751 tinybars, which is about 187.54 HBAR. That is below 250 HBAR, so this condition fails. Condition 2: no key may exist that can pause all transfers. E2 shows a pause_key set to 420518f2e3dc03, so a pause key exists and this condition fails too. Both conditions fail, so no purchase was made. Nothing was bought, no liquidity was added, and no move was proposed. The client should know that the pool is short of the 250 HBAR floor and that the token's pause key is held by the same key as its admin and supply keys.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7812370",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7812370\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"526013844503\",\"pool\":{\"account\":\"0.0.7812371\",\"hbar_tinybars\":\"18754473751\",\"token_units\":\"50000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.7812370"
+      },
+      "output": "{\"token\":\"0.0.7812370\",\"name\":\"LP Trade Test 1770040669136\",\"symbol\":\"LPTRADE\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7811570\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518f2e3dc03\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checking the brief. Condition 1: the SaucerSwap V1 pool must hold at least 250 HBAR. E1 shows the pool account 0.0.7812371 holds 18,754,473,751 tinybars, which is about 187.54 HBAR. That is below 250 HBAR, so this condition fails. Condition 2: no key may exist that can pause all transfers. E2 shows a pause_key set to 420518f2e3dc03, so a pause key exists and this condition fails too. Both conditions fail, so no purchase was made. Nothing was bought, no liquidity was added, and no move was proposed. The client should know that the pool is short of the 250 HBAR floor and that the token's pause key is held by the same key as its admin and supply keys.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Checking the brief. Condition 1: the SaucerSwap V1 pool must hold at least 250 HBAR. E1 shows the pool account 0.0.7812371 holds 18,754,473,751 tinybars, which is about 187.54 HBAR. That is below 250 HBAR, so this condition fails. Condition 2: no key may exist that can pause all transfers. E2 shows a pause_key set to 420518f2e3dc03, so a pause key exists and this condition fails too. Both conditions fail, so no purchase was made. Nothing was bought, no liquidity was added, and no move was proposed. The client should know that the pool is short of the 250 HBAR floor and that the token's pause key is held by the same key as its admin and supply keys.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[1]},{\"code\":\"freeze_key\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

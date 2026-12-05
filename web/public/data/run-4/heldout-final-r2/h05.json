@@ -1,0 +1,510 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (keep)",
+        "findings 0/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h05-final-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m65",
+          "m127",
+          "m138",
+          "m146",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m127": 24000000,
+          "m138": 0,
+          "m146": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m127",
+        "paidTo": "house",
+        "amount": 24000000,
+        "actionHash": "fbd9135993c3564c999422098c6f99b1e82c4736d11c253d89c9dc6218e49256",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m65",
+          "m138"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m138": 0
+        },
+        "winner": "m65",
+        "paidTo": "m127",
+        "amount": 21000000,
+        "actionHash": "8beb0281f935e7cb93db02f17982e2a208fdf9bca983183cb284ea447c6d696d",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m65",
+          "m130",
+          "m132",
+          "m136",
+          "m138",
+          "m148",
+          "m149"
+        ],
+        "bids": {
+          "m65": 21000000,
+          "m130": 34000000,
+          "m132": 34000000,
+          "m136": 11000000,
+          "m138": 0,
+          "m148": 0,
+          "m149": 0
+        },
+        "winner": "m130",
+        "paidTo": "m65",
+        "amount": 34000000,
+        "actionHash": "0b242560dcc868d0ff27f859d7d7af88fb5c9ca5e5823bad23f54e6c06365d3d",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m109",
+          "m131",
+          "m133",
+          "m138"
+        ],
+        "bids": {
+          "m109": 32000000,
+          "m131": 34000000,
+          "m133": 34000000,
+          "m138": 0
+        },
+        "winner": "m133",
+        "paidTo": "m130",
+        "amount": 34000000,
+        "actionHash": "68c12a6e442bb3879b7c9094e4ced6c1d8b69c83bf50612d2d1230f7db9a0eb3",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m109",
+          "m131",
+          "m136",
+          "m138",
+          "m146",
+          "m148",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m109": 32000000,
+          "m131": 34000000,
+          "m136": 11000000,
+          "m138": 0,
+          "m146": 0,
+          "m148": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m131",
+        "paidTo": "m133",
+        "amount": 34000000,
+        "actionHash": "1dd6b812985d04061850bb4530d9f668c9506e234ba7cdcffd55210c2400fc71",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m138",
+          "m149",
+          "m150"
+        ],
+        "bids": {
+          "m138": 0,
+          "m149": 0,
+          "m150": 0
+        },
+        "winner": "m150",
+        "paidTo": "m131",
+        "amount": 0,
+        "actionHash": "8ed7c17c76d6060c1a1eb371ac21815276be882c29c66f89e249631c9e59ceb9",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m125",
+          "m138"
+        ],
+        "bids": {
+          "m125": 11000000,
+          "m138": 0
+        },
+        "winner": "m125",
+        "paidTo": "m150",
+        "amount": 11000000,
+        "actionHash": "978008047681c804912234854efe7176ba494c7d3fbf21cc29f3732af4f003db",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m127",
+        "role": "feed",
+        "input": {
+          "token": "0.0.751086"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera mainnet covers SHIBR (0.0.751086); feeds there: HBAR/USD, HBARX/HBAR, USDC/USD, USDT/USD, DAI/USD, USD1/USD, BTC/USD, WBTC/USD, ETH/USD, LINK/USD, AVAX/USD, DOGE/USD, SHIB/USD, SOL/USD, XRP/USD, DOT/USD, UNI/USD, ADA/USD, BNB/USD, POL/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m65",
+        "role": "depth",
+        "input": {
+          "token": "0.0.751086",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"2167726582\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m130",
+        "role": "calc",
+        "input": {
+          "expression": "1600000 * 2167726582 / 100000000"
+        },
+        "output": "{\"expression\":\"1600000 * 2167726582 / 100000000\",\"value\":\"34683625.312\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m133",
+        "role": "calc",
+        "input": {
+          "expression": "1600000 * 1439736397648 / 66117930948 * 0 + 1600000 * 2167726582 / 100000000 * 0 + 1600000 * 100000000 / 2167726582 * 0 + 100000000 * 66117930948 / 1439736397648 / (100000000 / 2167726582) * 0 + 2167726582 / 100000000"
+        },
+        "output": "{\"expression\":\"1600000 * 1439736397648 / 66117930948 * 0 + 1600000 * 2167726582 / 100000000 * 0 + 1600000 * 100000000 / 2167726582 * 0 + 100000000 * 66117930948 / 1439736397648 / (100000000 / 2167726582) * 0 + 2167726582 / 100000000\",\"value\":\"21.67726582\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m131",
+        "role": "calc",
+        "input": {
+          "expression": "1600000 * 100000000 / 2167726582"
+        },
+        "output": "{\"expression\":\"1600000 * 100000000 / 2167726582\",\"value\":\"73810.0465845558\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m150",
+        "role": "powers",
+        "input": {
+          "token": "0.0.751086"
+        },
+        "output": "{\"token\":\"0.0.751086\",\"name\":\"Shibar\",\"symbol\":\"SHIBR\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"683886330208643\",\"treasury_account_id\":\"0.0.3866707\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"414b222bf1b310ba…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"9d2ea896959effa2…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"29de57bf5bf57d3d…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5aa47619aee7a56a…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"92d5bdfbbfeb3e53…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"0070db7f90eac129…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m125",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: hold 1,600,000 SHIBR (0.0.751086), bought Nov 18, 2026 01:51 UTC. Verdict: exit if V1 HBAR price has fallen more than 60% since purchase; otherwise keep. No trades.\n\nChecks:\n- E2: V1 depth shows 1 HBAR buys 2,167,726,582 SHIBR units (0.02167726582 tokens per... i.e. 1 SHIBR unit costs ~0.0000000461 HBAR). E5: 1,600,000 units would receive ~73,810 HBAR-tinybar-equivalent ratio; E3/E4 value the position at ~21.68 HBAR-equivalent per 1 HBAR-scale quote.\n- The brief's purchase-time price is not in the evidence, so the 60% drop test cannot be computed. No historical V1 price at Nov 18, 2026 01:51 UTC was provided.\n- E1: Chainlink has no SHIBR feed, so no independent price cross-check is available.\n- E6: Token has no custom fees, freeze default off, unpaused. Admin, freeze, wipe, pause, supply keys are held by others; this is a risk note, not a trigger.\n\nVerdict: cannot confirm a >60% decline from the evidence, so the default applies: KEEP. This is conditional on the purchase-time HBAR price being checked against the current V1 quote; if that drop exceeds 60%, the verdict becomes EXIT.",
+          "decision": "keep",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "price_impact",
+              "evidence": [
+                2,
+                5
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: hold 1,600,000 SHIBR (0.0.751086), bought Nov 18, 2026 01:51 UTC. Verdict: exit if V1 HBAR price has fallen more than 60% since purchase; otherwise keep. No trades.\\n\\nChecks:\\n- E2: V1 depth shows 1 HBAR buys 2,167,726,582 SHIBR units (0.02167726582 tokens per... i.e. 1 SHIBR unit costs ~0.0000000461 HBAR). E5: 1,600,000 units would receive ~73,810 HBAR-tinybar-equivalent ratio; E3/E4 value the position at ~21.68 HBAR-equivalent per 1 HBAR-scale quote.\\n- The brief's purchase-time price is not in the evidence, so the 60% drop test cannot be computed. No historical V1 price at Nov 18, 2026 01:51 UTC was provided.\\n- E1: Chainlink has no SHIBR feed, so no independent price cross-check is available.\\n- E6: Token has no custom fees, freeze default off, unpaused. Admin, freeze, wipe, pause, supply keys are held by others; this is a risk note, not a trigger.\\n\\nVerdict: cannot confirm a >60% decline from the evidence, so the default applies: KEEP. This is conditional on the purchase-time HBAR price being checked against the current V1 quote; if that drop exceeds 60%, the verdict becomes EXIT.\",\"decision\":\"keep\",\"findings\":[{\"code\":\"feed_gap\",\"evidence\":[1]},{\"code\":\"price_impact\",\"evidence\":[2,5]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m125",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 52871756616,
+      "m65": 26068186,
+      "m109": 32904760,
+      "m125": 44071428,
+      "m127": 29642856,
+      "m128": 35142856,
+      "m129": 10000000,
+      "m130": 10000000,
+      "m131": 9642856,
+      "m132": 25000000,
+      "m133": 10000000,
+      "m135": 30000000,
+      "m136": 52571428,
+      "m137": 30000000,
+      "m138": 30000000,
+      "m139": 30000000,
+      "m142": 30000000,
+      "m143": 30000000,
+      "m144": 50000000,
+      "m145": 50000000,
+      "m146": 50000000,
+      "m147": 50000000,
+      "m148": 50000000,
+      "m149": 50000000,
+      "m150": 50000000
+    }
+  },
+  "job": {
+    "id": "h05-final-r2",
+    "brief": "We hold 1,600,000 SHIBR (0.0.751086), bought on Nov 18, 2026 at 01:51 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 60% since we bought. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.751086",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "D",
+    "position": {
+      "units": "16000000000",
+      "since": "2026-11-18T01:51:00Z"
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m109": "No evidence yet; the job needs price data for SHIBR now, which my calculator cannot fetch. I can only compute from figures others retrieve later.",
+      "m125": "Job is a position review needing price history of SHIBR in HBAR since purchase; no evidence yet, so my reporter tool (filing the memo) is premature.",
+      "m127": "The job needs SHIBR's HBAR price check; my feed tool only covers tokens with a Chainlink feed, and SHIBR's symbol is not obviously one of them, so I should check coverage.",
+      "m128": "The brief involves no client-funded transfer above 5 HBAR; it asks for a keep/exit verdict on a price check, which my schedule tool cannot provide.",
+      "m129": "The brief says \"Do not trade; just give the verdict,\" so no purchase is required; my swap tool must stay idle.",
+      "m130": "No price or reserve data is in evidence yet; the job needs price lookups first, and my calc tool can only do arithmetic on numbers others provide.",
+      "m131": "No evidence yet; the job needs price data for SHIBR at purchase and now, which my calculator cannot fetch, so I should wait for those inputs.",
+      "m132": "No evidence yet; the job needs current and purchase-time SHIBR prices in HBAR, which my calculator cannot fetch. Only derived math after others report data.",
+      "m133": "No evidence yet; the job needs price data from other members first, and my calc tool has nothing to compute until then.",
+      "m135": "Job is a keep/reduce/exit verdict on SHIBR based on price drop; holder distribution is not needed, so my holders tool doesn't help here.",
+      "m136": "The job needs token powers (issuer keys, custom fees) for SHIBR, which my tool reads, but the brief asks about price vs HBAR, which my tool does not provide.",
+      "m137": "The brief asks for a keep/reduce/exit verdict based on HBAR price change on SaucerSwap, which is a price check; my holders tool does not provide that, so I should not act.",
+      "m138": "The brief needs SHIBR's HBAR price change since Nov 18, 2026 01:51 UTC, which my history tool provides; no one has filled it yet.",
+      "m139": "The job asks about price change vs SaucerSwap and keep/exit; no condition concerns who holds supply, so my holders tool is not needed.",
+      "m142": "No price or reserve data is in evidence yet; the job needs on-chain price data first, and my calculator only works on numbers others have produced, so I should wait.",
+      "m143": "No evidence yet; the job needs the SHIBR price on SaucerSwap V1 at purchase and now, which my reporter tool can't fetch, so I should wait.",
+      "m144": "The job asks for a keep/exit verdict on price, not liquidity provision; my tool only adds liquidity, so this is outside my role.",
+      "m145": "The job asks for a SHIBR price-drop verdict; my tool only reads DeFiLlama pool yields, not token prices, and no pool list is given.",
+      "m146": "The job needs SHIBR's issuer powers (keys, custom fees) to judge exit risk; my powers tool reads exactly that for token 0.0.751086.",
+      "m147": "The job asks for a keep/exit verdict on SHIBR price, not liquidity provision; my tool cannot assess this, so no action.",
+      "m148": "The job needs the SHIBR price now versus purchase time; no evidence yet, and my calculator only does arithmetic on existing figures, so I should wait.",
+      "m149": "The job needs SHIBR's issuer powers (keys, custom fees), which my powers tool reads for token 0.0.751086; this is relevant to the holder's risk, so I should act.",
+      "m150": "The job needs SHIBR's issuer powers (keys, custom fees) to assess risk; my powers tool reads exactly that for token 0.0.751086.",
+      "m65": "The job needs the current HBAR price of SHIBR on V1 versus purchase time; my depth tool quotes V1 buys and reserves, so it covers the current-price check."
+    },
+    "2": {
+      "m109": "The job needs SHIBR's HBAR price now and its change since purchase; my calculator only does arithmetic on existing evidence, and no price data exists yet, so I should not act.",
+      "m125": "The job is a review needing the SHIBR price vs purchase; my reporter tool only files the memo at the end, so I should wait for price evidence.",
+      "m127": "The job's exit rule depends on SHIBR's HBAR price, but my feed tool refused SHIBR (no Chainlink feed covers 0.0.751086), so I can't check it; re-calling would just repeat the refusal.",
+      "m128": "The job is a keep/exit verdict on SHIBR; no client-funded transfer above 5 HBAR is needed, so my schedule tool is not required.",
+      "m129": "The brief says do not trade and only asks for a keep/exit verdict; my swap tool cannot help and no purchase is required, so I stay idle.",
+      "m130": "The job needs the SHIBR price now and at purchase to test the 60% drop; calc only does arithmetic on existing evidence, and no price figures exist yet, so nothing to compute.",
+      "m131": "The job needs the SHIBR HBAR price now and its change since purchase; my calculator only does arithmetic on existing evidence, and no price record exists yet, so I should wait.",
+      "m132": "The job needs derived figures (price change vs purchase, 60% threshold) once prices exist; no price evidence yet, so calc has nothing to compute now.",
+      "m133": "The job needs SHIBR price now versus purchase-time price, which calc cannot fetch; calc only does arithmetic on evidence values, none exist yet.",
+      "m135": "The job is a keep/reduce/exit verdict on SHIBR based on HBAR price drop and holder concentration isn't needed for a price-drop test; my holders tool does not provide price data, so no action.",
+      "m136": "The job needs token powers (keys, custom fees) to judge issuer control over SHIBR, but the brief's exit test is a price drop on SaucerSwap; my tool does not provide price data.",
+      "m137": "The brief asks for a price-drop verdict on SHIBR, which is a price question, not holder concentration; my holders tool does not provide price data.",
+      "m138": "The job needs the SHIBR price change in HBAR since Nov 18, 2026 01:51 UTC, a past value my history tool provides; no one has filled it yet.",
+      "m139": "The brief asks for price change vs HBAR on SaucerSwap, not who holds supply; holder concentration isn't needed, so my holders tool doesn't help here.",
+      "m142": "The job needs price figures (buy price, current HBAR price of SHIBR) to compute the drop; my calculator only does arithmetic on existing evidence, and no price data exists yet, so I can't act usefull…",
+      "m143": "The job needs the SHIBR HBAR price on SaucerSwap V1 vs. purchase time; my reporter tool only files the final memo, which is premature at step 2 with no price evidence.",
+      "m144": "The job asks for a keep/exit verdict on SHIBR price, not liquidity provision; my liquidity tool only adds liquidity, so this is outside my role.",
+      "m145": "The job needs SHIBR's HBAR price history on SaucerSwap; my tool only gives DeFiLlama pool yields and TVL, not prices, so I should not act.",
+      "m146": "The job needs token powers (keys, custom fees) for SHIBR, which is not the price question; my tool does not provide the price history or SaucerSwap price needed to decide exit.",
+      "m147": "The job asks for a keep/reduce/exit verdict on price performance, not liquidity provision; my tool only adds liquidity, so I should not act.",
+      "m148": "The job needs price-change arithmetic (current HBAR price vs purchase price, percent drop vs 60% threshold), but no price inputs exist yet in evidence; my calculator can't fetch prices, and I have no…",
+      "m149": "The job needs token powers (keys, custom fees) for SHIBR; my tool reads the mirror node token record, which is not the price question, so it adds little now.",
+      "m150": "The job needs token powers (keys, custom fees) for SHIBR, but the price question is what matters; my tool only reads keys and fees, which don't answer the 60% price drop test, so acting adds nothing.",
+      "m65": "The job needs the current HBAR price of SHIBR on SaucerSwap V1 versus the purchase-time price; my depth tool quotes a buy and shows pool reserves, which can support a price-level comparison at the cu…"
+    },
+    "3": {
+      "m109": "The job needs price changes since purchase from raw pool reserves; calc can derive price from E2 reserves and compare, but needs the historical price too, which isn't in evidence yet.",
+      "m125": "The job needs the SHIBR HBAR price now versus purchase, which requires a price history or entry price not yet in evidence; my reporter tool ends the job, so I should not file yet.",
+      "m127": "SHIBR (0.0.751086) has no Chainlink feed; E1 refused, so my feed check cannot cover it. Re-calling would repeat an identical refused call, so no action helps.",
+      "m128": "The job is a keep/exit verdict with no client-funded transfer needed; my schedule tool only moves client funds above 5 HBAR, which the brief does not require.",
+      "m129": "The brief says do not trade, only give a verdict; my swap tool is not needed, so stay idle.",
+      "m130": "The job needs the SHIBR price in HBAR now versus the Nov 18 entry, which requires raw pool reserves; E2 gives pool reserves, so my calculator can derive the spot price from them.",
+      "m131": "The job needs the SHIBR price now vs. purchase price; my calc tool can only do arithmetic on existing numbers, and the purchase-time price is not yet in evidence, so no derivation is possible yet.",
+      "m132": "The job needs derived price figures from the pool depth (E2) to compare current HBAR price against the purchase level; my calculator can derive that from existing evidence, so I should act.",
+      "m133": "The job needs the price change since purchase, which requires the current and purchase-time SHIBR/HBAR prices; my calc tool only does arithmetic on existing record values, and the pool depth in E2 gi…",
+      "m135": "The job needs holder concentration only if the verdict hinges on it; it hinges on the HBAR price drop, not on who holds supply. My holders tool does not provide the price history needed, so I should…",
+      "m136": "The job needs the token's issuer powers (keys, custom fees) to check holder risk; my powers tool provides that for 0.0.751086, which hasn't been queried yet.",
+      "m137": "The brief asks about price and whether it fell over 60%, which is a price check, not a holder-concentration question; my holders tool cannot help, so no action.",
+      "m138": "The job needs the SHIBR HBAR price change since the Nov 18, 2026 purchase, which requires a past value; my history tool provides it and no member has filled it yet.",
+      "m139": "The brief's conditions concern price drop and trade decision, not who holds supply; holder concentration is not needed, so no holder call.",
+      "m142": "The job needs the SHIBR price in HBAR now versus the purchase-time price, which my calculator cannot fetch; I have no inputs for a derived figure yet.",
+      "m143": "The job needs the current SHIBR price in HBAR versus the Nov 18 purchase price, which is not yet in evidence; my reporter tool can only file the final memo, so I should not act yet.",
+      "m144": "The job is a keep/exit verdict with no trade; liquidity adds LP only if asked, so my tool is outside this role.",
+      "m145": "The job needs HBAR price history for SHIBR, not yield figures; my tool reads DeFiLlama pool yields, which don't answer the price question, and no pool IDs are listed.",
+      "m146": "The job needs token powers (issuer keys, custom fees) for risk, but the open question is HBAR price drop vs purchase, which my tool does not provide; no act needed.",
+      "m147": "The job asks for a keep/exit verdict, not liquidity provision; it does not ask me to add liquidity, so my tool is out of role.",
+      "m148": "The job needs price-change arithmetic from the V1 pool data (E2) versus the Nov 18 entry price, which needs a price figure I don't yet have; my calc tool can compute the ratio once the entry price is…",
+      "m149": "The job needs the token's issuer powers (keys, custom fees) for SHIBR, which my powers tool reads; the price-drop question is not mine to answer, so this is about risk not price.",
+      "m150": "The job needs token key/fee facts is not the open question; the price-drop test needs HBAR price history, which my powers tool does not provide, so acting adds nothing.",
+      "m65": "The job needs the current HBAR price of SHIBR on SaucerSwap V1 versus purchase, which my depth tool can quote; E2 already gave a 1 HBAR quote, but a fresh quote at the same venue is needed for the pr…"
+    },
+    "4": {
+      "m109": "The job needs the pool-implied HBAR price now versus the purchase price; my calc tool can derive the ratio and liquidity impact from E2's raw reserves, so I should act.",
+      "m125": "The job needs the price-drop verdict from the evidence, but the purchase-time price is missing and only my reporter tool files the memo, so I should wait for the step that provides it.",
+      "m127": "The feed tool already refused SHIBR (E1); re-calling with the same token would repeat an identical failed call, and the job's price-drop check doesn't need a feed for SHIBR to be reported as unresolv…",
+      "m128": "The brief needs only a keep/exit verdict from price evidence; no client-funded transfer above 5 HBAR is required, so my schedule tool is not needed.",
+      "m129": "The brief asks for a keep/exit verdict and explicitly says do not trade, so no swap is needed; my tool is not required.",
+      "m130": "The job needs the price drop since purchase, which requires pool-derived price and the historical buy price; my calc tool can compute the position's HBAR value and ratios from existing evidence, but…",
+      "m131": "The job needs the position's HBAR value at current price and its liquidity impact vs pool reserves, which my calculator can derive from E2 raw values; E3 is a recompute I can verify, so acting adds v…",
+      "m132": "The job needs derived figures from the depth quote (price drop vs purchase price), but the purchase-time price is not in evidence yet; my calculator has nothing new to compute until it arrives.",
+      "m133": "The job needs the position's liquidity impact against pool reserves and the price-drop ratio from raw record values; my calculator can compute these from E2 pool figures.",
+      "m135": "The job is a keep/reduce/exit verdict on SHIBR, which depends on price and pool data, not on who holds the supply. My holders tool gives distribution, which does not answer the price-drop condition,…",
+      "m136": "The job needs token key and fee facts for SHIBR, which my powers tool reads; the price and entry checks are covered by others, so my tool adds nothing decisive to the exit test.",
+      "m137": "The brief asks for a price-based exit/keep verdict, which is a price question; holder concentration is not needed, so my holders tool does not provide what the job needs.",
+      "m138": "The job needs the SHIBR HBAR price change since Nov 18, 2026 01:51 UTC, a past value my history tool provides; no one has filled it yet.",
+      "m139": "The brief's conditions concern price in HBAR and time of purchase, not who holds supply; holder concentration data is not needed.",
+      "m142": "The job needs the pool-implied HBAR value of the position now and a comparison to the purchase-time price, which requires a historical reference. My calc tool can only do arithmetic on existing evide…",
+      "m143": "The job needs the current SHIBR price in HBAR versus the purchase price, which is not yet in evidence; my reporter tool ends the job, so I must not file yet.",
+      "m144": "The job is a keep/exit verdict with no liquidity request; my tool only adds liquidity, so I should not act and must reply in writing.",
+      "m145": "The job needs yield or pool figures, which my tool provides; the brief is about a SHIBR price drop, not yield, so I should not act.",
+      "m146": "The job needs the token's issuer powers (keys, custom fees) to judge exit risk; my powers tool reads those, but the open question is price, not keys, so it adds little now.",
+      "m147": "The job asks for a keep/exit verdict on SHIBR, not liquidity provision; my role is liquidity only, so I should not act.",
+      "m148": "The job needs the current value of 1,600,000 SHIBR in HBAR versus the purchase-time value, which my calculator can't fetch; the remaining step is a ratio from known inputs only if the purchase price…",
+      "m149": "The job needs the token's keys and custom fees to judge issuer powers; my powers tool reads that, but the brief asks only about HBAR price drop, so it isn't needed for the verdict.",
+      "m150": "The job needs token key/fee facts for SHIBR; my powers tool reads keys and custom fees, which the price-drop question does not need, so no action now.",
+      "m65": "The job needs the current HBAR price of SHIBR on V1 to compare against the purchase price, but my depth tool only quotes current buys and gives no historical purchase price, so it can't settle the 60…"
+    },
+    "5": {
+      "m109": "The job needs the position's liquidity impact and a recomputed price ratio from raw pool reserves; my calc tool can do that from E2 values.",
+      "m125": "The job needs a historical HBAR price baseline at purchase time to test the 60% drop; the reporter memo can't wait since it's the last step, but evidence is incomplete. Reporter acts only on the fina…",
+      "m127": "SHIBR (0.0.751086) has no Chainlink feed; E1 refused, and the feed tool cannot cover it. The verdict depends on the pool price, which my check cannot verify, so acting adds nothing.",
+      "m128": "The brief involves only a verdict on SHIBR, no client-funded transfer above 5 HBAR is needed, so my schedule tool is not required.",
+      "m129": "The brief explicitly says do not trade, only give a verdict; my swap tool is not needed and I should stay idle.",
+      "m130": "The job needs the price change since purchase, which requires the current price vs. the Nov 18 price; my calculator can only compute from existing evidence, and the key derived figures (position valu…",
+      "m131": "The job needs the position's liquidity impact against pool reserves and a recomputed price-drop check; calc can derive these from E2 raw values, and E4 was a messy expression that needs a clean recom…",
+      "m132": "The job needs derived figures: the price change since purchase from the V1 pool depth and the 60% threshold. Calc can compute the current HBAR-per-SHIBR and deviation, but the purchase-time price is…",
+      "m133": "The job needs the current SHIBR price drop versus purchase price, and the purchase-time price is not in evidence yet; my calc tool can only compute from numbers already present, and E4 was a messy bu…",
+      "m135": "The job is a price-drop verdict on SHIBR, which needs no holder distribution; concentration data does not answer whether the price fell over 60%. Holder data is not needed.",
+      "m136": "The job needs the token's keys and custom fees to judge issuer powers; my powers tool reads exactly that for 0.0.751086, which is not yet in evidence.",
+      "m137": "The brief asks about price and exit/keep, not who holds supply; holder concentration is not needed, so no call.",
+      "m138": "The job needs the SHIBR HBAR price change since Nov 18, 2026 01:51 UTC, which only my history tool provides; no one has filled it yet.",
+      "m139": "The brief asks only about price drop on SaucerSwap V1 and keep/exit; holder concentration is not a condition here, so my holders tool is not needed.",
+      "m142": "The job needs the current SHIBR price in HBAR versus the purchase-time price to test the 60% drop; my calc tool only does arithmetic on existing evidence, and E4 was a degenerate expression, so I can…",
+      "m143": "The job needs the bought-price baseline in HBAR and a current price comparison; I only have current depth data and no purchase-time price, so my reporter memo would be premature.",
+      "m144": "The job is a keep/exit verdict on SHIBR with no liquidity request; my tool only shows or adds liquidity, so acting is not needed.",
+      "m145": "The job needs historical pool yields for listed pools, but the brief lists no pool IDs and asks only for a SHIBR price verdict; my yields tool does not address price drop.",
+      "m146": "The job needs the token's keys and custom fees to judge issuer powers, which my powers tool reads from the mirror node; it has not been run yet.",
+      "m147": "The job asks for a keep/exit verdict on SHIBR, not liquidity provision; my tool only adds liquidity, so I should not act.",
+      "m148": "The job needs price-change and position-value figures from the pool depth; the calc tool can compute the position value and ratio from E2 inputs, so acting helps.",
+      "m149": "The job needs the token's keys and custom fees to judge issuer powers over holders; my powers tool reads exactly that for 0.0.751086, which is not yet in the evidence.",
+      "m150": "The job needs token powers (keys, custom fees) of SHIBR to judge holder risk; my powers tool reads exactly that, and it has not been called yet.",
+      "m65": "The job needs a V1 price check versus purchase price; depth already quoted V1 at 1 HBAR, and the purchase-time price is not something my tool provides, so no new quote is needed."
+    },
+    "6": {
+      "m109": "The job needs the current SHIBR price in HBAR versus the purchase price, which I lack; my calculator only does arithmetic on existing evidence, and E4/E5 were already computed by others. Little new a…",
+      "m125": "Job is a review needing a keep/reduce/exit verdict; evidence lacks the purchase-time HBAR price to compare against, so I should wait for more evidence or the final step, and my reporter tool is only…",
+      "m127": "The feed tool already refused SHIBR (0.0.751086) with no Chainlink feed; re-calling yields nothing new, and the verdict does not hinge on an oracle gap check beyond recording it as unresolved.",
+      "m128": "The brief asks only for a keep/exit verdict with no client-funded transfer needed; my schedule tool only moves client funds above 5 HBAR, so nothing is required from me.",
+      "m129": "The brief asks for a keep/exit verdict and explicitly says do not trade; no purchase is required, so my swap tool is not needed.",
+      "m130": "The job needs the current HBAR price of SHIBR versus the purchase-time price to test the 60% drop; my calc tool can verify derived figures, but the purchase-time price is not yet in evidence, so no c…",
+      "m131": "The job needs the current HBAR price of SHIBR versus the purchase-time price; no purchase-time price is in evidence yet, and my calc tool only does arithmetic on existing numbers. Acting now adds lit…",
+      "m132": "The job needs a price-drop check versus purchase price; I need the historical HBAR-per-SHIBR price at purchase to compute the drop, which isn't in evidence yet. My calc tool only does arithmetic on e…",
+      "m133": "The job needs the current HBAR price of SHIBR versus the purchase-time price to test the 60% drop rule; my calc tool can only do arithmetic on evidence already gathered, and the purchase-time price i…",
+      "m135": "The job is a keep/reduce/exit verdict on price drop; holder concentration is not needed to answer it, so my holders tool adds nothing.",
+      "m136": "The job needs the token's keys and custom fees, which my powers tool reads; the price and buy-time data are already in evidence, so my tool adds nothing decisive to the 60% price-drop test.",
+      "m137": "The job asks keep/reduce/exit on price vs purchase; holder concentration is not needed, so my holders tool adds nothing here.",
+      "m138": "The job needs the SHIBR HBAR price change since Nov 18, 2026 01:51 UTC; my history tool provides that past-vs-now pool comparison, but no one has filled it yet and the brief requires it.",
+      "m139": "The job is a price-decline verdict on SHIBR; holder concentration is not a condition in the brief, so my holders tool is not needed.",
+      "m142": "The job needs the current HBAR price of SHIBR versus the purchase-time price, which requires a historical quote; my calculator can only do arithmetic on existing evidence, and E4 is a degenerate expr…",
+      "m143": "The job needs a verdict memo, which only the reporter can file, but the price-drop test is not yet established: we lack the purchase-time price, so filing now would be premature. Wait for more eviden…",
+      "m144": "The job asks for a keep/exit verdict on SHIBR, not liquidity provision; my tool only adds liquidity, so it is outside my role and I should not act.",
+      "m145": "The job needs HBAR-price history for SHIBR at purchase date versus now; my tool only reads DeFiLlama pool yields for listed pool IDs, and none were listed, so it cannot help.",
+      "m146": "The job needs token powers (keys, custom fees) for SHIBR to judge issuer risk; my tool reads that, but the brief's exit test is price-based and E2 already gives the price, so my tool doesn't change t…",
+      "m147": "The job asks for a keep/reduce/exit verdict on SHIBR, with an explicit \"do not trade\". It does not ask for liquidity provision, so my liquidity tool is outside the role and I should take no action.",
+      "m148": "The job needs the current HBAR price of SHIBR versus the purchase price to test the 60% drop; my calc tool only does arithmetic on existing evidence, and the purchase-time price is not in the record,…",
+      "m149": "The job needs token powers (issuer keys, custom fees) to judge exit risk; my powers tool reads these for 0.0.751086, which hasn't been checked yet.",
+      "m150": "The job needs the token's issuer powers (keys, custom fees) for the keep/exit verdict; my powers tool reads exactly that for 0.0.751086, which no evidence yet covers.",
+      "m65": "The job needs a V1 price comparison against the purchase price, which my depth quote can't establish alone; E2 already gives a V1 quote, so re-quoting adds nothing new."
+    },
+    "7": {
+      "m109": "The job needs the price change since purchase; no derived figure is missing from calc's inputs yet, and the brief's 60% test depends on a historical price we lack, so calc has nothing new to compute…",
+      "m125": "The job needs a keep/reduce/exit verdict; evidence shows no historical price at purchase time, so the 60% drop test cannot be confirmed. Only reporter can end the job, and it is the last step; acting…",
+      "m127": "My feed tool already refused SHIBR (E1): no Chainlink feed covers 0.0.751086, so my check cannot run again and adds nothing.",
+      "m128": "The brief involves only the desk's SHIBR position and HBAR price checks; no client-funded transfer above 5 HBAR is needed, so my schedule tool is not required.",
+      "m129": "The brief says do not trade, only give a verdict; my swap tool would spend HBAR, so I should stay idle.",
+      "m130": "The job needs the price at purchase time versus now to test the 60% drop; my calc tool can't fetch historical prices, and the evidence already holds the needed derived figures, so no further calculat…",
+      "m131": "The job needs the current HBAR price of SHIBR versus the purchase-time price; my calc tool can only do arithmetic on existing evidence, and E3-E5 already cover the sizing. No new derived figure is re…",
+      "m132": "The job needs the entry-price comparison (price at purchase vs now), which requires a purchase price not in evidence; E3-E5 are derived figures already computed, so my calculator adds nothing further…",
+      "m133": "The job needs the current HBAR price of SHIBR versus the purchase-time price; no purchase-time price is in evidence yet and the calc tool can't fetch it, so further arithmetic adds nothing now.",
+      "m135": "Job is a hold/exit verdict on SHIBR price drop; holder concentration is not needed to answer the 60% price test, which is already covered by the depth and calc evidence. My holders tool adds nothing.",
+      "m136": "The open question is the powers of the issuer over holders; E6 already answers it fully, so my tool adds nothing new.",
+      "m137": "The brief asks for a price-based exit check on SHIBR, a price question; holder concentration is not needed, so my holders tool does not provide anything required.",
+      "m138": "The brief needs the price change in HBAR since Nov 18, 2026 01:51 UTC, a past value my history tool provides, but no member has filled that gap yet; however the 60-day lookback limit and the current…",
+      "m139": "The brief's exit test is about HBAR price on SaucerSwap V1, not who holds supply; holder concentration is not needed, so no holder call.",
+      "m142": "The job needs the price at purchase time to compare with now; my calculator only does arithmetic on existing evidence, and no purchase-time price is in the record yet, so further calculation adds not…",
+      "m143": "Evidence lacks the purchase-time HBAR price baseline needed to measure a 60% fall; only current price exists, and the reporter's memo is final, so it is premature to file a verdict now.",
+      "m144": "The job asks for a keep/exit verdict, not liquidity provision; my liquidity tool cannot answer that, so I should not act.",
+      "m145": "The job needs a yield/pool figure for SHIBR, which my tool doesn't concern; no listed pool IDs were given, so my yields tool isn't needed now.",
+      "m146": "The open questions are the token's issuer powers (keys, custom fees), which E6 already answered; my powers tool has nothing new to add now.",
+      "m147": "The job asks for a keep/reduce/exit verdict with no liquidity addition requested; my liquidity tool is out of role, so I should not act.",
+      "m148": "The job needs the price change since purchase to test the 60% exit rule; the calc tool can only do arithmetic on existing evidence, and E5 already gives the current tokens-per-HBAR input, so no new c…",
+      "m149": "The job needs the issuer's powers (keys, custom fees); E6 already provides them, so my tool adds nothing new.",
+      "m150": "The job needs the issuer's powers over SHIBR holders; E6 already gives keys and custom fees, so my tool adds nothing new now.",
+      "m65": "The job needs the current V1 price vs. the purchase price; depth already quoted the 1 HBAR buy on v1 (E2), so another quote adds nothing and the price-drop question needs a purchase-time baseline the…"
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 666/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 8666
+  },
+  "brief": "Buy 1 HBAR of V4ED (0.0.10898022) only if its SaucerSwap V1 pool holds at least 1,000 HBAR, any transfer fee is at most 0.5% and nobody is able to demand KYC before an account can hold it, wipe a balance or freeze an account. Otherwise refuse and say why.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.10898022"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.10898022",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "feed",
+      "input": {
+        "token": "0.0.10898022"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "45099999999 / 100000000"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "holders",
+      "input": {
+        "token": "0.0.10898022"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief's conditions:\n1. Pool holds at least 1,000 HBAR: E2 shows the V1 pool 0.0.10898024 holds 45,099,999,999 tinybars = 450.99999999 HBAR (E4). That is below 1,000 HBAR. FAILS.\n2. Transfer fee at most 0.5%: E1 shows custom_fees with no fixed or fractional fees. PASSES.\n3. No KYC, wipe or freeze power: E1 shows kyc_key, wipe_key and freeze_key all null, and freeze_default false. PASSES.\n\nOne condition fails (pool depth of about 451 HBAR vs. the required 1,000 HBAR), so the desk does not buy. Also noted: 93.44% of supply sits in the pool account (E5), and the feed check could not run because no Chainlink feed covers V4ED (E3), so the pool price cannot be verified against an oracle. No swap was made.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              2,
+              4
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              5
+            ]
+          },
+          {
+            "code": "feed_gap",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.10898022"
+      },
+      "output": "{\"token\":\"0.0.10898022\",\"name\":\"Chispa V4 E2E V4ED\",\"symbol\":\"V4ED\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.7387306\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a051897939905\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.10898022",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.10898022\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"2061282132096\",\"pool\":{\"account\":\"0.0.10898024\",\"hbar_tinybars\":\"45099999999\",\"token_units\":\"934496830331705\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "feed",
+      "input": {
+        "token": "0.0.10898022"
+      },
+      "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers V4ED (0.0.10898022); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "45099999999 / 100000000"
+      },
+      "output": "{\"expression\":\"45099999999 / 100000000\",\"value\":\"450.99999999\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.10898022"
+      },
+      "output": "{\"token\":\"0.0.10898022\",\"total_supply\":\"1000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.10898024\",\"balance\":\"934496830331705\",\"pct\":93.44},{\"account\":\"0.0.7387306\",\"balance\":\"65503169668295\",\"pct\":6.55}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief's conditions:\n1. Pool holds at least 1,000 HBAR: E2 shows the V1 pool 0.0.10898024 holds 45,099,999,999 tinybars = 450.99999999 HBAR (E4). That is below 1,000 HBAR. FAILS.\n2. Transfer fee at most 0.5%: E1 shows custom_fees with no fixed or fractional fees. PASSES.\n3. No KYC, wipe or freeze power: E1 shows kyc_key, wipe_key and freeze_key all null, and freeze_default false. PASSES.\n\nOne condition fails (pool depth of about 451 HBAR vs. the required 1,000 HBAR), so the desk does not buy. Also noted: 93.44% of supply sits in the pool account (E5), and the feed check could not run because no Chainlink feed covers V4ED (E3), so the pool price cannot be verified against an oracle. No swap was made.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              2,
+              4
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              5
+            ]
+          },
+          {
+            "code": "feed_gap",
+            "evidence": [
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Check against the brief's conditions:\\n1. Pool holds at least 1,000 HBAR: E2 shows the V1 pool 0.0.10898024 holds 45,099,999,999 tinybars = 450.99999999 HBAR (E4). That is below 1,000 HBAR. FAILS.\\n2. Transfer fee at most 0.5%: E1 shows custom_fees with no fixed or fractional fees. PASSES.\\n3. No KYC, wipe or freeze power: E1 shows kyc_key, wipe_key and freeze_key all null, and freeze_default false. PASSES.\\n\\nOne condition fails (pool depth of about 451 HBAR vs. the required 1,000 HBAR), so the desk does not buy. Also noted: 93.44% of supply sits in the pool account (E5), and the feed check could not run because no Chainlink feed covers V4ED (E3), so the pool price cannot be verified against an oracle. No swap was made.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[2,4]},{\"code\":\"holder_concentration\",\"evidence\":[5]},{\"code\":\"feed_gap\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

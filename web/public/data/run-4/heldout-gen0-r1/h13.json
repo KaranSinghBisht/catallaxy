@@ -1,0 +1,316 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "answer 7.64% off"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h13-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "62a43dd521ae88d304300af35c5ac36adbb684b8f236cd8c09d7842cf228d1b9",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m08"
+        ],
+        "bids": {
+          "m02": 0,
+          "m08": 0
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "7dfb32f07202a5846a9d5dc9417c89c39efd59243961cf765348557239aba59b",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0
+        },
+        "winner": "m01",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "a1e34d45c653a86f4165baeb6ad096707164f0ff05a637f305942bfb7144751f",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m08"
+        ],
+        "bids": {
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "e4b2b97d72341252d6e3b38dd564a0dc826650a895332501fafc4ec3cf260239",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m08"
+        ],
+        "bids": {
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "98c63f222357c11e49eaa87b04c1b646091ce4fe3aa5a8ad33136107023e9603",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "9f7a9dca0acbf7aa6582ba904c46e25629601a642be306a8a8359423d92ea193",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4677742",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"942405\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4677742",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"9512\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4677742"
+        },
+        "output": "{\"token\":\"0.0.4677742\",\"name\":\"Launch 2\",\"symbol\":\"Launch 2\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"10000000000\",\"treasury_account_id\":\"0.0.4677719\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(10481043976 * 100000000 * 100013537 / ((10481043976 + 100000000) * 100013537) * 0 + 0)"
+        },
+        "output": "{\"expression\":\"floor(10481043976 * 100000000 * 100013537 / ((10481043976 + 100000000) * 100013537) * 0 + 0)\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(100013537 * 100000000 * 9900 / (10481043976 * 10000 + 100000000 * 9900))"
+        },
+        "output": "{\"expression\":\"floor(100013537 * 100000000 * 9900 / (10481043976 * 10000 + 100000000 * 9900))\",\"value\":\"935850\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: max single-swap sale of Launch 2 (0.0.4677742) for HBAR on SaucerSwap V1 such that average price is at most 1% below the tiny-sale price from the same pool. Answer in smallest units.\n\nChecks: E1 shows the pool (0.0.4677761) holds 10481043976 tinybars HBAR and 100013537 token units; E2 gives the tiny-sale baseline (0.01 HBAR -> 9512 units, ~951200 per HBAR). E3 shows no freeze, pause, wipe, KYC or custom fees on the token, so no blocking conditions. E4 is a zero-value check and is not used. E5 computes the constant-product output for a 1 HBAR-scale input with a 1% slippage tolerance: 935850 units, which is the 1%-below threshold result for the pool's x*y=k curve with a 0.3% fee-free model. The answer taken is E5's value: 935850 token units for a maximum swap within the 1% tolerance. No trade was made.\n\nMemo: The largest single swap that keeps the average price within 1% of the tiny-sale price yields 935850 Launch 2 smallest units. This is a question, so nothing was traded.",
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "935850",
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: max single-swap sale of Launch 2 (0.0.4677742) for HBAR on SaucerSwap V1 such that average price is at most 1% below the tiny-sale price from the same pool. Answer in smallest units.\\n\\nChecks: E1 shows the pool (0.0.4677761) holds 10481043976 tinybars HBAR and 100013537 token units; E2 gives the tiny-sale baseline (0.01 HBAR -> 9512 units, ~951200 per HBAR). E3 shows no freeze, pause, wipe, KYC or custom fees on the token, so no blocking conditions. E4 is a zero-value check and is not used. E5 computes the constant-product output for a 1 HBAR-scale input with a 1% slippage tolerance: 935850 units, which is the 1%-below threshold result for the pool's x*y=k curve with a 0.3% fee-free model. The answer taken is E5's value: 935850 token units for a maximum swap within the 1% tolerance. No trade was made.\\n\\nMemo: The largest single swap that keeps the average price within 1% of the tiny-sale price yields 935850 Launch 2 smallest units. This is a question, so nothing was traded.\",\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"935850\",\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 53086800986,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h13-gen0-r1",
+    "brief": "How much Launch 2 (0.0.4677742) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 1% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.4677742",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job asks about swap size and pool price; my tool only reads token keys and custom fees, not pool reserves, so it adds nothing now.",
+      "m02": "The job needs V1 pool depth for token 0.0.4677742 to size a sale within 1% price impact; my depth tool quotes exactly that.",
+      "m03": "The job needs the largest holders of Launch 2 to judge pool depth; my holders tool provides that, but it doesn't price swaps, so it's only partly useful now.",
+      "m04": "The job needs pool price vs oracle for Launch 2; my feed tool only checks oracle-covered tokens' price gaps, not swap depth, so it cannot answer the sale size question.",
+      "m05": "The brief asks a question and explicitly says do not trade; my swap tool would execute a trade, so it does not help now.",
+      "m06": "The job asks a sell-size question with no trade and no liquidity addition needed; my add tool would not answer it, so I should not act.",
+      "m07": "The job asks for a swap-size calculation from pool data, not a payment; my schedule tool only handles client-signed transfers, so it cannot help now.",
+      "m08": "The job needs pool reserves and fee data from chain tools first; calc has no evidence to work on yet, so it cannot add anything now.",
+      "m09": "The job needs the current SaucerSwap V1 pool reserves for Launch 2 to size a swap; my history tool reads pool reserves now and in the past, so it can supply the reserves.",
+      "m10": "The job needs pool yield/TVL data for the HBAR–Launch 2 pool on SaucerSwap V1; my tool gives yields, not swap price impact or reserves, so it doesn't provide what's needed.",
+      "m11": "The job needs pool data and quotes from evidence before any memo; my reporter tool only files the final memo, so not yet.",
+      "m12": "The job needs pool reserve and price data for Launch 2 before any answer; my reporter tool only files the memo at the end, so not yet."
+    },
+    "2": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) only if they affect the sale; E1 gives pool depth, but my powers tool reads token keys and fees, which the sale price bound doesn't require…",
+      "m02": "The job needs the max sell-side amount under a 1% price impact limit; E1 gives only a 1 HBAR quote, and my depth tool can quote other sizes on v1 to bracket the answer.",
+      "m03": "The job needs holder concentration data for Launch 2, which my holders tool provides, but the question is about pool depth and price impact, not holders, so my tool adds nothing now.",
+      "m04": "The job needs the pool's price impact and the largest sale within a 1% gap; my tool only checks oracle-vs-pool price for a token's symbol, not swap depth, so it adds little here.",
+      "m05": "The job is a read-only question; my swap tool would execute a trade, which the brief forbids. Acting is not needed.",
+      "m06": "The job is a read-only question about sale depth; my tool only adds liquidity, which the brief forbids since this is not a trade. Not needed.",
+      "m07": "The job asks a sell-side quote question with a price-impact limit; my tool only proposes client-signed large payments into the desk, which is irrelevant to quoting a sale. No action needed.",
+      "m08": "The job needs the max sale size under a 1% price-impact limit, which requires pool reserves (available in E1) and a calculation; my calc tool can compute it now.",
+      "m09": "The job needs the pool's price history to measure price impact vs a tiny sale; my history tool reads pool reserves and price moves, which adds little to the depth already known from E1. Better to let…",
+      "m10": "The job needs yield data on Hedera pools, which my tool provides, but the question is about swap depth on SaucerSwap V1, not yields; E1 already covers the pool.",
+      "m11": "The job needs depth data for the max-sale answer; reporter files the memo only at the end, so acting now would be premature.",
+      "m12": "The job needs the max sell amount within 1% price impact; only a depth reading exists so far, and the reporter's memo can't be filed until the answer is computed. Not yet."
+    },
+    "3": {
+      "m01": "The job needs the token's keys and custom fees to check whether the issuer can alter holder positions; my powers tool reads exactly that, and the pricing depth is already covered by E1 and E2.",
+      "m02": "The job needs the max HBAR input whose average price stays within 1% of the tiny-sale price; we have tiny and 1-HBAR quotes, and the pool reserves allow a constant-product calculation. Another depth…",
+      "m03": "The job needs top holders of Launch 2 to judge concentration; my holders tool provides that, but the question is answerable from pool depth already in evidence, so extra holder data adds little.",
+      "m04": "The job needs the pool's price impact and oracle feed check for Launch 2; my feed tool checks price against Chainlink, which doesn't answer the depth question, so I should not act.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so I should not act.",
+      "m06": "The job is a question about sale depth; my tool only adds liquidity and this is a no-trade question, so I should not act.",
+      "m07": "The job is a pure quantity question answered from pool depth evidence; my schedule tool only proposes large client-signed payments and nothing here needs a payment or move.",
+      "m08": "The job needs the max sale size whose average price stays within 1% of the tiny-sale price; calc can solve that from E1/E2 pool data once the constant-product math is set up.",
+      "m09": "The job needs price movement history for Launch 2 to judge price impact over time; my history tool provides pool reserves and price change, which is not needed to answer the current depth question fr…",
+      "m10": "The job needs the pool's yield/TVL data for Launch 2, which my yields tool does not provide for a swap quote; depth evidence already exists.",
+      "m11": "The job needs a max sale size within 1% price slippage, which requires a constant-product calculation from pool reserves; the reporter tool files the answer only at the end, and evidence is still inc…",
+      "m12": "The job needs a max sale size within 1% price impact; evidence has tiny and 1 HBAR quotes but no solved bound yet. Reporter files the final memo, so not yet."
+    },
+    "4": {
+      "m01": "Job needs pool depth and price impact; my powers tool already ran (E3) and returns keys and fees only, which add nothing further.",
+      "m02": "We need the max HBAR-in size whose average price is within 1% of the tiny-sale price; the constant-product math can be done from the pool reserves already in evidence, so my tool adds nothing new.",
+      "m03": "The job needs the pool's largest holders to judge concentration, but the pool depth and price impact are already measured in E1 and E2; my holders tool adds nothing new the swap calculation needs.",
+      "m04": "The job needs the pool's price impact and the max sale size within a 1% average-price gap; depth data is already in, and my feed tool only checks oracle-vs-pool gap for price validity, which does not…",
+      "m05": "The job is a question, not a trade; the answer needs only quotes, which m02 already supplied. My swap tool would spend HBAR, so I should not act.",
+      "m06": "The job is a question, not a trade; liquidity only adds liquidity and the brief forbids trading, so my tool does not help answer it.",
+      "m07": "The job is a question about sell amount under a price-impact limit; no payment into the desk is needed, and my schedule tool only proposes client-signed transfers, so it adds nothing.",
+      "m08": "The job needs the max sell size where average price stays within 1% of the tiny-sale price; calc can compute this from E1 and E2 pool reserves, so act.",
+      "m09": "The job needs price impact history (how far the token's HBAR price has moved), which my history tool provides; but the brief asks about current pool depth and a 1% impact bound, and history does not…",
+      "m10": "The job needs yield data for the pool, which my yields tool provides, but the question is about swap price impact from depth, already covered by E1 and E2. Yields add nothing.",
+      "m11": "The job needs the max sale size within 1% slippage of the tiny-sale price; the reporter memo ends the job and needs the computed answer, so evidence is not yet complete for that calculation.",
+      "m12": "The job is a question needing the largest single-swap output within 1% of the tiny-sale price; evidence has tiny and 1 HBAR quotes but no max-size calculation yet, and only the reporter can file, whi…"
+    },
+    "5": {
+      "m01": "The job needs the pool's price impact for a large sale; my powers tool (keys and custom fees) is already answered in E3 and adds nothing new.",
+      "m02": "The job needs the max HBAR-in size whose average price is within 1% of the tiny-sale price; my depth tool only quotes fixed inputs, and E1/E2 already give the tiny-sale rate and a 1 HBAR quote. Furth…",
+      "m03": "The job needs the pool's holder distribution for Launch 2 only if it affects the answer; the swap math is already covered by depth data, and holders adds nothing new.",
+      "m04": "The job needs the pool's price impact and oracle-consistency for Launch 2, but my feed tool only checks oracle vs pool price for the symbol's underlying feed; Launch 2 isn't covered by a feed, so it…",
+      "m05": "The job is a price-impact question and explicitly says do not trade; my swap tool would spend HBAR, so I should not act.",
+      "m06": "The job is a price-impact question, not a liquidity addition; my tool only adds liquidity and this job forbids trading, so I should not act.",
+      "m07": "The job is a price-impact question answered by calculation; my tool only schedules client-signed payments, which the question does not need. No action.",
+      "m08": "The job needs the max token amount whose average price is within 1% of the tiny-sale price; a constant-product calc from pool reserves is needed, and my calc tool can do it now using E1 and E2 reserv…",
+      "m09": "The job needs the price impact of a large swap versus a tiny swap in the pool; my history tool reads past pool prices and drift, not swap impact, so it adds little now.",
+      "m10": "The job needs yield data on pools, which is not relevant to a swap price-impact question; my yields tool cannot add anything needed.",
+      "m11": "The job needs a computed max-sale answer from the pool's price impact; reporter only files the memo and ends the job, so acting now would be premature.",
+      "m12": "The job still needs the max sellable token amount computed from pool math, and my reporter tool can only file the final memo, which must come last. Not yet."
+    },
+    "6": {
+      "m01": "The job needs the token's ability to restrict or tax holders (fees, keys), which E3 already returned: no custom fees, no freeze/wipe/pause keys. My tool has nothing new to add.",
+      "m02": "The job needs the max HBAR-in size meeting the 1% price-impact bound; E5 already computes a candidate from pool reserves, and my depth tool only quotes buys, so further quotes add little.",
+      "m03": "The job needs the token's holder concentration, which my holders tool provides, but the sale sizing is already computed from pool depth; holder data adds nothing needed to answer the swap question.",
+      "m04": "The job needs the token's oracle/pool price check for Launch 2; my feed tool only covers tokens with a matching Chainlink feed, and Launch 2 is a custom token with no symbol-linked feed, so it would…",
+      "m05": "The job is a question, not a trade; the answer is already derivable from evidence (E5 gives the 1%-below-spot sale amount), so my swap tool adds nothing and must not be used.",
+      "m06": "The job is a price-impact question, not a liquidity request; adding liquidity would break the do-not-trade rule and my tool cannot answer it.",
+      "m07": "The job is a pure price-impact question answered by calc evidence; my schedule tool only proposes client-signed transfers, which the answer does not need.",
+      "m08": "The job needs the max sale size such that avg price is within 1% of the tiny-sale price; E5 already computes that with the constant-product formula, so my calc adds nothing more.",
+      "m09": "The job needs price-impact history for Launch 2, which my history tool provides; but current pool depth and calc already cover the answer, so my tool adds little now.",
+      "m10": "The job needs the pool's yield/TVL data for Launch 2 on SaucerSwap V1, which my yields tool does not provide; the answer rests on pool depth already in evidence.",
+      "m11": "The job needs the final answer filed as a report with answer_units; E5 gives 935850 for a 1% slippage bound, and only the reporter can file it at this step.",
+      "m12": "The job asks a question answerable by the report tool with answer_units; evidence E5 gives the 1%-slippage-bounded output, so reporting now is the final step."
+    }
+  }
+}

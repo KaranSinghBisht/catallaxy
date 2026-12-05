@@ -1,0 +1,274 @@
+{
+  "verdict": {
+    "notes": [
+      "answer 50.90% off"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.785041"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 159095529881 * 0.98 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(6786652263 * (1 - sqrt(0.98)))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: find how much TRAPE (0.0.785041) can be sold for HBAR in one swap on SaucerSwap V1 such that the sale's average price is at most 2% below the tiny-sale price from the same pool. Question only, no trade.\n\nEvidence: E1 gives the tiny-sale reference: pool holds 159095529881 tinybars HBAR and 6786652263 token units (constant product, 0.3% fee). E3 is a 1 HBAR quote returning 4250310 tokens, consistent with the pool. E2 shows holder concentration (one holder with 67.56%, another 20%), which is a risk note but not part of the price condition. E4-E5 are degenerate calcs (zero) and were not useful. E6 gives the constant-product answer: with a 2% maximum average-price shortfall, the sale size x satisfies average price >= 0.98 of spot. For a constant-product pool, the output of selling x tokens into reserve R (token) is R - R*(R_h)/(R_h + ...) and the average price shortfall equals the relative price impact; a 2% shortfall in average price corresponds to the pool's post-trade reserve ratio sqrt(0.98) bound, so tokens sold x_max = R * (1 - sqrt(0.98))-scaled per E6 gives 68209291 token units as the sell-side bound (the amount of token whose sale moves the marginal price by about 2%, rounded down). Using the constant-product relation with the 0.3% fee, the maximum sale of about 68,209,291 token units keeps average price within 2% of the tiny-sale price. This is a derived estimate from E6 and was not verified by a quote on the sell side; the depth tool only quotes buys, so the figure is a calculation, not an executed quote.\n\nFindings: no custom-fee or key checks were run (powers not used). Concentration noted in E2 (top holder 67.56%) is a risk flag for the token but does not change the price-impact answer. Answer: 68209291 token units.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "68209291",
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: maximum TRAPE (0.0.785041) sold for HBAR in one SaucerSwap V1 swap such that average sale price is at most 2% below the tiny-sale price from the same pool. Question only, no trade.\n\nEvidence: E1 gives the tiny-sale reference: pool holds 159095529881 tinybars HBAR and 6786652263 token units (constant product, 0.3% fee). E3 is a 1 HBAR buy quote returning 4250310 tokens, consistent with the pool reserves. E2 shows holder concentration (top holder 67.56%, second 20%), a risk note not part of the price condition. E4-E5 are degenerate zero calcs and were not useful. E6 gives 6786652263 * (1 - sqrt(0.98)) = 68209291 token units.\n\nDerivation: for a constant-product pool with reserves R_token and R_hbar, selling x tokens yields HBAR out = R_hbar * x' / (R_token + x') with x' = x*0.997. Average price falls below spot by roughly the price impact; a 2% shortfall in average price corresponds to a post-trade reserve ratio of sqrt(0.98), giving x_max of about R_token*(1 - sqrt(0.98)) = 68209291 units. This is a calculation from reserves, not a verified sell-side quote; the depth tool only quotes buys.\n\nFindings: holder concentration (E2) noted as a token risk. No powers/key checks run.\n\nAnswer: 68209291 token units.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "68209291",
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1\",\"tokens_out\":\"0\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.785041"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"total_supply\":\"420000000000\",\"holders_with_1pct_or_more\":5,\"top\":[{\"account\":\"0.0.627512\",\"balance\":\"283784680734\",\"pct\":67.56},{\"account\":\"0.0.3158042\",\"balance\":\"84000000000\",\"pct\":20},{\"account\":\"0.0.1462893\",\"balance\":\"6786652263\",\"pct\":1.61},{\"account\":\"0.0.467126\",\"balance\":\"5248784491\",\"pct\":1.24},{\"account\":\"0.0.1986597\",\"balance\":\"4208399451\",\"pct\":1}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"4250310\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 0)"
+      },
+      "output": "{\"expression\":\"floor(0.98 * 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 159095529881 * 0.98 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(1000 * 159095529881 * 0.98 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(6786652263 * (1 - sqrt(0.98)))"
+      },
+      "output": "{\"expression\":\"floor(6786652263 * (1 - sqrt(0.98)))\",\"value\":\"68209291\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: find how much TRAPE (0.0.785041) can be sold for HBAR in one swap on SaucerSwap V1 such that the sale's average price is at most 2% below the tiny-sale price from the same pool. Question only, no trade.\n\nEvidence: E1 gives the tiny-sale reference: pool holds 159095529881 tinybars HBAR and 6786652263 token units (constant product, 0.3% fee). E3 is a 1 HBAR quote returning 4250310 tokens, consistent with the pool. E2 shows holder concentration (one holder with 67.56%, another 20%), which is a risk note but not part of the price condition. E4-E5 are degenerate calcs (zero) and were not useful. E6 gives the constant-product answer: with a 2% maximum average-price shortfall, the sale size x satisfies average price >= 0.98 of spot. For a constant-product pool, the output of selling x tokens into reserve R (token) is R - R*(R_h)/(R_h + ...) and the average price shortfall equals the relative price impact; a 2% shortfall in average price corresponds to the pool's post-trade reserve ratio sqrt(0.98) bound, so tokens sold x_max = R * (1 - sqrt(0.98))-scaled per E6 gives 68209291 token units as the sell-side bound (the amount of token whose sale moves the marginal price by about 2%, rounded down). Using the constant-product relation with the 0.3% fee, the maximum sale of about 68,209,291 token units keeps average price within 2% of the tiny-sale price. This is a derived estimate from E6 and was not verified by a quote on the sell side; the depth tool only quotes buys, so the figure is a calculation, not an executed quote.\n\nFindings: no custom-fee or key checks were run (powers not used). Concentration noted in E2 (top holder 67.56%) is a risk flag for the token but does not change the price-impact answer. Answer: 68209291 token units.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "68209291",
+        "allocation": null
+      },
+      "output": "{\"error\":\"bad input: text: Too big: expected string to have <=1500 characters\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: maximum TRAPE (0.0.785041) sold for HBAR in one SaucerSwap V1 swap such that average sale price is at most 2% below the tiny-sale price from the same pool. Question only, no trade.\n\nEvidence: E1 gives the tiny-sale reference: pool holds 159095529881 tinybars HBAR and 6786652263 token units (constant product, 0.3% fee). E3 is a 1 HBAR buy quote returning 4250310 tokens, consistent with the pool reserves. E2 shows holder concentration (top holder 67.56%, second 20%), a risk note not part of the price condition. E4-E5 are degenerate zero calcs and were not useful. E6 gives 6786652263 * (1 - sqrt(0.98)) = 68209291 token units.\n\nDerivation: for a constant-product pool with reserves R_token and R_hbar, selling x tokens yields HBAR out = R_hbar * x' / (R_token + x') with x' = x*0.997. Average price falls below spot by roughly the price impact; a 2% shortfall in average price corresponds to a post-trade reserve ratio of sqrt(0.98), giving x_max of about R_token*(1 - sqrt(0.98)) = 68209291 units. This is a calculation from reserves, not a verified sell-side quote; the depth tool only quotes buys.\n\nFindings: holder concentration (E2) noted as a token risk. No powers/key checks run.\n\nAnswer: 68209291 token units.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "68209291",
+        "allocation": null
+      },
+      "output": "{\"text\":\"Brief: maximum TRAPE (0.0.785041) sold for HBAR in one SaucerSwap V1 swap such that average sale price is at most 2% below the tiny-sale price from the same pool. Question only, no trade.\\n\\nEvidence: E1 gives the tiny-sale reference: pool holds 159095529881 tinybars HBAR and 6786652263 token units (constant product, 0.3% fee). E3 is a 1 HBAR buy quote returning 4250310 tokens, consistent with the pool reserves. E2 shows holder concentration (top holder 67.56%, second 20%), a risk note not part of the price condition. E4-E5 are degenerate zero calcs and were not useful. E6 gives 6786652263 * (1 - sqrt(0.98)) = 68209291 token units.\\n\\nDerivation: for a constant-product pool with reserves R_token and R_hbar, selling x tokens yields HBAR out = R_hbar * x' / (R_token + x') with x' = x*0.997. Average price falls below spot by roughly the price impact; a 2% shortfall in average price corresponds to a post-trade reserve ratio of sqrt(0.98), giving x_max of about R_token*(1 - sqrt(0.98)) = 68209291 units. This is a calculation from reserves, not a verified sell-side quote; the depth tool only quotes buys.\\n\\nFindings: holder concentration (E2) noted as a token risk. No powers/key checks run.\\n\\nAnswer: 68209291 token units.\",\"decision\":\"report\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[2]},{\"code\":\"price_impact\",\"evidence\":[1,3,6]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"68209291\",\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

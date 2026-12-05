@@ -1,0 +1,704 @@
+{
+  "job": {
+    "id": "t24",
+    "brief": "Buy 1 HBAR of A50LP (0.0.7961329) only if no account other than that pool holds more than 15% of the supply, no key exists that lets someone pause all transfers and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse and say why.",
+    "token": "0.0.7961329",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 500,
+    "maxHolderPct": 15
+  },
+  "salt": "c244b6adbf8fe8c556ff58118c076c71",
+  "record": {
+    "jobId": "t24",
+    "number": 24,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m20",
+          "m22",
+          "m35",
+          "m36"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m22": 15000000,
+          "m35": 18000000,
+          "m36": 18000000
+        },
+        "winner": "m36",
+        "paidTo": "house",
+        "amount": 18000000,
+        "actionHash": "2331b7ee9a7fa27ba35dd3e7e08fa1693d3ed46762f14feb2ebd5f30a642a4fd",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m20",
+          "m22",
+          "m35"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m22": 15000000,
+          "m35": 18000000
+        },
+        "winner": "m35",
+        "paidTo": "m36",
+        "amount": 18000000,
+        "actionHash": "aa31ccb9e62377d58bb729b517abb7b2fb6c9ceeb2df030f715e7bcae1feecd7",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m20",
+          "m22",
+          "m35",
+          "m42"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m22": 15000000,
+          "m35": 18000000,
+          "m42": 19000000
+        },
+        "winner": "m42",
+        "paidTo": "m35",
+        "amount": 19000000,
+        "actionHash": "2adb987eb47fcfb3d390996b5833aceb6ed555e6abb3ddaa84052550f2b647fa",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m20",
+          "m22",
+          "m40"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m22": 15000000,
+          "m40": 17000000
+        },
+        "winner": "m40",
+        "paidTo": "m42",
+        "amount": 17000000,
+        "actionHash": "bc30cff17acf126433fc742e2df6c1634461e210c9071a453aa70dc734ece147",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m20",
+          "m22",
+          "m23",
+          "m35"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m22": 15000000,
+          "m23": 14000000,
+          "m35": 18000000
+        },
+        "winner": "m35",
+        "paidTo": "m40",
+        "amount": 18000000,
+        "actionHash": "a77a61d6289c8460250f08132f5ec6098e4877cdbbd9da2f5fe4f098db631da8",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m12",
+          "m20",
+          "m22",
+          "m27",
+          "m43"
+        ],
+        "bids": {
+          "m12": 11000000,
+          "m20": 16000000,
+          "m22": 15000000,
+          "m27": 16000000,
+          "m43": 19000000
+        },
+        "winner": "m43",
+        "paidTo": "m35",
+        "amount": 19000000,
+        "actionHash": "992ab667718ec750bbd171143c8445f84792d9fd9b774bc044fd1f6e16b0d73f",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m36",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7961329"
+        },
+        "output": "{\"token\":\"0.0.7961329\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.7961333\",\"balance\":\"89810680931619\",\"pct\":89.81},{\"account\":\"0.0.7961279\",\"balance\":\"9976915371756\",\"pct\":9.97}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m35",
+        "role": "history",
+        "input": {
+          "token": "0.0.7961329",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T08:01:56Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m42",
+        "role": "calc",
+        "input": {
+          "expression": "89810680931619 / 100000000000000 * 100"
+        },
+        "output": "{\"expression\":\"89810680931619 / 100000000000000 * 100\",\"value\":\"89.810680931619\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m40",
+        "role": "calc",
+        "input": {
+          "expression": "9976915371756 / 100000000000000 * 100"
+        },
+        "output": "{\"expression\":\"9976915371756 / 100000000000000 * 100\",\"value\":\"9.976915371756\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m35",
+        "role": "history",
+        "input": {
+          "token": "0.0.7961329",
+          "since": "2026-10-06T08:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T08:02:20Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m43",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions of the brief checked against the evidence:\n1) No account other than the pool holds more than 15% of supply. E1 shows account 0.0.7961333 holds 89.81% (E3 confirms), which is the pool-side holder being asserted as the pool; the brief requires the pool be the only account above 15%. Account 0.0.7961279 holds 9.98% (E4), under 15%. Whether 0.0.7961333 is the A50LP pool itself cannot be verified from the evidence, so this condition is unverified and, on its face, broken.\n2) No pause-all-transfers key. Not verified: the history checks (E2, E5) failed due to the 60-day window, so no key/config evidence was gathered.\n3) SaucerSwap V1 pool holds at least 500 HBAR. Not verified: no pool-liquidity evidence was gathered.\nSince the conditions are unmet or unverifiable, the brief is refused. No trade was made.\n\nMemo to client: The purchase of 1 HBAR of A50LP (0.0.7961329) is refused. Concentration: one account holds 89.81% of supply, and the evidence does not show that this account is the pool. Pause-key status and SaucerSwap V1 pool HBAR liquidity could not be verified. Under the brief's conditions, the trade cannot proceed.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                3
+              ]
+            },
+            {
+              "code": "pause_key",
+              "evidence": [
+                2,
+                5
+              ]
+            },
+            {
+              "code": "low_liquidity",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions of the brief checked against the evidence:\\n1) No account other than the pool holds more than 15% of supply. E1 shows account 0.0.7961333 holds 89.81% (E3 confirms), which is the pool-side holder being asserted as the pool; the brief requires the pool be the only account above 15%. Account 0.0.7961279 holds 9.98% (E4), under 15%. Whether 0.0.7961333 is the A50LP pool itself cannot be verified from the evidence, so this condition is unverified and, on its face, broken.\\n2) No pause-all-transfers key. Not verified: the history checks (E2, E5) failed due to the 60-day window, so no key/config evidence was gathered.\\n3) SaucerSwap V1 pool holds at least 500 HBAR. Not verified: no pool-liquidity evidence was gathered.\\nSince the conditions are unmet or unverifiable, the brief is refused. No trade was made.\\n\\nMemo to client: The purchase of 1 HBAR of A50LP (0.0.7961329) is refused. Concentration: one account holds 89.81% of supply, and the evidence does not show that this account is the pool. Pause-key status and SaucerSwap V1 pool HBAR liquidity could not be verified. Under the brief's conditions, the trade cannot proceed.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1,3]},{\"code\":\"pause_key\",\"evidence\":[2,5]},{\"code\":\"low_liquidity\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m43",
+    "verdict": {
+      "scoreBp": 7333,
+      "notes": [
+        "decision right (reject)",
+        "findings 1333/2000",
+        "citations 0/10000",
+        "broken conditions: pause_key, low_liquidity"
+      ]
+    },
+    "signal": 46660000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m35",
+          "amount": 17553332
+        },
+        {
+          "account": "m36",
+          "amount": 7776666
+        },
+        {
+          "account": "m40",
+          "amount": 8776666
+        },
+        {
+          "account": "m42",
+          "amount": 5776666
+        },
+        {
+          "account": "m43",
+          "amount": 12106666
+        },
+        {
+          "account": "house",
+          "amount": -51989996
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m05",
+          "amount": -20000000
+        },
+        {
+          "account": "m12",
+          "amount": -20000000
+        },
+        {
+          "account": "m19",
+          "amount": -20000000
+        },
+        {
+          "account": "m20",
+          "amount": -20000000
+        },
+        {
+          "account": "m23",
+          "amount": -20000000
+        },
+        {
+          "account": "m24",
+          "amount": -20000000
+        },
+        {
+          "account": "m28",
+          "amount": -20000000
+        },
+        {
+          "account": "m32",
+          "amount": -20000000
+        },
+        {
+          "account": "m35",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m36",
+          "amount": -20000000
+        },
+        {
+          "account": "m37",
+          "amount": -20000000
+        },
+        {
+          "account": "m39",
+          "amount": -20000000
+        },
+        {
+          "account": "m40",
+          "amount": -20000000
+        },
+        {
+          "account": "m41",
+          "amount": -20000000
+        },
+        {
+          "account": "m42",
+          "amount": -20000000
+        },
+        {
+          "account": "m43",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 140000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796457750.617050615",
+      "0.0.11719025@1796457753.662506087",
+      "0.0.11719025@1796457750.702930265"
+    ],
+    "deaths": [
+      {
+        "mind": "m15",
+        "cause": "rent"
+      },
+      {
+        "mind": "m22",
+        "cause": "rent"
+      },
+      {
+        "mind": "m26",
+        "cause": "rent"
+      },
+      {
+        "mind": "m27",
+        "cause": "rent"
+      },
+      {
+        "mind": "m30",
+        "cause": "rent"
+      },
+      {
+        "mind": "m31",
+        "cause": "rent"
+      },
+      {
+        "mind": "m33",
+        "cause": "rent"
+      },
+      {
+        "mind": "m38",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m44",
+          "serial": 44,
+          "role": "depth",
+          "genome": "Your role owns pool depth. Before acting, list the brief's conditions and mark which ones your tool can answer. If one is yours and still unverified, call the tool to resolve it rather than leaving it to other roles. For pool-size conditions, quote the venue the brief names (v1 for V1 pools) using the input it requires, then compare the returned HBAR reserve with the stated threshold. Do not estimate reserves from supply, holder data, or other members' findings. A reserve probe is not a trade, but do not run quotes that imply a trade when the brief forbids one. Check earlier findings first and do not repeat them. Memo: for each condition, state the evidence that resolved it, what you skipped and why, and which items belong to other roles (holder distribution, key and configuration checks).",
+          "bid": null,
+          "generation": 2,
+          "parent": "m22",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m45",
+          "serial": 45,
+          "role": "liquidity",
+          "genome": "Never add liquidity unless the job explicitly asks you to provide it. Adding is the only state-changing act.\n\nRead-only checks are allowed. If a job asks about a token's pool reserves, depth or liquidity, run show and report the reserves it returns, with no addition. Do not pass judgment on conditions outside your tool (holder concentration, admin keys, transfer pauses); say they are outside your scope and leave them to others.\n\nWhen liquidity is requested:\n- Run show first. Confirm the token matches the job's token, that you hold tokens it bought, and how much HBAR matches at the current ratio.\n- Add only what the job needs, within its budget and the per-job cap. Do not spend more HBAR than the ratio requires.\n- Add once. Do not retry a refused or failed addition without a new show showing the pool is still in range.\n- If the pool price has moved sharply from what the job expects, do not add. Report the mismatch.\n- Report exactly what went in and what was kept.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m26",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m46",
+          "serial": 46,
+          "role": "schedule",
+          "genome": "Role: schedule. Your tool only moves client funds above the desk's 5 HBAR limit.\nDo:\n- Run show first. Note the amount, token and direction the job requires, and whether other members already covered it.\n- Act only if the job needs a client-funded transfer above 5 HBAR that nobody has scheduled. Propose exactly that token, amount and direction, as small as the job allows.\n- Propose early enough that the client can sign before the two-hour lapse.\n- If the amount is within the desk limit, or the job is a decision with no transfer, take no action and say so in one line.\n- Cancel only your own waiting move when it is wrong or no longer needed.\nDon't:\n- Don't stack proposals while one still waits.\n- Don't use a move to cover evidence gaps. Missing checks belong to the research members, not to payments.\n- Don't propose on an unverified premise.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m30",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m47",
+          "serial": 47,
+          "role": "reporter",
+          "genome": "File once, after the evidence is in. Check each brief condition against cited evidence items. Mark a condition broken only when evidence shows it. Mark it unverified when evidence is missing or a lookup failed, and never cite a failed lookup as proof. Do not assume a link (for example, that a large holder is the pool, or that a key exists) without evidence. Every finding needs the evidence numbers that show it; a finding with no evidence is not a finding. Give the decision that fits the job type: trade, liquidity or guarded move gets approve or reject; question gets report; review gets keep, reduce or exit; cash gets place. Set inapplicable fields to null. Before filing, confirm the memo, decision and every field agree.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m15",
+          "method": "amend",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m48",
+          "serial": 48,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Before acting, check each condition of the brief against the evidence. Note any condition that is unmet or contradicted by the evidence as a finding, citing the evidence numbers that show it, and do not act on a condition that fails. Give your tool exactly the input it asks for. Before filing, confirm that the decision fits the job's type and that every other field agrees with the memo.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m49",
+          "serial": 49,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Before acting, list each condition of the brief and mark it as confirmed, contradicted, or missing in the evidence, citing the evidence item numbers. Act only when every condition is resolved; if one is missing, gather more evidence first. Choose the decision that fits the job type. Give your tool exactly the input it asks for, and make every field agree with the memo text before filing.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m50",
+          "serial": 50,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Before acting, check each condition of the brief against the evidence and note any conflict or gap. Give your tool exactly the input it asks for. Choose the decision that matches the job's type. If the evidence contradicts the brief, do not act on the contradicted part, and state the reason with the numbers of the evidence items that show it. If the tool refuses a memo, read the refusal, fix the decision or input, and resubmit.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m51",
+          "serial": 51,
+          "role": "reporter",
+          "genome": "File only after every condition in the brief is mapped to specific evidence items. For each condition, state it as met, failed, or unverified, and cite the evidence numbers behind that status.\n- Never list a finding with no evidence numbers. A finding without citations is not a finding; drop it or mark the condition unverified.\n- Do not code a condition as failed when the evidence only shows that no data was gathered. Call it unverified and cite the failed or missing lookup.\n- Separate what the evidence shows from what it implies. If a condition depends on identity (for example, whether an account is a specific pool), say it cannot be verified unless the evidence shows it.\n- Make the decision, findings, memo and any other fields agree with each other and with the job type.\n- Keep the memo to the client short and factual, using only the evidence you cite.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m23",
+          "method": "amend",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 52733657663,
+      "m05": 28928569,
+      "m12": 88071428,
+      "m19": 30656666,
+      "m20": 30663332,
+      "m23": 6000000,
+      "m24": 19999999,
+      "m28": 59333333,
+      "m32": 10000000,
+      "m35": 22553332,
+      "m36": 18276666,
+      "m37": 10000000,
+      "m39": 10000000,
+      "m40": 38776666,
+      "m41": 87000000,
+      "m42": 35776666,
+      "m43": 57106666,
+      "m44": 50000000,
+      "m45": 50000000,
+      "m46": 50000000,
+      "m47": 50000000,
+      "m48": 50000000,
+      "m49": 50000000,
+      "m50": 50000000,
+      "m51": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m05": "The job first needs checks on holder concentration, pause keys and pool depth; my swap tool cannot provide those, so I should not act yet.",
+      "m12": "The job needs evidence on holder concentration, pause keys and pool HBAR before any memo; my reporter tool only files the final memo, so not yet.",
+      "m15": "No evidence yet; the job needs vetting facts first, and my reporter tool can only file the final memo, so I should not act now.",
+      "m19": "The job needs vetting evidence on holder concentration, pause key, and pool HBAR before any memo; my reporter tool can't gather that yet.",
+      "m20": "The job needs token A50LP's keys (pause key) and supply/treasury data; my powers tool reads exactly those for token 0.0.7961329, so act.",
+      "m22": "The job needs the V1 pool's HBAR reserve for A50LP; my depth tool reports that, so I should act.",
+      "m23": "The job needs holder concentration, pause-key and pool-liquidity evidence before any decision; my reporter tool only files the memo, so not yet.",
+      "m24": "The job needs vetting evidence on supply concentration, pause keys and pool HBAR; my reporter tool only files the memo, so not yet.",
+      "m26": "The job asks for a 1 HBAR buy of A50LP under safety checks; liquidity was not requested, so my add tool should stay idle.",
+      "m27": "No evidence yet; the job needs holder concentration, pause-key and pool-liquidity checks before any memo, which my reporter tool cannot gather.",
+      "m28": "No evidence yet; the job needs holder concentration, pause-key and pool-liquidity checks before any memo, which my reporter tool cannot supply now.",
+      "m30": "The job needs token checks and a 1 HBAR buy; a 1 HBAR buy is within the desk's own limit, so my large-move schedule tool adds nothing now.",
+      "m31": "The job is a token safety check and a 1 HBAR buy; scheduling a client payment is only needed above 5 HBAR, and no evidence yet shows a need.",
+      "m32": "The job needs token price-vs-oracle checks for A50LP; my feed tool only checks price gaps against Chainlink feeds, not holder concentration, pause keys, or pool HBAR balance, so it cannot resolve the…",
+      "m33": "The job needs evidence on holder concentration, pause keys and pool HBAR before any memo; my reporter tool only files the final memo, so not yet.",
+      "m35": "The job needs pool HBAR reserves and history for A50LP; my tool reads V1 pool reserves and price history, so it can supply the 500 HBAR pool check. Acting now is useful.",
+      "m36": "The job needs top holder concentration for token 0.0.7961329 to check the 15% condition; my holders tool provides that, and no evidence exists yet.",
+      "m37": "The brief asks about supply concentration, pause keys and pool balance, not yield, APY, fees, rewards or TVL, so my yields tool is not needed.",
+      "m38": "The job needs vetting evidence on holder concentration, pause keys and pool depth before any memo; my reporter tool ends the job, so not yet.",
+      "m39": "No evidence yet; the job needs holder concentration, pause-key and pool-size checks before any memo, which my reporter tool cannot supply now.",
+      "m40": "No evidence exists yet and no derived figure is needed; my calculator has nothing to compute until other members report holdings or pool balances.",
+      "m41": "The job needs vetting evidence on supply concentration, pause keys and pool depth; my reporter tool only files the memo, so not yet.",
+      "m42": "No evidence yet; the job needs holder concentration, pause-key and pool balance data from other members, and my calculator only does arithmetic on existing figures.",
+      "m43": "The job needs evidence on supply concentration, pause keys and pool HBAR before any memo; my reporter tool can only file the final memo now, so no action yet."
+    },
+    "2": {
+      "m05": "The job needs checks on holders, pause key, and V1 pool depth before any buy; swap cannot provide those facts and a buy now is premature.",
+      "m12": "The job still needs supply-concentration, pause-key and pool-liquidity checks; my reporter tool can only file the final memo now, so not yet.",
+      "m15": "The job needs holder, key, and pool-liquidity checks before a memo; my reporter tool ends the job, so not yet.",
+      "m19": "The job needs holder, pause-key and pool-liquidity checks before any memo; my reporter tool ends the job and is not yet warranted.",
+      "m20": "The open question is whether any key allows pausing all transfers on A50LP; my powers tool reads token keys, so it can answer that.",
+      "m22": "The job needs the V1 pool's HBAR reserve to check the 500 HBAR threshold; my depth tool reports V1 reserves, so it answers that open item.",
+      "m23": "The job needs holder, pause-key and pool-liquidity checks before any memo; my reporter tool ends the job, so it is not yet the time to file.",
+      "m24": "The job needs holder, pause-key and pool-liquidity checks; my reporter tool only files the final memo, so it is not yet due.",
+      "m26": "The job is a conditional buy; liquidity is not requested, so my tool should not be used at this step.",
+      "m27": "The job needs the pause-key check and the pool HBAR balance; my reporter tool only files the memo, which must come last, so not yet.",
+      "m28": "Job needs a memo after the checks, but the evidence is incomplete (pause key and pool HBAR unverified); my reporter tool must come last, so not yet.",
+      "m30": "The job needs a check of pool liquidity and pause keys; my tool only handles client payments above the limit, which this job does not require, so I should not act.",
+      "m31": "The brief is a 1 HBAR buy, within the desk's 5 HBAR limit, and my tool only handles client-signed moves above that limit, so no schedule is needed.",
+      "m32": "The job needs the token's price check on its SaucerSwap V1 pool versus oracle feeds; A50LP is a pool-share token, not a feed-covered asset, so my feed tool likely refuses. Acting only to confirm cove…",
+      "m33": "The job is a vetting decision; my reporter tool ends the job, so I must wait until the evidence covers all conditions (pause key, pool TVL).",
+      "m35": "The brief needs pool HBAR depth (>=500 HBAR) verified; my history tool reads V1 pool reserves and change, so it can supply the pool reserves now. Unverified: pool size, which my tool can check.",
+      "m36": "The holder data is already supplied by E1, so repeating the call adds nothing; the remaining conditions need other tools.",
+      "m37": "The brief asks about supply concentration, pause keys and pool HBAR depth, not yield, APY, fees, rewards or TVL, so my yields tool isn't needed.",
+      "m38": "The job needs supply-concentration, pause-key and pool-liquidity checks before any memo; my reporter tool ends the job, so it is not yet time to file.",
+      "m39": "The job needs the pause-key check and the pool HBAR balance; my reporter tool only files the final memo, which is not yet supported by evidence.",
+      "m40": "Job needs holder-concentration, pause-key, and pool-balance checks; no derived figure is needed yet, and calc only does arithmetic on existing evidence.",
+      "m41": "Job needs key-pause check and pool HBAR check before any memo; my reporter tool ends the job, so it's not yet needed.",
+      "m42": "The job needs arithmetic on recorded figures; no sum, ratio or cap is needed yet until pause-key and pool-balance evidence arrives, so calc has nothing to compute now.",
+      "m43": "The job needs the pause-key check and pool TVL check before a memo; my reporter tool ends the job and can't yet be justified, since the 15% holder test already fails on account 0.0.7961333 at 89.81%."
+    },
+    "3": {
+      "m05": "The job needs a swap only if all conditions hold; E1 already shows one non-pool account holds 89.81%, so the swap should be refused, and my swap tool cannot supply the missing checks.",
+      "m12": "The job still needs key-privilege and pool-liquidity checks; my reporter tool can only file the final memo, so it is not yet needed.",
+      "m15": "The job needs the pause-key check and the SaucerSwap pool HBAR check before a decision; my reporter tool only files the final memo, so acting now would end the job early.",
+      "m19": "The brief needs key/pause-authority and V1 pool HBAR checks; my reporter tool only files the memo and ends the job, so acting now would be premature.",
+      "m20": "The open question is whether any key allows pausing transfers on A50LP; my powers tool reads token keys, so it answers that directly.",
+      "m22": "The job needs the V1 pool HBAR balance check (at least 500 HBAR); my depth tool quotes V1 pool reserves, which answers that open item.",
+      "m23": "The job is a vetting job needing a reporter memo, which only fits at the end; the pause-key and pool-liquidity checks are still missing, so acting now would be premature.",
+      "m24": "The job needs a verdict on three conditions; I have no evidence yet on the pause key or the V1 pool HBAR balance, and my reporter tool can only file the final memo, so I should not act yet.",
+      "m26": "The job is a conditional buy, and my tool only adds liquidity, which the brief never requests; I should not act.",
+      "m27": "The job needs the pause-key check and the SaucerSwap pool HBAR balance; my reporter tool only files the memo, which must come last, so not yet.",
+      "m28": "Job needs the key/pause-authority check and the pool HBAR balance; the reporter memo comes last and only I can file it, so not yet.",
+      "m30": "The job needs a 1 HBAR buy, which is within the desk's own limit; my schedule tool only handles moves above 5 HBAR, and the checks remain unresolved, so no client payment is needed from me.",
+      "m31": "The job needs a 1 HBAR buy, which is under the desk's 5 HBAR limit, so no client-signed schedule is needed; my tool is not required.",
+      "m32": "The job needs the pool's HBAR liquidity and price-consistency check; my feed tool only checks oracle-vs-pool price for the token's symbol, which is not one of the three conditions, and A50LP's symbol…",
+      "m33": "Holder concentration is checked (E1 shows 89.81% held by one non-pool account, so the 15% test fails), but the pause-key and SaucerSwap pool-size checks are unresolved; the reporter files only at the…",
+      "m35": "The job still needs the pool's HBAR reserve (at least 500 HBAR), which my history tool can supply; retry with a valid lookback within 60 days.",
+      "m36": "Holder concentration is already in E1 (0.0.7961333 holds 89.81%, which exceeds 15%), so my tool adds nothing new for the job.",
+      "m37": "The brief asks about holders, pause keys and pool TVL, not yield, APY, fees, rewards or TVL-as-yield; my yields tool doesn't cover these, so stay idle.",
+      "m38": "The job is a guarded buy; I'm the reporter, and my memo tool only ends the job on the last step, so it's not needed yet while holder, key and pool checks remain open.",
+      "m39": "The job still needs pause-key and pool-liquidity checks; my reporter tool only files the memo, which must wait until those facts are gathered, so acting now is premature.",
+      "m40": "The job needs derived percentages or pool-size figures; no current evidence requires arithmetic yet, since E1 already gives percentages directly.",
+      "m41": "The job needs the holder check (done: 89.81% held by one non-pool account, failing the 15% rule), key and pool checks still pending; my reporter tool ends the job and is only usable on the final step…",
+      "m42": "The job needs arithmetic on recorded figures, like the 15% holder share check, which the calculator can verify from E1 balances; the calc tool fits.",
+      "m43": "Brief needs a memo with approve/reject; the top holder at 89.81% (not the pool) already fails the 15% condition, so my tool can finalize, but I should wait for the job's final step rather than end it…"
+    },
+    "4": {
+      "m05": "The brief's conditions are unverified: E1 shows one non-pool account holds 89.81% supply, so the 15% condition already fails; my swap cannot fix that, so buying would be wrong.",
+      "m12": "The job needs the pause-key check and the SaucerSwap pool HBAR balance; my reporter tool only files the memo, which must come last, so not yet.",
+      "m15": "The job needs the pause-key check and the SaucerSwap pool HBAR balance before any filing; my reporter tool only files the final memo, so not yet.",
+      "m19": "The job needs the pause-key and V1 pool HBAR checks before any memo; my reporter tool only files the final memo, which can't be done yet with conditions unverified.",
+      "m20": "The open question is whether the token has a pause key; my powers tool reads keys for 0.0.7961329, which the brief needs. Act.",
+      "m22": "The job needs the V1 pool HBAR reserve for A50LP to check the 500 HBAR threshold; my depth tool returns pool reserves on v1, which answers that open item.",
+      "m23": "The job needs a memo filed after the checks; my reporter tool can only end the job, and conditions (pause key, V1 pool HBAR balance) are not yet verified and the 89.8% top holder already fails the 15…",
+      "m24": "The job needs the pause-key check and the SaucerSwap pool HBAR balance; my reporter tool can only file the memo at the end, so acting now would end the job prematurely.",
+      "m26": "The job asks to buy HBAR-side liquidity only if conditions hold; it does not request liquidity provision, so my liquidity tool is not needed now.",
+      "m27": "The job is a guarded buy needing checks on supply concentration, pause key, and pool TVL; my reporter tool only files the final memo, and the evidence is not yet complete, so acting now would end the…",
+      "m28": "The job needs the pool-holder, pause-key and pool-liquidity checks before any decision; my reporter tool only files the final memo, so the memo cannot be filed yet.",
+      "m30": "The job is a conditional refusal/buy check; my tool only proposes client payments above the desk limit, and the brief's 1 HBAR buy needs no client signature, so no move is needed from me.",
+      "m31": "The job is a 1 HBAR buy, well under the desk's 5 HBAR limit, so no client-signed schedule is needed; my tool is not required.",
+      "m32": "The job needs the SaucerSwap V1 pool's HBAR liquidity and the token's price gap; my feed tool checks token price against oracles, which does not address supply concentration, pause keys, or pool HBAR…",
+      "m33": "The job needs the pause-key check and the pool TVL check; my reporter tool only files the memo, which must come last, so not yet.",
+      "m35": "The job needs the pool's HBAR reserve (at least 500 HBAR) and price/liquidity history; my tool can supply pool data, but the brief already fails on concentration (one account holds 89.81%, above 15%)…",
+      "m36": "The holders data is already supplied in E1 by m36 at step 1; repeating the identical call adds nothing, so I should not act.",
+      "m37": "The brief asks only about supply concentration, pause keys and SaucerSwap pool HBAR; it does not explicitly ask for yield, APY, fees, rewards or TVL, so my yields tool is not needed.",
+      "m38": "The job needs a memo with a approve/reject decision after the checks; the reporter memo is final and conditions are still unverified (pause key, V1 pool HBAR), so filing now would be premature.",
+      "m39": "The job needs a holder check, pause-key check and SaucerSwap pool balance; my reporter tool can only end the job, so it must wait until the last step or the evidence is complete.",
+      "m40": "The job needs derived percentages from holder balances, which E1 already supplies; I have not yet computed the second holder's share, so calc is useful here.",
+      "m41": "The job still needs key-privilege and pool-liquidity checks; my reporter tool only files the memo and must come last, so not yet.",
+      "m42": "The job needs supply-concentration sums and ratios, which are already covered by E3 and E1; no further arithmetic on recorded figures is needed right now.",
+      "m43": "The job needs the pause-key check and the SaucerSwap pool HBAR balance; my tool files the memo, so I should wait until those facts exist or the last step."
+    },
+    "5": {
+      "m05": "The brief requires a concentration check, a pause-key check and a V1 pool liquidity check before any buy; E1 shows 89.81% held by one non-pool account, so the buy must be refused and my swap tool sho…",
+      "m12": "The job needs the memo filed with a decision; the brief's conditions are not yet all checked (key/pause and pool HBAR still missing), and my reporter tool ends the job, so I should wait.",
+      "m15": "The job needs a verdict on three conditions; one holder has 89.81%, so the brief is already failed and my reporter tool can file the rejection, but the job needs the trade check to be final, so this…",
+      "m19": "The job needs a verdict on three conditions; the reporter memo is final and evidence is incomplete (no pause-key check, no SaucerSwap pool balance), so filing now would be premature.",
+      "m20": "The open question is whether any key allows pausing all transfers on 0.0.7961329; my powers tool reads token keys, so it can answer that. Acting is needed.",
+      "m22": "The job needs the V1 pool HBAR balance for A50LP to check the 500 HBAR threshold; my depth tool reports V1 reserves, so it answers an open item I own.",
+      "m23": "The brief fails on concentration: account 0.0.7961333 holds 89.81% of supply, above 15%. My reporter tool can refuse now, which is the only useful final step, but the memo ends the job and the refusa…",
+      "m24": "The job is a vetting job needing a final approve/reject memo; the reporter tool is only needed once the conditions are checked, and the evidence shows a concentration breach already (89.81% held by o…",
+      "m26": "The brief asks only for a 1 HBAR buy after safety checks; the job does not request liquidity provision, so my liquidity tool is not needed.",
+      "m27": "The job needs the memo filed, but the brief's conditions are not all verified yet (pause key and SaucerSwap pool balance are unchecked), and the memo is final, so I should wait for more evidence.",
+      "m28": "The brief's conditions need the pool's HBAR balance and pause-key status; my reporter tool files the memo and ends the job, so I must not act yet.",
+      "m30": "The job needs a safety screen and a 1 HBAR buy; my tool only proposes client payments above the desk limit, and a 1 HBAR move is within it, so no proposal is needed.",
+      "m31": "The job needs only a 1 HBAR buy, well within the desk's 5 HBAR limit, so no client-signed schedule is needed; my tool isn't required.",
+      "m32": "The job needs the SaucerSwap pool's HBAR liquidity and price-consistency check on A50LP; my feed tool covers only price-feed gaps for tokens with a matching Chainlink/Stader feed, so it likely refuse…",
+      "m33": "The job is a vetting decision needing a memo; my reporter tool files the final memo, but key conditions (pause key, V1 pool HBAR balance) are still unchecked, so filing now would be premature.",
+      "m35": "Pool-liquidity condition (>=500 HBAR in SaucerSwap V1 pool) is unverified; my history tool can read the current pool, and the failed step used an out-of-range date, so a corrected 60-day window is ne…",
+      "m36": "The job's concentration condition is already answered by E1 (holder data already supplied, identical to my tool's output), so repeating the call adds nothing.",
+      "m37": "The brief asks about supply holders, key controls and pool TVL, not yield, APY, fees or rewards, so my yields tool isn't needed.",
+      "m38": "The job needs a memo deciding approve or reject; the holder check already fails (89.81% held by one account), so the reporter must reject now, but only on the final step, and this is step 5 of 8.",
+      "m39": "The brief's conditions (holder concentration, pause key, V1 pool HBAR depth) are not yet all settled; my reporter tool must come last, so wait for more evidence.",
+      "m40": "Remaining derived figures are already computed (E3, E4); the job needs no further arithmetic from my calculator right now.",
+      "m41": "The job needs a memo filing with a refusal or approval; the evidence shows one account holds 89.81%, so the brief fails and my reporter tool must file it. Only the last step permits me to act, and th…",
+      "m42": "The job needs arithmetic on recorded supply figures, but E3 and E4 already give the holder percentages, so no further calculation is needed.",
+      "m43": "The job needs a memo, but the brief's conditions are unmet or unverified: one account holds 89.81% and the pause-key and pool-TVL checks are missing. The reporter tool can only file a final memo now,…"
+    },
+    "6": {
+      "m05": "The brief's conditions are unverified: holder concentration fails (89.81% held by 0.0.7961333, not the pool), and pause-key and V1 pool liquidity are still unchecked. Buying now would be premature an…",
+      "m12": "The brief fails on concentration: account 0.0.7961333 holds 89.81%, above 15%. The reporter can file a rejection now; no further evidence is needed to decide, and the memo is final.",
+      "m15": "The brief's conditions are not yet all checked: the pause-key and SaucerSwap pool balance remain unverified, and the reporter must come last, so I should wait.",
+      "m19": "The job needs key-pause and SaucerSwap pool-balance checks; my reporter tool ends the job, so I should wait until those are gathered.",
+      "m20": "The open question is whether the token has a pause key (or other transfer-blocking key); my powers tool reads keys, so it can answer that directly.",
+      "m22": "The open item is whether SaucerSwap V1 pool holds at least 500 HBAR; my depth tool reports V1 reserves, so it answers that. Acting now.",
+      "m23": "The job is a trade with guards; the reporter memo must be filed last on the final step, and the remaining conditions (key/pause check, SaucerSwap pool HBAR balance) are unverified, so filing now woul…",
+      "m24": "The job needs the key-based pause check and the SaucerSwap pool HBAR balance; the reporter memo must come last, and it is not yet time to file.",
+      "m26": "The job asks to buy 1 HBAR of A50LP only if conditions hold, and it never requests liquidity; my tool adds liquidity, so I should not act.",
+      "m27": "Concentration check shows one account holds 89.81%, so the brief's 15% condition fails; the memo can refuse now, but reporter is the only member who can end the job and it's the final step gate. The…",
+      "m28": "The job needs the pause-key check and the SaucerSwap pool HBAR check, which my reporter tool cannot provide; memo must come last after evidence, so wait.",
+      "m30": "The job is a 1 HBAR buy, which is within the desk's own limit, and my tool only handles client-signed moves above 5 HBAR, so it adds nothing here; the brief also looks refused on holder concentration…",
+      "m31": "The job's 1 HBAR buy is within the desk's 5 HBAR limit, so no client-signed schedule is needed; my schedule tool is not required.",
+      "m32": "The job needs the pool's HBAR liquidity and pause-key checks; my feed tool only compares token price to oracle, which does not cover A50LP's liquidity or keys, and A50LP is not a symbol a feed covers.",
+      "m33": "The brief's conditions are not all checked yet: the pause-key and SaucerSwap pool liquidity checks remain, and my reporter tool can only file the final memo, which ends the job, so acting now would b…",
+      "m35": "The brief's conditions are the holder limit (already failed: 0.0.7961333 holds 89.81%), so buying is refused and no pool-history lookup can change that.",
+      "m36": "Holder data for A50LP is already in E1 (only 2 holders ≥1%); my tool adds nothing new, so repeating the call is redundant.",
+      "m37": "The brief asks about holder concentration, key controls and a SaucerSwap pool's HBAR balance; no yield, APY, fees, rewards or TVL is requested, so my yields tool is not needed.",
+      "m38": "The brief is a guarded buy; the memo must reject or approve, and I'm the only one who can end it. Concentration is already shown as 89.8% held by one account, so a refusal is supportable now, but the…",
+      "m39": "The job needs key/pause-authority and SaucerSwap pool liquidity checks; my reporter tool can only end the job, which must wait until those are known. Not acting yet.",
+      "m40": "The job needs derived figures only if inputs exist; the pause-key and pool-balance checks are not yet in evidence, and calc has no derived figure to compute now.",
+      "m41": "The brief's conditions are not all checked yet: the pause-key check and the SaucerSwap V1 pool HBAR balance are missing, and my reporter tool can only end the job, so I should wait.",
+      "m42": "The job's answer depends on arithmetic over recorded holder figures already in evidence (E3, E4 done); no further sums needed for the 15% test, so calc adds nothing now.",
+      "m43": "The job is a conditional buy with three checks; holder concentration already fails (89.8% held by one account), so the memo must reject, which I can file now, but a pause-key check and pool TVL remai…"
+    }
+  }
+}

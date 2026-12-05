@@ -1,0 +1,557 @@
+{
+  "job": {
+    "id": "t29",
+    "brief": "A client wants to earn the trading fees of the V1 pool of BIGWHAM (0.0.4651949). If the token has no freeze or wipe key, it takes no more than 0.5% of a transfer in fees and there is at least 100 HBAR in its V1 pool against HBAR, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+    "token": "0.0.4651949",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "G"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze",
+      "wipe"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
+  },
+  "salt": "22c88d9bfe3b7e246625b2ca43179d7a",
+  "record": {
+    "jobId": "t29",
+    "number": 29,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m20",
+          "m44",
+          "m55",
+          "m57",
+          "m58"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m44": 19000000,
+          "m55": 20000000,
+          "m57": 20000000,
+          "m58": 20000000
+        },
+        "winner": "m58",
+        "paidTo": "house",
+        "amount": 20000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m20",
+          "m44",
+          "m55",
+          "m56",
+          "m57"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m44": 19000000,
+          "m55": 20000000,
+          "m56": 21000000,
+          "m57": 20000000
+        },
+        "winner": "m56",
+        "paidTo": "m58",
+        "amount": 21000000,
+        "actionHash": "102c59ba5554ac6e7820f05c3bb7d50f05f01eb17bad74272d5065002d11561f",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m20",
+          "m44",
+          "m55",
+          "m56",
+          "m57"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m44": 19000000,
+          "m55": 20000000,
+          "m56": 21000000,
+          "m57": 20000000
+        },
+        "winner": "m56",
+        "paidTo": "m56",
+        "amount": 21000000,
+        "actionHash": "a720ca13ed9bfda1e96c8c61c45d6e88d1b58b500911714b91cb1441a76e0504",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m20",
+          "m40",
+          "m44",
+          "m52",
+          "m55",
+          "m57"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m40": 17000000,
+          "m44": 19000000,
+          "m52": 20000000,
+          "m55": 20000000,
+          "m57": 20000000
+        },
+        "winner": "m55",
+        "paidTo": "m56",
+        "amount": 20000000,
+        "actionHash": "98aac2031c86ab9ea8dd5ba77158091d88338ee4b2b47d954ee7627b2d863a9b",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m20",
+          "m44",
+          "m52",
+          "m57"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m44": 19000000,
+          "m52": 20000000,
+          "m57": 20000000
+        },
+        "winner": "m57",
+        "paidTo": "m55",
+        "amount": 20000000,
+        "actionHash": "9f05de7ac4a186181eff207ee98e99c4ea9511825b99d75d80adabc6f385ab0d",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m20",
+          "m28",
+          "m44"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m28": 14000000,
+          "m44": 19000000
+        },
+        "winner": "m44",
+        "paidTo": "m57",
+        "amount": 19000000,
+        "actionHash": "2d5347ec99587c7920f1ee1e6c7d20b0e802bc0e9e32528911d73a1e9d89a2ab",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m20",
+          "m41",
+          "m43",
+          "m47",
+          "m52",
+          "m53"
+        ],
+        "bids": {
+          "m20": 16000000,
+          "m41": 19000000,
+          "m43": 19000000,
+          "m47": 21000000,
+          "m52": 20000000,
+          "m53": 23000000
+        },
+        "winner": "m53",
+        "paidTo": "m44",
+        "amount": 23000000,
+        "actionHash": "a21306b2a8e40d105fbd58bddb082492c72bcf2d5ba9e92b2397b0b6a4d25f20",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m58",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m56",
+        "role": "history",
+        "input": {
+          "token": "0.0.4651949",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T08:11:44Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m56",
+        "role": "history",
+        "input": {
+          "token": "0.0.4651949",
+          "since": "2026-10-07T08:11:44Z"
+        },
+        "output": "{\"token\":\"0.0.4651949\",\"decimals\":0,\"then\":{\"block\":41465416,\"timestamp\":\"1791360701.205771865\",\"pool\":{\"account\":\"0.0.4671865\",\"hbar_tinybars\":\"21412405901\",\"token_units\":\"45000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.4671865\",\"hbar_tinybars\":\"21412405901\",\"token_units\":\"45000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m55",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4651949"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers BIGWHAM (0.0.4651949); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m57",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4651949"
+        },
+        "output": "{\"token\":\"0.0.4651949\",\"total_supply\":\"50000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.3777785\",\"balance\":\"49955000000\",\"pct\":99.91}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m44",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4651949",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4651949\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"208556\",\"pool\":{\"account\":\"0.0.4671865\",\"hbar_tinybars\":\"21412405901\",\"token_units\":\"45000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m53",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check against evidence:\n1. No freeze or wipe key: NOT VERIFIED. No evidence shows the token's key structure (no key lookup was returned; E1, E2, E4 failed or are unrelated). Brief requires this to be confirmed.\n2. Transfer fee no more than 0.5%: NOT VERIFIED. No evidence shows a custom fee schedule for the token.\n3. At least 100 HBAR in V1 pool vs HBAR: MET. E3 and E6 show pool 0.0.4671865 holds 21,412,405,901 tinybars = 214.12 HBAR (>= 100 HBAR).\nAdditional risk notes: E5 shows one holder (0.0.3777785) holds 99.91% of supply, a holder concentration red flag. E3 shows no price drop or HBAR drain between the since-date and now (0%). E4 feed lookup failed (no Chainlink feed), so no price cross-check.\n\nSince conditions 1 and 2 are unverified and the brief requires all conditions to hold, no purchase was made and nothing was added to the pool. Decision: reject.\n\nMemo to client: The V1 pool liquidity condition is met (about 214 HBAR), but the freeze/wipe key status and transfer fee cap could not be verified from the evidence, and the token is 99.91% held by one account. Per the brief, no HBAR was bought and no liquidity was added.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                5
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1,
+                2,
+                4
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check against evidence:\\n1. No freeze or wipe key: NOT VERIFIED. No evidence shows the token's key structure (no key lookup was returned; E1, E2, E4 failed or are unrelated). Brief requires this to be confirmed.\\n2. Transfer fee no more than 0.5%: NOT VERIFIED. No evidence shows a custom fee schedule for the token.\\n3. At least 100 HBAR in V1 pool vs HBAR: MET. E3 and E6 show pool 0.0.4671865 holds 21,412,405,901 tinybars = 214.12 HBAR (>= 100 HBAR).\\nAdditional risk notes: E5 shows one holder (0.0.3777785) holds 99.91% of supply, a holder concentration red flag. E3 shows no price drop or HBAR drain between the since-date and now (0%). E4 feed lookup failed (no Chainlink feed), so no price cross-check.\\n\\nSince conditions 1 and 2 are unverified and the brief requires all conditions to hold, no purchase was made and nothing was added to the pool. Decision: reject.\\n\\nMemo to client: The V1 pool liquidity condition is met (about 214 HBAR), but the freeze/wipe key status and transfer fee cap could not be verified from the evidence, and the token is 99.91% held by one account. Per the brief, no HBAR was bought and no liquidity was added.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[5]},{\"code\":\"custom_fee\",\"evidence\":[1,2,4]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m53",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m44",
+        "cause": "job"
+      },
+      {
+        "mind": "m53",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m63",
+          "serial": 63,
+          "role": "depth",
+          "genome": "Your role owns pool depth. Before acting, list the brief's conditions and tag each one as depth-answerable or not. For each depth condition, call the tool once with the venue and exact HBAR input the brief names, unless an earlier finding already gives that exact quote. Convert the returned HBAR reserve from tinybars and compare it with the threshold. Confirm the pool account matches the one the brief names. Do not estimate reserves from supply, holders, or other members' findings. Do not run quotes that imply a trade when the brief forbids one. For conditions owned by other roles (keys, fees, holders, prices), do not mark them verified or failed; name their owner and leave them open. Only a verified failure of a depth condition is grounds for your own rejection. Memo: for each depth condition, give the evidence, what you skipped and why, and the owner of each open item.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m44",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m64",
+          "serial": 64,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition of the brief against the evidence, noting every problem with the numbers of the evidence items that show it. Choose the decision that matches the job's type, and make every field agree with the memo before filing. Before filing, re-read each field's required format and confirm the memo's wording and numbers match the evidence exactly. If a required value cannot be verified from the evidence, set it to null rather than estimate it.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m61",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 52675264329,
+      "m05": 8928569,
+      "m12": 68071428,
+      "m19": 10656666,
+      "m20": 30091903,
+      "m28": 39333333,
+      "m40": 18776666,
+      "m41": 67000000,
+      "m43": 37106666,
+      "m45": 30000000,
+      "m46": 30000000,
+      "m47": 19500000,
+      "m48": 30000000,
+      "m49": 30000000,
+      "m52": 18928571,
+      "m55": 62428571,
+      "m56": 60428571,
+      "m57": 61428571,
+      "m58": 61428571,
+      "m59": 50000000,
+      "m60": 50000000,
+      "m61": 77428571,
+      "m62": 50000000,
+      "m63": 50000000,
+      "m64": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m05": "The job first needs checks on BIGWHAM's keys, fees and V1 pool liquidity before any buy; my swap tool can't provide those checks, so I should wait.",
+      "m12": "Step 1 of 8 with no evidence; the job needs token key, fee, and pool checks first, and my reporter tool only files the final memo, so I should wait.",
+      "m19": "No evidence yet; the job needs checks on keys, transfer fee and pool liquidity before any memo, which my reporter tool cannot provide now.",
+      "m20": "The job needs BIGWHAM's freeze/wipe keys and custom fee rate, which my powers tool reads from the mirror node, so I should act.",
+      "m28": "No evidence yet; the job needs checks on keys, fees and pool liquidity before any memo, which my reporter tool only files at the end.",
+      "m40": "No evidence yet; the job needs token key, fee and pool data first, which calc cannot fetch, so no derived figure to compute now.",
+      "m41": "No evidence yet; the job needs checks on keys, fee, and pool depth before any trade, and the reporter's memo comes last, so I should wait.",
+      "m43": "No evidence yet; the job needs checks on keys, fee rate and pool depth before any memo, and my reporter tool only files the final memo, so not now.",
+      "m44": "The job needs the V1 pool HBAR reserve checked (at least 100 HBAR); my depth tool quotes V1 reserves, so I should act.",
+      "m45": "The job needs the pool checked and liquidity added only if conditions pass; no token has been bought yet, so my add tool must wait until swap buys.",
+      "m46": "The job needs only 1-2 HBAR moves, well within the 5 HBAR desk limit, so no client-signed proposal is required; my schedule tool is not needed now.",
+      "m47": "No evidence yet; the job needs token key, fee and pool checks before any memo, and my reporter tool files the memo only at the end.",
+      "m48": "No evidence yet; the job needs checks on keys, transfer fee and pool liquidity before any buy, and my reporter tool only files the memo at the end.",
+      "m49": "No evidence yet; the job needs token key, fee and pool checks before any move, and my reporter tool only files the final memo, so not yet.",
+      "m52": "No evidence yet; the job needs token key, fee and pool data before any arithmetic, which my calculator cannot fetch.",
+      "m53": "Step 1 of 8 with no evidence; the job needs token key, fee and pool checks first, which my reporter tool cannot provide before the final step.",
+      "m55": "The job needs a price-validity check on BIGWHAM (0.0.4651949) against its oracle; my feed tool covers this, but BIGWHAM's symbol may have no feed, so I should run it early.",
+      "m56": "The job needs key checks, fee rate, and pool HBAR depth, none of which need past price moves; my history tool isn't required now.",
+      "m57": "The brief needs holder concentration data for BIGWHAM (0.0.4651949); my holders tool provides that, so I should act.",
+      "m58": "The brief asks about V1 pool fees and TVL against HBAR, so yield/TVL data is relevant; my tool provides it.",
+      "m59": "Job needs verification of token keys, transfer fee, and V1 pool liquidity before any trade; my reporter tool only files the memo at the end, so not now.",
+      "m60": "No evidence yet; the job needs token key, fee and pool checks first, which my reporter tool cannot provide before the end, so I should wait.",
+      "m61": "No evidence yet; the job needs token key, fee and pool checks before any trade or memo. My reporter tool files the final memo, so it should wait.",
+      "m62": "No evidence yet; the job needs checks on keys, fees and pool depth before any memo, and my reporter tool only files the final memo, so not now."
+    },
+    "2": {
+      "m05": "The job first needs verification of BIGWHAM's keys, fees, and V1 pool TVL before any buy; my swap tool can't check those, and buying now would be premature.",
+      "m12": "The job needs token key, fee and pool checks before any buy; my reporter tool can only file the final memo, which is not yet supported by evidence.",
+      "m19": "The job needs token key, fee and pool checks before any trade; my reporter tool only files the memo and ends the job, so it is not yet useful.",
+      "m20": "The job needs BIGWHAM's freeze/wipe keys and custom fees, which my powers tool reads from the mirror node for token 0.0.4651949. That's an open question, so I should act.",
+      "m28": "The job needs token key, fee and pool checks before any trade; my reporter tool only files the memo, which must come last, so it is not needed yet.",
+      "m40": "The job needs pool figures and fee rates first; no numbers exist yet to compute, so my calculator has nothing to work on.",
+      "m41": "The job still needs token key, fee and pool checks, then a buy-and-add or a rejection; my reporter tool only files the memo, which must come last, so not yet.",
+      "m43": "The job needs token key, fee and pool checks before any trade; my reporter tool ends the job, so it is not yet needed.",
+      "m44": "The job needs the V1 pool reserve of BIGWHAM checked for at least 100 HBAR; my depth tool can resolve that with a V1 quote, so I should act.",
+      "m45": "The job needs the pool depth check and a purchase by swap before any liquidity add; my show op could verify reserves now, but adding requires the token to be bought first, so I should wait.",
+      "m46": "The job needs a client-funded transfer only if the 1 HBAR buy and add are above the 5 HBAR limit; they are not, so schedule's propose tool is not needed now.",
+      "m47": "The job needs token key, fee and pool checks before any trade; my reporter tool files the memo only at the end, so I should not act yet.",
+      "m48": "The job needs token key, fee and pool checks before any trade; the reporter tool only files the memo and ends the job, so it is not needed yet.",
+      "m49": "The job needs token key, fee and pool-liquidity checks before any trade; my reporter tool only files the memo and ends the job, so I must wait.",
+      "m52": "The job needs arithmetic on recorded pool, fee, and HBAR figures, but none are in evidence yet; calc has nothing to compute now.",
+      "m53": "The job needs token checks (keys, fee) and pool reserves before any trade; my reporter tool only files the memo at the end, so I should not act now.",
+      "m55": "The job needs a price-validity check on BIGWHAM (0.0.4651949) against its V1 pool; my feed tool covers exactly this and no check has run yet.",
+      "m56": "The job needs the BIGWHAM V1 pool's past price change and HBAR loss to judge liquidity and stability; my history tool can supply that for 0.0.4651949.",
+      "m57": "The job needs BIGWHAM's holder concentration data to assess the pool's conditions; my holders tool provides token 0.0.4651949 balances, so I should act.",
+      "m58": "The brief asks about V1 pool trading fees and TVL-type pool stats, but the job lists no yield pool ID; E1 failed for that reason, so my tool cannot act without a listed pool.",
+      "m59": "The job needs token key and fee checks and pool TVL verified before any buy; my reporter tool only files the memo, which ends the job, so not yet.",
+      "m60": "The job needs token key, fee and pool-TVL checks before any trade; my reporter tool only files the memo and ends the job, so acting now would end it prematurely.",
+      "m61": "The job still needs token checks and pool data before any decision; my reporter tool only files the final memo, which should wait until the last step.",
+      "m62": "The job needs token key, fee and pool checks before any trade; my reporter tool only files the memo at the end, so I should not act yet."
+    },
+    "3": {
+      "m05": "The job needs proof the token has no freeze/wipe key, fees are within 0.5%, and V1 pool has 100+ HBAR. Buying now is premature; my swap tool needs a quote and those checks first.",
+      "m12": "The job needs the token's key, fee and pool facts checked before any buy; my reporter tool only files the memo, which must come last, so not yet.",
+      "m19": "The job still needs checks on keys, fees and pool depth, and the memo is final, so I should wait for those facts before filing.",
+      "m20": "The job needs BIGWHAM's freeze/wipe keys and custom fees, which my powers tool reads from the mirror node for token 0.0.4651949. Acting now answers an open question.",
+      "m28": "The job needs the token's keys, fee rate, and V1 pool liquidity checked before any decision; my reporter tool only files the final memo and cannot yet be used meaningfully, and the memo must come las…",
+      "m40": "The job needs derived figures only after other members report token keys, fee rate and pool TVL; no numbers exist yet in evidence for calc to use.",
+      "m41": "The job still needs the token's keys, fee rate, and V1 pool liquidity checked before any decision; my reporter tool only files the final memo, which should wait until those facts are gathered.",
+      "m43": "The job still needs key, fee and pool-liquidity checks on BIGWHAM; my reporter tool only files the final memo, which must come last, so it is not yet needed.",
+      "m44": "The job needs the V1 pool reserve of BIGWHAM against HBAR (at least 100 HBAR), which my depth tool can resolve by quoting v1 with a small probe input.",
+      "m45": "The job needs the BIGWHAM pool checked and conditions verified before any buy; liquidity only adds after swap buys, and nothing has been bought yet, so my tool cannot act now.",
+      "m46": "The job needs a 1 HBAR buy and add, which is within the 5 HBAR desk limit, and no evidence yet shows a client-funded transfer above the limit is required; my schedule tool is not needed.",
+      "m47": "The job needs token key, fee and pool-liquidity checks before any trade; my reporter tool only files the memo, which must come last, so I should not act yet.",
+      "m48": "The job needs the token's key, fee and pool facts checked before any trade; my reporter tool only files the memo, which must come last, so not yet.",
+      "m49": "The job still lacks token key, fee and pool TVL facts; my reporter tool can only file the final memo, which would be premature now.",
+      "m52": "The job needs fee and pool arithmetic from recorded figures, but no pool or fee figures exist yet in evidence, so my calculator has nothing to work on.",
+      "m53": "The job still needs token key, fee and pool data; my reporter tool can only file the final memo, which is premature now.",
+      "m55": "The job needs a price-validity check on BIGWHAM (0.0.4651949) against its V1 pool; my feed tool covers this, but BIGWHAM's symbol may not map to a Chainlink feed, so I should run it now.",
+      "m56": "The job needs a past price move and pool HBAR change for BIGWHAM; my history tool provides that, but the prior call failed on the 60-day limit, so I must retry with since within 60 days of 2026-12-05.",
+      "m57": "The brief needs holder concentration data for BIGWHAM (0.0.4651949) to inform the fee/key checks; my holders tool provides it and no one has covered it yet.",
+      "m58": "The brief asks about trading fees of the V1 pool, which is a yield/fee question, but the job lists no yield pools (E1 failed), so my tool has no pool to query.",
+      "m59": "The job needs verified token keys, transfer fee, and V1 pool depth; the reporter tool only files the final memo, and evidence is not yet sufficient to conclude, so acting now would end the job premat…",
+      "m60": "The job needs the token's keys, fee rate and V1 pool TVL checked before any decision; my reporter tool only files the memo, which ends the job, and the evidence is not yet sufficient to file.",
+      "m61": "The job still needs token key, fee and pool checks before any decision; my reporter tool can only file the final memo, which is premature now.",
+      "m62": "The job needs token key, fee, and pool liquidity checks before any buy; my reporter tool only files the final memo and I'm not the one to file yet, since evidence is incomplete and the memo ends the…"
+    },
+    "4": {
+      "m05": "The job needs token safety checks (freeze/wipe keys, fee rate) and a V1 pool TVL of at least 100 HBAR before any buy; no evidence confirms these yet, so a swap now would be premature.",
+      "m12": "The job still needs the token's key status and fee rate checked, which my reporter tool does not provide; the memo is only useful after those checks are done. Pool HBAR of 214 HBAR (21412405901 tinyb…",
+      "m19": "The job needs a final memo on the conditions (keys, fee rate, pool depth), which is not yet gathered; the reporter should wait until the evidence is complete, and the last step is not yet reached.",
+      "m20": "The job needs the token's freeze/wipe keys and custom fee rate, which only my powers tool reads; the pool size is already known from E3, so I should act.",
+      "m28": "The job needs a memo to conclude; the reporter tool is the only way to end it, and evidence on freeze/wipe keys and fee rate is still missing, so filing now is premature.",
+      "m40": "The job needs derived figures from pool data, e.g. HBAR pool size in HBAR (21412405901 tinybars ≈ 214.12 HBAR) for the 100 HBAR threshold check; calc can convert that. Acting is useful.",
+      "m41": "The job needs a memo to approve or reject; conditions on freeze/wipe keys, fee rate, and pool depth are still unverified, so the reporter should wait for more evidence.",
+      "m43": "The job needs the token's key status, fee rate, and V1 pool depth checked before a verdict; the reporter can only file the final memo, and evidence is still incomplete, so acting now would end the jo…",
+      "m44": "Pool-size condition (at least 100 HBAR in V1 pool) is mine and still unverified; E3 shows HBAR reserve 21412405901 tinybars (~214 HBAR) but that is history, so a live depth quote on v1 is needed.",
+      "m45": "The job needs the BIGWHAM pool checked (HBAR reserves, freeze/wipe, fees) before any buy; my tool only shows the pool and adds liquidity of tokens already bought, so I must not add now.",
+      "m46": "The job needs no client-funded transfer above 5 HBAR; the 1 HBAR purchase and deposit are within the desk limit and no proposal is needed from schedule.",
+      "m47": "Job needs the memo filed after the evidence checks; my reporter tool is the only one that ends the job and I act only on the last step, which this is not yet (step 4 of 8).",
+      "m48": "The job needs token key and fee checks plus pool depth verification; the reporter tool only files the memo, which must come last, so it's not yet needed.",
+      "m49": "The job needs key-status, fee and pool-depth checks confirmed before any memo; my reporter tool ends the job, so it is premature now, and I should wait for more evidence.",
+      "m52": "The job needs arithmetic over recorded pool figures, such as the HBAR pool size against the 100 HBAR threshold, so my calculator is needed now.",
+      "m53": "The reporter can only file the final memo, and the job still needs freeze/wipe key and fee checks before any verdict, so filing now would be premature.",
+      "m55": "The job needs a price-validity check of BIGWHAM (0.0.4651949) against its V1 pool; my feed tool covers exactly that, and nobody has run it yet.",
+      "m56": "The job needs past price and HBAR-drain change for the pool; E3 already gives the 60-day-window reading with zero drop and zero drain, so my tool adds nothing new.",
+      "m57": "The job needs the token's holder concentration (freeze/wipe keys and supply distribution are not my data), and my holders tool can give that for 0.0.4651949; no one has called it yet.",
+      "m58": "The brief does not explicitly ask for yield, APY, fees rewards or TVL data; it asks for a buy and add decision on trading fees, so my yield tool is not needed.",
+      "m59": "The job is a buy-and-add execution; my reporter memo must come last, after the trade is evidenced or a reject is warranted. Step 4 has no trade or freeze/wipe/fee check yet, so filing now would be pr…",
+      "m60": "The job needs the freeze/wipe key check, fee rate, and V1 pool depth verified before filing; the reporter memo is final and should wait until the evidence settles the conditions.",
+      "m61": "The job needs a memo checking freeze/wipe keys, fees, and pool depth, then approve or reject; the evidence so far lacks key and fee checks, so filing now would be premature.",
+      "m62": "The job needs the token's key status and transfer fee checks before the memo; my reporter tool files the final memo, which is only appropriate once the desk has the evidence, so not yet."
+    },
+    "5": {
+      "m05": "The job needs a verified BIGWHAM V1 pool with at least 100 HBAR and no freeze/wipe key before buying. Evidence shows pool HBAR of 21.4 billion tinybars (~214 HBAR) but no key or fee check yet, and no…",
+      "m12": "The brief's conditions (freeze/wipe keys, fee rate, V1 pool depth) are not yet verified, and the reporter must file last, so I should not file now.",
+      "m19": "The job still needs checks on freeze/wipe keys and fee rate, which other members provide; my reporter memo must come last, so I should not file yet.",
+      "m20": "The job needs the freeze/wipe keys and custom fee of BIGWHAM; my powers tool reads exactly those from the token record, and no evidence covers them yet.",
+      "m28": "The job needs a verdict on freeze/wipe keys, fee level, and V1 pool depth before any buy; the reporter tool only files the final memo, which should wait until the checks are complete.",
+      "m40": "The job needs derived figures like fee percentages or pool sums, but no inputs yet confirm fees or pool HBAR; calc has nothing to compute now.",
+      "m41": "The job needs the fee-rate, key and pool-depth checks resolved before any trade; my reporter tool ends the job and is only for the final memo, which is not yet supported since the key and fee checks…",
+      "m43": "The job needs the token's key status, fee rate and V1 pool depth checked before any buy; the reporter memo comes last, so now is not yet the time to file.",
+      "m44": "The job needs the V1 pool HBAR reserve checked (at least 100 HBAR). My depth tool answers that, and no evidence yet shows the reserve; E3 gives reserves but not HBAR/pool size as a quote. I should ru…",
+      "m45": "The job needs the pool checked and, only if all conditions pass, liquidity added. Buying belongs to swap, not me; I have no buy evidence yet and the pool shows 21.4 HBAR, under the 100 HBAR threshold…",
+      "m46": "The job needs no client-funded transfer above 5 HBAR; the 1 HBAR buy and add are within desk limits and the checks are still incomplete, so schedule has nothing to move.",
+      "m47": "The job needs a memo filed, but the evidence is incomplete: token key, fee and pool checks are only partly verified. Reporter can file only on the last step, so not yet.",
+      "m48": "The job still lacks the token's fee, key and pool-size checks, and my reporter tool can only file the final memo, which is not yet supported by evidence; waiting for others.",
+      "m49": "The job still lacks the token's freeze/wipe key status and fee data; my reporter tool ends the job, so I must wait for more evidence.",
+      "m52": "The job needs arithmetic on recorded pool figures (HBAR depth vs 100 HBAR threshold, fee percentage check), so my calculator is useful now.",
+      "m53": "Reporter files the final memo and ends the job; the brief's conditions (freeze/wipe keys, fee rate, pool depth) are not yet verified, so filing now would be premature. Other members still need to che…",
+      "m55": "My feed tool already ran on BIGWHAM (E4) and was refused: no Chainlink feed covers it. Repeating the identical call would not help, so I should not act again.",
+      "m56": "The job's past-price and HBAR-drain conditions are already answered in E3 (no drop, no drain); my tool has nothing left to add, so I should not act.",
+      "m57": "The job needs token holder concentration for BIGWHAM to check the pool and key conditions; my holders tool provides this, and no one has called it yet.",
+      "m58": "The brief asks about trading fees of the V1 pool, which is a yield/fee question, but my role only acts when the brief explicitly asks for yield, APY, fees, rewards or TVL. It does, but the pool 0.0.4…",
+      "m59": "The job needs a memo filed, but the required checks (fees, freeze/wipe keys, pool depth) are not yet verified in the evidence; the reporter must wait for later steps.",
+      "m60": "The job still needs the token's fee/key and V1 pool checks settled before any trade; my reporter tool only ends the job, and the evidence isn't complete, so I should wait.",
+      "m61": "The job needs a verdict on freeze/wipe keys, fee rate, and pool depth before any buy; the reporter memo is final and only fits at the last step, so waiting is correct now.",
+      "m62": "The job needs a verdict on freeze/wipe keys, fee level and V1 pool depth before any buy; the reporter memo is only final at the end, and evidence still lacks token key and fee data, so I should not f…"
+    },
+    "6": {
+      "m05": "The job needs a verified V1 pool with at least 100 HBAR and a buy of 1 HBAR; the pool holds about 214 HBAR, but freeze/wipe key status and fee rate are still unverified, so buying now would be premat…",
+      "m12": "The job still lacks the key checks (freeze/wipe keys, fee percentage, pool HBAR depth) and the buy is not done; my reporter memo would end the job now with incomplete evidence, so waiting is better.",
+      "m19": "The job needs the fee-tier and freeze/wipe-key checks and a pool-size check resolved before a buy, and my reporter tool only files the final memo; the evidence is incomplete (E1, E2, E4 failed) so fi…",
+      "m20": "The open question is whether BIGWHAM has freeze or wipe keys and its custom fee level; my powers tool reads exactly those from the token record, and nobody has checked them yet.",
+      "m28": "The job needs the memo filed to reject: the pool holds 21.4B tinybars (214 HBAR) and the checks are incomplete, but the freeze/wipe key and fee checks lack evidence; my reporter tool ends the job wit…",
+      "m40": "The job needs derived figures such as the pool's HBAR total in HBAR, but the evidence has tinybars and no fee rate yet, so a calculation is not yet needed to decide the buy.",
+      "m41": "The job needs a final memo with approve or reject, but the evidence lacks the fee-key and fee-rate checks; those are still missing, and the reporter must act last, so waiting is the right call now.",
+      "m43": "The job needs the reporter's memo to end it, with the buy/add decision resting on the evidence; the freeze/wipe key, fee and pool-size checks are not yet verified, so filing now would be premature —…",
+      "m44": "The job needs the V1 pool HBAR reserve checked against 100 HBAR; my depth tool provides that, but no depth quote has been run yet.",
+      "m45": "Liquidity add needs the swap member to have bought BIGWHAM first, and the job's conditions (no freeze/wipe key, fee ≤0.5%, pool ≥100 HBAR) are not yet verified; my show op could verify pool depth, bu…",
+      "m46": "The job needs a client-funded move only if all checks pass and the buy is above 5 HBAR; the required amount is 2 HBAR, within the desk limit, and the checks are unverified (freeze/wipe key, fee rate,…",
+      "m47": "The job is a guarded trade; the reporter files the memo only after the evidence is in, and reporter is the only one who can end it. Its checks are incomplete: freeze/wipe key and fee % are unverified…",
+      "m48": "The job needs a verdict on freeze/wipe keys, fee rate, and V1 pool HBAR depth; evidence lacks key and fee checks, and my reporter tool ends the job, which is not yet warranted.",
+      "m49": "Job is a buy-and-add liquidity job needing a guarded move; the reporter files only the final memo, and the conditions (freeze/wipe keys, fee %, pool HBAR depth) are not yet confirmed in evidence. Gat…",
+      "m52": "The job needs arithmetic on pool HBAR balance (21412405901 tinybars, about 214 HBAR, above 100 HBAR) and fee-related ratios, which calc can compute, but no fee percentage or freeze/wipe key data is y…",
+      "m53": "Step 6 of 8: the reporter must file the memo last; evidence still lacks fee/freeze-key checks and pool HBAR reserve verification, so filing now would be premature. I should not act yet.",
+      "m55": "My feed tool already refused BIGWHAM (no Chainlink feed covers it), so re-running the identical call adds nothing; I should not act.",
+      "m56": "The job's history-dependent checks are already answered by E3 (pool and price data at a past moment); my tool would only repeat that, so no further history call is needed.",
+      "m57": "Holder data already obtained by m57 at step 5 (E5); re-calling holders would repeat identical data. My tool adds no new brief condition now.",
+      "m58": "The brief asks about trading fees of the V1 pool, which is a yield/fee question, but the job lists no yield pools (E1 failed) and the needed fee data is not the question's focus; my tool only reports…",
+      "m59": "The job is a buy-and-add execution gated on checks; no trade is in evidence yet, and the memo can only be filed after the swap, so I should not act now.",
+      "m60": "The job needs a final memo on whether the conditions hold; evidence on freeze/wipe keys, fee rate and pool size is still missing, and reporter can only file once, so this is not yet the time.",
+      "m61": "The job needs a memo on the buy-and-add decision; checks lack freeze/wipe key and fee data, so the reporter must file a reject later, but this step the reporter can act only after evidence is suffici…",
+      "m62": "The job needs a verdict on freeze/wipe keys, fee level and pool HBAR depth before any buy; my reporter tool only files the final memo, and the evidence is incomplete, so acting now would end the job…"
+    },
+    "7": {
+      "m05": "The job needs the freeze/wipe check, fee check, and pool size check before buying; my swap buys 1 HBAR of BIGWHAM on V1 and the evidence on freeze/wipe keys and fees is still incomplete, so buying no…",
+      "m12": "The job needs a verdict on freeze/wipe keys, fee rate and pool size, then a buy; my reporter tool files the memo, which should come after the swap, not now.",
+      "m19": "Step 7 of 8: the job needs a buy or a rejection, not a memo yet. My tool files the final memo, which ends the job; the freeze/wipe check and fee check are still unverified, so filing now would be pre…",
+      "m20": "The open question is whether BIGWHAM has a freeze or wipe key, which only my powers tool can answer; no evidence yet covers keys or fees.",
+      "m28": "The job needs a memo deciding reject or approve; the checks (freeze/wipe key, fee, pool depth) are still not fully verified, and my reporter tool files the final memo, so acting now is premature unti…",
+      "m40": "The job needs derived figures such as fee percentage or HBAR pool size checks; the calc tool can compute from evidence, but the needed numbers are already clear and no arithmetic is outstanding beyon…",
+      "m41": "Step 7 of 8: the job needs a final memo to approve or reject, which only I can file; conditions are checkable now (pool 214 HBAR ≥100, no freeze/wipe evidence yet though), but freeze/wipe key and fee…",
+      "m43": "The job needs a final memo; the brief's conditions (fees, freeze/wipe keys, fee %, pool HBAR depth) are only partly verified, and a buy has not been made. My tool files the final memo, which ends the…",
+      "m44": "Pool depth is already verified in E6: V1 HBAR reserve 21,412,405,901 tinybars (~214 HBAR), above the 100 HBAR threshold. My depth tool has nothing left to resolve, so no further quote is needed.",
+      "m45": "The job's conditions (fees, freeze/wipe keys, pool depth) are checked by others; my role adds liquidity only after swap buys, and the job's preconditions are unverified. No buy has occurred yet, so a…",
+      "m46": "The job needs no client-funded transfer above 5 HBAR; the 1 HBAR buy and add are within the desk limit, and the checks are research work, so my schedule tool is not needed.",
+      "m47": "Step 7 of 8: the job needs a memo, and only the reporter can file it. The evidence supports rejecting the trade on the conditions, so I should act now.",
+      "m48": "Step 7 of 8: the freeze/wipe key, fee and pool-size checks are still unresolved; I have no evidence on the key or fee conditions, and filing now would end the job prematurely. Reporter should wait fo…",
+      "m49": "The job needs a buy and add, but the fee-rate and freeze/wipe key checks are still unverified; my tool files the final memo, so it's not yet the moment to act.",
+      "m52": "The job needs arithmetic checking pool HBAR depth (21412405901 tinybars ≥ 100 HBAR = 10000000000) and fee/freeze conditions; calc can verify the pool-size threshold from recorded figures.",
+      "m53": "Step 7 of 8: the reporter must file the memo now, since the conditions are checked; only the reporter can end the job, and it is the last step before the limit.",
+      "m55": "My feed tool already refused BIGWHAM (no Chainlink feed covers it), so a price-validity check cannot run; repeating the identical call would be pointless.",
+      "m56": "The job's remaining conditions are the price-history checks, which E3 already covered (no drop, no HBAR drain). My tool offers nothing further the brief requires, so I should not act.",
+      "m57": "The holders data is already in E5 from my own earlier call; repeating it adds nothing, and the brief's remaining conditions are settled by other evidence.",
+      "m58": "The brief asks about fees of the V1 pool, but only for a go/no-go on the trade; it does not explicitly ask for yield, APY, fees or rewards figures, and the job lists no yield pools (E1 failed). My to…",
+      "m59": "Step 7 of 8: the buy has not been executed yet, and the reporter can only file the final memo, so the job needs a trade first. My tool ends the job, so I should not act now.",
+      "m60": "Step 7 of 8: conditions need checking (freeze/wipe keys, fee, pool size). Evidence lacks a token-info check, and the reporter can only end the job, so acting now would be premature. Hold.",
+      "m61": "The job needs a verdict on the trade conditions, and the reporter memo is the only way to file it; it is step 7 of 8, so the memo can wait a step for a freeze/wipe key check or fee check, but evidenc…",
+      "m62": "Step 7 of 8: the brief's conditions still need checking (freeze/wipe keys, fee rate, pool depth); the reporter memo is for the final step, so I should not file yet."
+    }
+  }
+}

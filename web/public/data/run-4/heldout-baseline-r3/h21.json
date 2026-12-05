@@ -1,0 +1,211 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (exit)",
+      "findings 1000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 9000
+  },
+  "brief": "A client holds 360,000 SHIBR (0.0.751086), bought on Nov 25, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-25T01:51:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "360000 * 10000 * 0 + 1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(21709625 * 500 / 1000000 - 10773747317) / (21709625 * 500 / 1000000) * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "(21709625 * 360000 / 1000000 * 0 + 0) + 0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief.\n1) Exit test: price in HBAR on V1 since purchase (Nov 25 2026 01:51 UTC). E1 shows price_drop_pct 17.14%, which is above the 10% exit threshold. Exit condition holds.\n2) Reduce test (only reached if exit fails): E2 and E4 quote the tiny sale (0.01 HBAR -> 21,709,625 units) and the 5 HBAR quote (10,773,747,317 units). The per-unit comparison for a full 360,000 SHIBR sale is not computed by any valid evidence: E5 and E6 used wrong inputs (E5 compares a 5 HBAR quote to itself scaled incorrectly, giving -99,253,086%; E6 multiplies the position by zero and returns 0). Those figures are not usable. The exit condition already holds, so the reduce test does not change the verdict.\nVerdict: exit, since the V1 price fell 17.14% since purchase, beyond the 10% threshold. Note that the pool also lost 8.95% of its HBAR. No trade is made in this job; the verdict is the answer to the client.",
+        "decision": "exit",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "liquidity_drain",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-25T01:51:00Z"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"decimals\":4,\"then\":{\"block\":102744397,\"timestamp\":\"1795571458.160858221\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"72624450831\",\"token_units\":\"1310247068560\"}},\"now\":{\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}},\"price_drop_pct\":17.14,\"hbar_drain_pct\":8.95}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"10773747317\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "360000 * 10000 * 0 + 1"
+      },
+      "output": "{\"expression\":\"360000 * 10000 * 0 + 1\",\"value\":\"1\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"21709625\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(21709625 * 500 / 1000000 - 10773747317) / (21709625 * 500 / 1000000) * 100"
+      },
+      "output": "{\"expression\":\"(21709625 * 500 / 1000000 - 10773747317) / (21709625 * 500 / 1000000) * 100\",\"value\":\"-99253086.7040541\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(21709625 * 360000 / 1000000 * 0 + 0) + 0"
+      },
+      "output": "{\"expression\":\"(21709625 * 360000 / 1000000 * 0 + 0) + 0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief.\n1) Exit test: price in HBAR on V1 since purchase (Nov 25 2026 01:51 UTC). E1 shows price_drop_pct 17.14%, which is above the 10% exit threshold. Exit condition holds.\n2) Reduce test (only reached if exit fails): E2 and E4 quote the tiny sale (0.01 HBAR -> 21,709,625 units) and the 5 HBAR quote (10,773,747,317 units). The per-unit comparison for a full 360,000 SHIBR sale is not computed by any valid evidence: E5 and E6 used wrong inputs (E5 compares a 5 HBAR quote to itself scaled incorrectly, giving -99,253,086%; E6 multiplies the position by zero and returns 0). Those figures are not usable. The exit condition already holds, so the reduce test does not change the verdict.\nVerdict: exit, since the V1 price fell 17.14% since purchase, beyond the 10% threshold. Note that the pool also lost 8.95% of its HBAR. No trade is made in this job; the verdict is the answer to the client.",
+        "decision": "exit",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "liquidity_drain",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Checks against the brief.\\n1) Exit test: price in HBAR on V1 since purchase (Nov 25 2026 01:51 UTC). E1 shows price_drop_pct 17.14%, which is above the 10% exit threshold. Exit condition holds.\\n2) Reduce test (only reached if exit fails): E2 and E4 quote the tiny sale (0.01 HBAR -> 21,709,625 units) and the 5 HBAR quote (10,773,747,317 units). The per-unit comparison for a full 360,000 SHIBR sale is not computed by any valid evidence: E5 and E6 used wrong inputs (E5 compares a 5 HBAR quote to itself scaled incorrectly, giving -99,253,086%; E6 multiplies the position by zero and returns 0). Those figures are not usable. The exit condition already holds, so the reduce test does not change the verdict.\\nVerdict: exit, since the V1 price fell 17.14% since purchase, beyond the 10% threshold. Note that the pool also lost 8.95% of its HBAR. No trade is made in this job; the verdict is the answer to the client.\",\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1]},{\"code\":\"liquidity_drain\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}
