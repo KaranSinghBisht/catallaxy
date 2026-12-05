@@ -307,10 +307,14 @@ on testnet on Fri Dec 4.
 
 Job files must not change once a run has started: the replay compares them with what was posted.
 
-`scripts/run-all.sh <name> [--ens] [--jobs <folder>]` plays steps 2 to 9 in this order and stops at the first that
-fails; each command can then be run again on its own. `--ens` writes every mind's name to ENSv2 on Sepolia, and at
-the end writes whatever the ENS queue still holds and checks the names against the run (`npm run ens:check`); `--jobs`
-names a folder holding `train/` and `heldout/` (default `jobs`).
+`scripts/run-all.sh <name> [--ens] [--jobs <folder>]` plays steps 2 to 9 and stops at the first that fails; each
+command can then be run again on its own. `--ens` writes every mind's name to ENSv2 on Sepolia, and at the end writes
+whatever the ENS queue still holds and checks the names against the run (`npm run ens:check`); `--jobs` names a folder
+holding `train/` and `heldout/` (default `jobs`). Since run-3 it saves time where nothing depends on order: held-out
+passes are frozen, so each population's three passes run side by side, one process each (`heldout --pass <n>`),
+and are combined into the same summary (`heldout --merge`); the baseline runs beside generation 0. Training stays one
+job at a time, because each job changes the money and the population the next one meets. The side processes' logs
+are in `runs/<name>.logs/`.
 
 ### The mainnet final run (the builder funds and starts it)
 

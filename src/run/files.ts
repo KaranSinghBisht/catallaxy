@@ -38,7 +38,11 @@ export class RunFiles {
   private write(path: string, value: unknown): void {
     const full = join(this.dir, path);
     mkdirSync(dirname(full), { recursive: true });
-    writeFileSync(full, `${JSON.stringify(value, null, 2)}\n`);
+    // Written beside the file and renamed over it, so another process reading it (held-out passes run
+    // side by side) never sees half a file.
+    const temporary = `${full}.${process.pid}.tmp`;
+    writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`);
+    renameSync(temporary, full);
   }
 
   loadState(): EconomyState | null {
@@ -90,6 +94,12 @@ export class RunFiles {
 
   saveSummary(name: string, value: unknown): void {
     this.write(`${name}.json`, value);
+  }
+
+  /** A summary `saveSummary` wrote, parsed but not checked; null when there is none. */
+  loadSummary(name: string): unknown {
+    const path = join(this.dir, `${name}.json`);
+    return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as unknown) : null;
   }
 
   appendCall(entry: unknown): void {

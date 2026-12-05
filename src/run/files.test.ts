@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -19,6 +19,15 @@ describe("a run's files", () => {
     nextSerial: 4,
     initialRoles: ["powers", "reporter"],
   };
+
+  it("replaces a file whole, leaving no temporary file, and reads a summary back", () => {
+    const files = new RunFiles(scratch());
+    expect(files.loadSummary("heldout-gen0-r2")).toBeNull();
+    files.saveSummary("heldout-gen0-r2", { meanOfPasses: 0.1 });
+    files.saveSummary("heldout-gen0-r2", { meanOfPasses: 0.4 });
+    expect(files.loadSummary("heldout-gen0-r2")).toEqual({ meanOfPasses: 0.4 });
+    expect(readdirSync(files.dir)).toEqual(["heldout-gen0-r2.json"]);
+  });
 
   it("restores exactly the state it saved, and writes a card per mind", () => {
     const files = new RunFiles(scratch());
