@@ -123,6 +123,8 @@ export interface JobTimeline {
   readonly births: readonly { readonly mind: MindId; readonly parent: MindId | null; readonly method: string; readonly reason: string }[];
   /** HashScan ids of the job's settlement and rent transfers. */
   readonly transactions: readonly string[];
+  /** For each mind, the id of the transfer that settled its share and of the one that took its rent. */
+  readonly txOf?: { readonly settle: Readonly<Record<MindId, string>>; readonly rent: Readonly<Record<MindId, string>> };
   /** Every living mind's wealth once the job, its rent and its births are done. */
   readonly wealthAfter: Readonly<Record<MindId, number>>;
   readonly phases: JobPhases;
