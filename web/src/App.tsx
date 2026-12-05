@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
+import { HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { RouteErrorBoundary } from "./components/RouteErrorBoundary";
 import { Shell } from "./components/Shell";
 import { HomePage } from "./pages/HomePage";
@@ -27,7 +27,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/:run" element={<RunLayout />}>
-            <Route index element={<FloorPage />} />
+            <Route index element={<Navigate to="office" replace />} />
             <Route path="floor" element={<FloorPage />} />
             <Route path="floor/:jobId" element={<FloorPage />} />
             <Route path="office" element={<OfficePage />} />

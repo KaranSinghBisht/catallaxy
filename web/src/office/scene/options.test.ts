@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { floorOptions } from "./options";
+import { floorOptions, linksToMoment } from "./options";
 
 describe("floorOptions", () => {
   it("reads the options from the hash's query", () => {
@@ -26,5 +26,16 @@ describe("floorOptions", () => {
     expect(floorOptions("#/run-3/office", "")).toEqual({ fixture: false, job: null, at: null, play: false, director: false, view: null });
     expect(floorOptions("#/run-3/office?view=balcony", "").view).toBe("balcony");
     expect(floorOptions("#/run-3/office?view=roof", "").view).toBeNull();
+  });
+});
+
+describe("linksToMoment", () => {
+  it("is true for a link to a job, a moment or a playing replay, and false for the office itself", () => {
+    for (const link of ["#/run-3/office?job=36", "#/run-3/office?at=12.5", "#/run-3/office?play", "#/run-3/office?job=0&play&director"]) {
+      expect(linksToMoment(floorOptions(link, "")), link).toBe(true);
+    }
+    for (const link of ["#/run-3/office", "#/run-3/office?director", "#/run-3/office?view=balcony", "#/run-3/office?job=soon"]) {
+      expect(linksToMoment(floorOptions(link, "")), link).toBe(false);
+    }
   });
 });

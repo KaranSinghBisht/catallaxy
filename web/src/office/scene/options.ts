@@ -38,3 +38,6 @@ export function floorOptions(hash: string, search: string): FloorOptions {
     view: params.get("view") === "balcony" ? "balcony" : null,
   };
 }
+
+/** A link to a moment (`job`, `at` or `play`) is its own way in: a welcome card would cover what it points at. */
+export const linksToMoment = (options: FloorOptions): boolean => options.job !== null || options.at !== null || options.play;

@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { floorOptions, linksToMoment } from "../scene/options";
 import { useOffice } from "../store";
 import { pickHighlights } from "../timeline/highlights";
 import { tourOf, type TourStop } from "../timeline/tour";
@@ -49,9 +50,12 @@ function tourNow(stops: readonly TourStop[], watch: WatchControls["watch"]): Tou
   return stop === undefined ? null : { stop, number: watch.at + 1, count: watch.jobs.length };
 }
 
+/** Whether the address points at a moment of the replay; the landing card then stays shut and unremembered. */
+const opensOnMoment = (): boolean => typeof window !== "undefined" && linksToMoment(floorOptions(window.location.hash, window.location.search));
+
 /** The ways in from the landing card; each closes it for good. */
 function useWaysIn(timeline: Timeline, stops: readonly TourStop[], controls: Controls, watch: WatchControls) {
-  const [landing, setLanding] = useState(() => !introSeen());
+  const [landing, setLanding] = useState(() => !introSeen() && !opensOnMoment());
   const { start, stop } = watch;
   const dismiss = useCallback(() => {
     rememberIntro();

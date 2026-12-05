@@ -4,8 +4,8 @@ import { Link, NavLink } from "react-router-dom";
 /** The frame around every page: skip link, header with the run's tabs, footer. */
 
 const TABS = [
-  { to: "floor", label: "Floor" },
   { to: "office", label: "Office" },
+  { to: "floor", label: "Records" },
   { to: "minds", label: "Minds" },
   { to: "tree", label: "Family tree" },
   { to: "results", label: "Results" },
