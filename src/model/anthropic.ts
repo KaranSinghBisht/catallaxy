@@ -6,6 +6,7 @@ import { limiter } from "./limit";
 import { actTurn, amendTurn, mutateTurn, systemPrompt, wakeTurn, type PromptBook } from "./prompts";
 import { strictSchema } from "./schema";
 import type { SpendMeter } from "./spend";
+import { decideReplySchema, decideSchema, oneLineThought } from "./thought";
 
 /**
  * The minds' model: Claude through the Anthropic SDK. Each call asks for exactly one tool call
@@ -33,6 +34,8 @@ export const DEFAULT_MODEL_SETTINGS: ModelSettings = {
   effort: "low",
   think: false,
   birthThink: true,
+  // A wake-up's tool call alone took 32 tokens (75 at most, in 51,000 calls of runs 1 to 3). Its thought of
+  // about 20 words adds some 35, and a thought several times too long (about 140 words) still fits.
   wakeMaxTokens: 256,
   // A memo writes its text (up to 1,500 characters, many of them digits) before its other fields: at 800,
   // 2 of 21 memos in a test on run-2's decisions were cut off. The cap only bounds what is paid for.
@@ -68,6 +71,8 @@ export interface CallTrace {
   readonly mind: string;
   readonly job: string | null;
   readonly step: number | null;
+  /** A wake-up's one-line thought, written before its answer; absent when the reply held none. */
+  readonly thought?: string;
   readonly answer: unknown;
   readonly inputTokens: number;
   readonly outputTokens: number;
@@ -106,11 +111,10 @@ function glimpse(reply: ModelReply): string {
 
 const DECIDE = "decide";
 const WRITE = "write_strategy";
-const decideSchema = z.object({ act: z.boolean() });
 const strategySchema = z.object({ strategy: z.string() });
 const decideTool: Anthropic.Tool = {
   name: DECIDE,
-  description: "Say whether you should act at this step.",
+  description: "Say in one short thought what the job needs now, then whether you should act at this step.",
   strict: true,
   input_schema: strictSchema(decideSchema),
 };
@@ -194,18 +198,20 @@ export class AnthropicModel implements ModelPort {
     return parsed.data;
   }
 
-  private note(kind: CallTrace["kind"], mind: Mind, view: JobView | null, reply: ModelReply, answer: unknown): void {
+  private note(kind: CallTrace["kind"], mind: Mind, view: JobView | null, reply: ModelReply, answer: unknown, thought: string | null = null): void {
     this.deps.trace?.({
       kind,
       mind: mind.id,
       job: view?.job.id ?? null,
       step: view?.step ?? null,
+      ...(thought === null ? {} : { thought }),
       answer,
       inputTokens: reply.usage.input_tokens,
       outputTokens: reply.usage.output_tokens,
     });
   }
 
+  /** Yes or no. The thought, asked for before the answer, goes to the trace only: the engine sees the answer. */
   async wake(mind: Mind, view: JobView): Promise<boolean> {
     const reply = await this.ask("wake", {
       model: this.settings.model,
@@ -217,8 +223,8 @@ export class AnthropicModel implements ModelPort {
       tools: [decideTool],
       tool_choice: { type: "tool", name: DECIDE },
     });
-    const { act } = this.answer(reply, DECIDE, decideSchema);
-    this.note("wake", mind, view, reply, act);
+    const { thought, act } = this.answer(reply, DECIDE, decideReplySchema);
+    this.note("wake", mind, view, reply, act, oneLineThought(thought));
     return act;
   }
 

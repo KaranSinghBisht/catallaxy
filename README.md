@@ -97,7 +97,8 @@ rule cannot change after the fact. A held-out job's rule is revealed after the l
 ### Each step, up to 8
 
 1. **Wake-up.** Every living mind is asked one question by the model: should you act now, given the brief, the step
-   and the evidence so far? The minds that say yes are eligible.
+   and the evidence so far? It answers with a one-line thought (what the job needs now, and whether its tool provides
+   it), then yes or no. The minds that say yes are eligible; the thoughts are published with each job's trace.
 2. **Bid.** The first time a mind is eligible, its bid becomes the highest bid among the eligible veterans plus
    0.01 HBAR (0.1 HBAR if there are none), and stays fixed for life.
 3. **Auction.** The highest bid wins. Ties go by a hash of the job, the step and the mind, so a replay picks the same
@@ -335,7 +336,7 @@ on testnet on Fri Dec 4.
 | 5 | `npm run baseline -- --run <name> --repeat 3` | One agent with all the desk's tools on the same held-out jobs, scored by the same checker |
 | 6 | `npm run reveal -- --run <name> --send` | Posts the held-out jobs' rules and salts, so their commitments can be checked. Only after the last held-out pass |
 | 7 | `npm run replay -- --run <name>` | Recomputes the run from public data and compares it with the chain |
-| 8 | `npm run publish:traces -- --run <name>` | Copies the run's traces into the dashboard's data. Do this before `npm run retire`, which is for test runs only |
+| 8 | `npm run publish:traces -- --run <name>` | Copies the run's traces into the dashboard's data, with the minds' wake-up thoughts from the call log. Do this before `npm run retire`, which is for test runs only |
 | 9 | `npm run results -- --run <name>` | Prints the results from the run's own files, read-only: the three held-out evaluations overall and per family, job-by-job differences with a 95% interval from resampling the jobs, and training in blocks |
 | 10 | `npm run identity -- --run <name> [--ens] --send` | Optional, after the run: an ERC-8004 identity on Hedera testnet for each living mind, owned by the mind, and with `--ens` the ENSIP-25 record on its name. About 2 test HBAR a mind from the funding account; without `--send` it lists the work |
 
@@ -386,6 +387,7 @@ message, equals the hash of the mind it copies.
 | Rent | The code has a rent-free warm-up | The first 6 jobs are rent-free |
 | Model | Llama-3.1-8B and Gemma-2-9B (MATH), GPT-5-mini, Gemini-3-Flash; wake-ups by a cheaper model | Claude Haiku 5.5 for every wake-up, action and birth, so the learning cannot be copied from a stronger model |
 | The memo | Not in the paper | The reporter's tool refuses a memo that does not fit its job, and the job goes on (added after run-1) |
+| The wake-up | A yes or no | A one-line thought first (what the job needs now, and whether the mind's tool provides it), then the yes or no, which is all the engine reads (added after run-3) |
 
 Most of these are switches in `src/engine/config.ts`, and `npm run simulate` compares them on stand-in minds.
 Everything else follows the paper and its released code, including refilling a role whose last mind dies and
