@@ -43,13 +43,33 @@ describe("the camera's shots", () => {
       for (const shot of SHOTS) within(framingFor(shot, context(aspect)));
   });
 
-  it("opens from the CFO's balcony, above and behind the floor's front-left corner", () => {
-    const pose = poseOf(framingFor({ kind: "cfo" }, context(16 / 9)));
+  it("opens on the whole floor from the front, the CFO's balcony in the near corner", () => {
+    const framing = framingFor({ kind: "cfo" }, context(16 / 9));
+    const pose = poseOf(framing);
     CFO_VIEW.position.forEach((value, axis) =>
       expect(pose.position[axis]).toBeCloseTo(value),
     );
-    expect(pose.position[0]).toBeLessThan(ROOM.minX);
+    expect(pose.position[2]).toBeGreaterThan(ROOM.maxZ);
     expect(pose.position[1]).toBeGreaterThan(layout.anchors.balcony.floorY);
+    // Both walls show their inside faces: the camera stands right of the left wall's line of sight.
+    expect(framing.azimuth).toBeGreaterThan(0);
+    const room: Vec3[] = [
+      [ROOM.minX, 0, ROOM.minZ],
+      [ROOM.maxX, 0, ROOM.maxZ],
+      [ROOM.minX, ROOM.wallHeight, ROOM.minZ],
+      [ROOM.maxX, 0, ROOM.minZ],
+      [ROOM.minX, 0, ROOM.maxZ],
+    ];
+    expect(framing.distance).toBeGreaterThanOrEqual(
+      fitDistance(
+        room,
+        framing.target,
+        framing.azimuth,
+        framing.polar,
+        16 / 9,
+        0,
+      ) - 1e-6,
+    );
   });
 
   it("fits the whole room in the wide shot, standing further back on a tall screen", () => {

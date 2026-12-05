@@ -21,7 +21,7 @@ export function Effects({ quality }: { readonly quality: Quality }) {
         color="#2a2016"
       />
       <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.15} intensity={0.6} radius={0.55} />
-      <TiltShift2 blur={quality === "low" ? 0 : 0.11} taper={0.42} start={[0, 0.44]} end={[1, 0.44]} samples={high ? 10 : 6} direction={[0.35, 1]} />
+      <TiltShift2 blur={quality === "low" ? 0 : 0.035} taper={0.6} start={[0, 0.48]} end={[1, 0.48]} samples={high ? 10 : 6} direction={[0.35, 1]} />
       <ToneMapping mode={ToneMappingMode.NEUTRAL} />
       <SMAA />
     </EffectComposer>

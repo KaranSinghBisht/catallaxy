@@ -136,13 +136,43 @@ interface Region {
   readonly centerX: number;
   readonly z0: number;
   readonly maxCols: number;
+  /**
+   * For a pit that would run past the room's front: the most rows it may have, and where to centre it
+   * when it takes one more column instead. Desks past even that wrap onto the first ones.
+   */
+  readonly wide?: { readonly maxRows: number; readonly centerX: number };
 }
 
 const REGIONS: Readonly<Record<Exclude<Pit, "math">, Region>> = {
   research: { centerX: -4.9, z0: -1.3, maxCols: 6 },
   execution: { centerX: 3.25, z0: -1.3, maxCols: 4 },
-  memo: { centerX: 10.6, z0: -2.6, maxCols: 3 },
+  memo: {
+    centerX: 10.6,
+    z0: -2.6,
+    maxCols: 3,
+    wide: { maxRows: 6, centerX: 10 },
+  },
 };
+
+/** The columns, centre and number of desks a pit is laid out with. */
+function shape(
+  region: Region,
+  count: number,
+): { cols: number; centerX: number; count: number } {
+  const { wide } = region;
+  if (wide === undefined || count <= region.maxCols * wide.maxRows)
+    return {
+      cols: Math.max(1, Math.min(region.maxCols, count)),
+      centerX: region.centerX,
+      count,
+    };
+  const cols = region.maxCols + 1;
+  return {
+    cols,
+    centerX: wide.centerX,
+    count: Math.min(count, cols * wide.maxRows),
+  };
+}
 
 /** Math sits in front of execution, behind its last row. */
 const MATH_MIN_Z0 = 3.9;
@@ -157,20 +187,18 @@ const deskCount = (value: number | undefined): number =>
 /** Desks in rows from the back (nearest the board) to the front; a short last row is centred. */
 function grid(
   pit: Pit,
-  count: number,
+  wanted: number,
   region: Region,
   startIndex: number,
 ): DeskSlot[] {
-  const cols = Math.max(1, Math.min(region.maxCols, count));
-  const rows = Math.ceil(count / cols);
+  const { cols, centerX, count: laid } = shape(region, wanted);
+  const rows = Math.ceil(laid / cols);
   const slots: DeskSlot[] = [];
-  for (let desk = 0; desk < count; desk++) {
+  for (let desk = 0; desk < laid; desk++) {
     const row = Math.floor(desk / cols);
-    const inRow = row === rows - 1 ? count - row * cols : cols;
+    const inRow = row === rows - 1 ? laid - row * cols : cols;
     const x =
-      region.centerX -
-      ((inRow - 1) * SPACING.x) / 2 +
-      (desk % cols) * SPACING.x;
+      centerX - ((inRow - 1) * SPACING.x) / 2 + (desk % cols) * SPACING.x;
     slots.push({
       pit,
       desk,
