@@ -57,6 +57,24 @@ describe("publishing a run", () => {
     expect(readIndex(join(options.out, "index.json"))).toEqual([{ name: "r1", network: "testnet", model: "scripted", jobsRun: 4, minds: 2, dead: 1, heldout: ["gen0"] }]);
   });
 
+  it("names the run's bid rule in the index and the manifest, from the replay of its founding message", () => {
+    const replay = { format: 1, run: "r1", network: "testnet", configFrom: "founding message", bidScheme: "fixed", jobs: 4, trainingJobs: 4, mismatches: 0 };
+    const options = setup({ ...files, "runs/r1/replay.json": replay });
+    const result = publishRun(options);
+    expect(result.entry.bidScheme).toBe("fixed");
+    expect(result.skipped).toContain("replay.json");
+    const manifest = JSON.parse(readFileSync(join(options.out, "r1", "manifest.json"), "utf8")) as { bidScheme?: string };
+    expect(manifest.bidScheme).toBe("fixed");
+    expect(readIndex(join(options.out, "index.json"))[0]?.bidScheme).toBe("fixed");
+  });
+
+  it("names no bid rule when the replay found no founding message, and refuses another run's replay", () => {
+    const replay = { format: 1, run: "r1", network: "testnet", configFrom: "repo defaults", bidScheme: "max_plus_eps", jobs: 4, trainingJobs: 4, mismatches: 0 };
+    expect(publishRun(setup({ ...files, "runs/r1/replay.json": replay })).entry.bidScheme).toBeUndefined();
+    expect(() => publishRun(setup({ ...files, "runs/r1/replay.json": { ...replay, run: "r2" } }))).toThrow(/is the replay of run r2, not of r1/);
+    expect(() => publishRun(setup({ ...files, "runs/r1/replay.json": { format: 1 } }))).toThrow(/is not a replay summary/);
+  });
+
   it("says in the index where a run's minds are named on ENS", () => {
     const ens = { chain: "sepolia", parent: "r1.catallaxy.eth", registry: `0x${"1".repeat(40)}`, resolver: `0x${"2".repeat(40)}` };
     const options = setup({ ...files, "runs/r1/ens.json": ens });

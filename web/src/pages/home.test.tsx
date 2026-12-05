@@ -32,6 +32,14 @@ describe("the home page's runs", () => {
     expect(html).not.toContain("meter--up");
   });
 
+  it("says on the board which bid rule each run was played by, and leaves a run that has not said blank", () => {
+    const html = render([entry("run-4", { bidScheme: "max_plus_eps" }), entry("run-5", { bidScheme: "fixed" }), entry("run-9")]);
+    const rows = html.slice(html.indexOf("<tbody")).split("</tr>").map((row) => row.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " "));
+    expect(rows.find((row) => row.includes("run-5"))).toContain("fixed the paper's released code");
+    expect(rows.find((row) => row.includes("run-4"))).toContain("highest + ε the paper's text");
+    expect(rows.find((row) => row.includes("run-9"))).not.toMatch(/paper/);
+  });
+
   it("points to the run whose minds are named on ENS, when the featured run's are not", () => {
     const html = render([entry("run-3"), entry("run-2", { ens: "run-2.catallaxy.eth" }), entry("run-1", { ens: "run-1.catallaxy.eth" })]);
     const hero = html.slice(html.indexOf('class="hero"'), html.indexOf("<table"));

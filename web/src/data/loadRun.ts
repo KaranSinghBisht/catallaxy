@@ -13,6 +13,7 @@ import {
   type Deployment,
   type EconomyState,
   type HeldoutSummary,
+  type BidScheme,
   type IndexEntry,
   type JobFile,
   type Network,
@@ -38,6 +39,8 @@ export interface RunData {
   readonly problems: readonly string[];
   /** The job folders the run was played on; empty means the defaults, jobs/train and jobs/heldout. */
   readonly jobDirs: readonly string[];
+  /** The bid rule in the run's founding message; null for a run published without a replay summary. */
+  readonly bidScheme: BidScheme | null;
 }
 
 export interface LoadOptions {
@@ -97,5 +100,6 @@ export async function loadRun(name: string, options: LoadOptions): Promise<RunDa
     heldout,
     problems,
     jobDirs: manifest.jobs ?? [],
+    bidScheme: manifest.bidScheme ?? null,
   };
 }

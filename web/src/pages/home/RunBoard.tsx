@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { TableScroll } from "../../components/common";
+import { bidRule } from "../../data/bids";
 import { SCRIPTED_LABEL } from "../../data/results";
 import { NO_SCORES, type RunScores } from "../../data/scores";
 import type { IndexEntry } from "../../data/schemas";
@@ -23,6 +24,17 @@ function Meter({ value, tone = "plain" }: { readonly value: number | null; reado
 }
 
 const trainedTone = ({ founders, trained }: RunScores): Tone => (founders === null || trained === null || trained === founders ? "plain" : trained > founders ? "up" : "down");
+
+/** Which rule the run's minds bid by, when its replay has said. */
+function Bids({ entry }: { readonly entry: IndexEntry }) {
+  if (entry.bidScheme === undefined) return <span className="muted">&ndash;</span>;
+  const rule = bidRule(entry.bidScheme);
+  return (
+    <span title={`${rule.does} From ${rule.source}.`}>
+      {rule.name} <small className="muted">{rule.source}</small>
+    </span>
+  );
+}
 
 function Row({ entry, scores }: { readonly entry: IndexEntry; readonly scores: RunScores }) {
   const scripted = entry.model === "scripted";
@@ -51,6 +63,9 @@ function Row({ entry, scores }: { readonly entry: IndexEntry; readonly scores: R
       <td>
         <Meter value={scores.single} />
       </td>
+      <td>
+        <Bids entry={entry} />
+      </td>
       <td>{entry.ens === undefined ? <span className="muted">&ndash;</span> : <span className="tag tag--good">named on ENS</span>}</td>
       <td>
         <span className="board__ways">
@@ -68,7 +83,7 @@ export function RunBoard({ entries, scores }: { readonly entries: readonly Index
     <section className="card card--flush" aria-labelledby="board-title">
       <div className="card__head">
         <h2 id="board-title">Runs</h2>
-        <p>Held-out columns are mean scores, 0 to 1, on jobs the desk never trained on.</p>
+        <p>Held-out columns are mean scores, 0 to 1, on jobs the desk never trained on. The bid rule is read from each run&rsquo;s founding message.</p>
       </div>
       <TableScroll label="Published runs">
         <table className="board">
@@ -87,6 +102,7 @@ export function RunBoard({ entries, scores }: { readonly entries: readonly Index
               <th scope="col">Founders</th>
               <th scope="col">Trained desk</th>
               <th scope="col">One agent, every tool</th>
+              <th scope="col">Bid rule</th>
               <th scope="col">Names</th>
               <th scope="col">
                 <span className="visually-hidden">Open</span>

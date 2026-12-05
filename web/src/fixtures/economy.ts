@@ -105,6 +105,7 @@ const file = (jobRecord: JobRecord, family: string): JobFile => ({
 export const fixtureRun: RunData = {
   name: "fixture",
   jobDirs: [],
+  bidScheme: null,
   network: "testnet",
   deployment: { network: "testnet", topics: { jobs: "0.0.1", steps: "0.0.2", lineage: "0.0.3" } },
   state: {

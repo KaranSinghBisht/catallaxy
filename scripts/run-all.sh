@@ -95,7 +95,7 @@ finish "$baseline"
 step "reveal the held-out rules"
 npm run -s reveal -- --run "$run" --jobs "$jobs/heldout" --send
 step "replay from public data"
-npm run -s replay -- --run "$run" --jobs "$jobs/train" --jobs "$jobs/heldout"
+npm run -s replay -- --run "$run" --jobs "$jobs/train" --jobs "$jobs/heldout" --summary "runs/$run/replay.json"
 step "publish the traces to the dashboard's data"
 npm run -s publish:traces -- --run "$run" --jobs "$jobs/train" --jobs "$jobs/heldout"
 step "results"

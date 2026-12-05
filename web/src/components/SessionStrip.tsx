@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { bidRule } from "../data/bids";
 import type { RunData } from "../data/loadRun";
 import { heldoutRows, type HeldoutKind } from "../data/results";
 
@@ -37,6 +38,7 @@ export function SessionStrip({ run }: { readonly run: RunData }) {
   const [founders, trained, single] = [mean("gen0"), mean("final"), mean("baseline")];
   const summary = run.summary;
   const names = run.deployment?.ens?.parent;
+  const bids = run.bidScheme === null ? null : bidRule(run.bidScheme);
   return (
     <div className="strip" role="region" aria-label={`Figures of ${run.name}`} tabIndex={0}>
       <dl className="strip__inner">
@@ -60,6 +62,11 @@ export function SessionStrip({ run }: { readonly run: RunData }) {
           </Cell>
         )}
         {single === null ? null : <Cell label="One agent, every tool">{score(single)}</Cell>}
+        {bids === null ? null : (
+          <Cell label="Bid rule">
+            <span title={bids.does}>{bids.name}</span> <small>{bids.source}</small>
+          </Cell>
+        )}
         <Cell label="Names on ENS">{names === undefined ? <small>not named</small> : names}</Cell>
       </dl>
     </div>

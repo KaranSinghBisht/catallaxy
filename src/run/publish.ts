@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import { z } from "zod";
 import { readPublishedIdentity } from "../identity/state";
 import { readRunEns } from "../registry/ens/run-note";
+import { readReplaySummary, replaySummarySchema } from "../replay/summary";
 import { readCallLog, withThoughts, type CallLog } from "./thoughts";
 
 /**
@@ -17,6 +18,8 @@ import { readCallLog, withThoughts, type CallLog } from "./thoughts";
  * notes stay behind. A manifest lists what was copied, because a static site cannot list a folder.
  * The minds' thoughts at their wake-ups are taken from the log into the job files they belong to
  * (`thoughts.ts`); a run whose log holds none publishes its job files byte for byte.
+ * The run's bid rule is taken from runs/<run>/replay.json, which `npm run replay -- --summary` writes
+ * from the run's founding message; a run with no such file is published without one.
  */
 
 const RUN_NAME = /^[a-z0-9-]{1,30}$/;
@@ -65,6 +68,8 @@ const entrySchema = z.object({
   heldout: z.array(z.string()),
   /** The ENS name the run's minds are named under (run-2.catallaxy.eth), for a run that has names. */
   ens: z.string().optional(),
+  /** The bid rule in the run's founding message, for a run whose replay has been summarised. */
+  bidScheme: replaySummarySchema.shape.bidScheme.optional(),
 });
 export type IndexEntry = z.infer<typeof entrySchema>;
 
@@ -88,7 +93,7 @@ function newestSummary(dir: string, files: readonly string[]): z.infer<typeof su
   return parsed.data;
 }
 
-export function buildEntry(name: string, dir: string, files: readonly string[], network: IndexEntry["network"], model: string | null, ens: string | null = null): IndexEntry {
+export function buildEntry(name: string, dir: string, files: readonly string[], network: IndexEntry["network"], model: string | null, ens: string | null = null, bidScheme: IndexEntry["bidScheme"] = undefined): IndexEntry {
   const path = join(dir, "state.json");
   const state = stateSchema.safeParse(readJson(path));
   if (!state.success) throw new Error(`${path} is not a readable state`);
@@ -102,7 +107,17 @@ export function buildEntry(name: string, dir: string, files: readonly string[], 
     dead: state.data.dead.length,
     heldout,
     ...(ens === null ? {} : { ens }),
+    ...(bidScheme === undefined ? {} : { bidScheme }),
   };
+}
+
+/** The bid rule the run's own founding message carries, as its replay summary recorded it; undefined when there is none. */
+function bidSchemeOf(source: string, run: string): IndexEntry["bidScheme"] {
+  const path = join(source, "replay.json");
+  const summary = readReplaySummary(path);
+  if (summary === null) return undefined;
+  if (summary.run !== run) throw new Error(`${path} is the replay of run ${summary.run}, not of ${run}`);
+  return summary.configFrom === "founding message" ? summary.bidScheme : undefined;
 }
 
 export function readIndex(path: string): IndexEntry[] {
@@ -287,10 +302,11 @@ export function publishRun(options: PublishOptions): Published {
     const network = summary?.network ?? options.network;
     const deployment = copyDeployment(options, network, next);
     const listed = deployment ? [...files, "deployment.json"].sort() : files;
-    const manifest = { format: 1, run: options.run, network, files: listed, ...jobFolders(options.jobs) };
+    const bidScheme = bidSchemeOf(source, options.run);
+    const manifest = { format: 1, run: options.run, network, files: listed, ...jobFolders(options.jobs), ...(bidScheme === undefined ? {} : { bidScheme }) };
     writeFileSync(join(next, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
-    const entry = buildEntry(options.run, next, files, network, summary?.model ?? null, readRunEns(join(options.from, options.run))?.parent ?? null);
+    const entry = buildEntry(options.run, next, files, network, summary?.model ?? null, readRunEns(join(options.from, options.run))?.parent ?? null, bidScheme);
     const others = readIndex(join(options.out, "index.json")).filter((other) => other.name !== options.run);
     writeIndex(join(stage, "index.json"), [...others, entry]);
     installRun(options, stage);
@@ -323,6 +339,7 @@ function main(): void {
   const result = publishRun({ run: values.run, from: values.from, out: values.out, deployments: values.deployments, network: network.data, ...jobs });
   const say = (line: string): void => void process.stdout.write(`${line}\n`);
   say(`Published run ${values.run} (${result.entry.network}, model ${result.entry.model ?? "not recorded yet"}): ${result.copied} files to ${join(values.out, values.run)}.`);
+  say(result.entry.bidScheme === undefined ? "No replay summary (runs/<run>/replay.json): the dashboard will not name the run's bid rule." : `Bid rule, from the replay of the founding message: ${result.entry.bidScheme}.`);
   say(result.deployment ? "Included the deployment file." : `No deployments/${result.entry.network}.json found; live mode will be unavailable.`);
   if (result.skipped.length > 0) say(`Left out: ${result.skipped.join(", ")}`);
   const { attached, disagreeing, unreadable } = result.thoughts;

@@ -2,6 +2,7 @@ import { formatHbar } from "../engine/money";
 import type { Topic } from "../engine/ports";
 import type { Finding } from "./findings";
 import type { JobRow } from "./job";
+import { describeBids } from "./summary";
 import type { Verification } from "./verify";
 
 /** What `npm run replay` prints: the source, the config, a table per job, balances, rules and findings. */
@@ -34,6 +35,7 @@ function header(verification: Verification, source: ReportSource): string[] {
     `Replay of run "${replay.run}" from public data (${source.where} and the job files in jobs/).`,
     `Topics: ${counts.join("; ")}.`,
     config,
+    `Bid rule: ${describeBids(replay.config.bidScheme)}.`,
     `Founders (* closes jobs): ${founders || "none"}; each funded with ${formatHbar(replay.config.initialWealth)} HBAR.`,
   ];
 }

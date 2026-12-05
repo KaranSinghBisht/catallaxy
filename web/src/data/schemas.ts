@@ -11,6 +11,11 @@ export const NETWORKS = ["testnet", "mainnet"] as const;
 export const networkSchema = z.enum(NETWORKS);
 export type Network = z.infer<typeof networkSchema>;
 
+/** The bid rules a run can be played by: the one in the paper's text, and the one in its released code. */
+export const BID_SCHEMES = ["max_plus_eps", "fixed"] as const;
+export const bidSchemeSchema = z.enum(BID_SCHEMES);
+export type BidScheme = z.infer<typeof bidSchemeSchema>;
+
 export const indexEntrySchema = z.object({
   name: z.string().regex(RUN_NAME),
   network: networkSchema,
@@ -21,6 +26,8 @@ export const indexEntrySchema = z.object({
   heldout: z.array(z.string()),
   /** The ENS name the run's minds are named under, for a run that has names. */
   ens: z.string().optional(),
+  /** The bid rule in the run's founding message, for a run whose replay has been summarised. */
+  bidScheme: bidSchemeSchema.optional(),
 });
 export const indexSchema = z.object({ format: z.literal(1), runs: z.array(indexEntrySchema) });
 export type IndexEntry = z.infer<typeof indexEntrySchema>;
@@ -35,6 +42,8 @@ export const manifestSchema = z.object({
   files: z.array(z.string()),
   /** The job folders the run was played on, when they are not jobs/train and jobs/heldout. */
   jobs: z.array(z.string().regex(JOB_DIR)).optional(),
+  /** The bid rule in the run's founding message, for a run whose replay has been summarised. */
+  bidScheme: bidSchemeSchema.optional(),
 });
 export type Manifest = z.infer<typeof manifestSchema>;
 
