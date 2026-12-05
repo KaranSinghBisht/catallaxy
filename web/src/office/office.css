@@ -49,3 +49,51 @@
   font-family: var(--font-mono);
   color: var(--muted);
 }
+
+/* The 3D floor could not start (SceneBoundary.tsx): a notice where the room would be, under the panels. */
+.office-notice {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.office-notice__card {
+  display: grid;
+  gap: 0.6rem;
+  width: min(100%, 30rem);
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.office-notice__card p {
+  color: var(--ink-2);
+}
+
+.office-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.office-notice__actions button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.office-notice__actions .office-notice__main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
