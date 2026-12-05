@@ -5,63 +5,21 @@ import { dataBase, loadIndex } from "../data/loadRun";
 import { displayOrder } from "../data/runOrder";
 import type { IndexEntry } from "../data/schemas";
 import { useAsync } from "../hooks/useAsync";
-import { SCRIPTED_LABEL } from "../data/results";
+import { loadScores, NO_SCORES, type RunScores } from "../data/scores";
 import { plural } from "../lib/format";
-
-function RunCard({ entry }: { readonly entry: IndexEntry }) {
-  return (
-    <li className="card rise">
-      <div className="card__head">
-        <h2>
-          <Link to={`/${entry.name}/office`}>{entry.name}</Link>
-        </h2>
-        <span className="run-card__tags">
-          {entry.ens === undefined ? null : <span className="tag tag--good">named on ENS</span>}
-          <span className="tag">{entry.network}</span>
-        </span>
-      </div>
-      {entry.model === "scripted" ? <Notice kind="scripted">{SCRIPTED_LABEL}</Notice> : null}
-      <dl className="facts">
-        <div>
-          <dt>Training jobs</dt>
-          <dd className="mono">{entry.jobsRun}</dd>
-        </div>
-        <div>
-          <dt>Minds</dt>
-          <dd className="mono">
-            {entry.minds} alive, {entry.dead} bankrupt
-          </dd>
-        </div>
-        <div>
-          <dt>Model</dt>
-          <dd className="mono">{entry.model ?? "not recorded yet"}</dd>
-        </div>
-        <div>
-          <dt>Held-out tests</dt>
-          <dd className="mono">{entry.heldout.length === 0 ? "none yet" : entry.heldout.join(" · ")}</dd>
-        </div>
-      </dl>
-      <p className="run-card__ways">
-        <Link to={`/${entry.name}/office`}>Office</Link>
-        <Link to={`/${entry.name}/floor`}>Records</Link>
-        <Link to={`/${entry.name}/results`}>Results</Link>
-      </p>
-    </li>
-  );
-}
+import { HomeStrip } from "./home/HomeStrip";
+import { RunBoard } from "./home/RunBoard";
 
 /** The way in for a first visit: the latest run the model played, opened in the office. */
 function Featured({ entry, named }: { readonly entry: IndexEntry; readonly named: IndexEntry | undefined }) {
   return (
-    <section className="card hero rise" aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="hero__text">
-        <p className="hero__eyebrow">
-          {entry.name} &middot; Hedera {entry.network}
-        </p>
         <h2 id="hero-title">Watch the desk at work</h2>
         <p>
-          Step onto the floor as the desk&rsquo;s CFO. {plural(entry.minds + entry.dead, "mind")} lived through {plural(entry.jobsRun, "client job")}; {entry.dead} went
-          bankrupt. Watch every mind decide, bid and act; each job&rsquo;s payments are a Hedera transfer you can open on HashScan.
+          The latest run is <span className="mono">{entry.name}</span>, on Hedera {entry.network}. {plural(entry.minds + entry.dead, "mind")} lived through{" "}
+          {plural(entry.jobsRun, "client job")}; {entry.dead} went bankrupt. Watch every mind decide, bid and act; each job&rsquo;s payments are a Hedera transfer you can open on
+          HashScan.
         </p>
       </div>
       <p className="hero__ways">
@@ -83,8 +41,10 @@ function Featured({ entry, named }: { readonly entry: IndexEntry; readonly named
   );
 }
 
-/** The hero for the latest run the model played (none for scripted pipeline tests), then every run's card. */
-export function Runs({ entries }: { readonly entries: readonly IndexEntry[] }) {
+const NONE: ReadonlyMap<string, RunScores> = new Map();
+
+/** The hero for the latest run the model played (none for scripted pipeline tests), then the board of every run. */
+export function Runs({ entries, scores = NONE }: { readonly entries: readonly IndexEntry[]; readonly scores?: ReadonlyMap<string, RunScores> }) {
   const played = entries.filter((entry) => entry.model !== "scripted" && entry.jobsRun > 0);
   const featured = played[0];
   // The featured run if its minds are named on ENS, else the latest run whose minds are.
@@ -92,19 +52,26 @@ export function Runs({ entries }: { readonly entries: readonly IndexEntry[] }) {
   return (
     <>
       {featured === undefined ? null : <Featured entry={featured} named={named} />}
-      <ul className="run-list" aria-label="Published runs">
-        {entries.map((entry) => (
-          <RunCard key={entry.name} entry={entry} />
-        ))}
-      </ul>
+      <RunBoard entries={entries} scores={scores} />
     </>
   );
+}
+
+/** The published runs in display order, with each run's held-out means once its summaries have been read. */
+function Published({ entries }: { readonly entries: readonly IndexEntry[] }) {
+  const ordered = displayOrder(entries);
+  const key = `scores:${ordered.map((entry) => entry.name).join(",")}`;
+  const loaded = useAsync(key, async () => {
+    const all = await Promise.all(ordered.map((entry) => loadScores(entry, { base: dataBase() })));
+    return new Map(ordered.map((entry, index) => [entry.name, all[index] ?? NO_SCORES] as const));
+  });
+  return <Runs entries={ordered} scores={loaded.status === "ready" ? loaded.value : NONE} />;
 }
 
 export function HomePage() {
   const index = useAsync("index", () => loadIndex({ base: dataBase() }));
   return (
-    <Shell run={null}>
+    <Shell run={null} strip={index.status === "ready" ? <HomeStrip entries={index.value} /> : undefined}>
       <div className="page__head">
         <h1>An investment desk with no manager</h1>
         <p className="lede">
@@ -122,7 +89,7 @@ export function HomePage() {
         </Notice>
       ) : null}
       {index.status === "ready" && index.value.length === 0 ? <EmptyState>No run has been published yet.</EmptyState> : null}
-      {index.status === "ready" && index.value.length > 0 ? <Runs entries={displayOrder(index.value)} /> : null}
+      {index.status === "ready" && index.value.length > 0 ? <Published entries={index.value} /> : null}
     </Shell>
   );
 }

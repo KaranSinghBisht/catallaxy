@@ -57,6 +57,7 @@ made before the start. The spec in this repo was written after the start, from t
 - The office: watching the desk at work in 3D, with what each mind thinks and does.
 - Naming run-3's minds on ENS, and playing run-4 with every mind's thought recorded.
 - A second view of the office, a trading terminal, that the viewer can switch to.
+- The look of the dashboard's record pages.
 
 ## Files
 
@@ -85,6 +86,7 @@ made before the start. The spec in this repo was written after the start, from t
 | `web/src/office/scene/` | Claude (a separate agent; `stage/Finite.tsx` by the main session) | The 3D floor, drawn with three.js through react-three-fiber from the timeline's state at the clock: the minds at their desks, the board with the brief and the bids, the client's office, the house's vault, coins for every payment, and a director that picks a shot for each moment and composes it for the area the panels leave clear. `stage/Finite.tsx` stops one broken pixel from blacking out the frame |
 | `web/src/office/hud/` | Claude (a separate agent) | The panels over the floor: the job ticket with each step's evidence and the memo, the bid ladder, the feed of thoughts, bids and payments with HashScan links, the wealth race, a mind's dossier (its ENS records read live from Sepolia, its ERC-8004 entry), the caption bar, the tour, the landing card, the scrubber and the run picker |
 | `web/src/office/terminal/`, `web/src/office/view.ts`, `useOfficeView.ts`, `ViewSwitch.tsx`, `clock.ts`, `useFrameClock.ts`, `useOpening.ts`, `SceneBoundary.tsx`, `hud/watchStore.ts` | Claude (a separate agent, from the main session's brief; read, tried in a browser and merged by the main session) | The office's second view, asked for by the builder: a trading terminal of panes (blotter, job, auction book, wire, tape or a mind's page, chart strip) with a command line, drawn from the same clock and records as the floor; the switch between views; one driver for the replay clock with or without a canvas; and a boundary so a floor that cannot start (no WebGL) leaves the panels running |
+| `web/src/styles/`, `web/src/components/SessionStrip.tsx`, `web/src/pages/home/`, `web/src/data/scores.ts` | Claude (the main session) | The record pages' look, redone at the builder's request: the tokens and the frame, the strip of a run's figures under the header, and the home page's board of runs with each run's held-out means |
 | `web/src/office/safeArea.ts` | Claude (the main session) | The contract between the two: the panels report what they cover and the camera composes for the rest |
 | `web/src/office/sound/` | Claude (the main session) | The office's sounds, synthesised in the browser with WebAudio (no audio files), timed to the same events as the picture; off until the viewer turns it on |
 | `web/src/office/store.ts`, `web/src/office/pits.ts`, `web/src/office/OfficePage.tsx`, `web/src/office/office.css` | Claude (the main session) | The replay clock, where each role sits, and the page that holds the floor and the panels |
