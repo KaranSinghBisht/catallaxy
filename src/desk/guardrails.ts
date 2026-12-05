@@ -43,11 +43,27 @@ export function spentTinybars(evidence: readonly Evidence[]): bigint {
   return receiptsOf(evidence).reduce((sum, receipt) => sum + BigInt(receipt.hbar_in_tinybars), 0n);
 }
 
+/** The families whose job is a purchase with the desk's own signature: vet and buy, execute, provide liquidity. */
+const BUYING_FAMILIES: ReadonlySet<DeskJob["family"]> = new Set(["A", "B", "G"]);
+
+/**
+ * Why the desk will not buy for this job with its own signature, or null when it may. A question ("do not
+ * trade") and a guarded move (it waits for the client's signature) have a trade budget in their job file,
+ * so the budget alone would let a mind buy on them (found in an outside audit, after run-5 had started).
+ */
+export function closedToBuying(job: DeskJob): string | null {
+  if (BUYING_FAMILIES.has(job.family)) return null;
+  if (job.family === "F") return "this move waits for the client's signature, so the desk does not buy it directly: propose it with the schedule tool";
+  return "this job asks a question and tells the desk not to trade, so the swap tool is closed for it";
+}
+
 /**
  * Decides whether a swap may be sent. `quote` is the chosen venue's output for this size, read
  * just now; `null` means the venue has no pool for the token.
  */
 export function checkSwap(order: SwapOrder, job: DeskJob, limits: DeskLimits, spent: bigint, quote: bigint | null): SwapCheck {
+  const closed = closedToBuying(job);
+  if (closed !== null) return no(closed);
   if (order.token !== job.token) return no(`this job is about ${job.token}; the desk will not buy another token`);
   if (!limits.allowTokens.includes(order.token)) return no(`${order.token} is not on the desk's allowlist`);
   if (order.tinybars <= 0n) return no("the amount must be above zero");

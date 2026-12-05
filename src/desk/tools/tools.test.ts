@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Evidence, ToolResult } from "../../engine/ports";
 import type { Holder } from "../facts";
-import { evidenceItem, executionJob, fakeWorlds, roleMind, SAUCE, SAUCE_POOL, sauceToken, TEST_LIMITS, vetJob, viewOf, type FakeToken } from "../testing";
+import { capacityJob, evidenceItem, executionJob, fakeWorlds, reviewJob, roleMind, SAUCE, SAUCE_POOL, sauceToken, TEST_LIMITS, vetJob, viewOf, type FakeToken } from "../testing";
 import { memoSchema, type DeskJob } from "../types";
 import { strictSchema } from "../../model/schema";
 import { DeskTools } from "./index";
@@ -104,6 +104,21 @@ describe("swap", () => {
     const result = await desk().run("swap", input, vetJob({}, { tradeHbar: order.hbar }));
     expect(result).toMatchObject({ ok: false, final: false });
     expect(result.output).toContain(reason);
+  });
+
+  // These jobs carry a trade budget in their files, so nothing but the family stops a purchase on them.
+  it.each([
+    ["a question about what could be sold", capacityJob(), "tells the desk not to trade"],
+    ["a review of a holding", reviewJob(), "tells the desk not to trade"],
+    ["a move that waits for the client's signature", { ...vetJob(), family: "F", kind: "propose", tradeHbar: 20 } as DeskJob, "propose it with the schedule tool"],
+  ])("is closed for %s, whatever the order", async (_what, job, reason) => {
+    const result = await desk().run("swap", order, job);
+    expect(result).toMatchObject({ ok: false, final: false });
+    expect(result.output).toContain(reason);
+  });
+
+  it("stays open for the jobs that are a purchase", async () => {
+    for (const job of [vetJob({}, { tradeHbar: order.hbar }), executionJob()]) expect((await desk().run("swap", order, job)).ok).toBe(true);
   });
 
   it("refuses a token that is not on the allowlist, even when the job names it", async () => {

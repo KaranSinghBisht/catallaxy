@@ -220,7 +220,12 @@ A mind's prompt cannot change these; they are checked before anything is sent (`
 
 - Trades come only from the desk account. A mind's own account holds only its wages.
 - One swap spends at most 5 HBAR and never more than the job's budget, on the job's token only.
-- A swap needs a minimum output that allows at most 2% slippage against a fresh quote.
+- A swap needs a minimum output that allows at most 2% slippage against a fresh quote. That is the desk's own
+  limit. A client's tighter limit is in the job's sealed rule, which no mind sees: a looser minimum is not refused,
+  it costs the job a tenth of its score.
+- The swap tool is open only on jobs that are a purchase (vet and buy, execute, provide liquidity). On a question
+  that says "do not trade", and on a move that waits for the client's signature, it refuses. This check was added
+  after run-5 had started; runs 1 to 5 were played without it.
 - A move above the desk's limit becomes a scheduled transaction that runs only if the client signs it. The desk
   can cancel it when a later job finds a red flag.
 
@@ -411,6 +416,32 @@ message, equals the hash of the mind it copies.
    else is taken. Stop and start it at will: it resumes, and a resumed run that is short of HBAR says what to send.
 5. Then `npm run replay -- --run final-1 --network mainnet` and `CATALLAXY_ENV=.env.mainnet npm run publish:traces -- --run final-1`.
    The tokens and LP tokens the desk bought stay in the desk account, whose key derives from the mainnet seed.
+
+## Known limits
+
+An outside audit of the code and the records (by Codex, on Dec 5) confirmed that every published held-out score
+matches its records, and found these. The counts below were then taken from the records of runs 1 to 4. The first
+is fixed; the rest stand.
+
+- **A purchase on a job that was not one.** Every job file carries a trade budget, so the budget alone let a mind
+  call the swap tool on a question or on a guarded move. It happened once in 249 training jobs: in run-2's t25, a
+  question about how much could be sold, a mind's swap of 1 HBAR was accepted. That job is played on recorded data,
+  so the purchase was simulated and nothing was sent; on a live job it would have been a real one. The tool now
+  refuses those jobs (see the guardrails).
+- **A client's slippage limit is scored, not enforced.** Six swaps in training were sent with a minimum output
+  looser than their brief asked (for example run-1 t21: the brief says 0.5%, the minimum allowed 2%). All six
+  filled at their quotes, and each lost the tenth of its score that the minimum output earns.
+- **A restart can repeat a trade.** A job stopped after its swap landed and before its settlement is played again
+  from its first step on the next start, and may buy again. The fix is to save a swap's transaction ID before sending
+  it and to look it up on restart; it is not built. Nothing here has run with real money.
+- **One transfer per job, when there is something to pay.** A training job that ends with payments settles them in
+  one transfer; a void job (a bankruptcy) settles nothing, rent is its own transfer, and a held-out test moves no
+  money at all. Of the 249 training jobs, 141 ended in a settlement transfer and 107 were void.
+- **The address in a mind's ENS records** is the long form of its Hedera account number (`0x000…` plus the number),
+  also for minds whose account has an address derived from its key. Since run-2 the name itself is owned by the
+  key-derived address, so the two differ.
+- **Running your own economy** needs your own topics: `deployments/testnet.json` names ours, which only our house
+  account may write to. Replaying our runs needs no account at all.
 
 ## Where we differ from the paper
 
