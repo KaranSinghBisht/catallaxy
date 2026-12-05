@@ -72,16 +72,22 @@ export function thoughtOrder(step: StepTimeline): { readonly mind: MindId; reado
   const awake = new Set(step.awake);
   return Object.entries(step.thoughts)
     .map(([mind, text]) => ({ mind, text, said: awake.has(mind) ? ("yes" as const) : ("no" as const) }))
-    .sort((a, b) => Number(a.said === "yes") - Number(b.said === "yes") || (asked.get(a.mind) ?? Infinity) - (asked.get(b.mind) ?? Infinity) || a.mind.localeCompare(b.mind));
+    .sort(
+      (a, b) =>
+        Number(a.said === "yes") - Number(b.said === "yes") ||
+        (asked.get(a.mind) ?? Infinity) - (asked.get(b.mind) ?? Infinity) ||
+        a.mind.localeCompare(b.mind),
+    );
 }
 
 function wakeEntries(job: JobTimeline, step: StepTimeline, index: number): Ranked[] {
   const base = `${job.id}-s${step.step}`;
   const rank = phaseRank(index, "wake");
   const header: Ranked = { rank, entry: entry(`${base}-step`, "step", null, stepLine(step), "neutral") };
-  const thoughts = thoughtOrder(step).map(
-    ({ mind, text, said }, wave): Ranked => ({ rank, entry: entry(`${base}-thought-${mind}`, "thought", mind, text, said === "yes" ? "good" : "quiet", { said, wave }) }),
-  );
+  const thoughts = thoughtOrder(step).map(({ mind, text, said }, wave): Ranked => ({
+    rank,
+    entry: entry(`${base}-thought-${mind}`, "thought", mind, text, said === "yes" ? "good" : "quiet", { said, wave }),
+  }));
   return [header, ...thoughts];
 }
 
@@ -89,19 +95,28 @@ function bidEntries(job: JobTimeline, step: StepTimeline, index: number): Ranked
   const base = `${job.id}-s${step.step}`;
   const bids = Object.entries(step.bids)
     .sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
-    .map(([mind, amount], wave): Ranked => ({ rank: phaseRank(index, "bid"), entry: entry(`${base}-bid-${mind}`, "bid", mind, `bids ${hbar(amount)} HBAR`, "quiet", { wave }) }));
+    .map(([mind, amount], wave): Ranked => ({
+      rank: phaseRank(index, "bid"),
+      entry: entry(`${base}-bid-${mind}`, "bid", mind, `bids ${hbar(amount)} HBAR`, "quiet", { wave }),
+    }));
   const winText = `wins step ${step.step} · pays ${payee(step.paidTo)} ${hbar(step.amount)} HBAR`;
   return [...bids, { rank: phaseRank(index, "bid", 1), entry: entry(`${base}-win`, "win", step.winner, winText, "gold") }];
 }
 
+/** The winner's action; a reporter's memo shows as being written, and its decision once it is filed. */
 function actEntries(job: JobTimeline, step: StepTimeline, index: number): Ranked[] {
   const evidence = step.evidence;
   if (evidence === null) return [];
-  const memo = step.final && job.memo !== null && job.memo.author === evidence.mind;
-  const text = memo ? `files the memo: ${job.memo?.decision ?? ""}` : `${evidence.role}: ${evidence.summary}${evidence.ok ? "" : " (failed)"}`;
-  const kind: FeedKind = memo ? "memo" : "action";
-  const made = entry(`${job.id}-s${step.step}-act`, kind, evidence.mind, text, evidence.ok ? "neutral" : "bad", { transaction: evidence.transaction });
-  return [{ rank: phaseRank(index, "act"), entry: made }];
+  const key = `${job.id}-s${step.step}`;
+  const rank = phaseRank(index, "act");
+  if (step.final && job.memo !== null && job.memo.author === evidence.mind) {
+    return [
+      { rank, entry: entry(`${key}-act`, "memo", evidence.mind, "writes the memo", "neutral") },
+      { rank: phaseRank(null, "score"), entry: entry(`${key}-filed`, "memo", evidence.mind, `files the memo: ${job.memo.decision}`, "neutral") },
+    ];
+  }
+  const text = `${evidence.role}: ${evidence.summary}${evidence.ok ? "" : " (failed)"}`;
+  return [{ rank, entry: entry(`${key}-act`, "action", evidence.mind, text, evidence.ok ? "neutral" : "bad", { transaction: evidence.transaction }) }];
 }
 
 function scoreEntry(job: JobTimeline): Ranked {

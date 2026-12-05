@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useOffice } from "../store";
 import type { Timeline } from "../timeline/types";
 import { finishWatching, type Controls } from "./controls";
@@ -27,22 +27,44 @@ export interface Overlays {
   readonly onKey: (action: KeyAction) => void;
 }
 
-/** Ends a director's watch once its job is over: the clock rests on the job's last instant. */
-function useWatchedJob(timeline: Timeline, moment: Moment): [number | null, (job: number | null) => void] {
+/** Hands the clock back to the viewer: the director's camera stops with the watch it was started for. */
+function stopDirecting(): void {
+  const office = useOffice.getState();
+  if (office.mode === "director") office.setMode("replay");
+}
+
+/**
+ * The job being watched in director mode. The watch ends when its job is over (the clock rests on the job's
+ * last instant), when the viewer moves the clock, or when the panels close.
+ */
+function useWatchedJob(timeline: Timeline, moment: Moment): (job: number | null) => void {
   const [watched, setWatched] = useState<number | null>(null);
+  const watching = useRef(false);
   useEffect(() => {
     if (watched === null || moment.jobIndex !== watched + 1) return;
     finishWatching(timeline, watched);
     setWatched(null);
   }, [timeline, moment.jobIndex, watched]);
-  return [watched, setWatched];
+  useEffect(() => {
+    watching.current = watched !== null;
+  }, [watched]);
+  useEffect(
+    () => () => {
+      if (watching.current) stopDirecting();
+    },
+    [],
+  );
+  return useCallback((job: number | null) => {
+    if (job === null && watching.current) stopDirecting();
+    setWatched(job);
+  }, []);
 }
 
 export function useOverlays(timeline: Timeline, moment: Moment, controls: Controls): Overlays {
   const [landing, setLanding] = useState(() => !introSeen());
   const [raceOpen, setRaceOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [, setWatched] = useWatchedJob(timeline, moment);
+  const setWatched = useWatchedJob(timeline, moment);
   const dismiss = useCallback(() => {
     rememberIntro();
     setLanding(false);

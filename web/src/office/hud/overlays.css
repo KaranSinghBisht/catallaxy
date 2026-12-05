@@ -1,0 +1,400 @@
+/* What opens over the panels (the landing card, the full-screen race), and the layout on a phone. */
+
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+  pointer-events: auto;
+  background: radial-gradient(120% 90% at 50% 40%, rgb(246 248 250 / 35%), rgb(226 231 236 / 74%));
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: hud-fade 260ms ease both;
+}
+
+.hud-overlay__card {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 18px;
+  background: var(--hud-glass-strong);
+  box-shadow:
+    0 2px 4px rgb(16 24 32 / 5%),
+    0 30px 80px -30px rgb(16 24 32 / 45%);
+  animation: hud-card-in 440ms var(--hud-ease) both;
+}
+
+/* ---------- Landing card ---------- */
+
+.hud-landing__card {
+  width: min(640px, 100%);
+  padding: 30px 34px 22px;
+}
+
+.hud-landing__card p {
+  max-width: none;
+}
+
+.hud-landing__eyebrow {
+  margin: 0 0 8px;
+  color: var(--hud-muted);
+  font: 500 11px/1.3 var(--hud-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hud-landing__title {
+  margin: 0;
+  font: 600 46px/1.02 var(--hud-sans);
+  letter-spacing: -0.03em;
+}
+
+.hud-landing__pitch {
+  max-width: 32em;
+  margin: 12px 0 22px;
+  color: var(--hud-ink-2);
+  font: 400 18px/1.45 var(--hud-sans);
+  text-wrap: pretty;
+}
+
+.hud-landing__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.hud-landing__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--hud-line);
+  border-radius: 12px;
+  background: rgb(24 35 43 / 4%);
+  animation: hud-rise 520ms var(--hud-ease) both;
+}
+
+.hud-landing__stat dt {
+  color: var(--hud-muted);
+  font: 500 11.5px/1.3 var(--hud-sans);
+}
+
+.hud-landing__stat dd {
+  margin: 0;
+  font: 600 24px/1.1 var(--hud-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-landing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--hud-line-2);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--hud-ink);
+  font: 600 13.5px/1 var(--hud-sans);
+  cursor: pointer;
+  transition:
+    transform 160ms var(--hud-ease),
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.hud-button:hover {
+  box-shadow: 0 8px 18px -10px rgb(16 24 32 / 40%);
+  transform: translateY(-1px);
+}
+
+.hud-button--primary {
+  border-color: var(--hud-accent);
+  background: var(--hud-accent);
+  box-shadow: 0 10px 22px -12px rgb(31 59 112 / 80%);
+  color: #fff;
+}
+
+.hud-button--primary:hover {
+  background: #24467f;
+}
+
+.hud-button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--hud-ink-2);
+}
+
+.hud-button__hint {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--hud-line);
+  color: var(--hud-ink-2);
+  font: 500 11px/1.2 var(--hud-mono);
+}
+
+.hud-landing__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 14px 0 0;
+  color: var(--hud-muted);
+  font-size: 12.5px;
+}
+
+.hud-landing__more .hud-textbtn {
+  font-size: 12.5px;
+}
+
+.hud-landing__foot {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hud-line);
+  color: var(--hud-muted);
+  font-size: 11.5px;
+}
+
+/* ---------- Full-screen wealth race ---------- */
+
+.hud-race-full {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(1120px, 100%);
+  max-height: 100%;
+  padding: 20px 22px;
+  overflow: hidden;
+}
+
+.hud-race-full__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hud-race-full__head h2 {
+  margin: 0 0 4px;
+  font: 600 20px/1.2 var(--hud-sans);
+  letter-spacing: -0.01em;
+}
+
+.hud-race-full__head p {
+  max-width: 62em;
+  margin: 0;
+  color: var(--hud-ink-2);
+  font-size: 13px;
+}
+
+.hud-race-full__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 18px;
+  min-height: 0;
+}
+
+.hud-race-full__chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hud-race-full__hover {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--hud-muted);
+  font-size: 12px;
+}
+
+.hud-race-full__side {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.hud-leaders,
+.hud-legend {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.hud-leaders li,
+.hud-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-leaders li {
+  justify-content: space-between;
+}
+
+.hud-leaders__wealth {
+  font: 500 12px/1 var(--hud-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-legend {
+  color: var(--hud-ink-2);
+  font-size: 12px;
+}
+
+.hud-legend__swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--role);
+}
+
+/* ---------- Hidden panels, empty run ---------- */
+
+.hud-reveal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--hud-line-2);
+  border-radius: 999px;
+  background: var(--hud-glass-strong);
+  box-shadow: var(--hud-shadow);
+  color: var(--hud-ink);
+  font: 500 12px/1 var(--hud-sans);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: hud-fade 200ms ease both;
+}
+
+.hud-panel.hud-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  padding: 16px 20px;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Phone: the floor on top, the panels stacked below it ---------- */
+
+@container hud (max-width: 760px) {
+  .hud__chrome {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .hud-top {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 6px 6px 6px 10px;
+  }
+
+  .hud-top__job {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .hud-top__id,
+  .hud-top__stage {
+    display: none;
+  }
+
+  .hud__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: end;
+    max-height: 58%;
+    overflow-y: auto;
+    border-radius: var(--hud-radius);
+    pointer-events: auto;
+  }
+
+  .hud__left,
+  .hud__right {
+    display: contents;
+  }
+
+  .hud__body .hud-panel {
+    flex: 0 0 auto;
+    max-height: none;
+  }
+
+  .hud-ticket-panel {
+    order: 1;
+  }
+
+  .hud-bids-panel {
+    order: 2;
+  }
+
+  .hud-feed-panel,
+  .hud-panel.hud-dossier {
+    order: 3;
+  }
+
+  .hud-race-panel {
+    order: 4;
+  }
+
+  .hud-ticket {
+    max-height: 300px;
+  }
+
+  .hud-feed {
+    max-height: 260px;
+  }
+
+  .hud-panel.hud-scrub {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "transport extra"
+      "track track"
+      "speeds speeds";
+    gap: 6px 10px;
+  }
+
+  .hud-scrub__extra {
+    justify-self: end;
+  }
+
+  .hud-speeds {
+    justify-self: center;
+  }
+
+  .hud-landing__card {
+    padding: 22px 20px 18px;
+  }
+
+  .hud-landing__title {
+    font-size: 34px;
+  }
+
+  .hud-landing__pitch {
+    font-size: 16px;
+  }
+
+  .hud-landing__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-race-full__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

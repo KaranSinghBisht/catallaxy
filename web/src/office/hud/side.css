@@ -1,0 +1,535 @@
+/* The mind feed, the corner wealth race, and a mind's dossier. */
+
+/* ---------- Mind feed ---------- */
+
+.hud-feed-panel {
+  flex: 1 1 auto;
+}
+
+.hud-feed {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 10px 10px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+  scrollbar-width: thin;
+}
+
+.hud-feed__list {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hud-feed__divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 2px;
+  color: var(--hud-muted);
+  font: 600 10.5px/1 var(--hud-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud-feed__divider::before,
+.hud-feed__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hud-line-2);
+}
+
+.hud-feed__step {
+  margin: 6px 0 1px 22px;
+  color: var(--hud-ink-2);
+  font: 500 11px/1.3 var(--hud-mono);
+  animation: hud-fade 260ms ease both;
+}
+
+.hud-feed__item {
+  display: grid;
+  grid-template-columns: 16px auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  animation: hud-slide-in 320ms var(--hud-ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.hud-feed__icon {
+  display: inline-grid;
+  align-self: center;
+  place-items: center;
+  color: var(--hud-faint);
+}
+
+.hud-feed__text {
+  color: var(--hud-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.hud-tone--good .hud-feed__icon {
+  color: var(--hud-good);
+}
+
+.hud-tone--gold .hud-feed__icon {
+  color: var(--hud-gold);
+}
+
+.hud-tone--gold .hud-feed__text {
+  color: var(--hud-gold-ink);
+  font-weight: 500;
+}
+
+.hud-tone--bad .hud-feed__icon,
+.hud-tone--bad .hud-feed__text {
+  color: var(--hud-brick);
+}
+
+.hud-tone--quiet {
+  opacity: 0.72;
+}
+
+.hud-feed__item--thought {
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  margin: 1px 0;
+  padding: 6px 8px 7px 0;
+  border: 1px solid var(--hud-line);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 58%);
+}
+
+.hud-feed__item--thought .hud-feed__icon {
+  align-self: start;
+  margin: 4px 0 0 4px;
+}
+
+.hud-feed__item--thought.is-yes .hud-feed__icon {
+  color: var(--hud-good);
+}
+
+.hud-feed__item--thought.is-no {
+  border-color: transparent;
+  background: transparent;
+}
+
+.hud-thought {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hud-thought__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-thought__text {
+  display: block;
+  color: var(--hud-ink);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.is-no .hud-thought__text {
+  color: var(--hud-muted);
+}
+
+.hud-said {
+  padding: 3px 6px;
+  border-radius: 999px;
+  font: 600 10px/1 var(--hud-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hud-said--yes {
+  background: var(--hud-good-soft);
+  color: var(--hud-good);
+}
+
+.hud-said--no {
+  background: var(--hud-line);
+  color: var(--hud-muted);
+}
+
+.hud-feed__latest {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hud-accent);
+  color: #fff;
+  font: 500 11px/1.3 var(--hud-sans);
+  box-shadow: var(--hud-shadow);
+  cursor: pointer;
+  animation: hud-rise 200ms ease both;
+}
+
+/* ---------- Wealth race (corner) ---------- */
+
+.hud-race-panel {
+  flex: 0 0 auto;
+}
+
+.hud-race__open {
+  display: block;
+  width: 100%;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.hud-race {
+  display: block;
+  width: 100%;
+  height: 92px;
+  overflow: visible;
+}
+
+.hud-race--detailed {
+  height: auto;
+  max-height: 60cqh;
+  aspect-ratio: 960 / 520;
+}
+
+.hud-race__line {
+  fill: none;
+  stroke: var(--role);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  transition:
+    opacity 200ms ease,
+    stroke-width 200ms ease;
+}
+
+.hud-race__line.is-dead {
+  opacity: 0.4;
+}
+
+.hud-race__line.is-dimmed {
+  opacity: 0.12;
+}
+
+.hud-race__line.is-selected {
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.hud-race__death {
+  fill: var(--hud-brick);
+}
+
+.hud-race__reveal {
+  transition: transform 600ms var(--hud-ease);
+}
+
+.hud-race__now {
+  stroke: var(--hud-accent);
+  stroke-dasharray: 2 3;
+  stroke-width: 1;
+  opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.hud-race__grid {
+  stroke: var(--hud-line-2);
+  stroke-width: 1;
+}
+
+.hud-race__tick {
+  fill: var(--hud-muted);
+  font: 500 11px var(--hud-mono);
+}
+
+.hud-race__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.hud-race__caption {
+  display: flex;
+  gap: 14px;
+  margin: 6px 14px 11px;
+  color: var(--hud-muted);
+  font-size: 11.5px;
+}
+
+.hud-race__caption strong {
+  color: var(--hud-ink);
+  font: 600 12px var(--hud-mono);
+}
+
+/* ---------- Dossier ---------- */
+
+.hud-panel.hud-dossier {
+  flex: 1 1 auto;
+  animation: hud-slide-in 300ms var(--hud-ease) both;
+}
+
+.hud-dossier__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 8px 10px 14px;
+  border-bottom: 1px solid var(--hud-line);
+}
+
+.hud-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--role);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--role) 22%, transparent);
+  color: #fff;
+  font: 600 13px/1 var(--hud-mono);
+}
+
+.hud-dossier__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.hud-dossier__title {
+  margin: 0;
+  font: 600 16px/1.2 var(--hud-mono);
+}
+
+.hud-dossier__title span {
+  margin-left: 4px;
+  color: var(--hud-muted);
+  font: 500 12px var(--hud-sans);
+}
+
+.hud-dossier__life {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 11.5px;
+}
+
+.hud-dossier__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.hud-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 12px;
+  margin: 14px 0;
+  font-size: 12.5px;
+}
+
+.hud-facts__row,
+.hud-ens__records div {
+  display: contents;
+}
+
+.hud-facts dt {
+  color: var(--hud-muted);
+  font-size: 11.5px;
+}
+
+.hud-facts dd,
+.hud-ens__records dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.hud-ens__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+  font: 600 12.5px/1.4 var(--hud-mono);
+  overflow-wrap: anywhere;
+}
+
+.hud-ens__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--hud-ink-2);
+  font-size: 12px;
+}
+
+.hud-ens__status p {
+  margin: 0;
+}
+
+.hud-ens__status--problem {
+  color: var(--hud-brick);
+}
+
+.hud-ens__records {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 10px;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hud-line);
+  border-radius: 8px;
+  background: var(--hud-sheet);
+  font: 500 11.5px/1.4 var(--hud-mono);
+}
+
+.hud-ens__records dt {
+  color: var(--hud-muted);
+  font-size: 11px;
+}
+
+.hud-ens__records dd.hud-tone--good,
+.hud-ens__records dd.hud-tone--bad {
+  justify-self: start;
+  padding: 0 6px;
+  border-radius: 5px;
+}
+
+.hud-ens__when {
+  margin: 6px 0 0;
+  color: var(--hud-muted);
+  font-size: 11px;
+}
+
+.hud-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--hud-line-2);
+  border-top-color: var(--hud-accent);
+  border-radius: 50%;
+  animation: hud-spin 800ms linear infinite;
+}
+
+.hud-spark {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+.hud-spark__area {
+  fill: color-mix(in srgb, var(--role) 16%, transparent);
+}
+
+.hud-spark__line {
+  fill: none;
+  stroke: var(--role);
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.hud-spark__now {
+  stroke: var(--hud-accent);
+  stroke-dasharray: 2 3;
+  opacity: 0.5;
+}
+
+.hud-genome {
+  max-height: 170px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border: 1px solid var(--hud-line);
+  border-radius: 8px;
+  background: rgb(24 35 43 / 4%);
+  color: var(--hud-ink-2);
+  font: 400 11px/1.5 var(--hud-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.hud-actions {
+  display: grid;
+  gap: 3px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.hud-actions li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-actions__jump {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 50%);
+  color: inherit;
+  font: 400 12px/1.3 var(--hud-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.hud-actions__jump:hover {
+  border-color: var(--hud-line-2);
+  background: #fff;
+}
+
+.hud-actions__where {
+  color: var(--hud-muted);
+  font: 500 11px/1.3 var(--hud-mono);
+}
+
+.hud-actions__what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-actions__jump .hud-icon {
+  color: var(--hud-good);
+}
+
+.is-failed .hud-actions__jump .hud-icon {
+  color: var(--hud-brick);
+}
+
+.hud-dossier__more {
+  display: inline-block;
+  margin-top: 14px;
+}
