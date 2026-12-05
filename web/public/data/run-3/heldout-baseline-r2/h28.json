@@ -1,0 +1,250 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1000,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 100000000000 * 6786652263 / (159095529881 + 0))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(sqrt(0.98) * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(x)"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 6786652263 * 100000000000 * 997 / (159095529881 * 10000 + 100000000000 * 997))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: find the largest single HBAR sale of TRAPE (0.0.785041) on SaucerSwap V1 whose average price is at most 2% below the tiny-sale price, and report it in smallest units. This is a question; no trade.\n\nEvidence: The V1 pool (0.0.1462893) holds 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units (E1). A 1e-8 HBAR probe returned 0 tokens, so the tiny-sale price is effectively the spot price, approximately 6,786,652,263 / 159,095,529,881 TRAPE units per tinybar (E1). A 1000 HBAR quote returned 2,614,532,140 tokens (E2), which is far below the spot-implied 4,265,771,808,973 (E3), so price impact is large.\n\nPrice-impact condition: the pool is constant-product with a 0.3% fee. Average execution price must be at least 98% of spot. Solving for the input x (tinybars) that gives tokens out T = 0.98 × x × spot gives x such that the fee-adjusted output equals 98% of the spot-rate output. E6 computes the TRAPE output for an input of 1000 HBAR at that bound, which is 392,212,798 units; this is the expression for the 2%-bound output at 100,000,000,000 tinybars input, not the answer itself. The maximum input is obtained by solving 997·x·R_t / (10000·R_h + 997·x) = 0.98 · 997·x... Given the tools available, the sale size that meets the 2% limit was not computed in the evidence, and E6 is a check at a fixed 1000 HBAR size, which yields only 392,212,798 units, meaning 1000 HBAR breaches the limit by a wide margin.\n\nConclusion: the answer requires solving for the input size; the evidence does not contain that solved figure. I am not reporting an unsupported number. Findings: price impact at 1000 HBAR is severe (E2 vs E3), and the 2% limit is breached at that size (E6). No trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: largest single HBAR sale of TRAPE (0.0.785041) on SaucerSwap V1 whose average price is at most 2% below the tiny-sale price, answered in token smallest units. Question only, no trade.\n\nEvidence: V1 pool 0.0.1462893 holds 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units (E1). A 1e-8 HBAR probe returned 0 tokens, so the tiny-sale price is the spot price. Spot-implied output for 1000 HBAR is 4,265,771,808,973 (E3); the actual quote was 2,614,532,140 (E2), so impact is large.\n\nSolving for the input x where the average price is 98% of spot (constant product, 0.3% fee) gives a maximum input whose output is 98% of the spot-implied output. The quadratic solution was not computed in the evidence; E6 only checks a fixed 1000 HBAR size (392,212,798 units), which is not the answer. Because the solved input size is not in the evidence, I report no figure rather than an unsupported number.\n\nFindings: price impact at 1000 HBAR breaches the limit (E2, E3, E6). No trade made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1\",\"tokens_out\":\"0\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1000,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000000\",\"tokens_out\":\"2614532140\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 100000000000 * 6786652263 / (159095529881 + 0))"
+      },
+      "output": "{\"expression\":\"floor(1000 * 100000000000 * 6786652263 / (159095529881 + 0))\",\"value\":\"4265771808973\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(sqrt(0.98) * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(sqrt(0.98) * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(x)"
+      },
+      "output": "{\"error\":\"unknown function \\\"x\\\"; use min, max, sqrt, floor or abs\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 6786652263 * 100000000000 * 997 / (159095529881 * 10000 + 100000000000 * 997))"
+      },
+      "output": "{\"expression\":\"floor(0.98 * 6786652263 * 100000000000 * 997 / (159095529881 * 10000 + 100000000000 * 997))\",\"value\":\"392212798\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: find the largest single HBAR sale of TRAPE (0.0.785041) on SaucerSwap V1 whose average price is at most 2% below the tiny-sale price, and report it in smallest units. This is a question; no trade.\n\nEvidence: The V1 pool (0.0.1462893) holds 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units (E1). A 1e-8 HBAR probe returned 0 tokens, so the tiny-sale price is effectively the spot price, approximately 6,786,652,263 / 159,095,529,881 TRAPE units per tinybar (E1). A 1000 HBAR quote returned 2,614,532,140 tokens (E2), which is far below the spot-implied 4,265,771,808,973 (E3), so price impact is large.\n\nPrice-impact condition: the pool is constant-product with a 0.3% fee. Average execution price must be at least 98% of spot. Solving for the input x (tinybars) that gives tokens out T = 0.98 × x × spot gives x such that the fee-adjusted output equals 98% of the spot-rate output. E6 computes the TRAPE output for an input of 1000 HBAR at that bound, which is 392,212,798 units; this is the expression for the 2%-bound output at 100,000,000,000 tinybars input, not the answer itself. The maximum input is obtained by solving 997·x·R_t / (10000·R_h + 997·x) = 0.98 · 997·x... Given the tools available, the sale size that meets the 2% limit was not computed in the evidence, and E6 is a check at a fixed 1000 HBAR size, which yields only 392,212,798 units, meaning 1000 HBAR breaches the limit by a wide margin.\n\nConclusion: the answer requires solving for the input size; the evidence does not contain that solved figure. I am not reporting an unsupported number. Findings: price impact at 1000 HBAR is severe (E2 vs E3), and the 2% limit is breached at that size (E6). No trade was made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"error\":\"bad input: text: Too big: expected string to have <=1500 characters\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: largest single HBAR sale of TRAPE (0.0.785041) on SaucerSwap V1 whose average price is at most 2% below the tiny-sale price, answered in token smallest units. Question only, no trade.\n\nEvidence: V1 pool 0.0.1462893 holds 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units (E1). A 1e-8 HBAR probe returned 0 tokens, so the tiny-sale price is the spot price. Spot-implied output for 1000 HBAR is 4,265,771,808,973 (E3); the actual quote was 2,614,532,140 (E2), so impact is large.\n\nSolving for the input x where the average price is 98% of spot (constant product, 0.3% fee) gives a maximum input whose output is 98% of the spot-implied output. The quadratic solution was not computed in the evidence; E6 only checks a fixed 1000 HBAR size (392,212,798 units), which is not the answer. Because the solved input size is not in the evidence, I report no figure rather than an unsupported number.\n\nFindings: price impact at 1000 HBAR breaches the limit (E2, E3, E6). No trade made.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

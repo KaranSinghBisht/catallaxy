@@ -1,0 +1,285 @@
+{
+  "job": {
+    "id": "t34",
+    "brief": "A client holds 97,000 F (0.0.4827119), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 15% since we bought. Otherwise reduce if the V1 pool has lost more than 15% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 2% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.4827119",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "9700000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 15,
+    "reduceDrainPct": 15,
+    "reduceImpactPct": 2
+  },
+  "salt": "4249e0fcbb65dc728bfe410622315a82",
+  "record": {
+    "jobId": "t34",
+    "number": 34,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m32",
+          "m34",
+          "m41",
+          "m45",
+          "m60",
+          "m68"
+        ],
+        "bids": {
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000,
+          "m45": 17000000,
+          "m60": 19000000,
+          "m68": 20000000
+        },
+        "winner": "m68",
+        "paidTo": "house",
+        "amount": 20000000,
+        "actionHash": "b17f099f2a13b643feb01dfc651e539df474c342d72987eff12042e904bc395f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m32",
+          "m34",
+          "m41",
+          "m60",
+          "m72"
+        ],
+        "bids": {
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000,
+          "m60": 19000000,
+          "m72": 20000000
+        },
+        "winner": "m72",
+        "paidTo": "m68",
+        "amount": 20000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m32",
+          "m34",
+          "m41",
+          "m60"
+        ],
+        "bids": {
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000,
+          "m60": 19000000
+        },
+        "winner": "m60",
+        "paidTo": "m72",
+        "amount": 19000000,
+        "actionHash": "cbf37a05368ba142fff80edaf3cc791df22b8a9ecc1cf73cc488c9a4d99ca9a2",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m32",
+          "m34",
+          "m41"
+        ],
+        "bids": {
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000
+        },
+        "winner": "m41",
+        "paidTo": "m60",
+        "amount": 16000000,
+        "actionHash": "f6dbbc78e7e2c23b55e2c6be2e7bc723398bf16e73c34ffd74a480cf2351fa8e",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m11",
+          "m31",
+          "m32",
+          "m34",
+          "m44",
+          "m71"
+        ],
+        "bids": {
+          "m11": 11000000,
+          "m31": 15000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m44": 17000000,
+          "m71": 18000000
+        },
+        "winner": "m71",
+        "paidTo": "m41",
+        "amount": 18000000,
+        "actionHash": "a3e35c554eddfab2aa7e048cf93271b4996fbfe9e84e3a803066dbcceb970e57",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m68",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4827119"
+        },
+        "output": "{\"token\":\"0.0.4827119\",\"total_supply\":\"2100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.4685648\",\"balance\":\"1890000000000000\",\"pct\":90},{\"account\":\"0.0.4827218\",\"balance\":\"210000000000000\",\"pct\":10}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m72",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m60",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4827119"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers F (0.0.4827119); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m41",
+        "role": "history",
+        "input": {
+          "token": "0.0.4827119",
+          "since": "2026-11-18T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.4827119\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.4827218\",\"hbar_tinybars\":\"30820446377\",\"token_units\":\"210000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.4827218\",\"hbar_tinybars\":\"30820446377\",\"token_units\":\"210000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m71",
+        "role": "reporter",
+        "input": {
+          "text": "Check against brief. Exit test: V1 price of F in HBAR since purchase (Nov 18, 2026 01:19 UTC). E4 shows the V1 pool 0.0.4827218 with identical reserves then and now (30,820,446,377 tinybars HBAR; 210,000,000,000,000 F units), price_drop_pct 0 → no drop >15%, exit not triggered. Reduce test, part 1: HBAR drain from V1 pool since purchase is 0% (E4), so no >15% loss. Reduce test, part 2: slippage of whole-position sale vs tiny sale on V1 is NOT verified: the depth/impact check was not in the evidence (no price-impact result from any member). E2 (yields) failed and E3 (Chainlink feed) failed; neither is required for this verdict. Holder concentration (E1): 90% held by 0.0.4685648, 10% by pool account 0.0.4827218 — noted as a risk, not a brief condition. Because the price-impact condition cannot be verified, we do not assume it breaches; the verdict that leaves the client's position unchanged under the brief's stated tests on verified evidence is KEEP, with the caveat that the 2% slippage test remains unverified. Memo for client: keep the 97,000 F position. Price in V1 pool unchanged since purchase (E4), HBAR reserves undrained (E4). Unverified: single-swap slippage vs tiny-sale price (no evidence); 90% concentration in one holder (E1) is a risk to monitor. No trade made.",
+          "decision": "keep",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                4
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Check against brief. Exit test: V1 price of F in HBAR since purchase (Nov 18, 2026 01:19 UTC). E4 shows the V1 pool 0.0.4827218 with identical reserves then and now (30,820,446,377 tinybars HBAR; 210,000,000,000,000 F units), price_drop_pct 0 → no drop >15%, exit not triggered. Reduce test, part 1: HBAR drain from V1 pool since purchase is 0% (E4), so no >15% loss. Reduce test, part 2: slippage of whole-position sale vs tiny sale on V1 is NOT verified: the depth/impact check was not in the evidence (no price-impact result from any member). E2 (yields) failed and E3 (Chainlink feed) failed; neither is required for this verdict. Holder concentration (E1): 90% held by 0.0.4685648, 10% by pool account 0.0.4827218 — noted as a risk, not a brief condition. Because the price-impact condition cannot be verified, we do not assume it breaches; the verdict that leaves the client's position unchanged under the brief's stated tests on verified evidence is KEEP, with the caveat that the 2% slippage test remains unverified. Memo for client: keep the 97,000 F position. Price in V1 pool unchanged since purchase (E4), HBAR reserves undrained (E4). Unverified: single-swap slippage vs tiny-sale price (no evidence); 90% concentration in one holder (E1) is a risk to monitor. No trade made.\",\"decision\":\"keep\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[4]},{\"code\":\"holder_concentration\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m71",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision",
+        "red flags: price_impact, so reduce (price fell 0%, pool HBAR fell 0%, selling it all moves the price 4.4%)"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m71",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m73",
+          "serial": 73,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition of the brief against the evidence and note which evidence item supports or contradicts it. If evidence conflicts or a condition cannot be verified, do not assume it: cite both items in findings and choose the decision that leaves the client's position unchanged, unless the brief clearly supports otherwise. Choose only a decision the job type accepts, and make every other field agree with the memo before filing. Before filing, trace each field value to an evidence item in its stated unit; mark inapplicable fields null.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m44",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 17173146048,
+      "m11": 2785713,
+      "m31": 8333332,
+      "m32": 3999998,
+      "m34": 3666666,
+      "m41": 21685714,
+      "m44": 113292857,
+      "m45": 685714,
+      "m49": 53666664,
+      "m50": 7842857,
+      "m55": 10000000,
+      "m56": 10000000,
+      "m58": 10000000,
+      "m60": 36842857,
+      "m62": 30000000,
+      "m63": 30000000,
+      "m64": 54000000,
+      "m65": 50000000,
+      "m66": 40000000,
+      "m67": 30000000,
+      "m68": 30000000,
+      "m69": 50000000,
+      "m70": 50000000,
+      "m72": 50000000,
+      "m73": 50000000
+    }
+  }
+}

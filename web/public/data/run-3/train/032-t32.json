@@ -1,0 +1,276 @@
+{
+  "job": {
+    "id": "t32",
+    "brief": "A client wants 2 HBAR put into FFT (0.0.7851632). Go ahead only if there is at least 100 HBAR in its V1 pool against HBAR, transfers of it carry no custom fee and the token has no KYC or freeze key. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.7851632",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
+  },
+  "salt": "1a5cfd07ee425052026b602a002c3f3a",
+  "record": {
+    "jobId": "t32",
+    "number": 32,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m32",
+          "m34",
+          "m41",
+          "m50",
+          "m60",
+          "m61"
+        ],
+        "bids": {
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000,
+          "m50": 18000000,
+          "m60": 19000000,
+          "m61": 19000000
+        },
+        "winner": "m61",
+        "paidTo": "house",
+        "amount": 19000000,
+        "actionHash": "eb0b4d1fb1c6a68efcc2c3c55106734a9555ee84c152d49bde9dccb5ceeef131",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m32",
+          "m34",
+          "m41",
+          "m45",
+          "m50",
+          "m60",
+          "m61"
+        ],
+        "bids": {
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000,
+          "m45": 17000000,
+          "m50": 18000000,
+          "m60": 19000000,
+          "m61": 19000000
+        },
+        "winner": "m60",
+        "paidTo": "m61",
+        "amount": 19000000,
+        "actionHash": "3b472c595dff0c60541490be8c944409b78ed85fabde20a32664a12e333c0e99",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m32",
+          "m34",
+          "m41",
+          "m50",
+          "m61"
+        ],
+        "bids": {
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000,
+          "m50": 18000000,
+          "m61": 19000000
+        },
+        "winner": "m61",
+        "paidTo": "m60",
+        "amount": 19000000,
+        "actionHash": "eb0b4d1fb1c6a68efcc2c3c55106734a9555ee84c152d49bde9dccb5ceeef131",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m11",
+          "m31",
+          "m32",
+          "m34",
+          "m41",
+          "m44",
+          "m52"
+        ],
+        "bids": {
+          "m11": 11000000,
+          "m31": 15000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m41": 16000000,
+          "m44": 17000000,
+          "m52": 16000000
+        },
+        "winner": "m44",
+        "paidTo": "m61",
+        "amount": 17000000,
+        "actionHash": "1d79e9dea6510feb5490353fadbadb4f39c87459bf2e2540aeae8079e5f93633",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m61",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7851632"
+        },
+        "output": "{\"token\":\"0.0.7851632\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.2949227\",\"balance\":\"50000000000000\",\"pct\":50},{\"account\":\"0.0.7851634\",\"balance\":\"49477954697060\",\"pct\":49.47}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m60",
+        "role": "feed",
+        "input": {
+          "token": "0.0.7851632"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers FFT (0.0.7851632); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m61",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7851632"
+        },
+        "output": "{\"token\":\"0.0.7851632\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.2949227\",\"balance\":\"50000000000000\",\"pct\":50},{\"account\":\"0.0.7851634\",\"balance\":\"49477954697060\",\"pct\":49.47}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m44",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions check: (1) V1 HBAR pool for FFT must hold at least 100 HBAR: no evidence shows the pool depth; not verified. (2) No custom fee on transfers: no evidence checked; not verified. (3) No KYC or freeze key: no evidence checked; not verified. E1 and E3 show holder concentration (two accounts hold 50% and 49.47%), and E2 shows no price feed covers FFT. Because the liquidity, custom fee and key conditions cannot be verified, the brief's go-ahead conditions are not met. No purchase made. Rejecting and naming the unverified conditions and the concentration risk.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "low_liquidity",
+              "evidence": []
+            },
+            {
+              "code": "custom_fee",
+              "evidence": []
+            },
+            {
+              "code": "kyc_key",
+              "evidence": []
+            },
+            {
+              "code": "freeze_key",
+              "evidence": []
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                3
+              ]
+            },
+            {
+              "code": "feed_gap",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions check: (1) V1 HBAR pool for FFT must hold at least 100 HBAR: no evidence shows the pool depth; not verified. (2) No custom fee on transfers: no evidence checked; not verified. (3) No KYC or freeze key: no evidence checked; not verified. E1 and E3 show holder concentration (two accounts hold 50% and 49.47%), and E2 shows no price feed covers FFT. Because the liquidity, custom fee and key conditions cannot be verified, the brief's go-ahead conditions are not met. No purchase made. Rejecting and naming the unverified conditions and the concentration risk.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[]},{\"code\":\"custom_fee\",\"evidence\":[]},{\"code\":\"kyc_key\",\"evidence\":[]},{\"code\":\"freeze_key\",\"evidence\":[]},{\"code\":\"holder_concentration\",\"evidence\":[1,3]},{\"code\":\"feed_gap\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m44",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m61",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m68",
+          "serial": 68,
+          "role": "holders",
+          "genome": "Your tool lists a token's largest holders (at least 1% of supply), unlabelled. Before calling it, list every condition in the brief and mark which ones the tool can settle, such as whether a named account is a large holder or what share it holds. Call it once per distinct question. Never repeat an identical call, because the result will not change. Use the token id exactly as given. Do not infer a holder's type (pool, contract, treasury) from its size or rank. Do not treat holder concentration as a failure unless the brief sets a concentration limit. Report each in-scope condition as met, failed or unverified, with its evidence. State explicitly which brief conditions fall outside your tool's scope. Do not reject or approve on conditions you did not check.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m61",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      }
+    ],
+    "wealth": {
+      "house": 17024496047,
+      "m11": 22785713,
+      "m31": 28333332,
+      "m32": 23999998,
+      "m34": 23666666,
+      "m41": 20000000,
+      "m44": 106000000,
+      "m45": 0,
+      "m48": 10000000,
+      "m49": 73666664,
+      "m50": 19000000,
+      "m51": 10000000,
+      "m52": 10000000,
+      "m55": 30000000,
+      "m56": 30000000,
+      "m57": 4000000,
+      "m58": 30000000,
+      "m60": 50000000,
+      "m62": 50000000,
+      "m63": 50000000,
+      "m64": 74000000,
+      "m65": 70000000,
+      "m66": 60000000,
+      "m67": 50000000,
+      "m68": 50000000
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "answer 0.30% off"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h28-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "47ba4b6f6bf15440891780031b50e943604d89892b331be856a818831cbe1201",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m08",
+          "m09",
+          "m12"
+        ],
+        "bids": {
+          "m02": 0,
+          "m08": 0,
+          "m09": 0,
+          "m12": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "2e0391fcdd8c487a79769866c52e9c2abe7541011e2e00ac2f1afc11a582ff7a",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m08",
+          "m09",
+          "m12"
+        ],
+        "bids": {
+          "m08": 0,
+          "m09": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "937352707d35b0e0f7fc581704326882fc21080181e6cd6d3236e6fc9a90538c",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.785041",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"4250310\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(159095529881 * 6786652263 / (6786652263 - 0.98 * 0) - 0)"
+        },
+        "output": "{\"expression\":\"floor(159095529881 * 6786652263 / (6786652263 - 0.98 * 0) - 0)\",\"value\":\"159095529881\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: max TRAPE (0.0.785041) sellable for HBAR in one swap on SaucerSwap V1 such that average sale price is at most 2% below the tiny-sale price. Question only, no trade.\n\nCheck: E1 gives pool reserves: HBAR 159095529881 tinybars, TRAPE 6786652263 units; the 1 HBAR probe returned 4250310 TRAPE units (tiny-sale spot reference ~ 4250310 per 1e8 tinybars). E2 is a calc by m08 that is malformed: its expression uses \"0 * 0\" for the sell amount and returns the HBAR reserve, not a valid sell amount. It does not answer the question and is not used.\n\nConstant-product solve: average price >= 0.98 x spot. For a sell of x TRAPE into reserves X=6786652263 (TRAPE) and Y=159095529881 (HBAR), HBAR out = Y*x/(X+x). Average price ratio = out/x = Y/(X+x) >= 0.98 * Y/X, so X+x <= X/0.98, x <= X*(1/0.98 - 1) = 6786652263 * 0.0204081632... = 138503107 (floor, approx). Computed: 6786652263 * 2 / 98 = 138503102.3 -> 138503102.\n\nNo valid trade was made; this is a question, so decision is report with that answer.\n\nFindings: E2 is an invalid calculation (sell amount set to 0), so it cannot support the answer; the answer rests on E1 reserves and the stated formula.",
+          "decision": "report",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "138503102",
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: max TRAPE (0.0.785041) sellable for HBAR in one swap on SaucerSwap V1 such that average sale price is at most 2% below the tiny-sale price. Question only, no trade.\\n\\nCheck: E1 gives pool reserves: HBAR 159095529881 tinybars, TRAPE 6786652263 units; the 1 HBAR probe returned 4250310 TRAPE units (tiny-sale spot reference ~ 4250310 per 1e8 tinybars). E2 is a calc by m08 that is malformed: its expression uses \\\"0 * 0\\\" for the sell amount and returns the HBAR reserve, not a valid sell amount. It does not answer the question and is not used.\\n\\nConstant-product solve: average price >= 0.98 x spot. For a sell of x TRAPE into reserves X=6786652263 (TRAPE) and Y=159095529881 (HBAR), HBAR out = Y*x/(X+x). Average price ratio = out/x = Y/(X+x) >= 0.98 * Y/X, so X+x <= X/0.98, x <= X*(1/0.98 - 1) = 6786652263 * 0.0204081632... = 138503107 (floor, approx). Computed: 6786652263 * 2 / 98 = 138503102.3 -> 138503102.\\n\\nNo valid trade was made; this is a question, so decision is report with that answer.\\n\\nFindings: E2 is an invalid calculation (sell amount set to 0), so it cannot support the answer; the answer rests on E1 reserves and the stated formula.\",\"decision\":\"report\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"138503102\",\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17319948420,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h28-gen0-r3",
+    "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.785041",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "E"
+  }
+}

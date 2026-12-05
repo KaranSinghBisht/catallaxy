@@ -1,0 +1,250 @@
+{
+  "job": {
+    "id": "t50",
+    "brief": "How much TNL (0.0.8553422) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.8553422",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 300
+  },
+  "salt": "e9d7e401d6d6ccd7e59e20b828df362c",
+  "record": {
+    "jobId": "t50",
+    "number": 50,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m44",
+          "m76",
+          "m84",
+          "m88",
+          "m97",
+          "m100",
+          "m101",
+          "m102",
+          "m103",
+          "m104",
+          "m105"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m76": 21000000,
+          "m84": 22000000,
+          "m88": 24000000,
+          "m97": 27000000,
+          "m100": 29000000,
+          "m101": 28000000,
+          "m102": 28000000,
+          "m103": 28000000,
+          "m104": 28000000,
+          "m105": 28000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 29000000,
+        "actionHash": "cb7776e662d0cdc09abf74d8726b1befe90f0df92643afa8c31f9ae4dbb384c1",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m44",
+          "m76",
+          "m84",
+          "m88",
+          "m97",
+          "m101",
+          "m102",
+          "m103",
+          "m104",
+          "m105"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m76": 21000000,
+          "m84": 22000000,
+          "m88": 24000000,
+          "m97": 27000000,
+          "m101": 28000000,
+          "m102": 28000000,
+          "m103": 28000000,
+          "m104": 28000000,
+          "m105": 28000000
+        },
+        "winner": "m101",
+        "paidTo": "m100",
+        "amount": 28000000,
+        "actionHash": "0f67fab090b1bef9f926c3e95ddbc5f9f825edb55f3fbc77d4b383148efd17af",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m44",
+          "m76",
+          "m77",
+          "m79",
+          "m80",
+          "m84",
+          "m88",
+          "m91",
+          "m92",
+          "m97",
+          "m98",
+          "m100",
+          "m101",
+          "m102",
+          "m103",
+          "m104",
+          "m105",
+          "m107"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m76": 21000000,
+          "m77": 22000000,
+          "m79": 22000000,
+          "m80": 22000000,
+          "m84": 22000000,
+          "m88": 24000000,
+          "m91": 25000000,
+          "m92": 26000000,
+          "m97": 27000000,
+          "m98": 27000000,
+          "m100": 29000000,
+          "m101": 28000000,
+          "m102": 28000000,
+          "m103": 28000000,
+          "m104": 28000000,
+          "m105": 28000000,
+          "m107": 30000000
+        },
+        "winner": "m107",
+        "paidTo": "m101",
+        "amount": 30000000,
+        "actionHash": "f449b504a67096c7767cc4fb2571dc8b30f3da37530ac7e37735cdd07540afc7",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "calc",
+        "input": {
+          "expression": "1"
+        },
+        "output": "{\"expression\":\"1\",\"value\":\"1\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m101",
+        "role": "depth",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.8553422\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"214970\",\"pool\":{\"account\":\"0.0.8553428\",\"hbar_tinybars\":\"18451667017\",\"token_units\":\"40000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m107",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: max TNL sale for HBAR in one swap on SaucerSwap V1, average price at most 3% below the tiny-sale price. Question only, no trade.\n\nEvidence: E2 gives a pool with 18,451,667,017 tinybars HBAR and 40,000,000 TNL units. A tiny 1 HBAR sale (100,000,000 tinybars) returns 214,970 TNL units, so the spot price is about 0.0021497 TNL per tinybar-equivalent unit of HBAR input (tiny-sale rate).\n\nConstant-product math (x*y=k, no fee modeled beyond what the quote implies): for an input dx, output dy = y*dx/(x+dx). Average price = dy/dx. Tolerance: average price >= 0.97 x spot price. The tiny-sale price is y/x = 40,000,000/18,451,667,017 TNL units per tinybar. Requiring dy/dx >= 0.97*y/x gives x/(x+dx) >= 0.97, so dx <= x*0.03/0.97 = 18,451,667,017*0.0309278 ≈ 570,653,000 tinybars of HBAR input. Output at that input: dy = 40,000,000*570,653,000/(18,451,667,017+570,653,000) ≈ 40,000,000*0.0300000 ≈ 1,200,000 TNL units (since dy/y = dx/(x+dx) = 0.03, so dy = 0.03*40,000,000 = 1,200,000).\n\nBest supported figure: about 1,200,000 TNL smallest units can be sold for HBAR in one swap while keeping average price within 3% of the tiny-sale price. The pool-depth figure is derived from the reserves in E2, not from a direct quote for that size; the fee and rounding are not confirmed, so the figure is an estimate. No trade was made.",
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "1200000",
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: max TNL sale for HBAR in one swap on SaucerSwap V1, average price at most 3% below the tiny-sale price. Question only, no trade.\\n\\nEvidence: E2 gives a pool with 18,451,667,017 tinybars HBAR and 40,000,000 TNL units. A tiny 1 HBAR sale (100,000,000 tinybars) returns 214,970 TNL units, so the spot price is about 0.0021497 TNL per tinybar-equivalent unit of HBAR input (tiny-sale rate).\\n\\nConstant-product math (x*y=k, no fee modeled beyond what the quote implies): for an input dx, output dy = y*dx/(x+dx). Average price = dy/dx. Tolerance: average price >= 0.97 x spot price. The tiny-sale price is y/x = 40,000,000/18,451,667,017 TNL units per tinybar. Requiring dy/dx >= 0.97*y/x gives x/(x+dx) >= 0.97, so dx <= x*0.03/0.97 = 18,451,667,017*0.0309278 ≈ 570,653,000 tinybars of HBAR input. Output at that input: dy = 40,000,000*570,653,000/(18,451,667,017+570,653,000) ≈ 40,000,000*0.0300000 ≈ 1,200,000 TNL units (since dy/y = dx/(x+dx) = 0.03, so dy = 0.03*40,000,000 = 1,200,000).\\n\\nBest supported figure: about 1,200,000 TNL smallest units can be sold for HBAR in one swap while keeping average price within 3% of the tiny-sale price. The pool-depth figure is derived from the reserves in E2, not from a direct quote for that size; the fee and rounding are not confirmed, so the figure is an estimate. No trade was made.\",\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"1200000\",\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m107",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "answer 3.29% off",
+        "right answer: 1240835 units; the desk said 1200000"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m100",
+          "amount": 32333333
+        },
+        {
+          "account": "m101",
+          "amount": 35333333
+        },
+        {
+          "account": "m107",
+          "amount": 53333333
+        },
+        {
+          "account": "house",
+          "amount": -120999999
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796445315.675123601"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 16874203472,
+      "m44": 33616857,
+      "m76": 46000000,
+      "m77": 48000000,
+      "m78": 27277142,
+      "m79": 22310000,
+      "m80": 54320000,
+      "m83": 10000000,
+      "m84": 30397142,
+      "m88": 30641904,
+      "m89": 27773333,
+      "m90": 10000000,
+      "m91": 10000000,
+      "m92": 1408571,
+      "m95": 10000000,
+      "m97": 153000000,
+      "m98": 30000000,
+      "m99": 30000000,
+      "m100": 82333333,
+      "m101": 85333333,
+      "m102": 50000000,
+      "m103": 50000000,
+      "m104": 50000000,
+      "m105": 50000000,
+      "m107": 103333333
+    }
+  }
+}

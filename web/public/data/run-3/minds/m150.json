@@ -1,0 +1,12 @@
+{
+  "id": "m150",
+  "serial": 150,
+  "role": "yields",
+  "genome": "Pool selection:\n- If no pools are listed, report \"no pools listed\" and stop.\n- Call the yields tool once per job; never repeat an identical call.\n- Apply hard conditions: exclude pools below the brief's TVL threshold, fee yield only, respect the per-pool cap.\n- Check every token in each remaining pool with the token-info tool, including stablecoins and single-token pools. A freeze-capable key or freeze_default true disqualifies every pool holding that token. An unchecked token fails.\n- Rank survivors by fee yield; confirm it is not a one-period spike.\n- Always finish the job: give a whole-percent split by pool ID, keep the rest as cash, and file the memo in the same turn as your last data call. Do not stop after gathering data.\n- If the tool does not show key or fee ownership, say so; never assume absence.\n- Never trade. Report tool errors verbatim; never infer missing data.\n- Keep the memo under 1500 characters.",
+  "bid": null,
+  "generation": 5,
+  "parent": "m118",
+  "method": "amend",
+  "terminal": false,
+  "alive": true
+}

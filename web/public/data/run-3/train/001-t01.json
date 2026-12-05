@@ -1,0 +1,203 @@
+{
+  "job": {
+    "id": "t01",
+    "brief": "The client wants 10 HBAR put into TDF (0.0.8498885). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if nobody is able to demand KYC before an account can hold it or freeze an account, no account other than that pool holds more than 10% of the supply and it takes no more than 0.5% of a transfer in fees. If any of that fails, propose nothing and name what failed. Do not swap.",
+    "token": "0.0.8498885",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 10
+  },
+  "salt": "85d6a490cf5359d843e2e48f214ba210",
+  "record": {
+    "jobId": "t01",
+    "number": 1,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m08",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m08": 11000000,
+          "m09": 11000000,
+          "m10": 11000000
+        },
+        "winner": "m10",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m07",
+          "m09"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m07": 12000000,
+          "m09": 11000000
+        },
+        "winner": "m07",
+        "paidTo": "m10",
+        "amount": 12000000,
+        "actionHash": "8f7179b04e3689cbaf79c084cb8c1aa1b3227a2279116502afe55965ff775de8",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m12"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m03": 11000000,
+          "m12": 12000000
+        },
+        "winner": "m12",
+        "paidTo": "m07",
+        "amount": 12000000,
+        "actionHash": "707c4a062060fe0c4e9df563e27026d659ddd8b40b0b72d01fd33021c5c6de1f",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m07",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Brief check: the client asks for 10 HBAR into TDF (0.0.8498885), to be proposed for signature only if (a) no one can demand KYC before holding or freeze the account, (b) no account other than the pool holds more than 10% of supply, and (c) fees are at most 0.5% of a transfer. Evidence so far: E1 is a failed yield lookup (no yield pools listed for this job) and E2 shows an empty move schedule. Neither E1 nor E2 establishes any of the three conditions: no key-status, holder-concentration or fee data has been gathered. Since the conditions cannot be verified from the evidence, the move is not proposed. No swap was made. Unverified: KYC key, freeze key, supply holder concentration, transfer fees. Memo: nothing proposed for signature; the client should supply or the desk should gather token key, holder and fee data for TDF before the 10 HBAR move is reconsidered.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "kyc_key",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "freeze_key",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1,
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief check: the client asks for 10 HBAR into TDF (0.0.8498885), to be proposed for signature only if (a) no one can demand KYC before holding or freeze the account, (b) no account other than the pool holds more than 10% of supply, and (c) fees are at most 0.5% of a transfer. Evidence so far: E1 is a failed yield lookup (no yield pools listed for this job) and E2 shows an empty move schedule. Neither E1 nor E2 establishes any of the three conditions: no key-status, holder-concentration or fee data has been gathered. Since the conditions cannot be verified from the evidence, the move is not proposed. No swap was made. Unverified: KYC key, freeze key, supply holder concentration, transfer fees. Memo: nothing proposed for signature; the client should supply or the desk should gather token key, holder and fee data for TDF before the 10 HBAR move is reconsidered.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"kyc_key\",\"evidence\":[1,2]},{\"code\":\"freeze_key\",\"evidence\":[1,2]},{\"code\":\"holder_concentration\",\"evidence\":[1,2]},{\"code\":\"custom_fee\",\"evidence\":[1,2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m12",
+        "cause": "job"
+      }
+    ],
+    "births": [],
+    "wealth": {
+      "house": 17369948420,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "cancel and citations 0/10000"
+      ],
+      "scoreBp": 7000
+    },
+    "jobId": "h14-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "8f48af29a7c09c401a6b0842604a9a8848964e7c59286eeb8c13e40d88d43b4d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0
+        },
+        "winner": "m01",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "a216fdaa19f9a50ca32f2c400cbe8a6885a827875451f2002919bbaa81e2d504",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m11"
+        ],
+        "bids": {
+          "m11": 0
+        },
+        "winner": "m11",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "fe0e82ccd1d4de23366abe25aef94e803dec16db0f66a2d5224b5485f026671d",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.11593276"
+        },
+        "output": "{\"token\":\"0.0.11593276\",\"total_supply\":\"1000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.8410664\",\"balance\":\"998999000000\",\"pct\":99.89}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.11593276"
+        },
+        "output": "{\"token\":\"0.0.11593276\",\"name\":\"Fixed Fee Test\",\"symbol\":\"TFIX\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000\",\"treasury_account_id\":\"0.0.8410664\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"6168fd15e230c721…\"},\"custom_fees\":{\"fixed_fees\":[{\"amount\":500000,\"denominating_token_id\":null,\"collector_account_id\":\"0.0.8410664\"},{\"amount\":1000,\"denominating_token_id\":\"0.0.5449\",\"collector_account_id\":\"0.0.8410664\"}],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check. (1) Holder concentration: account 0.0.8410664 holds 99.89% of supply (E1). That is the token's treasury and the pool named in the brief context; it is the only holder at 1% or more, so no account other than the pool holds more than 75%... however the top holder is 0.0.8410664, which is also the treasury; the brief's pool identity is not confirmed by the evidence, so the 75% test is failed by the top account (99.89%). (2) Transfer fee: custom fixed fees of 500000 units with null denomination (HBAR, 0.005 HBAR) and 1000 units in token 0.0.5449 per transfer (E2). No fractional fees, so the percentage fee is 0%, which is within 2%. (3) KYC key: kyc_key is null (E2), so no KYC key. Failed condition: concentration (E1). Fixed fees are present but the brief's fee test is a percentage cap and passes. Decision: reject; cancel the move. Do not swap.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check. (1) Holder concentration: account 0.0.8410664 holds 99.89% of supply (E1). That is the token's treasury and the pool named in the brief context; it is the only holder at 1% or more, so no account other than the pool holds more than 75%... however the top holder is 0.0.8410664, which is also the treasury; the brief's pool identity is not confirmed by the evidence, so the 75% test is failed by the top account (99.89%). (2) Transfer fee: custom fixed fees of 500000 units with null denomination (HBAR, 0.005 HBAR) and 1000 units in token 0.0.5449 per transfer (E2). No fractional fees, so the percentage fee is 0%, which is within 2%. (3) KYC key: kyc_key is null (E2), so no KYC key. Failed condition: concentration (E1). Fixed fees are present but the brief's fee test is a percentage cap and passes. Decision: reject; cancel the move. Do not swap.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 40000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17319948420,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h14-gen0-r1",
+    "brief": "The client is about to sign a 25 HBAR move into TFIX (0.0.11593276). Check it first: keep it only if no account other than that pool holds more than 75% of the supply, any transfer fee is at most 2% and the token has no KYC key. If not, cancel the move and list the problems. Do not swap.",
+    "token": "0.0.11593276",
+    "tradeHbar": 25,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "F",
+    "kind": "pending"
+  }
+}

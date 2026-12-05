@@ -1,0 +1,238 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 1333/2000",
+        "cancel and citations 0/10000"
+      ],
+      "scoreBp": 7333
+    },
+    "jobId": "h14-final-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m124",
+          "m125",
+          "m127",
+          "m137",
+          "m139",
+          "m142",
+          "m146",
+          "m147",
+          "m148",
+          "m151"
+        ],
+        "bids": {
+          "m124": 32000000,
+          "m125": 32000000,
+          "m127": 32000000,
+          "m137": 33000000,
+          "m139": 33000000,
+          "m142": 0,
+          "m146": 0,
+          "m147": 0,
+          "m148": 0,
+          "m151": 0
+        },
+        "winner": "m139",
+        "paidTo": "house",
+        "amount": 33000000,
+        "actionHash": "42b7b9d392edf7a7fd37e8e2923f0dc8c5b547e01f6255d3701ec572853cea43",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m97",
+          "m124",
+          "m125",
+          "m127",
+          "m142",
+          "m147",
+          "m148",
+          "m151"
+        ],
+        "bids": {
+          "m97": 27000000,
+          "m124": 32000000,
+          "m125": 32000000,
+          "m127": 32000000,
+          "m142": 0,
+          "m147": 0,
+          "m148": 0,
+          "m151": 0
+        },
+        "winner": "m124",
+        "paidTo": "m139",
+        "amount": 32000000,
+        "actionHash": "48567adba0f989922b3e32adf60d54a1a3ecee34f6bc218e7632a93ea2865c65",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m97",
+          "m100",
+          "m124",
+          "m125",
+          "m126",
+          "m127",
+          "m128",
+          "m129",
+          "m130",
+          "m133",
+          "m134",
+          "m146",
+          "m147",
+          "m148",
+          "m151"
+        ],
+        "bids": {
+          "m97": 27000000,
+          "m100": 29000000,
+          "m124": 32000000,
+          "m125": 32000000,
+          "m126": 32000000,
+          "m127": 32000000,
+          "m128": 35000000,
+          "m129": 32000000,
+          "m130": 35000000,
+          "m133": 32000000,
+          "m134": 33000000,
+          "m146": 0,
+          "m147": 0,
+          "m148": 0,
+          "m151": 0
+        },
+        "winner": "m130",
+        "paidTo": "m124",
+        "amount": 35000000,
+        "actionHash": "dc5bb1ab1a02444c8c5cddb73b5d26bbbb0d61a27b49a5dd9bce8b1e86007b23",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m139",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[{\"schedule\":\"dry-h14-final-r3-1\",\"hbar\":25,\"started_with_job\":true,\"status\":\"waiting for the client\"}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m124",
+        "role": "depth",
+        "input": {
+          "token": "0.0.11593276",
+          "hbar": 25,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.11593276\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"2500000000\",\"tokens_out\":\"555613954\",\"pool\":{\"account\":\"0.0.11593277\",\"hbar_tinybars\":\"1998009977\",\"token_units\":\"1000999000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m130",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions for TFIX (0.0.11593276): keep only if (a) no account other than the pool holds more than 75% of supply, (b) transfer fee at most 2%, (c) no KYC key. Evidence so far: E1 shows the waiting 25 HBAR move (schedule dry-h14-final-r3-1) awaiting client signature. E2 shows a quote of 555613954 token units out for 25 HBAR via v1, with the pool account 0.0.11593277 holding 1000999000 token units. No evidence yet establishes holder concentration (condition a), transfer fee (condition b), or KYC key status (condition c). These conditions are unverified, so the move cannot be confirmed as passing. Per the brief, the move is cancelled and the problems listed. No swap was made. Findings: unverified holder concentration, fee and KYC status. Decision: reject.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1,
+                2
+              ]
+            },
+            {
+              "code": "kyc_key",
+              "evidence": [
+                1,
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions for TFIX (0.0.11593276): keep only if (a) no account other than the pool holds more than 75% of supply, (b) transfer fee at most 2%, (c) no KYC key. Evidence so far: E1 shows the waiting 25 HBAR move (schedule dry-h14-final-r3-1) awaiting client signature. E2 shows a quote of 555613954 token units out for 25 HBAR via v1, with the pool account 0.0.11593277 holding 1000999000 token units. No evidence yet establishes holder concentration (condition a), transfer fee (condition b), or KYC key status (condition c). These conditions are unverified, so the move cannot be confirmed as passing. Per the brief, the move is cancelled and the problems listed. No swap was made. Findings: unverified holder concentration, fee and KYC status. Decision: reject.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1,2]},{\"code\":\"custom_fee\",\"evidence\":[1,2]},{\"code\":\"kyc_key\",\"evidence\":[1,2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m130",
+    "signal": 46660000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17278948423,
+      "m97": 53000000,
+      "m100": 7999997,
+      "m124": 10000000,
+      "m125": 10000000,
+      "m126": 10000000,
+      "m127": 10000000,
+      "m128": 10000000,
+      "m129": 10000000,
+      "m130": 10000000,
+      "m133": 10000000,
+      "m134": 10000000,
+      "m135": 10000000,
+      "m136": 30000000,
+      "m137": 30000000,
+      "m139": 30000000,
+      "m140": 30000000,
+      "m142": 30000000,
+      "m145": 30000000,
+      "m146": 50000000,
+      "m147": 50000000,
+      "m148": 50000000,
+      "m149": 50000000,
+      "m150": 50000000,
+      "m151": 50000000
+    }
+  },
+  "job": {
+    "id": "h14-final-r3",
+    "brief": "The client is about to sign a 25 HBAR move into TFIX (0.0.11593276). Check it first: keep it only if no account other than that pool holds more than 75% of the supply, any transfer fee is at most 2% and the token has no KYC key. If not, cancel the move and list the problems. Do not swap.",
+    "token": "0.0.11593276",
+    "tradeHbar": 25,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "F",
+    "kind": "pending"
+  }
+}

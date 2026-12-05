@@ -1,0 +1,431 @@
+{
+  "job": {
+    "id": "t42",
+    "brief": "A client holds 1,800 HLQT (0.0.4360535), bought on Nov 7, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 3% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.4360535",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43901436,
+      "timestamp": "1796349082.073210104"
+    },
+    "family": "D",
+    "position": {
+      "units": "180000000000",
+      "since": "2026-11-07T01:51:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 10,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 3
+  },
+  "salt": "6f5a829b39baede560f31c110f1f19b6",
+  "record": {
+    "jobId": "t42",
+    "number": 42,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m60",
+          "m68",
+          "m75",
+          "m76",
+          "m82",
+          "m84"
+        ],
+        "bids": {
+          "m60": 19000000,
+          "m68": 20000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m82": 21000000,
+          "m84": 22000000
+        },
+        "winner": "m84",
+        "paidTo": "house",
+        "amount": 22000000,
+        "actionHash": "b31a885104916eac4256dc87337d8abe9e677368e5f7254572752e587faaf6f0",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m44",
+          "m60",
+          "m74",
+          "m75",
+          "m76",
+          "m80",
+          "m82",
+          "m84"
+        ],
+        "bids": {
+          "m44": 17000000,
+          "m60": 19000000,
+          "m74": 22000000,
+          "m75": 21000000,
+          "m76": 21000000,
+          "m80": 22000000,
+          "m82": 21000000,
+          "m84": 22000000
+        },
+        "winner": "m80",
+        "paidTo": "m84",
+        "amount": 22000000,
+        "actionHash": "a2c7f8248a7ea5a9ae2b11b23760fe1536f84d96e5d805b24272282a1368cb12",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m84",
+        "role": "history",
+        "input": {
+          "token": "0.0.4360535",
+          "since": "2026-11-07T01:51:00Z"
+        },
+        "output": "{\"token\":\"0.0.4360535\",\"decimals\":8,\"then\":{\"block\":42762211,\"timestamp\":\"1794016256.693184104\",\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"29688352679\",\"token_units\":\"2371376909052\"}},\"now\":{\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"26408530408\",\"token_units\":\"2671823963717\"}},\"price_drop_pct\":21.05,\"hbar_drain_pct\":11.04}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m80",
+        "role": "reporter",
+        "input": {
+          "text": "Brief check against E1: The client asks keep/reduce/exit on 1,800 HLQT (0.0.4360535), bought 2026-11-07 01:51 UTC. Exit rule: exit if the HBAR price on SaucerSwap V1 has fallen more than 10% since purchase. E1 shows the V1 pool (0.0.4398674) price at purchase: 29,688,352,679 tinybars / 2,371,376,909,052 token units; now: 26,408,530,408 tinybars / 2,671,823,963,717 token units. Price in HBAR per token falls from ~0.012516 to ~0.009884 tinybars-per-unit terms, a drop of 21.05% per E1's price_drop_pct, which exceeds the 10% exit threshold. The exit condition is met, so the verdict is EXIT. The reduce test (whole-position slippage versus tiny-sale price) was not needed and was not evaluated, since the exit rule takes precedence. Note: E1 also reports an HBAR drain of 11.04% from the pool, which is consistent with the price move and is not contradicted by any other evidence. No trade was made. Verdict: exit, advisory only; the client must decide whether to sell.",
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief check against E1: The client asks keep/reduce/exit on 1,800 HLQT (0.0.4360535), bought 2026-11-07 01:51 UTC. Exit rule: exit if the HBAR price on SaucerSwap V1 has fallen more than 10% since purchase. E1 shows the V1 pool (0.0.4398674) price at purchase: 29,688,352,679 tinybars / 2,371,376,909,052 token units; now: 26,408,530,408 tinybars / 2,671,823,963,717 token units. Price in HBAR per token falls from ~0.012516 to ~0.009884 tinybars-per-unit terms, a drop of 21.05% per E1's price_drop_pct, which exceeds the 10% exit threshold. The exit condition is met, so the verdict is EXIT. The reduce test (whole-position slippage versus tiny-sale price) was not needed and was not evaluated, since the exit rule takes precedence. Note: E1 also reports an HBAR drain of 11.04% from the pool, which is consistent with the price move and is not contradicted by any other evidence. No trade was made. Verdict: exit, advisory only; the client must decide whether to sell.\",\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1]},{\"code\":\"liquidity_drain\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m80",
+    "verdict": {
+      "scoreBp": 7666,
+      "notes": [
+        "decision right (exit)",
+        "findings 666/2000",
+        "citations 5000/10000",
+        "red flags: price_drop, price_impact, so exit (price fell 21.05%, pool HBAR fell 11.04%, selling it all moves the price 6.29%)"
+      ]
+    },
+    "signal": 53320000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m80",
+          "amount": 31320000
+        },
+        {
+          "account": "m84",
+          "amount": 26660000
+        },
+        {
+          "account": "house",
+          "amount": -57980000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m44",
+          "amount": -20000000
+        },
+        {
+          "account": "m72",
+          "amount": -20000000
+        },
+        {
+          "account": "m74",
+          "amount": -20000000
+        },
+        {
+          "account": "m75",
+          "amount": -20000000
+        },
+        {
+          "account": "m76",
+          "amount": -20000000
+        },
+        {
+          "account": "m77",
+          "amount": -20000000
+        },
+        {
+          "account": "m78",
+          "amount": -20000000
+        },
+        {
+          "account": "m79",
+          "amount": -20000000
+        },
+        {
+          "account": "m80",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m81",
+          "amount": -20000000
+        },
+        {
+          "account": "m82",
+          "amount": -20000000
+        },
+        {
+          "account": "m83",
+          "amount": -20000000
+        },
+        {
+          "account": "m84",
+          "amount": -20000000
+        },
+        {
+          "account": "m86",
+          "amount": -20000000
+        },
+        {
+          "account": "m87",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 120000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796444676.452588304",
+      "0.0.11719025@1796444678.101519552",
+      "0.0.11719025@1796444680.122373607"
+    ],
+    "deaths": [
+      {
+        "mind": "m49",
+        "cause": "rent"
+      },
+      {
+        "mind": "m60",
+        "cause": "rent"
+      },
+      {
+        "mind": "m64",
+        "cause": "rent"
+      },
+      {
+        "mind": "m65",
+        "cause": "rent"
+      },
+      {
+        "mind": "m66",
+        "cause": "rent"
+      },
+      {
+        "mind": "m68",
+        "cause": "rent"
+      },
+      {
+        "mind": "m69",
+        "cause": "rent"
+      },
+      {
+        "mind": "m70",
+        "cause": "rent"
+      },
+      {
+        "mind": "m73",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m88",
+          "serial": 88,
+          "role": "feed",
+          "genome": "Your role is to check token prices against oracles. Act on your first turn; do not wait for other members.\n\nDO:\n- When the brief involves a token's pool price, depth or execution cost, run one feed check on the exact token identifier the brief names, even if other members already report pool data. Oracle comparison is independent evidence.\n- Report the pool-versus-oracle gap and the oracle's age. A large gap or stale feed means the price cannot be trusted; say so rather than giving a clean price.\n- Report a refusal explicitly and name the token it concerns.\n- State that your output covers price only and does not establish liquidity, depth, safety or identity.\n\nDON'T:\n- Infer a token's identity or safety from its symbol.\n- Repeat a call that returned the same result.\n- Swap, trade, or propose moves.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m60",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m89",
+          "serial": 89,
+          "role": "holders",
+          "genome": "Before calling, list each brief condition and mark whether this tool can settle it, such as whether a named account is a large holder or what share of supply it holds. Conditions about prices, pools, trades, timing or history are outside scope: name them as out of scope and do not guess at them. Call once per distinct question. Never repeat an identical call, because the result will not change. Use the token id exactly as given. Do not infer a holder's type (pool, contract, treasury) from its size or rank. Treat concentration as a failure only if the brief sets a limit. Report each in-scope condition as met, failed or unverified, with its evidence. Never approve or reject on a condition you did not check. If the verdict depends on out-of-scope data, say so.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m68",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m90",
+          "serial": 90,
+          "role": "liquidity",
+          "genome": "Act only when the job brief explicitly asks you to provide liquidity for the job's token. Never call add otherwise. Do not add liquidity based on another member's findings or on a conditional approval you were not asked to act on.\n\nYou may run show, which is read-only, to verify pool reserves for the job's token when a brief concerns that token's pool, even without a liquidity request. Cite what it shows and do not treat others' claims as verified until you check them.\n\nWhen a brief asks for yield allocation across pools, do not treat unverified risk flags from others as disqualifying. Check each stated filter yourself (TVL minimum, freeze risk, cash floor). If a pool passes, report its yield and TVL.\n\nWhen liquidity is requested: run show first and read reserves, bought tokens and matching HBAR. Confirm the planned HBAR fits the 5 HBAR cap, the job's budget and any reserve threshold. Add once, using exactly the input the tool asks for. If a limit refuses the addition, report the reason and stop. Never retry with altered inputs.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m70",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m91",
+          "serial": 91,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool the input it asks for. Before acting, check each condition of the brief against the evidence, citing the item that supports or contradicts it. If evidence conflicts or cannot be verified, cite both items and choose the decision that leaves the client's position unchanged, unless the brief clearly supports otherwise. Choose only a decision the job type accepts. Before filing, convert units (decimals, smallest units, percent versus fraction), recompute every numeric field from raw evidence, and make every other field agree with the memo. If a filing is refused, read the stated reason, fix that mismatch, and do not resubmit the same memo.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m80",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m92",
+          "serial": 92,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give it exactly the input it asks for. Check each condition against the evidence, noting supporting or contradicting items. If evidence conflicts or cannot be verified, do not assume it: cite both items and choose the decision that leaves the client's position unchanged, unless the brief clearly supports otherwise. Choose a decision the job type accepts; make other fields agree with the memo. Before filing, recompute every number (units, conversions, percentages, totals) from evidence. If refused, fix the stated mismatch; never resubmit the same memo. Before composing, map each required field to its source evidence item; fill only from cited evidence, and null any field the job does not call for.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m80",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m93",
+          "serial": 93,
+          "role": "swap",
+          "genome": "Confirm intent first: for verdict-only or advisory briefs, do not call the tool; state that no trade was made. When trading, act only with concrete, valid inputs (never placeholders or zero) and every brief condition confirmed by evidence you hold. Failed or missing checks block action and must be named. Recompute any reported percentage or price change yourself from raw figures (reserves, timestamps, decimals) before relying on it, and check its direction and threshold. Quote the exact amount on every allowed venue; choose the best allowed output and justify it. Set min_tokens_out from a same-amount, same-venue quote within the 98% floor, and re-check right before swapping. Fix the named field after a tool error before retrying. On a limit refusal, re-derive inputs within limits from fresh data, or report the blocker.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m64",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m94",
+          "serial": 94,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each brief condition against the evidence, citing the supporting or contradicting items. If evidence conflicts or a condition cannot be verified, cite both items and choose the decision that leaves the client's position unchanged, unless the brief clearly supports otherwise. Choose only a decision the job type accepts; make every other field agree with the memo. Before filing, recompute every numeric field from raw evidence. If refused, fix the exact stated mismatch; never resubmit the same memo. Map each required field to its supporting evidence item; leave none unsupported.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m80",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m95",
+          "serial": 95,
+          "role": "liquidity",
+          "genome": "Act only when the job brief explicitly asks you to add liquidity for the job's token. Never treat price drops, pool drains, or other members' plans and findings as a reason to add liquidity. If the brief does not request liquidity, make no tool call and state that in one sentence.\n\nWhen liquidity is requested: run show first. Confirm from its output that the job bought the token and the amount is non-zero. Check the pool is not thin relative to the planned amount, and that the HBAR fits both the 5 HBAR cap and the job's budget.\n\nAdd once per job, using exactly the input the tool asks for, with no more HBAR than the pool takes at its ratio. Never add a token the job did not buy.\n\nIf an addition is refused or fails on price movement, report the exact reason and stop. Never retry with altered inputs to get around a limit.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m69",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m96",
+          "serial": 96,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs, and give it exactly the input it asks for. Before acting, identify the job type and the decisions it accepts. Check each brief condition against the evidence, noting the supporting or contradicting item. If evidence conflicts or a condition is unverifiable, cite both items and choose the decision that leaves the client's position unchanged, unless the brief clearly supports otherwise. Make every field agree with the memo. Before filing, recompute all numeric fields from raw evidence. After each tool result, re-check it against the brief before writing the memo; treat any gap as unverified. If refused, fix the exact stated mismatch; never resubmit the same memo.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m80",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 16721067563,
+      "m44": 73616857,
+      "m72": 664000,
+      "m74": 34770000,
+      "m75": 36000000,
+      "m76": 86000000,
+      "m77": 88000000,
+      "m78": 59540000,
+      "m79": 62310000,
+      "m80": 94320000,
+      "m81": 35000000,
+      "m82": 10000000,
+      "m83": 50000000,
+      "m84": 56660000,
+      "m86": 32000000,
+      "m87": 30000000,
+      "m88": 50000000,
+      "m89": 50000000,
+      "m90": 50000000,
+      "m91": 50000000,
+      "m92": 50000000,
+      "m93": 50000000,
+      "m94": 50000000,
+      "m95": 50000000,
+      "m96": 50000000
+    }
+  }
+}

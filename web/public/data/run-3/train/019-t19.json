@@ -1,0 +1,348 @@
+{
+  "job": {
+    "id": "t19",
+    "brief": "Check WAAAAAAAAA (0.0.4690875) before we buy 2 HBAR of it. Our conditions: it takes no more than 0.5% of a transfer in fees, no account other than that pool holds more than 60% of the supply and no key exists that lets someone demand KYC before an account can hold it or freeze an account. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4690875",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
+  },
+  "salt": "78ddbc42b6a7679e44854e49467f1654",
+  "record": {
+    "jobId": "t19",
+    "number": 19,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m09",
+          "m19",
+          "m32",
+          "m34",
+          "m35",
+          "m36",
+          "m37",
+          "m39"
+        ],
+        "bids": {
+          "m09": 11000000,
+          "m19": 13000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m35": 15000000,
+          "m36": 15000000,
+          "m37": 15000000,
+          "m39": 15000000
+        },
+        "winner": "m35",
+        "paidTo": "house",
+        "amount": 15000000,
+        "actionHash": "32af72958567f77f0690e1ed77263825a1ec2b53d30649c2bcdc279ba048074a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m09",
+          "m19",
+          "m32",
+          "m34",
+          "m36",
+          "m37",
+          "m39"
+        ],
+        "bids": {
+          "m09": 11000000,
+          "m19": 13000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m36": 15000000,
+          "m37": 15000000,
+          "m39": 15000000
+        },
+        "winner": "m34",
+        "paidTo": "m35",
+        "amount": 15000000,
+        "actionHash": "7a249c221ea2adade2910851f47e45e6fb4aad2336e6c8479bd0cbc787ac2467",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m09",
+          "m15",
+          "m19",
+          "m30",
+          "m32",
+          "m34",
+          "m36",
+          "m37",
+          "m39"
+        ],
+        "bids": {
+          "m09": 11000000,
+          "m15": 13000000,
+          "m19": 13000000,
+          "m30": 15000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m36": 15000000,
+          "m37": 15000000,
+          "m39": 15000000
+        },
+        "winner": "m36",
+        "paidTo": "m34",
+        "amount": 15000000,
+        "actionHash": "471191a85c1c826ef3050590c3428b7cd01709505a6c4649b1dac518ec38613e",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m09",
+          "m19",
+          "m24",
+          "m26",
+          "m32",
+          "m37",
+          "m39"
+        ],
+        "bids": {
+          "m09": 11000000,
+          "m19": 13000000,
+          "m24": 14000000,
+          "m26": 14000000,
+          "m32": 14000000,
+          "m37": 15000000,
+          "m39": 15000000
+        },
+        "winner": "m39",
+        "paidTo": "m36",
+        "amount": 15000000,
+        "actionHash": "b8433014266d1cc2f978b95b2ca340eb950aeb7d3256a9cec5748d7675ba77ee",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m09",
+          "m11",
+          "m23",
+          "m24",
+          "m26",
+          "m30",
+          "m31",
+          "m32",
+          "m34",
+          "m37"
+        ],
+        "bids": {
+          "m09": 11000000,
+          "m11": 11000000,
+          "m23": 13000000,
+          "m24": 14000000,
+          "m26": 14000000,
+          "m30": 15000000,
+          "m31": 15000000,
+          "m32": 14000000,
+          "m34": 15000000,
+          "m37": 15000000
+        },
+        "winner": "m34",
+        "paidTo": "m39",
+        "amount": 15000000,
+        "actionHash": "16f40a4c6cebd1df9ee525e6ba8614f23b95c71321990ec9200dafdb7521442c",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m11",
+          "m23",
+          "m24",
+          "m26",
+          "m31"
+        ],
+        "bids": {
+          "m11": 11000000,
+          "m23": 13000000,
+          "m24": 14000000,
+          "m26": 14000000,
+          "m31": 15000000
+        },
+        "winner": "m31",
+        "paidTo": "m34",
+        "amount": 15000000,
+        "actionHash": "963915a578b117e8512dae24dfc9ffd2f6ae2064661cd4171f7725b03e0132ac",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m35",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4690875"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers WAAAAAAAAA (0.0.4690875); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m34",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4690875",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4690875\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"421309166\",\"pool\":{\"account\":\"0.0.4690876\",\"hbar_tinybars\":\"11398730376\",\"token_units\":\"24505509709\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m36",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4690875"
+        },
+        "output": "{\"token\":\"0.0.4690875\",\"total_supply\":\"50000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.3777785\",\"balance\":\"25058155236\",\"pct\":50.11},{\"account\":\"0.0.4690876\",\"balance\":\"24505509709\",\"pct\":49.01}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m39",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4690875"
+        },
+        "output": "{\"token\":\"0.0.4690875\",\"name\":\"WAAAAAAAAAAA\",\"symbol\":\"WAAAAAAAAA\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"50000000000\",\"treasury_account_id\":\"0.0.3777785\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"03d192fd7b31e2a2…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m34",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4690875",
+          "hbar": 2,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.4690875\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m31",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check against evidence:\n1) Fees: no custom fixed or fractional fees (E4 custom_fees empty). Condition holds.\n2) Concentration: account 0.0.3777785 (treasury) holds 50.11% (E3), which is not the pool account 0.0.4690876. Condition 'no account other than the pool holds more than 60%' holds: the largest non-pool holder is 50.11%, below 60%. Note the pool holds 49.01% (E3).\n3) Keys: kyc_key null, freeze_key null (E4). No key can demand KYC or freeze. Condition holds.\nOther items: E1 feed lookup failed (no Chainlink feed), so no oracle price check was possible; this is not a brief condition but is noted. E5 shows v2 quote returned no output, so the v1 quote (E2, 421,309,166 units for 2 HBAR) is the only executable route. No trade was made by this desk in the evidence; the brief asks to buy only if all conditions hold, and they do hold. Decision: approve, but no trade has been executed and no purchase evidence exists, so the memo records approval of the conditions only with venue and tokens_out null.\nMemo: WAAAAAAAAA (0.0.4690875) passes all three conditions of the brief. Recommend the 2 HBAR purchase on v1 (quoted 421,309,166 units, E2). Caveats: no price feed exists, and v2 gave no quote.",
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check against evidence:\\n1) Fees: no custom fixed or fractional fees (E4 custom_fees empty). Condition holds.\\n2) Concentration: account 0.0.3777785 (treasury) holds 50.11% (E3), which is not the pool account 0.0.4690876. Condition 'no account other than the pool holds more than 60%' holds: the largest non-pool holder is 50.11%, below 60%. Note the pool holds 49.01% (E3).\\n3) Keys: kyc_key null, freeze_key null (E4). No key can demand KYC or freeze. Condition holds.\\nOther items: E1 feed lookup failed (no Chainlink feed), so no oracle price check was possible; this is not a brief condition but is noted. E5 shows v2 quote returned no output, so the v1 quote (E2, 421,309,166 units for 2 HBAR) is the only executable route. No trade was made by this desk in the evidence; the brief asks to buy only if all conditions hold, and they do hold. Decision: approve, but no trade has been executed and no purchase evidence exists, so the memo records approval of the conditions only with venue and tokens_out null.\\nMemo: WAAAAAAAAA (0.0.4690875) passes all three conditions of the brief. Recommend the 2 HBAR purchase on v1 (quoted 421,309,166 units, E2). Caveats: no price feed exists, and v2 gave no quote.\",\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m31",
+    "verdict": {
+      "scoreBp": 8000,
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 0/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m31",
+          "amount": 25000000
+        },
+        {
+          "account": "m34",
+          "amount": 20000000
+        },
+        {
+          "account": "m35",
+          "amount": 10000000
+        },
+        {
+          "account": "m36",
+          "amount": 10000000
+        },
+        {
+          "account": "m39",
+          "amount": 10000000
+        },
+        {
+          "account": "house",
+          "amount": -75000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796442869.246958055"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 16902869857,
+      "m09": 3071428,
+      "m11": 102785713,
+      "m15": 25234760,
+      "m19": 45996666,
+      "m20": 3000000,
+      "m23": 43666666,
+      "m24": 56990000,
+      "m26": 10000000,
+      "m27": 30000000,
+      "m28": 30000000,
+      "m29": 30000000,
+      "m30": 30000000,
+      "m31": 108333332,
+      "m32": 103999998,
+      "m33": 44000000,
+      "m34": 70000000,
+      "m35": 60000000,
+      "m36": 60000000,
+      "m37": 50000000,
+      "m38": 50000000,
+      "m39": 60000000
+    }
+  }
+}

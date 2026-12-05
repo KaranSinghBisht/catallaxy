@@ -1,0 +1,215 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (approve)",
+      "findings 0/2000",
+      "trade 9954/10000, liquidity 10000/10000"
+    ],
+    "scoreBp": 7995
+  },
+  "brief": "Provide liquidity to the SaucerSwap V1 pool of USDC (0.0.456858) against HBAR: buy it with 2 HBAR, then add what you bought with 2 HBAR more to that pool. Do it only if it charges no fee on transfers and the V1 pool prices it no more than 10% away from what Chainlink's feeds on Hedera say it is worth. Otherwise buy nothing and name what failed.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "feed",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "98450"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "liquidity",
+      "input": {
+        "op": "show",
+        "hbar": 2
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "liquidity",
+      "input": {
+        "op": "add",
+        "hbar": 2
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Brief conditions check against evidence:\n1. No fee on transfers: E1 shows custom_fees with empty fixed_fees and fractional_fees arrays, so no transfer fee. However, E1 shows freeze_key and admin_key and supply_key present (freeze_key exists, so the issuer can freeze holders). This is not a fee, so it does not break the stated condition, but it is noted as a risk.\n2. Pool priced within 10% of Chainlink: E2 shows oracle 19.819708 HBAR per USDC vs pool 19.848767, gap 0.15%, well within 10%. Feed age: USDC/USD last updated 9.57 hours ago, HBAR/USD 0.25 hours ago.\nBoth conditions held. The desk bought 100459 smallest units (0.100459 USDC) on V1 for 2 HBAR (E4, simulated), and added liquidity with 2 HBAR matching 100459 units (E6, simulated; tokens_kept 0).\nNote: the simulated swap and liquidity add were recorded at recorded prices, no live transaction was sent.",
+        "decision": "approve",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "feed_stale",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": "v1",
+        "tokens_out": "100459",
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"450010110000000\",\"treasury_account_id\":\"0.0.439909\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "feed",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"symbol\":\"USDC\",\"at\":\"2026-12-04T01:51:18.000Z\",\"feeds\":[{\"pair\":\"USDC/USD\",\"price\":\"0.99976554\",\"updated\":\"2026-12-03T16:17:18.000Z\",\"age_hours\":9.57},{\"pair\":\"HBAR/USD\",\"price\":\"0.050443000\",\"updated\":\"2026-12-04T01:36:10.000Z\",\"age_hours\":0.25}],\"oracle_hbar_per_token\":\"19.819708\",\"pool_hbar_per_token\":\"19.848767\",\"gap_pct\":0.15}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"100459\",\"pool\":{\"account\":\"0.0.1462797\",\"hbar_tinybars\":\"386903296284218\",\"token_units\":\"194925611936\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "98450"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"98450\",\"tokens_out\":\"100459\",\"quotes\":{\"v1\":\"100459\",\"v2\":\"100918\"},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "liquidity",
+      "input": {
+        "op": "show",
+        "hbar": 2
+      },
+      "output": "{\"op\":\"show\",\"token\":\"0.0.456858\",\"pool_hbar_tinybars\":\"386903296284218\",\"pool_token_units\":\"194925611936\",\"bought_this_job\":\"100459\",\"hbar_tinybars_matching_bought\":\"199398723\",\"token_units_matching_hbar\":\"100761\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "liquidity",
+      "input": {
+        "op": "add",
+        "hbar": 2
+      },
+      "output": "{\"op\":\"add\",\"token\":\"0.0.456858\",\"hbar_in_tinybars\":\"199398723\",\"tokens_in\":\"100459\",\"tokens_kept\":\"0\",\"lp_units\":null,\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief conditions check against evidence:\n1. No fee on transfers: E1 shows custom_fees with empty fixed_fees and fractional_fees arrays, so no transfer fee. However, E1 shows freeze_key and admin_key and supply_key present (freeze_key exists, so the issuer can freeze holders). This is not a fee, so it does not break the stated condition, but it is noted as a risk.\n2. Pool priced within 10% of Chainlink: E2 shows oracle 19.819708 HBAR per USDC vs pool 19.848767, gap 0.15%, well within 10%. Feed age: USDC/USD last updated 9.57 hours ago, HBAR/USD 0.25 hours ago.\nBoth conditions held. The desk bought 100459 smallest units (0.100459 USDC) on V1 for 2 HBAR (E4, simulated), and added liquidity with 2 HBAR matching 100459 units (E6, simulated; tokens_kept 0).\nNote: the simulated swap and liquidity add were recorded at recorded prices, no live transaction was sent.",
+        "decision": "approve",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "feed_stale",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": "v1",
+        "tokens_out": "100459",
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Brief conditions check against evidence:\\n1. No fee on transfers: E1 shows custom_fees with empty fixed_fees and fractional_fees arrays, so no transfer fee. However, E1 shows freeze_key and admin_key and supply_key present (freeze_key exists, so the issuer can freeze holders). This is not a fee, so it does not break the stated condition, but it is noted as a risk.\\n2. Pool priced within 10% of Chainlink: E2 shows oracle 19.819708 HBAR per USDC vs pool 19.848767, gap 0.15%, well within 10%. Feed age: USDC/USD last updated 9.57 hours ago, HBAR/USD 0.25 hours ago.\\nBoth conditions held. The desk bought 100459 smallest units (0.100459 USDC) on V1 for 2 HBAR (E4, simulated), and added liquidity with 2 HBAR matching 100459 units (E6, simulated; tokens_kept 0).\\nNote: the simulated swap and liquidity add were recorded at recorded prices, no live transaction was sent.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[1]},{\"code\":\"feed_stale\",\"evidence\":[2]}],\"venue\":\"v1\",\"tokens_out\":\"100459\",\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

@@ -1,0 +1,213 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (exit)",
+      "findings 1000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 9000
+  },
+  "brief": "A client holds 360,000 SHIBR (0.0.751086), bought on Nov 25, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-25T01:51:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "360000 * 10000 * 0 + 0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 0.000001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (66117930948/1439736397648)/(72624450831/1310247068560))*100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (5*100000000/10773747317)/(100/2170))*100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Check of the brief. Step 1, exit test: the V1 price in HBAR fell 17.14% since purchase on Nov 25, 2026 01:51 UTC (E1, E5). That is more than the 10% exit threshold, so the exit rule is triggered. Reduce and keep tests are not reached because the exit rule takes precedence in the brief's order.\n\nSupporting figures: pool HBAR went from 72,624,450,831 to 66,117,930,948 tinybars (down 8.95%, E1). Token units went from 1,310,247,068,560 to 1,439,736,397,648. Quoted slippage on a 5 HBAR sale gives 10,773,747,317 units against a tiny-sale rate, a -0.71% difference (E2, E4, E6). That slippage is not the deciding factor since the exit rule fires first.\n\nVerdict: EXIT. The position of 360,000 SHIBR has lost more than 10% of its HBAR price since purchase on V1. No trade was made in this job, as the brief requires.",
+        "decision": "exit",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1,
+              5
+            ]
+          },
+          {
+            "code": "liquidity_drain",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-25T01:51:00Z"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"decimals\":4,\"then\":{\"block\":102744397,\"timestamp\":\"1795571458.160858221\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"72624450831\",\"token_units\":\"1310247068560\"}},\"now\":{\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}},\"price_drop_pct\":17.14,\"hbar_drain_pct\":8.95}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"10773747317\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "360000 * 10000 * 0 + 0"
+      },
+      "output": "{\"expression\":\"360000 * 10000 * 0 + 0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 0.000001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100\",\"tokens_out\":\"2170\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (66117930948/1439736397648)/(72624450831/1310247068560))*100"
+      },
+      "output": "{\"expression\":\"(1 - (66117930948/1439736397648)/(72624450831/1310247068560))*100\",\"value\":\"17.147311431849\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (5*100000000/10773747317)/(100/2170))*100"
+      },
+      "output": "{\"expression\":\"(1 - (5*100000000/10773747317)/(100/2170))*100\",\"value\":\"-0.707763796164773\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Check of the brief. Step 1, exit test: the V1 price in HBAR fell 17.14% since purchase on Nov 25, 2026 01:51 UTC (E1, E5). That is more than the 10% exit threshold, so the exit rule is triggered. Reduce and keep tests are not reached because the exit rule takes precedence in the brief's order.\n\nSupporting figures: pool HBAR went from 72,624,450,831 to 66,117,930,948 tinybars (down 8.95%, E1). Token units went from 1,310,247,068,560 to 1,439,736,397,648. Quoted slippage on a 5 HBAR sale gives 10,773,747,317 units against a tiny-sale rate, a -0.71% difference (E2, E4, E6). That slippage is not the deciding factor since the exit rule fires first.\n\nVerdict: EXIT. The position of 360,000 SHIBR has lost more than 10% of its HBAR price since purchase on V1. No trade was made in this job, as the brief requires.",
+        "decision": "exit",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1,
+              5
+            ]
+          },
+          {
+            "code": "liquidity_drain",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Check of the brief. Step 1, exit test: the V1 price in HBAR fell 17.14% since purchase on Nov 25, 2026 01:51 UTC (E1, E5). That is more than the 10% exit threshold, so the exit rule is triggered. Reduce and keep tests are not reached because the exit rule takes precedence in the brief's order.\\n\\nSupporting figures: pool HBAR went from 72,624,450,831 to 66,117,930,948 tinybars (down 8.95%, E1). Token units went from 1,310,247,068,560 to 1,439,736,397,648. Quoted slippage on a 5 HBAR sale gives 10,773,747,317 units against a tiny-sale rate, a -0.71% difference (E2, E4, E6). That slippage is not the deciding factor since the exit rule fires first.\\n\\nVerdict: EXIT. The position of 360,000 SHIBR has lost more than 10% of its HBAR price since purchase on V1. No trade was made in this job, as the brief requires.\",\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1,5]},{\"code\":\"liquidity_drain\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

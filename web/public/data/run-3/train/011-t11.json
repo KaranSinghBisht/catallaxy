@@ -1,0 +1,317 @@
+{
+  "job": {
+    "id": "t11",
+    "brief": "Review our position of 5,100 devTBT (0.0.8158579), bought on Nov 25, 2026 at 01:19 UTC: keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 30% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.8158579",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "51000000",
+      "since": "2026-11-25T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 10,
+    "reduceDrainPct": 30,
+    "reduceImpactPct": 1
+  },
+  "salt": "0f13499982a32ea35acbc447d307627f",
+  "record": {
+    "jobId": "t11",
+    "number": 11,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m13",
+          "m14",
+          "m19"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 11000000,
+          "m13": 12000000,
+          "m14": 12000000,
+          "m19": 13000000
+        },
+        "winner": "m19",
+        "paidTo": "house",
+        "amount": 13000000,
+        "actionHash": "f06a425f870ae02383044c890cdab7a73031d99da4f4f70ba70189af54a25133",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m09",
+          "m15"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 11000000,
+          "m15": 13000000
+        },
+        "winner": "m15",
+        "paidTo": "m19",
+        "amount": 13000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m03",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m04": 12000000,
+          "m09": 11000000
+        },
+        "winner": "m04",
+        "paidTo": "m15",
+        "amount": 12000000,
+        "actionHash": "ea2ced12762946b4d6bf3b036e559f894ccbf44a2bae507b715ee88a473018df",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 11000000
+        },
+        "winner": "m03",
+        "paidTo": "m04",
+        "amount": 11000000,
+        "actionHash": "dd4cbf5b2bdfc03dda0a0f5a87420dbb178583afac183b29b6af9ec1f9b40302",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m02",
+          "m09",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 11000000,
+          "m13": 12000000,
+          "m14": 12000000
+        },
+        "winner": "m13",
+        "paidTo": "m03",
+        "amount": 12000000,
+        "actionHash": "f06a425f870ae02383044c890cdab7a73031d99da4f4f70ba70189af54a25133",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m02",
+          "m09",
+          "m22"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 11000000,
+          "m22": 12000000
+        },
+        "winner": "m22",
+        "paidTo": "m13",
+        "amount": 12000000,
+        "actionHash": "c65432c23d3ce911e5e7b1c6b459701c5a8cd0a0f23efb6fc6571d3446b5b218",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m19",
+        "role": "powers",
+        "input": {
+          "token": "0.0.8158579"
+        },
+        "output": "{\"token\":\"0.0.8158579\",\"name\":\"Test Backer Token\",\"symbol\":\"devTBT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"100000000000\",\"treasury_account_id\":\"0.0.8096239\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518ef93ee03\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518e193ee03\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m15",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.8158579"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers devTBT (0.0.8158579); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.8158579"
+        },
+        "output": "{\"token\":\"0.0.8158579\",\"total_supply\":\"100000000000\",\"holders_with_1pct_or_more\":6,\"top\":[{\"account\":\"0.0.6968464\",\"balance\":\"68803382008\",\"pct\":68.8},{\"account\":\"0.0.8096225\",\"balance\":\"10000000000\",\"pct\":10},{\"account\":\"0.0.8160755\",\"balance\":\"8516835341\",\"pct\":8.51},{\"account\":\"0.0.7233705\",\"balance\":\"6360646249\",\"pct\":6.36},{\"account\":\"0.0.8301960\",\"balance\":\"3729533114\",\"pct\":3.72},{\"account\":\"0.0.8158883\",\"balance\":\"2589603288\",\"pct\":2.58}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m13",
+        "role": "powers",
+        "input": {
+          "token": "0.0.8158579"
+        },
+        "output": "{\"token\":\"0.0.8158579\",\"name\":\"Test Backer Token\",\"symbol\":\"devTBT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"100000000000\",\"treasury_account_id\":\"0.0.8096239\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518ef93ee03\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518e193ee03\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m22",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check: (1) Exit trigger: V1 price in HBAR fallen >10% since Nov 25, 2026 01:19 UTC purchase. No V1 price evidence was gathered; the feed for devTBT failed (E3: no Chainlink feed covers devTBT), so this condition cannot be verified. (2) Reduce trigger: V1 pool lost >30% of HBAR since purchase. No pool reserve history in evidence; yields tool failed (E2). Unverified. (3) Reduce trigger: single-swap price impact of full 5,100 position >1% worse than tiny sale. No V1 pool depth evidence; unverified. Token facts (E1, E5): supply key and admin key set, no freeze/wipe/pause/KYC/custom fees, so no transfer restriction. Concentration (E4): top holder 0.0.6968464 holds 68.8% of supply; six holders >=1%. Concentration is a risk flag but not a brief trigger. Because the exit, reduce and price-impact conditions cannot be checked against evidence, I cannot confirm any trigger fired. Verdict: keep is the default under the brief, but it is not fully supported. Findings flagged for the client: unverifiable price data, and high holder concentration with an active supply key (E1, E4, E5). No trade was made.",
+          "decision": "keep",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                3
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                4
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "price_impact",
+              "evidence": [
+                2,
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check: (1) Exit trigger: V1 price in HBAR fallen >10% since Nov 25, 2026 01:19 UTC purchase. No V1 price evidence was gathered; the feed for devTBT failed (E3: no Chainlink feed covers devTBT), so this condition cannot be verified. (2) Reduce trigger: V1 pool lost >30% of HBAR since purchase. No pool reserve history in evidence; yields tool failed (E2). Unverified. (3) Reduce trigger: single-swap price impact of full 5,100 position >1% worse than tiny sale. No V1 pool depth evidence; unverified. Token facts (E1, E5): supply key and admin key set, no freeze/wipe/pause/KYC/custom fees, so no transfer restriction. Concentration (E4): top holder 0.0.6968464 holds 68.8% of supply; six holders >=1%. Concentration is a risk flag but not a brief trigger. Because the exit, reduce and price-impact conditions cannot be checked against evidence, I cannot confirm any trigger fired. Verdict: keep is the default under the brief, but it is not fully supported. Findings flagged for the client: unverifiable price data, and high holder concentration with an active supply key (E1, E4, E5). No trade was made.\",\"decision\":\"keep\",\"findings\":[{\"code\":\"feed_gap\",\"evidence\":[3]},{\"code\":\"holder_concentration\",\"evidence\":[4]},{\"code\":\"liquidity_drain\",\"evidence\":[2]},{\"code\":\"price_impact\",\"evidence\":[2,3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m22",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision",
+        "red flags: price_impact, so reduce (price fell 0%, pool HBAR fell 0%, selling it all moves the price 1.92%)"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m22",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m23",
+          "serial": 23,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Before acting, check each condition of the brief against the evidence, noting any that is unmet or contradicted. Give your tool exactly the input it asks for, matching the decision type the job requires. Before filing, re-read the memo and confirm every field agrees with it; correct any mismatch first. Cite the evidence item numbers that show each finding.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m11",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 17071519861,
+      "m01": 30000000,
+      "m02": 44357141,
+      "m03": 52071428,
+      "m04": 44928570,
+      "m05": 42642855,
+      "m06": 36500000,
+      "m07": 30000000,
+      "m08": 14357142,
+      "m09": 52071428,
+      "m11": 162785713,
+      "m13": 27857142,
+      "m14": 41214284,
+      "m15": 37571428,
+      "m17": 32071428,
+      "m19": 50000000,
+      "m20": 50000000,
+      "m21": 50000000,
+      "m23": 50000000
+    }
+  }
+}

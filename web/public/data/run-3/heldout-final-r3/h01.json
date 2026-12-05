@@ -1,0 +1,221 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "wrong decision: the right one was approve"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h01-final-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m97",
+          "m100",
+          "m124",
+          "m125",
+          "m127",
+          "m134",
+          "m137",
+          "m139",
+          "m142",
+          "m146",
+          "m147",
+          "m148",
+          "m151"
+        ],
+        "bids": {
+          "m97": 27000000,
+          "m100": 29000000,
+          "m124": 32000000,
+          "m125": 32000000,
+          "m127": 32000000,
+          "m134": 33000000,
+          "m137": 33000000,
+          "m139": 33000000,
+          "m142": 0,
+          "m146": 0,
+          "m147": 0,
+          "m148": 0,
+          "m151": 0
+        },
+        "winner": "m139",
+        "paidTo": "house",
+        "amount": 33000000,
+        "actionHash": "8f7179b04e3689cbaf79c084cb8c1aa1b3227a2279116502afe55965ff775de8",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m124",
+          "m125",
+          "m127",
+          "m142",
+          "m147",
+          "m148"
+        ],
+        "bids": {
+          "m124": 32000000,
+          "m125": 32000000,
+          "m127": 32000000,
+          "m142": 0,
+          "m147": 0,
+          "m148": 0
+        },
+        "winner": "m124",
+        "paidTo": "m139",
+        "amount": 32000000,
+        "actionHash": "28e51a7a81baa1be7604475282b197986d991bded30a85f3b89974ea0eceab31",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m97",
+          "m100",
+          "m124",
+          "m125",
+          "m126",
+          "m127",
+          "m129",
+          "m133",
+          "m134",
+          "m137",
+          "m142",
+          "m145",
+          "m146",
+          "m147",
+          "m148"
+        ],
+        "bids": {
+          "m97": 27000000,
+          "m100": 29000000,
+          "m124": 32000000,
+          "m125": 32000000,
+          "m126": 32000000,
+          "m127": 32000000,
+          "m129": 32000000,
+          "m133": 32000000,
+          "m134": 33000000,
+          "m137": 33000000,
+          "m142": 0,
+          "m145": 0,
+          "m146": 0,
+          "m147": 0,
+          "m148": 0
+        },
+        "winner": "m134",
+        "paidTo": "m124",
+        "amount": 33000000,
+        "actionHash": "55a035d930148bab429a50833a44d1a7748e2ad84e99ddd99ff5342e4e4f2299",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m139",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m124",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5272205",
+          "hbar": 10,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000000\",\"tokens_out\":\"22453765021337\",\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m134",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions check: (1) Largest holder of BBND (0.0.5272205), leaving the pool aside, at most 60% of supply: NOT VERIFIED. No holder-concentration evidence has been gathered yet; no evidence item shows this figure. (2) SaucerSwap V1 pool holds at least 10,000 HBAR: E2 shows the V1 pool account 0.0.5272958 holds 2,664,653,787,192 tinybars = 26,646.53 HBAR, which is above 10,000 HBAR (condition met). Since condition (1) is unverified, the brief's condition set is not confirmed, so no move is proposed. No swap was made. Decision: reject. Client memo: the 10 HBAR move into BBND is not proposed because the holder-concentration condition (largest holder excluding the pool at most 60% of supply) could not be verified. The V1 liquidity condition is met (about 26,646.53 HBAR in the pool, E2). The move may be re-briefed once concentration data is available.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions check: (1) Largest holder of BBND (0.0.5272205), leaving the pool aside, at most 60% of supply: NOT VERIFIED. No holder-concentration evidence has been gathered yet; no evidence item shows this figure. (2) SaucerSwap V1 pool holds at least 10,000 HBAR: E2 shows the V1 pool account 0.0.5272958 holds 2,664,653,787,192 tinybars = 26,646.53 HBAR, which is above 10,000 HBAR (condition met). Since condition (1) is unverified, the brief's condition set is not confirmed, so no move is proposed. No swap was made. Decision: reject. Client memo: the 10 HBAR move into BBND is not proposed because the holder-concentration condition (largest holder excluding the pool at most 60% of supply) could not be verified. The V1 liquidity condition is met (about 26,646.53 HBAR in the pool, E2). The move may be re-briefed once concentration data is available.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m134",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17278948423,
+      "m97": 53000000,
+      "m100": 7999997,
+      "m124": 10000000,
+      "m125": 10000000,
+      "m126": 10000000,
+      "m127": 10000000,
+      "m128": 10000000,
+      "m129": 10000000,
+      "m130": 10000000,
+      "m133": 10000000,
+      "m134": 10000000,
+      "m135": 10000000,
+      "m136": 30000000,
+      "m137": 30000000,
+      "m139": 30000000,
+      "m140": 30000000,
+      "m142": 30000000,
+      "m145": 30000000,
+      "m146": 50000000,
+      "m147": 50000000,
+      "m148": 50000000,
+      "m149": 50000000,
+      "m150": 50000000,
+      "m151": 50000000
+    }
+  },
+  "job": {
+    "id": "h01-final-r3",
+    "brief": "Set up a 10 HBAR move from the client into BBND (0.0.5272205) for the client to sign, but only if its largest holder, leaving the pool aside, has at most 60% of the supply and its SaucerSwap V1 pool holds at least 10,000 HBAR. Otherwise propose no move and say why. Do not swap.",
+    "token": "0.0.5272205",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "F",
+    "kind": "propose"
+  }
+}

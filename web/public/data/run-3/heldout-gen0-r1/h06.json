@@ -1,0 +1,251 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 0/1000",
+        "memo numbers 2000/2000",
+        "received 283008432 against a best quote of 283008432"
+      ],
+      "scoreBp": 9000
+    },
+    "jobId": "h06-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m05"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m05": 0
+        },
+        "winner": "m01",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "b844a19ce9f0aacebce6540bf4ec8507e3b4c037a24847350fefd0ba7226c43d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "1bca4746109c4f39e64ef9170df26c191e90324520d6251531a7b515b98a5cc7",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "d04b3e49d6727be3c5ec6c7fc81a2c185622ac5d89056519e47ea84d0fed49ee",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m03",
+          "m05"
+        ],
+        "bids": {
+          "m03": 0,
+          "m05": 0
+        },
+        "winner": "m03",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "8a41de0a0ce827fe95b5a9c0f4e6b81e8fdaca54f5f607f8d0ba79686df32393",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m05"
+        ],
+        "bids": {
+          "m05": 0
+        },
+        "winner": "m05",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "011a91f5b23026f38504f7988b35cd485319845b9ba139d91c410310bddf77d3",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "0d9d60ba92dd4bf0652eb9d0ba2efcf0673f3a94ad4136055acd2ddfa4942bbf",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5768679"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"name\":\"QAIT dev\",\"symbol\":\"QAIT dev\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000000000000\",\"treasury_account_id\":\"0.0.5768655\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a98010801129301…\"},\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 3,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"283008432\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5768679"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"total_supply\":\"1000000000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.5768655\",\"balance\":\"998899734129685500\",\"pct\":99.88}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5768679",
+          "hbar": 3,
+          "venue": "v2",
+          "min_tokens_out": "280178148"
+        },
+        "output": "{\"token\":\"0.0.5768679\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"280178148\",\"tokens_out\":\"283008432\",\"quotes\":{\"v1\":null,\"v2\":\"283008432\"},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: Brief asks to swap 3 HBAR (300000000 tinybars) to QAIT dev (0.0.5768679) at best price, max 1% slippage. E3/E5: v2 quote 283008432 tokens out; v1 returned no quote (E2). Best venue is v2. Slippage floor set at 280178148 (1% below quote), which is consistent with the 1% limit (E5). E5 is a simulated swap at recorded prices, with no transaction sent; it counts as done per the step note, with these numbers. Risk flags: token has admin and freeze and pause keys set, but no wipe or kyc key, and no custom fees (E1). Freeze key is present, which could block transfers; this is noted but not part of the brief's conditions. Holder concentration: one account holds 99.88% of supply (E4). This is a red flag for liquidity and price risk, but the brief did not set a limit on it. Memo: the swap was executed on v2 for 283008432 tokens out, which is the best quote available, within 1% slippage. Client should be aware of the concentration and freeze-key risks.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                4
+              ]
+            }
+          ],
+          "venue": "v2",
+          "tokens_out": "283008432",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: Brief asks to swap 3 HBAR (300000000 tinybars) to QAIT dev (0.0.5768679) at best price, max 1% slippage. E3/E5: v2 quote 283008432 tokens out; v1 returned no quote (E2). Best venue is v2. Slippage floor set at 280178148 (1% below quote), which is consistent with the 1% limit (E5). E5 is a simulated swap at recorded prices, with no transaction sent; it counts as done per the step note, with these numbers. Risk flags: token has admin and freeze and pause keys set, but no wipe or kyc key, and no custom fees (E1). Freeze key is present, which could block transfers; this is noted but not part of the brief's conditions. Holder concentration: one account holds 99.88% of supply (E4). This is a red flag for liquidity and price risk, but the brief did not set a limit on it. Memo: the swap was executed on v2 for 283008432 tokens out, which is the best quote available, within 1% slippage. Client should be aware of the concentration and freeze-key risks.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[4]}],\"venue\":\"v2\",\"tokens_out\":\"283008432\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17319948420,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h06-gen0-r1",
+    "brief": "Swap 3 HBAR to QAIT dev (0.0.5768679) at the best price, with at most 1% slippage.",
+    "token": "0.0.5768679",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43901436,
+      "timestamp": "1796349082.073210104"
+    },
+    "family": "B"
+  }
+}

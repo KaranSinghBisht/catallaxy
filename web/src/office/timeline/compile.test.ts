@@ -97,7 +97,7 @@ describe("compileTimeline on run-2", () => {
 });
 
 describe("compileTimeline on the other published runs", () => {
-  it.each(["run-1", "sample-3"])("compiles %s and conserves its money", async (name) => {
+  it.each(["run-1", "run-3", "sample-3"])("compiles %s and conserves its money", async (name) => {
     const other = compileTimeline(await loadPublished(name));
     expect(other.jobs.length).toBeGreaterThan(0);
     other.jobs.forEach((job, index) => {

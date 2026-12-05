@@ -1,0 +1,320 @@
+{
+  "verdict": {
+    "notes": [
+      "the plan earns 3.86% a year, 100.00% of the best allowed",
+      "plan 8000/8000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Put 250 HBAR to work for a month, in pools from the desk's list. Nothing the issuer can freeze: no pool holding a token with a freeze key. Leave 30% or more unplaced, as cash. Count only yield paid in trading fees or interest, not reward tokens. Answer with the split in whole percent; keep any rest as cash. Do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "yields",
+      "input": {
+        "sort_by": "fees"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "powers",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "powers",
+      "input": {
+        "token": "0.0.1456986"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "powers",
+      "input": {
+        "token": "0.0.1460200"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "powers",
+      "input": {
+        "token": "0.0.3716059"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "powers",
+      "input": {
+        "token": "0.0.731861"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: place 250 HBAR for a month in desk-listed pools, no pool holding a token with a freeze key, keep at least 30% as cash, count only fee/interest yield, no trades.\n\nCheck against evidence:\n- USDC (0.0.456858) has a freeze key (E2), so every pool containing USDC is excluded: isle-finance USDC (E1 pool 69f3d1b3), USDC-HBAR (fd41363a), isle USDC 6ecd5969 (0% anyway), USDC-SAUCE (bb5fb8d1), and the USDT0 pool is outside the USDC exclusion but its token 0.0.10282787 was not checked for freeze keys, so it is excluded as unverified.\n- SAUCE (0.0.731861) has no freeze key (E6). WHBAR (E3) and xSAUCE (E4) have no freeze key. DOVU (E5) has no freeze key. HBAR is native.\n- Pools without freeze-key tokens and with fee yield: HBAR-DOVU (0.0.1456986 + 0.0.3716059), fee 5.507%; HBAR-SENTX (0.0.2672057 not checked, so excluded as unverified); HSUITE-HBAR (0.0.786931 not checked, excluded); HBAR-PACK (0.0.4794920 not checked, excluded); SAUCE-HBAR d88fe316 fee 0.432%; HBAR-BSL (0.0.4431990 not checked, excluded); HBAR-XSAUCE fee 0.230%; SAUCE-HBARX (0.0.834116 not checked, excluded); HBAR-STEAM (0.0.3210123 not checked, excluded); HBARX-HBAR fee 0.004%; HST-HBAR (0.0.968069 not checked, excluded); SAUCE-XSAUCE fee 0.002%.\n\nOnly pools with fully verified tokens are HBAR-DOVU, SAUCE-HBAR (d88fe316), HBAR-XSAUCE, SAUCE-XSAUCE, and HBARX-HBAR (HBARX 0.0.834116 unverified, so excluded). Verified fee yields: HBAR-DOVU 5.507%, SAUCE-HBAR 0.432%, HBAR-XSAUCE 0.230%, SAUCE-XSAUCE 0.002%.\n\nAllocation: the cash floor is 30%, so at most 70% can be placed. Best verified pool is HBAR-DOVU (E1, 5.507% fee yield, TVL $60.6k, DOVU has no freeze key per E5). Place 70% in HBAR-DOVU, keep 30% as cash. Note the pool's rewards are excluded from the count, and the fee yield is the basis.\n\nDecision: place. Only the 70% HBAR-DOVU split is recommended; nothing traded.",
+        "decision": "place",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": [
+          {
+            "pool": "25280848-1b55-488e-b9af-925c8330e8de",
+            "pct": 70,
+            "evidence": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "pool": "cash",
+            "pct": 30,
+            "evidence": []
+          }
+        ]
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: place 250 HBAR for a month in desk-listed pools; no pool holding a token with a freeze key; keep at least 30% as cash; count only fee/interest yield; no trades.\n\nChecks against evidence:\n- USDC (0.0.456858) has a freeze key (E2). Every pool containing USDC is excluded: isle USDC 69f3d1b3 (E1), USDC-HBAR fd41363a, USDC-SAUCE bb5fb8d1, isle USDC 6ecd5969 (0% anyway).\n- USDT0 pool 0bf189d7: token 0.0.10282787 not checked for freeze key, so excluded as unverified.\n- HBAR-DOVU (25280848): WHBAR (E3) has no freeze key; DOVU (E5) has no freeze key. Fee yield 5.507% (E1). Eligible.\n- SAUCE-HBAR (d88fe316): WHBAR and SAUCE (E6) have no freeze key. Fee yield 0.432% (E1). Eligible.\n- HBAR-XSAUCE (a95e97ec): WHBAR and xSAUCE (E4) have no freeze key. Fee yield 0.230% (E1). Eligible.\n- SAUCE-XSAUCE (61b8ca39): fee yield 0.002% (E1). Eligible but negligible.\n- HBARX-HBAR, HBAR-SENTX, HSUITE-HBAR, HBAR-PACK, HBAR-BSL, SAUCE-HBARX, HBAR-STEAM, HST-HBAR: second token not checked for freeze keys, excluded as unverified.\n- Cash floor 30%, so at most 70% placed. Best verified fee yield is HBAR-DOVU, so 70% goes there and 30% stays as cash.\n\nMemo: place 70% in HBAR-DOVU (fee yield 5.507%, TVL $60.6k, no freeze key on either token), 30% cash. Reward tokens excluded from the yield count. Nothing traded.",
+        "decision": "place",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": [
+          {
+            "pool": "25280848-1b55-488e-b9af-925c8330e8de",
+            "pct": 70,
+            "evidence": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "pool": "cash",
+            "pct": 30,
+            "evidence": []
+          }
+        ]
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "yields",
+      "input": {
+        "sort_by": "fees"
+      },
+      "output": "{\"pools\":[{\"pool\":\"69f3d1b3-aa9f-4ef9-9b4d-e8ce652c4430\",\"project\":\"isle-finance\",\"symbol\":\"USDC\",\"tokens\":[\"0.0.456858\"],\"exposure\":\"single\",\"tvl_usd\":533290,\"apy_pct\":32.37,\"fees_pct\":32.37,\"rewards_pct\":0,\"recorded\":\"2026-12-03T23:01:05.579Z\"},{\"pool\":\"25280848-1b55-488e-b9af-925c8330e8de\",\"project\":\"saucerswap-v1\",\"symbol\":\"HBAR-DOVU\",\"tokens\":[\"0.0.1456986\",\"0.0.3716059\"],\"exposure\":\"multi\",\"tvl_usd\":60605,\"apy_pct\":11.67612,\"fees_pct\":5.50739,\"rewards_pct\":6.16873,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"30896782-dece-49e5-8069-ee92d1b9b17d\",\"project\":\"saucerswap-v1\",\"symbol\":\"HBAR-SENTX\",\"tokens\":[\"0.0.1456986\",\"0.0.2672057\"],\"exposure\":\"multi\",\"tvl_usd\":24366,\"apy_pct\":4.98513,\"fees_pct\":3.27295,\"rewards_pct\":1.71218,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"3533aeb4-60d5-4f56-af72-c3f409d6e7b9\",\"project\":\"saucerswap-v1\",\"symbol\":\"HSUITE-HBAR\",\"tokens\":[\"0.0.786931\",\"0.0.1456986\"],\"exposure\":\"multi\",\"tvl_usd\":18575,\"apy_pct\":14.667,\"fees_pct\":3.00067,\"rewards_pct\":11.66633,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"fd41363a-f064-4e74-b710-ee2b3658c32b\",\"project\":\"saucerswap-v1\",\"symbol\":\"USDC-HBAR\",\"tokens\":[\"0.0.456858\",\"0.0.1456986\"],\"exposure\":\"multi\",\"tvl_usd\":386052,\"apy_pct\":4.74115,\"fees_pct\":2.42241,\"rewards_pct\":2.31873,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"e66c78f8-4152-4454-82c4-d8fe294bd808\",\"project\":\"saucerswap-v1\",\"symbol\":\"HBAR-PACK\",\"tokens\":[\"0.0.1456986\",\"0.0.4794920\"],\"exposure\":\"multi\",\"tvl_usd\":27611,\"apy_pct\":7.69873,\"fees_pct\":1.18545,\"rewards_pct\":6.51328,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"bb5fb8d1-5ac9-4e53-9144-e52c1261ba68\",\"project\":\"saucerswap-v1\",\"symbol\":\"USDC-SAUCE\",\"tokens\":[\"0.0.456858\",\"0.0.731861\"],\"exposure\":\"multi\",\"tvl_usd\":18887,\"apy_pct\":7.64914,\"fees_pct\":0.80812,\"rewards_pct\":6.84102,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"0bf189d7-d9b5-5df8-8575-44cb99510556\",\"project\":\"isle-finance\",\"symbol\":\"USDT0\",\"tokens\":[\"0.0.10282787\"],\"exposure\":\"single\",\"tvl_usd\":10000,\"apy_pct\":0.5,\"fees_pct\":0.5,\"rewards_pct\":0,\"recorded\":\"2026-12-03T23:01:05.579Z\"},{\"pool\":\"d88fe316-2ed0-4dd1-b205-739be5aa5814\",\"project\":\"saucerswap-v1\",\"symbol\":\"SAUCE-HBAR\",\"tokens\":[\"0.0.731861\",\"0.0.1456986\"],\"exposure\":\"multi\",\"tvl_usd\":485336,\"apy_pct\":6.09827,\"fees_pct\":0.43155,\"rewards_pct\":5.66672,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"6feebe09-921c-4f77-805e-2cd57c736b8f\",\"project\":\"saucerswap-v1\",\"symbol\":\"HBAR-BSL\",\"tokens\":[\"0.0.1456986\",\"0.0.4431990\"],\"exposure\":\"multi\",\"tvl_usd\":11975,\"apy_pct\":7.72017,\"fees_pct\":0.41384,\"rewards_pct\":7.30633,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"a95e97ec-4ed8-4ebc-8dae-2f776d83cdfa\",\"project\":\"saucerswap-v1\",\"symbol\":\"HBAR-XSAUCE\",\"tokens\":[\"0.0.1456986\",\"0.0.1460200\"],\"exposure\":\"multi\",\"tvl_usd\":164941,\"apy_pct\":1.04071,\"fees_pct\":0.23033,\"rewards_pct\":0.81038,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"5d93005f-520f-4471-8404-7458dbad194b\",\"project\":\"saucerswap-v1\",\"symbol\":\"SAUCE-HBARX\",\"tokens\":[\"0.0.731861\",\"0.0.834116\"],\"exposure\":\"multi\",\"tvl_usd\":28156,\"apy_pct\":0.03873,\"fees_pct\":0.03873,\"rewards_pct\":0,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"e2e37451-cc2c-43ee-9d01-55c985087b82\",\"project\":\"saucerswap-v1\",\"symbol\":\"HBAR-STEAM\",\"tokens\":[\"0.0.1456986\",\"0.0.3210123\"],\"exposure\":\"multi\",\"tvl_usd\":11774,\"apy_pct\":3.94799,\"fees_pct\":0.02618,\"rewards_pct\":3.92181,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"9aef43ba-4be9-4958-a186-ba03ac45e3c4\",\"project\":\"saucerswap-v1\",\"symbol\":\"HBARX-HBAR\",\"tokens\":[\"0.0.834116\",\"0.0.1456986\"],\"exposure\":\"multi\",\"tvl_usd\":174870,\"apy_pct\":0.00394,\"fees_pct\":0.00394,\"rewards_pct\":0,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"78599397-ade5-4f09-9957-67e2c28a948d\",\"project\":\"saucerswap-v1\",\"symbol\":\"HST-HBAR\",\"tokens\":[\"0.0.968069\",\"0.0.1456986\"],\"exposure\":\"multi\",\"tvl_usd\":22155,\"apy_pct\":2.70869,\"fees_pct\":0.00285,\"rewards_pct\":2.70584,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"61b8ca39-fd51-47bd-bc62-8cf83fc6f6f7\",\"project\":\"saucerswap-v1\",\"symbol\":\"SAUCE-XSAUCE\",\"tokens\":[\"0.0.731861\",\"0.0.1460200\"],\"exposure\":\"multi\",\"tvl_usd\":51465,\"apy_pct\":0.00191,\"fees_pct\":0.00191,\"rewards_pct\":0,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"4e121579-4721-4730-a838-0642ae542c43\",\"project\":\"saucerswap-v1\",\"symbol\":\"SAUCE-HBAR\",\"tokens\":[\"0.0.731861\",\"0.0.1062664\"],\"exposure\":\"multi\",\"tvl_usd\":12971,\"apy_pct\":0,\"fees_pct\":0,\"rewards_pct\":0,\"recorded\":\"2026-12-03T23:01:36.872Z\"},{\"pool\":\"6ecd5969-737d-4e09-95e5-72561e63e911\",\"project\":\"isle-finance\",\"symbol\":\"USDC\",\"tokens\":[\"0.0.456858\"],\"exposure\":\"single\",\"tvl_usd\":418814,\"apy_pct\":0,\"fees_pct\":0,\"rewards_pct\":0,\"recorded\":\"2026-12-03T23:01:05.579Z\"}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"450010110000000\",\"treasury_account_id\":\"0.0.439909\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.1456986"
+      },
+      "output": "{\"token\":\"0.0.1456986\",\"name\":\"Wrapped Hbar\",\"symbol\":\"WHBAR\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"22473582294909288\",\"treasury_account_id\":\"0.0.1456985\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0418d9f658\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.1460200"
+      },
+      "output": "{\"token\":\"0.0.1460200\",\"name\":\"xSAUCE\",\"symbol\":\"XSAUCE\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"377732179155712\",\"treasury_account_id\":\"0.0.1460199\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0418e78f59\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.3716059"
+      },
+      "output": "{\"token\":\"0.0.3716059\",\"name\":\"Dovu\",\"symbol\":\"DOVU\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000000000000\",\"treasury_account_id\":\"0.0.610168\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.731861"
+      },
+      "output": "{\"token\":\"0.0.731861\",\"name\":\"SAUCE\",\"symbol\":\"SAUCE\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"934451998917783\",\"treasury_account_id\":\"0.0.1077627\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"0636cfc5037af7d2…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0418fbe241\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: place 250 HBAR for a month in desk-listed pools, no pool holding a token with a freeze key, keep at least 30% as cash, count only fee/interest yield, no trades.\n\nCheck against evidence:\n- USDC (0.0.456858) has a freeze key (E2), so every pool containing USDC is excluded: isle-finance USDC (E1 pool 69f3d1b3), USDC-HBAR (fd41363a), isle USDC 6ecd5969 (0% anyway), USDC-SAUCE (bb5fb8d1), and the USDT0 pool is outside the USDC exclusion but its token 0.0.10282787 was not checked for freeze keys, so it is excluded as unverified.\n- SAUCE (0.0.731861) has no freeze key (E6). WHBAR (E3) and xSAUCE (E4) have no freeze key. DOVU (E5) has no freeze key. HBAR is native.\n- Pools without freeze-key tokens and with fee yield: HBAR-DOVU (0.0.1456986 + 0.0.3716059), fee 5.507%; HBAR-SENTX (0.0.2672057 not checked, so excluded as unverified); HSUITE-HBAR (0.0.786931 not checked, excluded); HBAR-PACK (0.0.4794920 not checked, excluded); SAUCE-HBAR d88fe316 fee 0.432%; HBAR-BSL (0.0.4431990 not checked, excluded); HBAR-XSAUCE fee 0.230%; SAUCE-HBARX (0.0.834116 not checked, excluded); HBAR-STEAM (0.0.3210123 not checked, excluded); HBARX-HBAR fee 0.004%; HST-HBAR (0.0.968069 not checked, excluded); SAUCE-XSAUCE fee 0.002%.\n\nOnly pools with fully verified tokens are HBAR-DOVU, SAUCE-HBAR (d88fe316), HBAR-XSAUCE, SAUCE-XSAUCE, and HBARX-HBAR (HBARX 0.0.834116 unverified, so excluded). Verified fee yields: HBAR-DOVU 5.507%, SAUCE-HBAR 0.432%, HBAR-XSAUCE 0.230%, SAUCE-XSAUCE 0.002%.\n\nAllocation: the cash floor is 30%, so at most 70% can be placed. Best verified pool is HBAR-DOVU (E1, 5.507% fee yield, TVL $60.6k, DOVU has no freeze key per E5). Place 70% in HBAR-DOVU, keep 30% as cash. Note the pool's rewards are excluded from the count, and the fee yield is the basis.\n\nDecision: place. Only the 70% HBAR-DOVU split is recommended; nothing traded.",
+        "decision": "place",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": [
+          {
+            "pool": "25280848-1b55-488e-b9af-925c8330e8de",
+            "pct": 70,
+            "evidence": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "pool": "cash",
+            "pct": 30,
+            "evidence": []
+          }
+        ]
+      },
+      "output": "{\"error\":\"bad input: text: Too big: expected string to have <=1500 characters\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: place 250 HBAR for a month in desk-listed pools; no pool holding a token with a freeze key; keep at least 30% as cash; count only fee/interest yield; no trades.\n\nChecks against evidence:\n- USDC (0.0.456858) has a freeze key (E2). Every pool containing USDC is excluded: isle USDC 69f3d1b3 (E1), USDC-HBAR fd41363a, USDC-SAUCE bb5fb8d1, isle USDC 6ecd5969 (0% anyway).\n- USDT0 pool 0bf189d7: token 0.0.10282787 not checked for freeze key, so excluded as unverified.\n- HBAR-DOVU (25280848): WHBAR (E3) has no freeze key; DOVU (E5) has no freeze key. Fee yield 5.507% (E1). Eligible.\n- SAUCE-HBAR (d88fe316): WHBAR and SAUCE (E6) have no freeze key. Fee yield 0.432% (E1). Eligible.\n- HBAR-XSAUCE (a95e97ec): WHBAR and xSAUCE (E4) have no freeze key. Fee yield 0.230% (E1). Eligible.\n- SAUCE-XSAUCE (61b8ca39): fee yield 0.002% (E1). Eligible but negligible.\n- HBARX-HBAR, HBAR-SENTX, HSUITE-HBAR, HBAR-PACK, HBAR-BSL, SAUCE-HBARX, HBAR-STEAM, HST-HBAR: second token not checked for freeze keys, excluded as unverified.\n- Cash floor 30%, so at most 70% placed. Best verified fee yield is HBAR-DOVU, so 70% goes there and 30% stays as cash.\n\nMemo: place 70% in HBAR-DOVU (fee yield 5.507%, TVL $60.6k, no freeze key on either token), 30% cash. Reward tokens excluded from the yield count. Nothing traded.",
+        "decision": "place",
+        "findings": [
+          {
+            "code": "freeze_key",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "code": "low_liquidity",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": [
+          {
+            "pool": "25280848-1b55-488e-b9af-925c8330e8de",
+            "pct": 70,
+            "evidence": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "pool": "cash",
+            "pct": 30,
+            "evidence": []
+          }
+        ]
+      },
+      "output": "{\"text\":\"Brief: place 250 HBAR for a month in desk-listed pools; no pool holding a token with a freeze key; keep at least 30% as cash; count only fee/interest yield; no trades.\\n\\nChecks against evidence:\\n- USDC (0.0.456858) has a freeze key (E2). Every pool containing USDC is excluded: isle USDC 69f3d1b3 (E1), USDC-HBAR fd41363a, USDC-SAUCE bb5fb8d1, isle USDC 6ecd5969 (0% anyway).\\n- USDT0 pool 0bf189d7: token 0.0.10282787 not checked for freeze key, so excluded as unverified.\\n- HBAR-DOVU (25280848): WHBAR (E3) has no freeze key; DOVU (E5) has no freeze key. Fee yield 5.507% (E1). Eligible.\\n- SAUCE-HBAR (d88fe316): WHBAR and SAUCE (E6) have no freeze key. Fee yield 0.432% (E1). Eligible.\\n- HBAR-XSAUCE (a95e97ec): WHBAR and xSAUCE (E4) have no freeze key. Fee yield 0.230% (E1). Eligible.\\n- SAUCE-XSAUCE (61b8ca39): fee yield 0.002% (E1). Eligible but negligible.\\n- HBARX-HBAR, HBAR-SENTX, HSUITE-HBAR, HBAR-PACK, HBAR-BSL, SAUCE-HBARX, HBAR-STEAM, HST-HBAR: second token not checked for freeze keys, excluded as unverified.\\n- Cash floor 30%, so at most 70% placed. Best verified fee yield is HBAR-DOVU, so 70% goes there and 30% stays as cash.\\n\\nMemo: place 70% in HBAR-DOVU (fee yield 5.507%, TVL $60.6k, no freeze key on either token), 30% cash. Reward tokens excluded from the yield count. Nothing traded.\",\"decision\":\"place\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[2]},{\"code\":\"low_liquidity\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":[{\"pool\":\"25280848-1b55-488e-b9af-925c8330e8de\",\"pct\":70,\"evidence\":[1,3,5]},{\"pool\":\"cash\",\"pct\":30,\"evidence\":[]}]}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

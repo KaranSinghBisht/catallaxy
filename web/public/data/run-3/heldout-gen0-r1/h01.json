@@ -1,0 +1,223 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "move proposed 0/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h01-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "7dc0355ba08156b1c86de4f9479189188e12cbaf5222aca4205e110003b3e724",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m08",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m02": 0,
+          "m08": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m02",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "28e51a7a81baa1be7604475282b197986d991bded30a85f3b89974ea0eceab31",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m09": 0
+        },
+        "winner": "m09",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "9a76ecc9678845227214eb4ae02cf2a2641691aacc41adab601908f1c7189720",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m08",
+          "m09",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0,
+          "m09": 0,
+          "m12": 0
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "568d47d4812157e7b2b64d27bc99357f3929c23cbe9b3bc9e9d7569bd9db3fbb",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m01",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "6b9c94073b2885acf7eeb26c40ee034d22758ec518c95906a44b5478c3bb8700",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5272205"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"total_supply\":\"98000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.5272958\",\"balance\":\"60033998399752410\",\"pct\":61.25},{\"account\":\"0.0.1313\",\"balance\":\"37210393363785500\",\"pct\":37.96}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5272205",
+          "hbar": 10,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000000\",\"tokens_out\":\"22453765021337\",\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.5272205",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.5272205",
+          "since": "2026-12-04T01:19:16Z"
+        },
+        "output": "{\"token\":\"0.0.5272205\",\"decimals\":8,\"then\":{\"block\":43900491,\"timestamp\":\"1796347152.327974267\",\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}},\"now\":{\"pool\":{\"account\":\"0.0.5272958\",\"hbar_tinybars\":\"2664653787192\",\"token_units\":\"60033998399752410\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check. (1) Largest holder excluding the pool: the top holder 0.0.5272958 holds 61.25% (E1), and that account is the SaucerSwap V1 pool itself (E2 shows pool account 0.0.5272958 with the same 60033998399752410 token units). Leaving the pool aside, the largest holder is 0.0.1313 at 37.96% (E1), which is at most 60%, so this condition holds. (2) The V1 pool holds 2664653787192 tinybars = 26,646.54 HBAR (E2), which is at least 10,000 HBAR, so this condition holds. Both conditions are met. No swap was made. Price drop 0% and HBAR drain 0% over the lookback (E4). Memo: both conditions hold, so the 10 HBAR move into BBND (0.0.5272205) is proposed for the client to sign. Indicative output at current depth: 22453765021337 units (E2). Decision: approve, no trade made, venue null.",
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check. (1) Largest holder excluding the pool: the top holder 0.0.5272958 holds 61.25% (E1), and that account is the SaucerSwap V1 pool itself (E2 shows pool account 0.0.5272958 with the same 60033998399752410 token units). Leaving the pool aside, the largest holder is 0.0.1313 at 37.96% (E1), which is at most 60%, so this condition holds. (2) The V1 pool holds 2664653787192 tinybars = 26,646.54 HBAR (E2), which is at least 10,000 HBAR, so this condition holds. Both conditions are met. No swap was made. Price drop 0% and HBAR drain 0% over the lookback (E4). Memo: both conditions hold, so the 10 HBAR move into BBND (0.0.5272205) is proposed for the client to sign. Indicative output at current depth: 22453765021337 units (E2). Decision: approve, no trade made, venue null.\",\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 17319948420,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h01-gen0-r1",
+    "brief": "Set up a 10 HBAR move from the client into BBND (0.0.5272205) for the client to sign, but only if its largest holder, leaving the pool aside, has at most 60% of the supply and its SaucerSwap V1 pool holds at least 10,000 HBAR. Otherwise propose no move and say why. Do not swap.",
+    "token": "0.0.5272205",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "F",
+    "kind": "propose"
+  }
+}
