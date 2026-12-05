@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { Mark } from "./Mark";
 
 /** The frame around every page: skip link, header with the run's tabs, the run's strip of figures, footer. */
 
@@ -13,15 +14,6 @@ const TABS = [
   { to: "replay", label: "Replay" },
 ] as const;
 
-function Mark() {
-  return (
-    <svg className="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M3 6h18M3 12h18M3 18h18" />
-      <path d="M8 3v6M15 9v6M10 15v6" stroke="var(--win)" />
-    </svg>
-  );
-}
-
 export function Shell({ run, strip, children }: { readonly run: string | null; readonly strip?: ReactNode; readonly children: ReactNode }) {
   return (
     <>
@@ -31,7 +23,7 @@ export function Shell({ run, strip, children }: { readonly run: string | null; r
       <header className="site-header">
         <div className="site-header__inner">
           <Link to="/" className="brand">
-            <Mark />
+            <Mark className="brand__mark" />
             Catallaxy
             {run === null ? null : <span className="brand__run">{run}</span>}
           </Link>
