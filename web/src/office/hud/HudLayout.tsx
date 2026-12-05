@@ -1,0 +1,237 @@
+import { useMemo, useState } from "react";
+import { SoundToggle } from "../sound/SoundToggle";
+import { useOffice } from "../store";
+import { pickHighlights } from "../timeline/highlights";
+import type { BoardNow } from "../timeline/now";
+import type { JobTimeline, MindId, MindInfo, Timeline } from "../timeline/types";
+import { BidLadder } from "./BidLadder";
+import { controlsFor, type Controls } from "./controls";
+import { Dossier } from "./Dossier";
+import { buildFeed } from "./feed";
+import { JobTicket } from "./JobTicket";
+import { Landing } from "./Landing";
+import { MindFeed } from "./MindFeed";
+import { mindsById, type Moment } from "./moment";
+import { revealedTo } from "./race";
+import { RaceChart, RaceExpanded } from "./RaceChart";
+import { RunPicker } from "./RunPicker";
+import { Scrubber } from "./Scrubber";
+import { Icon } from "./icons";
+import { headlineStats } from "./stats";
+import { MemoBlock } from "./TicketParts";
+import { TopBar } from "./TopBar";
+import { useEnsName } from "./useEns";
+import { useBoard, useHudKeys, useMoment, useReducedMotion, useTypedLength } from "./useHud";
+import { useOverlays, type Overlays } from "./useOverlays";
+
+/** The panels laid out over the floor: the top bar, the ticket and race on the left, bids and feed on the right. */
+
+type PanelName = "ticket" | "race" | "bids" | "feed";
+
+function useFolds(): [Readonly<Record<PanelName, boolean>>, (name: PanelName) => () => void] {
+  const [folded, setFolded] = useState<Record<PanelName, boolean>>({ ticket: false, race: false, bids: false, feed: false });
+  const toggle = (name: PanelName) => () => setFolded((state) => ({ ...state, [name]: !state[name] }));
+  return [folded, toggle];
+}
+
+/** The memo as the reporter types it: the one leaf that follows the clock closely. */
+function TypedMemo({
+  job,
+  minds,
+  onSelect,
+}: {
+  readonly job: JobTimeline;
+  readonly minds: ReadonlyMap<MindId, MindInfo>;
+  readonly onSelect: (id: MindId) => void;
+}) {
+  const instant = useReducedMotion();
+  const shown = useTypedLength(job, job.memo?.text.length ?? 0, instant);
+  if (job.memo === null) return null;
+  return <MemoBlock memo={job.memo} role={minds.get(job.memo.author)?.role ?? "reporter"} shown={shown} onSelect={onSelect} />;
+}
+
+interface ColumnProps {
+  readonly timeline: Timeline;
+  readonly job: JobTimeline;
+  readonly moment: Moment;
+  readonly board: BoardNow;
+  readonly controls: Controls;
+  readonly overlays: Overlays;
+  readonly folded: Readonly<Record<PanelName, boolean>>;
+  readonly fold: (name: PanelName) => () => void;
+}
+
+function LeftColumn({ timeline, job, moment, board, controls, overlays, folded, fold }: ColumnProps) {
+  const minds = mindsById(timeline);
+  const selected = useOffice((state) => state.selected);
+  return (
+    <div className="hud__left">
+      <JobTicket
+        job={job}
+        board={board}
+        moment={moment}
+        network={timeline.network}
+        minds={minds}
+        memo={<TypedMemo job={job} minds={minds} onSelect={controls.select} />}
+        collapsed={folded.ticket}
+        onToggle={fold("ticket")}
+        onSelect={controls.select}
+      />
+      <RaceChart
+        timeline={timeline}
+        reveal={revealedTo(moment.jobIndex, moment.phase === "gap")}
+        selected={selected}
+        collapsed={folded.race}
+        onToggle={fold("race")}
+        onExpand={() => overlays.setRaceOpen(true)}
+      />
+    </div>
+  );
+}
+
+function RightColumn({ timeline, job, moment, board, controls, overlays, folded, fold }: ColumnProps) {
+  const minds = mindsById(timeline);
+  const selected = useOffice((state) => state.selected);
+  const info = selected === null ? undefined : minds.get(selected);
+  const { state: ens, retry } = useEnsName(info?.ensName ?? null);
+  const feed = useMemo(() => buildFeed(timeline.jobs, moment), [timeline, moment]);
+  if (info !== undefined) {
+    const reveal = revealedTo(moment.jobIndex, moment.phase === "gap");
+    const jump = overlays.manual(() => undefined);
+    const onJump = (t: number): void => {
+      jump();
+      controls.seek(t);
+    };
+    return (
+      <div className="hud__right">
+        <Dossier
+          timeline={timeline}
+          mind={info}
+          reveal={reveal}
+          jobIndex={moment.jobIndex}
+          ens={ens}
+          onRetry={retry}
+          onSelect={controls.select}
+          onClose={() => controls.select(null)}
+          onJump={onJump}
+        />
+      </div>
+    );
+  }
+  return (
+    <div className="hud__right">
+      <BidLadder
+        job={job}
+        moment={moment}
+        bids={board.bids}
+        winner={board.winner}
+        minds={minds}
+        selected={selected}
+        collapsed={folded.bids}
+        onToggle={fold("bids")}
+        onSelect={controls.select}
+      />
+      <MindFeed
+        entries={feed}
+        minds={minds}
+        network={timeline.network}
+        selected={selected}
+        collapsed={folded.feed}
+        onToggle={fold("feed")}
+        onSelect={controls.select}
+      />
+    </div>
+  );
+}
+
+function ControlBar({ timeline, moment, controls, overlays }: Pick<ColumnProps, "timeline" | "moment" | "controls" | "overlays">) {
+  const playing = useOffice((state) => state.playing);
+  const speed = useOffice((state) => state.speed);
+  return (
+    <Scrubber
+      timeline={timeline}
+      jobIndex={moment.jobIndex}
+      playing={playing}
+      speed={speed}
+      onToggle={controls.toggle}
+      onSeek={(t) => overlays.manual(() => controls.seek(t))()}
+      onPrevious={overlays.manual(controls.previous)}
+      onNext={overlays.manual(controls.next)}
+      onSpeed={controls.speed}
+      extra={<SoundToggle />}
+    />
+  );
+}
+
+/** What opens over the panels: the full-screen race and the landing card. */
+function OverlayLayer({ timeline, moment, controls, overlays }: Pick<ColumnProps, "timeline" | "moment" | "controls" | "overlays">) {
+  const selected = useOffice((state) => state.selected);
+  const highlights = useMemo(() => pickHighlights(timeline), [timeline]);
+  const stats = useMemo(() => headlineStats(timeline), [timeline]);
+  const reveal = revealedTo(moment.jobIndex, moment.phase === "gap");
+  return (
+    <>
+      {overlays.hidden ? (
+        <button type="button" className="hud-reveal" onClick={overlays.toggleHidden} aria-keyshortcuts="H">
+          <Icon name="eye" size={14} /> Show the panels
+        </button>
+      ) : null}
+      {overlays.raceOpen ? (
+        <RaceExpanded timeline={timeline} reveal={reveal} selected={selected} onSelect={controls.select} onClose={() => overlays.setRaceOpen(false)} />
+      ) : null}
+      {overlays.landing ? (
+        <Landing
+          run={timeline.run}
+          network={timeline.network}
+          stats={stats}
+          bankruptcy={highlights.bankruptcy}
+          birth={highlights.birth}
+          onWatchJob={overlays.watchJob}
+          onWatchRun={overlays.watchRun}
+          onExplore={overlays.explore}
+        />
+      ) : null}
+    </>
+  );
+}
+
+export function HudLayout({ timeline }: { readonly timeline: Timeline }) {
+  const moment = useMoment(timeline);
+  const board = useBoard(timeline, moment);
+  const mode = useOffice((state) => state.mode);
+  const controls = useMemo(() => controlsFor(timeline), [timeline]);
+  const overlays = useOverlays(timeline, moment, controls);
+  const [folded, fold] = useFolds();
+  useHudKeys(overlays.onKey);
+  const job = timeline.jobs[moment.jobIndex] ?? timeline.jobs[0];
+  if (job === undefined) return null;
+  const columns: ColumnProps = { timeline, job, moment, board, controls, overlays, folded, fold };
+  return (
+    <div className={`office-hud hud${overlays.hidden ? " is-hidden" : ""}`} aria-label="Office panels">
+      <div className="hud__chrome" inert={overlays.modal || overlays.hidden}>
+        <TopBar
+          run={<RunPicker current={timeline.run} />}
+          network={timeline.network}
+          jobIndex={moment.jobIndex}
+          jobCount={timeline.jobs.length}
+          jobId={job.id}
+          family={job.family}
+          phase={moment.phase}
+          step={board.step}
+          scoreBp={board.scoreBp}
+          isVoid={board.void}
+          mode={mode}
+          panelsHidden={overlays.hidden}
+          onIntro={overlays.openLanding}
+          onHide={overlays.toggleHidden}
+        />
+        <div className="hud__body">
+          <LeftColumn {...columns} />
+          <RightColumn {...columns} />
+        </div>
+        <ControlBar timeline={timeline} moment={moment} controls={controls} overlays={overlays} />
+      </div>
+      <OverlayLayer timeline={timeline} moment={moment} controls={controls} overlays={overlays} />
+    </div>
+  );
+}
