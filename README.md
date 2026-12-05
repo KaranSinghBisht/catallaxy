@@ -27,7 +27,7 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 
 | Every run on one board | A job's records |
 | --- | --- |
-| ![The home page: a table of runs with their training jobs, minds alive and bankrupt, and the three held-out scores](docs/img/home.jpg) | ![The records page of run-3: the list of jobs with scores, a job's brief and each step's bids](docs/img/records.jpg) |
+| ![The home page: a table of runs with their training jobs, minds alive and bankrupt, the three held-out scores and the bid rule each run was played by](docs/img/home.jpg) | ![The records page of run-3: the list of jobs with scores, a job's brief and each step's bids](docs/img/records.jpg) |
 
 The office replays a finished run job by job from its published records, at the speed you choose. Both views run
 on the same clock, and key `V` switches between them. The other pages are the run's records: every job with its
