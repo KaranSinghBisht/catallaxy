@@ -63,6 +63,8 @@ const entrySchema = z.object({
   minds: z.number().int().min(0),
   dead: z.number().int().min(0),
   heldout: z.array(z.string()),
+  /** The ENS name the run's minds are named under (run-2.catallaxy.eth), for a run that has names. */
+  ens: z.string().optional(),
 });
 export type IndexEntry = z.infer<typeof entrySchema>;
 
@@ -86,7 +88,7 @@ function newestSummary(dir: string, files: readonly string[]): z.infer<typeof su
   return parsed.data;
 }
 
-export function buildEntry(name: string, dir: string, files: readonly string[], network: IndexEntry["network"], model: string | null): IndexEntry {
+export function buildEntry(name: string, dir: string, files: readonly string[], network: IndexEntry["network"], model: string | null, ens: string | null = null): IndexEntry {
   const path = join(dir, "state.json");
   const state = stateSchema.safeParse(readJson(path));
   if (!state.success) throw new Error(`${path} is not a readable state`);
@@ -99,6 +101,7 @@ export function buildEntry(name: string, dir: string, files: readonly string[], 
     minds: state.data.minds.length,
     dead: state.data.dead.length,
     heldout,
+    ...(ens === null ? {} : { ens }),
   };
 }
 
@@ -287,7 +290,7 @@ export function publishRun(options: PublishOptions): Published {
     const manifest = { format: 1, run: options.run, network, files: listed, ...jobFolders(options.jobs) };
     writeFileSync(join(next, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
-    const entry = buildEntry(options.run, next, files, network, summary?.model ?? null);
+    const entry = buildEntry(options.run, next, files, network, summary?.model ?? null, readRunEns(join(options.from, options.run))?.parent ?? null);
     const others = readIndex(join(options.out, "index.json")).filter((other) => other.name !== options.run);
     writeIndex(join(stage, "index.json"), [...others, entry]);
     installRun(options, stage);
