@@ -6,7 +6,7 @@ import { compileTimeline } from "../timeline/compile";
 import type { BoardNow } from "../timeline/now";
 import { stateAt } from "../timeline/stateAt";
 import type { JobTimeline, Timeline } from "../timeline/types";
-import { keyAction, type KeyAction } from "./keys";
+import { keyAction, type KeyAction, type KeyPress } from "./keys";
 import { memoProgress, momentAt, momentKey, START, type Moment } from "./moment";
 
 /**
@@ -92,14 +92,17 @@ function isEditable(element: Element | null): boolean {
   return element.isContentEditable || element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement;
 }
 
-/** Runs the office's keyboard while mounted (./keys.ts). */
-export function useHudKeys(handle: (action: KeyAction) => void): void {
+/**
+ * Runs a keyboard while mounted: `map` says what a key press means (null leaves it to the browser) and
+ * `handle` does it. `map` must be stable, so pass a module-level function.
+ */
+export function useKeyPresses<Action>(map: (press: KeyPress) => Action | null, handle: (action: Action) => void): void {
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
       // Holding an arrow walks through the jobs; holding Space must not flicker play and pause.
       if (event.defaultPrevented || (event.repeat && event.key === " ")) return;
       const target = event.target instanceof Element ? event.target : null;
-      const action = keyAction({
+      const action = map({
         key: event.key,
         tag: target?.tagName.toLowerCase() ?? "",
         editable: isEditable(target),
@@ -111,5 +114,10 @@ export function useHudKeys(handle: (action: KeyAction) => void): void {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [handle]);
+  }, [map, handle]);
+}
+
+/** Runs the office's keyboard while mounted (./keys.ts). */
+export function useHudKeys(handle: (action: KeyAction) => void): void {
+  useKeyPresses(keyAction, handle);
 }

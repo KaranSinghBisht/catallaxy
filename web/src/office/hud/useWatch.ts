@@ -1,15 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { useOffice } from "../store";
 import type { Timeline } from "../timeline/types";
 import { finishWatching, type Controls } from "./controls";
 import type { Moment } from "./moment";
 import { moveOn, watching, watchStep, type Watch, type WatchStep } from "./watch";
-
-/** Hands the clock back to the viewer: the director's camera stops with the watch it was started for. */
-function stopDirecting(): void {
-  const office = useOffice.getState();
-  if (office.mode === "director") office.setMode("replay");
-}
+import { setWatching, stopDirecting, useWatching } from "./watchStore";
 
 export interface WatchControls {
   readonly watch: Watch | null;
@@ -23,12 +18,13 @@ export interface WatchControls {
 /**
  * Runs a watch on the office's clock: each job plays at 1× with the director's camera, the next starts when
  * one ends, and after the last the clock rests and control comes back. Ends early when the viewer moves the
- * clock or the panels close.
+ * clock or leaves the office. The watch itself lives in ./watchStore.ts, so whichever look is mounted runs
+ * it: mount this hook in one place at a time.
  */
 export function useWatch(timeline: Timeline, moment: Moment, controls: Controls): WatchControls {
-  const [watch, setWatch] = useState<Watch | null>(null);
-  const active = useRef(false);
+  const watch = useWatching((state) => (state.run === timeline.run ? state.watch : null));
   const atRunEnd = useOffice((state) => state.timeline === timeline && state.t >= timeline.duration);
+  const setWatch = useCallback((next: Watch | null) => setWatching(timeline.run, next), [timeline.run]);
   const apply = useCallback(
     (step: WatchStep) => {
       if (step.kind === "stay") return;
@@ -36,20 +32,11 @@ export function useWatch(timeline: Timeline, moment: Moment, controls: Controls)
       else finishWatching(timeline, step.job);
       setWatch(step.kind === "next" ? step.watch : null);
     },
-    [controls, timeline],
+    [controls, timeline, setWatch],
   );
   useEffect(() => {
     if (watch !== null) apply(watchStep(watch, moment.jobIndex, atRunEnd));
   }, [watch, moment.jobIndex, atRunEnd, apply]);
-  useEffect(() => {
-    active.current = watch !== null;
-  }, [watch]);
-  useEffect(
-    () => () => {
-      if (active.current) stopDirecting();
-    },
-    [],
-  );
   const start = useCallback(
     (jobs: readonly number[], tour: boolean) => {
       const next = watching(jobs, tour);
@@ -57,14 +44,17 @@ export function useWatch(timeline: Timeline, moment: Moment, controls: Controls)
       controls.playJob(next.jobs[0] ?? 0);
       setWatch(next);
     },
-    [controls],
+    [controls, setWatch],
   );
   const skip = useCallback(() => {
     if (watch !== null && watch.tour) apply(moveOn(watch));
   }, [watch, apply]);
   const stop = useCallback(() => {
-    if (active.current) stopDirecting();
+    // Read when called, so a control built before the watch began still ends it.
+    const now = useWatching.getState();
+    if (now.run !== timeline.run || now.watch === null) return;
+    stopDirecting();
     setWatch(null);
-  }, []);
+  }, [timeline.run, setWatch]);
   return { watch, start, skip, stop };
 }

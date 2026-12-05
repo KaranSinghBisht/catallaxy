@@ -46,6 +46,7 @@ describe("the office's keys", () => {
     expect(keyAction(press("H"))).toEqual({ kind: "hide" });
     expect(keyAction(press("c"))).toEqual({ kind: "captions" });
     expect(keyAction(press("N"))).toEqual({ kind: "skip" });
+    expect(keyAction(press("v"))).toEqual({ kind: "view" });
     expect(keyAction(press("Escape"))).toEqual({ kind: "close" });
     expect(speedKey(0.5)).toBe("1");
   });

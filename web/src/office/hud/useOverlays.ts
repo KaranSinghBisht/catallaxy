@@ -4,6 +4,7 @@ import { useOffice } from "../store";
 import { pickHighlights } from "../timeline/highlights";
 import { tourOf, type TourStop } from "../timeline/tour";
 import type { Timeline } from "../timeline/types";
+import { useOfficeView } from "../useOfficeView";
 import type { Controls } from "./controls";
 import type { KeyAction } from "./keys";
 import type { Moment } from "./moment";
@@ -44,7 +45,7 @@ export interface Overlays {
   readonly onKey: (action: KeyAction) => void;
 }
 
-function tourNow(stops: readonly TourStop[], watch: WatchControls["watch"]): TourNow | null {
+export function tourNow(stops: readonly TourStop[], watch: WatchControls["watch"]): TourNow | null {
   if (watch === null || !watch.tour) return null;
   const stop = stops.find((candidate) => candidate.job === watch.jobs[watch.at]);
   return stop === undefined ? null : { stop, number: watch.at + 1, count: watch.jobs.length };
@@ -99,6 +100,7 @@ export function useOverlays(timeline: Timeline, moment: Moment, controls: Contro
   const [raceOpen, setRaceOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [captions, setCaptions] = useState(true);
+  const { cycle: cycleView } = useOfficeView();
   const { stop, skip } = watch;
   const manual = useCallback(
     (action: () => void) => () => {
@@ -118,6 +120,8 @@ export function useOverlays(timeline: Timeline, moment: Moment, controls: Contro
   const onKey = useCallback(
     (action: KeyAction) => {
       if (action.kind === "close") return close();
+      // The landing card offers the looks too, so V works over it.
+      if (action.kind === "view") return cycleView();
       if (modal) return;
       if (action.kind === "toggle") controls.toggle();
       else if (action.kind === "previous") manual(controls.previous)();
@@ -127,9 +131,28 @@ export function useOverlays(timeline: Timeline, moment: Moment, controls: Contro
       else if (action.kind === "skip") skip();
       else toggleHidden();
     },
-    [close, controls, manual, modal, skip, toggleCaptions, toggleHidden],
+    [close, controls, cycleView, manual, modal, skip, toggleCaptions, toggleHidden],
   );
   const { landing, openLanding, watchJob, takeTour, watchRun, explore } = ways;
   const tour = tourNow(stops, watch.watch);
-  return { landing, raceOpen, hidden, captions, modal, stops, tour, openLanding, setRaceOpen, toggleHidden, toggleCaptions, watchJob, takeTour, watchRun, explore, skip, manual, onKey };
+  return {
+    landing,
+    raceOpen,
+    hidden,
+    captions,
+    modal,
+    stops,
+    tour,
+    openLanding,
+    setRaceOpen,
+    toggleHidden,
+    toggleCaptions,
+    watchJob,
+    takeTour,
+    watchRun,
+    explore,
+    skip,
+    manual,
+    onKey,
+  };
 }
