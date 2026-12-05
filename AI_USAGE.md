@@ -50,6 +50,10 @@ made before the start. The spec in this repo was written after the start, from t
 - Running the minds on the builder's own OpenRouter key, with Anthropic as the only provider.
 - Registering `catallaxy.eth` on Sepolia.
 - Approving run-1's job briefs as drafted, and running run-1 with every mind named on ENS.
+- Naming run-2's minds on ENS after the run and giving its survivors ERC-8004 identities.
+- Playing run-3 on the same jobs with the fixes from run-2.
+- Hosting the dashboard on Vercel.
+- The office: watching the desk at work in 3D, with what each mind thinks and does.
 
 ## Files
 
@@ -73,6 +77,9 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/baseline/`, `src/run/baseline.ts`, `prompts/baseline.md` | Claude | The single-agent baseline of spec §8–§9: one model agent with all the desk's tools, scored by the same checker on the held-out jobs. Shown what the minds are shown together, never the hidden rule |
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
 | `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-3` is a scripted pipeline test |
+| `web/src/office/timeline/` | Claude (the main session) | The office's data: a published run compiled into timed jobs, steps, payments and lifecycle events (`compile.ts`, `schedule.ts`, `minds.ts`, `flows.ts`), what the floor shows at any instant (`stateAt.ts`, `poses.ts`), one-line summaries of each tool's output (`summarize.ts`), a caption for every moment (`narrate.ts`), and the jobs worth watching first (`highlights.ts`, `tour.ts`). Tested against every published run: the coins reproduce each job's recorded wealth |
+| `web/src/office/sound/` | Claude (the main session) | The office's sounds, synthesised in the browser with WebAudio (no audio files), timed to the same events as the picture; off until the viewer turns it on |
+| `web/src/office/store.ts`, `web/src/office/pits.ts`, `web/src/office/OfficePage.tsx`, `web/src/office/office.css` | Claude (the main session) | The replay clock, where each role sits, and the page that holds the floor and the panels |
 | `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
 | `src/run/reveal.ts`, `src/run/reveals.ts` | Claude | Posts the held-out jobs' rules after the last held-out pass. What is owed is read from the jobs topic |
 | `src/model/client.ts` | Claude | Chooses where model calls go from the key that is set; OpenRouter's request shape was taken from its documentation and tested against a local stand-in server |
