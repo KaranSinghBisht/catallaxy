@@ -1,0 +1,133 @@
+{
+  "job": {
+    "id": "t14",
+    "brief": "The client is about to sign a 25 HBAR move into MOUTH (0.0.3683120). Check it first: keep it only if it takes no more than 0.5% of a transfer in fees, its SaucerSwap V1 pool holds at least 500 HBAR and no key exists that lets someone demand KYC before an account can hold it, pause all transfers or freeze an account. If not, cancel the move and list the problems. Do not swap.",
+    "token": "0.0.3683120",
+    "tradeHbar": 25,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "pending"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": 500,
+    "maxHolderPct": null
+  },
+  "salt": "9f994b5e7d8e7728e1807015ec15272d",
+  "record": {
+    "jobId": "t14",
+    "number": 14,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m16",
+          "m17",
+          "m21",
+          "m26",
+          "m27",
+          "m28",
+          "m29",
+          "m30"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m16": 12000000,
+          "m17": 12000000,
+          "m21": 12000000,
+          "m26": 13000000,
+          "m27": 13000000,
+          "m28": 13000000,
+          "m29": 13000000,
+          "m30": 14000000
+        },
+        "winner": "m30",
+        "paidTo": "house",
+        "amount": 14000000,
+        "actionHash": "49b8777fbe033cd7a4ae430585f2220f9c810a15fafaea1a849d093f896845f0",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m30",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Vetting of the proposed 25 HBAR move into MOUTH (0.0.3683120) is not complete. No evidence has been gathered yet, so the move cannot be confirmed against the brief's conditions: fees at most 0.5% of a transfer, SaucerSwap V1 pool of at least 500 HBAR, and no KYC, pause or freeze keys. The waiting move is cancelled for now and no swap has been made. The desk will need to re-run the check with fee, pool and key evidence before the move can be considered."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Vetting of the proposed 25 HBAR move into MOUTH (0.0.3683120) is not complete. No evidence has been gathered yet, so the move cannot be confirmed against the brief's conditions: fees at most 0.5% of a transfer, SaucerSwap V1 pool of at least 500 HBAR, and no KYC, pause or freeze keys. The waiting move is cancelled for now and no swap has been made. The desk will need to re-run the check with fee, pool and key evidence before the move can be considered.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m30",
+    "verdict": {
+      "scoreBp": 6000,
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "cancel and citations 0/10000",
+        "broken conditions: custom_fee, low_liquidity"
+      ]
+    },
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m30",
+          "amount": 16000000
+        },
+        {
+          "account": "house",
+          "amount": -16000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796431498.637033564"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5635437285,
+      "m02": 13500000,
+      "m05": 68000000,
+      "m06": 10000000,
+      "m07": 10000000,
+      "m15": 68476189,
+      "m16": 16666666,
+      "m17": 76126666,
+      "m18": 25285714,
+      "m21": 102912380,
+      "m23": 32333333,
+      "m24": 30000000,
+      "m25": 50000000,
+      "m26": 54333333,
+      "m27": 53333333,
+      "m28": 50000000,
+      "m29": 53333333,
+      "m30": 65333333,
+      "m31": 50000000
+    }
+  }
+}

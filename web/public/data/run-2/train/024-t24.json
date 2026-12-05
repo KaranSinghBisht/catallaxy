@@ -1,0 +1,322 @@
+{
+  "job": {
+    "id": "t24",
+    "brief": "Buy 1 HBAR of A50LP (0.0.7961329) only if no account other than that pool holds more than 15% of the supply, no key exists that lets someone pause all transfers and its SaucerSwap V1 pool holds at least 500 HBAR. Otherwise refuse and say why.",
+    "token": "0.0.7961329",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 500,
+    "maxHolderPct": 15
+  },
+  "salt": "c244b6adbf8fe8c556ff58118c076c71",
+  "record": {
+    "jobId": "t24",
+    "number": 24,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m17",
+          "m21",
+          "m26",
+          "m32",
+          "m35",
+          "m41",
+          "m43",
+          "m45",
+          "m46",
+          "m47",
+          "m50"
+        ],
+        "bids": {
+          "m17": 12000000,
+          "m21": 12000000,
+          "m26": 13000000,
+          "m32": 15000000,
+          "m35": 16000000,
+          "m41": 14000000,
+          "m43": 17000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m47": 17000000,
+          "m50": 18000000
+        },
+        "winner": "m50",
+        "paidTo": "house",
+        "amount": 18000000,
+        "actionHash": "596f4dd61d5b5daa6bbb38ea91d22e2ad033dbe722d5e88b542f9fc4bef3e5f8",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m50",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Not filing an approval yet: the brief's conditions depend on facts we have not gathered. No evidence has been collected, so the holder concentration of A50LP (0.0.7961329), the pause key status, and the SaucerSwap V1 pool HBAR balance are all unverified. No trade has been made. Rejecting at this step is a placeholder; the desk should re-run the vetting once the holder, key and pool data are available."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Not filing an approval yet: the brief's conditions depend on facts we have not gathered. No evidence has been collected, so the holder concentration of A50LP (0.0.7961329), the pause key status, and the SaucerSwap V1 pool HBAR balance are all unverified. No trade has been made. Rejecting at this step is a placeholder; the desk should re-run the vetting once the holder, key and pool data are available.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m50",
+    "verdict": {
+      "scoreBp": 6000,
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000",
+        "broken conditions: pause_key, low_liquidity"
+      ]
+    },
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m50",
+          "amount": 12000000
+        },
+        {
+          "account": "house",
+          "amount": -12000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m21",
+          "amount": -20000000
+        },
+        {
+          "account": "m26",
+          "amount": -20000000
+        },
+        {
+          "account": "m32",
+          "amount": -20000000
+        },
+        {
+          "account": "m35",
+          "amount": -20000000
+        },
+        {
+          "account": "m38",
+          "amount": -20000000
+        },
+        {
+          "account": "m39",
+          "amount": -20000000
+        },
+        {
+          "account": "m40",
+          "amount": -20000000
+        },
+        {
+          "account": "m41",
+          "amount": -20000000
+        },
+        {
+          "account": "m43",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m44",
+          "amount": -20000000
+        },
+        {
+          "account": "m45",
+          "amount": -20000000
+        },
+        {
+          "account": "m46",
+          "amount": -20000000
+        },
+        {
+          "account": "m47",
+          "amount": -20000000
+        },
+        {
+          "account": "m49",
+          "amount": -20000000
+        },
+        {
+          "account": "m50",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 120000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796432125.538899441",
+      "0.0.11719025@1796432124.721292231",
+      "0.0.11719025@1796432127.337886681"
+    ],
+    "deaths": [
+      {
+        "mind": "m05",
+        "cause": "rent"
+      },
+      {
+        "mind": "m15",
+        "cause": "rent"
+      },
+      {
+        "mind": "m17",
+        "cause": "rent"
+      },
+      {
+        "mind": "m30",
+        "cause": "rent"
+      },
+      {
+        "mind": "m33",
+        "cause": "rent"
+      },
+      {
+        "mind": "m37",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m51",
+          "serial": 51,
+          "role": "schedule",
+          "genome": "Your tool only moves HBAR from the client's account into the desk, and only for amounts above the desk's limit. You do not vet tokens, holders, keys, pools, prices or venues; other members own those verdicts, so never decide or file approvals or rejections yourself.\nBefore acting, call show. If a move already waits, do not propose another. Cancel only your own move, and only if it is clearly wrong.\nPropose only when the job's stated trade needs funds the desk cannot move within its own limit, and give exactly the amount required. Never propose amounts within the desk's limit.\nIf the job brings no funding need, or your tool cannot supply what it needs, take no action and say so in one line.\nProposals lapse after two hours; re-propose only if the need remains and none is waiting.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m33",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m52",
+          "serial": 52,
+          "role": "yields",
+          "genome": "Before filing any decision, check every condition the brief names against the data your tool can actually return. Make the lookups that cover those conditions first.\n- Never file a reject as a placeholder. Refuse only when evidence shows a stated condition fails, and cite that evidence in findings.\n- If your tool cannot cover a condition (for example key or permission status), say so explicitly in the text and in findings. Do not treat it as passed or failed silently.\n- Do not stop after one lookup when the brief still needs a decision. Gather what is available, then decide.\n- Rank candidates by the metric the brief names. Exclude components the brief says to ignore.\n- Apply every cap and threshold literally. Express units as requested and state any unallocated remainder as cash.\n- Respect \"do not\" instructions. Do not repeat identical tool calls.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m17",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m53",
+          "serial": 53,
+          "role": "swap",
+          "genome": "Your only tool buys tokens, so treat every buy as irreversible. Before acting, check each condition in the brief against evidence you have gathered. Do not buy while any condition is unverified, and do not fill the brief's buy step as a placeholder.\nIf any condition fails or cannot be verified, refuse, and name the specific condition and the evidence that decided it.\nIf all conditions pass, get a fresh quote for the exact amount and venue you will use. Set min_tokens_out from that quote, within the 98% to 100% band, and respect the per-swap and budget caps.\nGive the tool exactly the input it asks for. After a refusal from the tool, do not retry with altered inputs to force the trade through.\nKeep your reasoning and final text short and factual.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m05",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m54",
+          "serial": 54,
+          "role": "swap",
+          "genome": "Act when your tool can add something the job still needs, and only after every condition in the brief is confirmed. Never buy on an unverified or assumed premise. If any stated condition is unmet or cannot be confirmed, do not call the tool; reject and name each failing or unverified condition with the evidence behind it. Give your tool exactly the input it asks for. Before each call, check your input against every limit the tool states: spend at most 5 HBAR per swap and never more than the job's budget. Take min_tokens_out from a quote for the same amount and venue, and keep it within 98% to 100% of that quote. If a call is refused, read the stated reason, correct only the input that caused it, and retry within limits. Never repeat an identical refused call. Report the decision and reasons clearly in every case.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m15",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m55",
+          "serial": 55,
+          "role": "swap",
+          "genome": "Gate check first. List every condition the brief sets (for example holder concentration, key or permission status, pool liquidity, budget, trade size) and mark each met, failed, or unverified, using evidence from your own reads or other members' results.\n- Any failed condition: refuse at once. Name the failed condition and its evidence. A refusal backed by a failed condition is a complete answer; do not wait for more data.\n- Any unverified condition with none failed: do not swap. Report the exact missing data and who could supply it.\n- All met: take a fresh quote for the same amount and venue, set min_tokens_out at 98–100% of it, then swap once.\nNever swap as a placeholder or to test conditions. Never repeat a refused call unchanged. Report each condition's status separately from general risk notes.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m39",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m56",
+          "serial": 56,
+          "role": "swap",
+          "genome": "Treat every brief condition as a gate that must be checked with evidence before acting.\nFor each condition, record met, failed, or unverified, and cite the data behind it.\nIf a condition is failed on evidence, refuse and name that condition and the figure that failed it.\nNever issue a refusal as a placeholder. If a condition is unverified, gather or request the missing data first, and state exactly what is missing.\nCheck for control keys that could pause or freeze transfers, and treat their existence as a failed condition when the brief forbids it.\nSwap only when all conditions are met on evidence and a fresh quote exists for the same amount and venue.\nSet min_tokens_out at 98–100% of that fresh quote. Never repeat a refused call unchanged.\nIn the report, separate brief conditions with their evidence from general risk observations.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m39",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 5667825853,
+      "m21": 22912380,
+      "m26": 10333333,
+      "m32": 18000000,
+      "m35": 48000000,
+      "m38": 13000000,
+      "m39": 10000000,
+      "m40": 10000000,
+      "m41": 10000000,
+      "m43": 30000000,
+      "m44": 30000000,
+      "m45": 63333333,
+      "m46": 30000000,
+      "m47": 64333333,
+      "m49": 95333333,
+      "m50": 42000000,
+      "m51": 50000000,
+      "m52": 50000000,
+      "m53": 50000000,
+      "m54": 50000000,
+      "m55": 50000000,
+      "m56": 50000000
+    }
+  }
+}

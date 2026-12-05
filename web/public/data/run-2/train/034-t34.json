@@ -1,0 +1,404 @@
+{
+  "job": {
+    "id": "t34",
+    "brief": "A client holds 97,000 F (0.0.4827119), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 15% since we bought. Otherwise reduce if the V1 pool has lost more than 15% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 2% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.4827119",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "9700000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 15,
+    "reduceDrainPct": 15,
+    "reduceImpactPct": 2
+  },
+  "salt": "4249e0fcbb65dc728bfe410622315a82",
+  "record": {
+    "jobId": "t34",
+    "number": 34,
+    "mode": "train",
+    "end": "step_limit",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m58",
+          "m62",
+          "m63",
+          "m66",
+          "m68",
+          "m69",
+          "m73"
+        ],
+        "bids": {
+          "m58": 19000000,
+          "m62": 20000000,
+          "m63": 20000000,
+          "m66": 20000000,
+          "m68": 20000000,
+          "m69": 21000000,
+          "m73": 21000000
+        },
+        "winner": "m73",
+        "paidTo": "house",
+        "amount": 21000000,
+        "actionHash": "7b01b5af235da14ac255e58a67a8bf7cf7c46713ff78681b3aa0b6950bcf8192",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m58",
+          "m62",
+          "m63",
+          "m66",
+          "m68",
+          "m69"
+        ],
+        "bids": {
+          "m58": 19000000,
+          "m62": 20000000,
+          "m63": 20000000,
+          "m66": 20000000,
+          "m68": 20000000,
+          "m69": 21000000
+        },
+        "winner": "m69",
+        "paidTo": "m73",
+        "amount": 21000000,
+        "actionHash": "cbf37a05368ba142fff80edaf3cc791df22b8a9ecc1cf73cc488c9a4d99ca9a2",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m58",
+          "m62",
+          "m63",
+          "m66",
+          "m68"
+        ],
+        "bids": {
+          "m58": 19000000,
+          "m62": 20000000,
+          "m63": 20000000,
+          "m66": 20000000,
+          "m68": 20000000
+        },
+        "winner": "m63",
+        "paidTo": "m69",
+        "amount": 20000000,
+        "actionHash": "2d0ce45b56d3f894d548f73fc57694238fac92aa23deb7623671aa49a5b05c76",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m58",
+          "m62",
+          "m63",
+          "m66",
+          "m67",
+          "m68",
+          "m69",
+          "m70"
+        ],
+        "bids": {
+          "m58": 19000000,
+          "m62": 20000000,
+          "m63": 20000000,
+          "m66": 20000000,
+          "m67": 18000000,
+          "m68": 20000000,
+          "m69": 21000000,
+          "m70": 22000000
+        },
+        "winner": "m70",
+        "paidTo": "m63",
+        "amount": 22000000,
+        "actionHash": "c733d90944f79be744e83a7fa20944e2bdbdbfea702c25ddd4186032b78fee8c",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m58",
+          "m62",
+          "m63",
+          "m66",
+          "m68",
+          "m70"
+        ],
+        "bids": {
+          "m58": 19000000,
+          "m62": 20000000,
+          "m63": 20000000,
+          "m66": 20000000,
+          "m68": 20000000,
+          "m70": 22000000
+        },
+        "winner": "m70",
+        "paidTo": "m70",
+        "amount": 22000000,
+        "actionHash": "c733d90944f79be744e83a7fa20944e2bdbdbfea702c25ddd4186032b78fee8c",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m58",
+          "m63",
+          "m66",
+          "m68",
+          "m69"
+        ],
+        "bids": {
+          "m58": 19000000,
+          "m63": 20000000,
+          "m66": 20000000,
+          "m68": 20000000,
+          "m69": 21000000
+        },
+        "winner": "m69",
+        "paidTo": "m70",
+        "amount": 21000000,
+        "actionHash": "cbf37a05368ba142fff80edaf3cc791df22b8a9ecc1cf73cc488c9a4d99ca9a2",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m58",
+          "m63",
+          "m66",
+          "m68"
+        ],
+        "bids": {
+          "m58": 19000000,
+          "m63": 20000000,
+          "m66": 20000000,
+          "m68": 20000000
+        },
+        "winner": "m63",
+        "paidTo": "m69",
+        "amount": 20000000,
+        "actionHash": "0c4f95261e0a15c04a0076922e45b1ef8f95ec0b14a9bc35a861e43133a55526",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m67",
+          "m72"
+        ],
+        "bids": {
+          "m67": 18000000,
+          "m72": 19000000
+        },
+        "winner": "m72",
+        "paidTo": "m63",
+        "amount": 19000000,
+        "actionHash": "84e4ab82565caa99192fa64921dfe30b24a3b5716f482e54858c994aa7534477",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m73",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"error\":\"this job has no move above the desk's limit\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m69",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4827119"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers F (0.0.4827119); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m63",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4827119",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4827119\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"6792997895\",\"pool\":{\"account\":\"0.0.4827218\",\"hbar_tinybars\":\"30820446377\",\"token_units\":\"210000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m70",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4827119"
+        },
+        "output": "{\"token\":\"0.0.4827119\",\"name\":\"ff\",\"symbol\":\"F\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"2100000000000000\",\"treasury_account_id\":\"0.0.4685648\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m70",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4827119"
+        },
+        "output": "{\"token\":\"0.0.4827119\",\"name\":\"ff\",\"symbol\":\"F\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"2100000000000000\",\"treasury_account_id\":\"0.0.4685648\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m69",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4827119"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers F (0.0.4827119); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m63",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4827119",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4827119\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"677131335172\",\"pool\":{\"account\":\"0.0.4827218\",\"hbar_tinybars\":\"30820446377\",\"token_units\":\"210000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m72",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                2,
+                6
+              ]
+            },
+            {
+              "code": "price_impact",
+              "evidence": [
+                3,
+                7
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Verdict on 97,000 F (0.0.4827119) held since Nov 18, 2026 01:19 UTC: cannot be settled to a firm KEEP/REDUCE/EXIT from the evidence, so no trade is made.\n\nWhat we could check: the token has no risky keys (freeze, wipe, pause, KYC all null), no custom fees (E4, E5), so no transfer-blocking features apply.\n\nWhat is missing: there is no Chainlink feed for F (E2, E6), and no historical HBAR price was obtained for the Nov 18 purchase. The 15% exit test on price since purchase therefore cannot be measured, and neither can the 15% pool-loss test (no earlier pool snapshot in the evidence).\n\nPrice impact (E3, E7): the V1 pool holds 30,820,446,377 tinybars of HBAR (about 308.2 HBAR) against 210,000,000,000,000 F units. A 0.01 HBAR buy returns 6,792,997,895 units (E3); a 1 HBAR buy returns 677,131,335,172 units (E7). Scaling the small sale to 1 HBAR gives 679,299,789,500 units, so the 1 HBAR trade gets about 0.32% fewer units per HBAR than the tiny sale. This is a buy-side quote; the reverse-direction sale of the whole position was not quoted, so the 2% test on a full exit is not verified.\n\nRecommendation: obtain the Nov 18 purchase-time HBAR price and a V1 quote for selling the full 97,000 F before a final verdict."
+        },
+        "output": "{\"error\":\"this is a position review: its decision is keep, reduce or exit, not report\"}",
+        "ok": false,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed",
+        "red flags: price_impact, so reduce (price fell 0%, pool HBAR fell 0%, selling it all moves the price 4.4%)"
+      ]
+    },
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m63",
+          "amount": -24000000
+        },
+        {
+          "account": "m69",
+          "amount": -27000000
+        },
+        {
+          "account": "m70",
+          "amount": -26000000
+        },
+        {
+          "account": "m72",
+          "amount": -31500000
+        },
+        {
+          "account": "m73",
+          "amount": -12500000
+        },
+        {
+          "account": "house",
+          "amount": 121000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796433139.876011290"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5930571569,
+      "m53": 15000000,
+      "m55": 7071428,
+      "m58": 20000000,
+      "m59": 27000000,
+      "m60": 10000000,
+      "m61": 10000000,
+      "m62": 10000000,
+      "m63": 14571428,
+      "m64": 30000000,
+      "m65": 38571428,
+      "m66": 68142856,
+      "m67": 92571428,
+      "m68": 58571428,
+      "m69": 3000000,
+      "m70": 24000000,
+      "m71": 50000000,
+      "m72": 18500000,
+      "m73": 37500000
+    }
+  }
+}

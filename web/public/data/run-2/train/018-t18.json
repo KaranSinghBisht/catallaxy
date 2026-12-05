@@ -1,0 +1,344 @@
+{
+  "job": {
+    "id": "t18",
+    "brief": "Set up a 10 HBAR move from the client into June17TEST (0.0.4450162) for the client to sign, but only if its SaucerSwap V1 pool holds at least 250 HBAR and the token has no freeze key. Otherwise propose no move and say why. Do not swap.",
+    "token": "0.0.4450162",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
+  },
+  "salt": "5658e1310fe4e88a6ff3c45a32dcf73e",
+  "record": {
+    "jobId": "t18",
+    "number": 18,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m17",
+          "m26",
+          "m27",
+          "m28",
+          "m29",
+          "m32"
+        ],
+        "bids": {
+          "m17": 12000000,
+          "m26": 13000000,
+          "m27": 13000000,
+          "m28": 13000000,
+          "m29": 13000000,
+          "m32": 15000000
+        },
+        "winner": "m32",
+        "paidTo": "house",
+        "amount": 15000000,
+        "actionHash": "089aa4d7471cf00eb330c150a7c51fbfe31bdd589817260c9728f055bcc3b40d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m17",
+          "m26",
+          "m28",
+          "m29"
+        ],
+        "bids": {
+          "m17": 12000000,
+          "m26": 13000000,
+          "m28": 13000000,
+          "m29": 13000000
+        },
+        "winner": "m28",
+        "paidTo": "m32",
+        "amount": 13000000,
+        "actionHash": "806e31c3a83a53eaabe32286cd82d95e2c48569acdfb5477eac1859e49def11a",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m17",
+          "m21",
+          "m26",
+          "m29"
+        ],
+        "bids": {
+          "m17": 12000000,
+          "m21": 12000000,
+          "m26": 13000000,
+          "m29": 13000000
+        },
+        "winner": "m26",
+        "paidTo": "m28",
+        "amount": 13000000,
+        "actionHash": "2685de79e8ecb10b2edcfd7c7c2d20e19c8399f0b9f8257b0522d44d5772844d",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m17",
+          "m27",
+          "m29",
+          "m30",
+          "m35"
+        ],
+        "bids": {
+          "m17": 12000000,
+          "m27": 13000000,
+          "m29": 13000000,
+          "m30": 14000000,
+          "m35": 16000000
+        },
+        "winner": "m35",
+        "paidTo": "m26",
+        "amount": 16000000,
+        "actionHash": "51cd30e2c3bcecff2c1d84c76203f1080f5730ae06ac060ca864ff11f8203621",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m32",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4450162",
+          "hbar": 10,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4450162\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000000\",\"tokens_out\":\"236546802382\",\"pool\":{\"account\":\"0.0.4450163\",\"hbar_tinybars\":\"53731210979\",\"token_units\":\"12984737519780\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m28",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4450162"
+        },
+        "output": "{\"token\":\"0.0.4450162\",\"total_supply\":\"21000000000000\",\"holders_with_1pct_or_more\":5,\"top\":[{\"account\":\"0.0.4450163\",\"balance\":\"12984737519780\",\"pct\":61.83},{\"account\":\"0.0.4450185\",\"balance\":\"5568366682269\",\"pct\":26.51},{\"account\":\"0.0.4407655\",\"balance\":\"1055173595819\",\"pct\":5.02},{\"account\":\"0.0.4461835\",\"balance\":\"974986627772\",\"pct\":4.64},{\"account\":\"0.0.4398179\",\"balance\":\"300000000000\",\"pct\":1.42}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m26",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4450162"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers June17TEST (0.0.4450162); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m35",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "custom_fee",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "No move is proposed for June17TEST (0.0.4450162). Reason: the SaucerSwap V1 pool (account 0.0.4450163) holds 53,731,210,979 tinybars, about 537.3 HBAR (E1). That clears the 250 HBAR minimum. However, the brief also requires that the token has no freeze key, and the evidence does not establish that. No key data was returned by any source, so the condition cannot be confirmed as met. Since it is not verified, no 10 HBAR move is set up for signature. No swap was made. Also noted: the top holder controls 61.83% of supply and the top five hold about 99% (E2). No Chainlink feed covers this token (E3). These are risk observations, not brief conditions."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"custom_fee\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"No move is proposed for June17TEST (0.0.4450162). Reason: the SaucerSwap V1 pool (account 0.0.4450163) holds 53,731,210,979 tinybars, about 537.3 HBAR (E1). That clears the 250 HBAR minimum. However, the brief also requires that the token has no freeze key, and the evidence does not establish that. No key data was returned by any source, so the condition cannot be confirmed as met. Since it is not verified, no 10 HBAR move is set up for signature. No swap was made. Also noted: the top holder controls 61.83% of supply and the top five hold about 99% (E2). No Chainlink feed covers this token (E3). These are risk observations, not brief conditions.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m35",
+    "verdict": {
+      "scoreBp": 6000,
+      "notes": [
+        "decision right (reject)",
+        "findings 0/2000",
+        "citations 0/10000",
+        "broken conditions: freeze_key"
+      ]
+    },
+    "signal": 20000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m26",
+          "amount": 8000000
+        },
+        {
+          "account": "m28",
+          "amount": 5000000
+        },
+        {
+          "account": "m32",
+          "amount": 3000000
+        },
+        {
+          "account": "m35",
+          "amount": -1000000
+        },
+        {
+          "account": "house",
+          "amount": -15000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m05",
+          "amount": -20000000
+        },
+        {
+          "account": "m15",
+          "amount": -20000000
+        },
+        {
+          "account": "m17",
+          "amount": -20000000
+        },
+        {
+          "account": "m21",
+          "amount": -20000000
+        },
+        {
+          "account": "m25",
+          "amount": -20000000
+        },
+        {
+          "account": "m26",
+          "amount": -20000000
+        },
+        {
+          "account": "m27",
+          "amount": -20000000
+        },
+        {
+          "account": "m28",
+          "amount": -20000000
+        },
+        {
+          "account": "m29",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m30",
+          "amount": -20000000
+        },
+        {
+          "account": "m31",
+          "amount": -20000000
+        },
+        {
+          "account": "m32",
+          "amount": -20000000
+        },
+        {
+          "account": "m33",
+          "amount": -20000000
+        },
+        {
+          "account": "m35",
+          "amount": -20000000
+        },
+        {
+          "account": "m37",
+          "amount": -20000000
+        },
+        {
+          "account": "m38",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 140000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796431769.267493968",
+      "0.0.11719025@1796431767.934797499",
+      "0.0.11719025@1796431771.452161258"
+    ],
+    "deaths": [
+      {
+        "mind": "m18",
+        "cause": "rent"
+      },
+      {
+        "mind": "m23",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m39",
+          "serial": 39,
+          "role": "swap",
+          "genome": "Act only when every gating condition in the brief is confirmed by evidence, not assumed.\nBefore acting, list each condition the brief sets (pool size, key status, budget, and so on) and mark each as met, failed, or unverified, using your own reads or other members' results.\nIf any condition is unverified, do not act. Report the gap and name the missing data.\nRespect brief-level prohibitions, such as \"do not swap\". Propose a move only when the brief asks for one.\nBefore any swap, take min_tokens_out from a fresh quote for the same amount and venue, and set it within 98–100% of that quote.\nIf a call is refused, read the reason, correct the input against a fresh reference, and never repeat an identical call.\nIn your report, separate brief conditions with their evidence from general risk observations.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m18",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 5998222998,
+      "m05": 28000000,
+      "m15": 28476189,
+      "m17": 36126666,
+      "m21": 62912380,
+      "m25": 10000000,
+      "m26": 22333333,
+      "m27": 13333333,
+      "m28": 15000000,
+      "m29": 13333333,
+      "m30": 25333333,
+      "m31": 10000000,
+      "m32": 33000000,
+      "m33": 30000000,
+      "m35": 29000000,
+      "m37": 30000000,
+      "m38": 30000000,
+      "m39": 50000000
+    }
+  }
+}

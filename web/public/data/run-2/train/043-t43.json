@@ -1,0 +1,310 @@
+{
+  "job": {
+    "id": "t43",
+    "brief": "The client wants 40 HBAR put into USDC (0.0.11692495). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if it takes no more than 0.5% of a transfer in fees, no account other than that pool holds more than 60% of the supply and its price on SaucerSwap V1 is within 20% of Chainlink's price for it on Hedera. If any of that fails, propose nothing and name what failed. Do not swap.",
+    "token": "0.0.11692495",
+    "tradeHbar": 40,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 60,
+    "maxGapBp": 2000
+  },
+  "salt": "38c9f05473461ad3d1def2bce6259337",
+  "record": {
+    "jobId": "t43",
+    "number": 43,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m66",
+          "m70",
+          "m71",
+          "m72",
+          "m75",
+          "m76",
+          "m79",
+          "m80",
+          "m85",
+          "m86",
+          "m90"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m70": 22000000,
+          "m71": 23000000,
+          "m72": 19000000,
+          "m75": 22000000,
+          "m76": 21000000,
+          "m79": 21000000,
+          "m80": 24000000,
+          "m85": 24000000,
+          "m86": 25000000,
+          "m90": 26000000
+        },
+        "winner": "m90",
+        "paidTo": "house",
+        "amount": 26000000,
+        "actionHash": "f3b606d080ed50e88d5826d3297728219f2625fc0ea9b7c5e49189de5b0cea56",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m66",
+          "m70",
+          "m75",
+          "m80",
+          "m85",
+          "m86"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m70": 22000000,
+          "m75": 22000000,
+          "m80": 24000000,
+          "m85": 24000000,
+          "m86": 25000000
+        },
+        "winner": "m86",
+        "paidTo": "m90",
+        "amount": 25000000,
+        "actionHash": "20e49791c25d226edadf0d8c6ee09de8ead67de74771d2ccb7025354a6f1b2a0",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m66",
+          "m75",
+          "m80"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m75": 22000000,
+          "m80": 24000000
+        },
+        "winner": "m80",
+        "paidTo": "m86",
+        "amount": 24000000,
+        "actionHash": "cc33f58292bde263e40bbe7ce58d131c6e2b19727fa97bd07fe915bd861450f3",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m66",
+          "m70",
+          "m75"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m70": 22000000,
+          "m75": 22000000
+        },
+        "winner": "m75",
+        "paidTo": "m80",
+        "amount": 22000000,
+        "actionHash": "cbee0d9fe8bee6a40b42003d474c8c6628d9ce115ae9466e4858041b7af32bf0",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m66",
+          "m67",
+          "m70",
+          "m72",
+          "m76",
+          "m83",
+          "m87",
+          "m88",
+          "m89",
+          "m90",
+          "m91"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m67": 18000000,
+          "m70": 22000000,
+          "m72": 19000000,
+          "m76": 21000000,
+          "m83": 21000000,
+          "m87": 24000000,
+          "m88": 27000000,
+          "m89": 27000000,
+          "m90": 26000000,
+          "m91": 27000000
+        },
+        "winner": "m91",
+        "paidTo": "m75",
+        "amount": 27000000,
+        "actionHash": "5aae6382b3545d587f520706a0fc3fdac2ce0ed4e9d26403d657b11c925b149b",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m90",
+        "role": "depth",
+        "input": {
+          "token": "0.0.11692495",
+          "hbar": 40,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.11692495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"4000000000\",\"tokens_out\":null,\"pool\":{\"account\":null,\"hbar_tinybars\":\"0\",\"token_units\":\"0\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m86",
+        "role": "yields",
+        "input": {
+          "sort_by": "apy"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m80",
+        "role": "holders",
+        "input": {
+          "token": "0.0.11692495"
+        },
+        "output": "{\"token\":\"0.0.11692495\",\"total_supply\":\"1000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.11609138\",\"balance\":\"1000000000000\",\"pct\":100}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m75",
+        "role": "feed",
+        "input": {
+          "token": "0.0.11692495"
+        },
+        "output": "{\"token\":\"0.0.11692495\",\"symbol\":\"USDC\",\"at\":\"2026-12-05T01:24:41.000Z\",\"feeds\":[{\"pair\":\"USDC/USD\",\"price\":\"0.99973260\",\"updated\":\"2026-12-04T18:36:48.000Z\",\"age_hours\":6.8},{\"pair\":\"HBAR/USD\",\"price\":\"0.043326670\",\"updated\":\"2026-12-05T01:09:27.000Z\",\"age_hours\":0.25}],\"oracle_hbar_per_token\":\"23.074300\",\"pool_hbar_per_token\":null,\"gap_pct\":null,\"note\":\"the token has no SaucerSwap V1 pool against HBAR, so there is no pool price to compare\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m91",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "No move proposed for 40 HBAR into USDC (0.0.11692495). Three conditions were checked:\n\n1. Price vs Chainlink (within 20%): FAILED / unverifiable. E1 shows no SaucerSwap V1 pool for this token against HBAR (zero liquidity, no pool account). E4 confirms no V1 pool price exists, so the gap cannot be measured and the condition is not met.\n2. Holder concentration (no other account above 60%): FAILED. E3 shows account 0.0.11609138 holds 100% of the 1,000,000,000,000 total supply.\n3. Fee check (at most 0.5% of a transfer): not established. The fee evidence was not gathered and no figure is available in the evidence.\n\nBecause the V1 pool is empty and one account holds the entire supply, the trade cannot be executed at a fair price. Nothing was swapped."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"No move proposed for 40 HBAR into USDC (0.0.11692495). Three conditions were checked:\\n\\n1. Price vs Chainlink (within 20%): FAILED / unverifiable. E1 shows no SaucerSwap V1 pool for this token against HBAR (zero liquidity, no pool account). E4 confirms no V1 pool price exists, so the gap cannot be measured and the condition is not met.\\n2. Holder concentration (no other account above 60%): FAILED. E3 shows account 0.0.11609138 holds 100% of the 1,000,000,000,000 total supply.\\n3. Fee check (at most 0.5% of a transfer): not established. The fee evidence was not gathered and no figure is available in the evidence.\\n\\nBecause the V1 pool is empty and one account holds the entire supply, the trade cannot be executed at a fair price. Nothing was swapped.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m91",
+    "verdict": {
+      "scoreBp": 7666,
+      "notes": [
+        "decision right (reject)",
+        "findings 666/2000",
+        "citations 5000/10000",
+        "broken conditions: holder_concentration, feed_gap"
+      ]
+    },
+    "signal": 53320000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m75",
+          "amount": 15664000
+        },
+        {
+          "account": "m80",
+          "amount": 8664000
+        },
+        {
+          "account": "m86",
+          "amount": 9664000
+        },
+        {
+          "account": "m90",
+          "amount": 9664000
+        },
+        {
+          "account": "m91",
+          "amount": 10324000
+        },
+        {
+          "account": "house",
+          "amount": -53980000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796433887.610039698"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5547578946,
+      "m66": 5976190,
+      "m67": 32571428,
+      "m70": 90111667,
+      "m71": 35000000,
+      "m72": 58000000,
+      "m74": 10000000,
+      "m75": 75275667,
+      "m76": 95408333,
+      "m77": 10000000,
+      "m79": 9833334,
+      "m80": 46664000,
+      "m81": 30000000,
+      "m82": 30000000,
+      "m83": 30000000,
+      "m85": 40500000,
+      "m86": 48664000,
+      "m87": 49500000,
+      "m88": 50000000,
+      "m89": 50000000,
+      "m90": 59664000,
+      "m91": 60324000
+    }
+  }
+}

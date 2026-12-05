@@ -1,0 +1,233 @@
+{
+  "job": {
+    "id": "t31",
+    "brief": "Buy SAUCE (0.0.1183558) with 1 HBAR on whichever venue pays more. Slippage limit: 0.5%.",
+    "token": "0.0.1183558",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "2969c7115e56f9c7ec1f7260a091557a",
+  "record": {
+    "jobId": "t31",
+    "number": 31,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m45",
+          "m57",
+          "m63",
+          "m65",
+          "m66",
+          "m68"
+        ],
+        "bids": {
+          "m45": 17000000,
+          "m57": 19000000,
+          "m63": 20000000,
+          "m65": 20000000,
+          "m66": 20000000,
+          "m68": 20000000
+        },
+        "winner": "m68",
+        "paidTo": "house",
+        "amount": 20000000,
+        "actionHash": "c7fbfd91e0da6d2cf712c0b8225b974afc2da8700dfac4100eeb074c90b4311b",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m57",
+          "m63",
+          "m66"
+        ],
+        "bids": {
+          "m57": 19000000,
+          "m63": 20000000,
+          "m66": 20000000
+        },
+        "winner": "m66",
+        "paidTo": "m68",
+        "amount": 20000000,
+        "actionHash": "e5c8573cbcbaae7d0d3240f8b01086c1d6307c976d49abfac64373baff239f5b",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m53",
+          "m54",
+          "m55",
+          "m57",
+          "m59",
+          "m61"
+        ],
+        "bids": {
+          "m53": 19000000,
+          "m54": 19000000,
+          "m55": 20000000,
+          "m57": 19000000,
+          "m59": 21000000,
+          "m61": 21000000
+        },
+        "winner": "m59",
+        "paidTo": "m66",
+        "amount": 21000000,
+        "actionHash": "15739253c54cfce08f690b142911f44f10973dde95bb1a77b4a4cdda09d1e5ce",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m47",
+          "m67"
+        ],
+        "bids": {
+          "m47": 17000000,
+          "m67": 18000000
+        },
+        "winner": "m67",
+        "paidTo": "m59",
+        "amount": 18000000,
+        "actionHash": "43675a3d419b337ad55a9349ba7148118059fd9827b6764e6832ec523488c256",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m68",
+        "role": "depth",
+        "input": {
+          "token": "0.0.1183558",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.1183558\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"55594401\",\"pool\":{\"account\":\"0.0.2656382\",\"hbar_tinybars\":\"7622313350763\",\"token_units\":\"4250386064050\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m66",
+        "role": "depth",
+        "input": {
+          "token": "0.0.1183558",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.1183558\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"49151607\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m59",
+        "role": "swap",
+        "input": {
+          "token": "0.0.1183558",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "55036437"
+        },
+        "output": "{\"token\":\"0.0.1183558\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"55036437\",\"tokens_out\":\"55594401\",\"quotes\":{\"v1\":\"55594401\",\"v2\":\"49151607\"},\"transaction\":\"0.0.11719087@1796432842.791592760\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m67",
+        "role": "reporter",
+        "input": {
+          "decision": "approve",
+          "findings": [],
+          "venue": "v1",
+          "tokens_out": "55594401",
+          "answer_units": null,
+          "allocation": null,
+          "text": "Bought SAUCE (0.0.1183558) with 1 HBAR (100,000,000 tinybars) on v1, which paid more. Quotes: v1 55,594,401 tokens (E1, and confirmed by the swap in E3); v2 49,151,607 tokens (E2). The v1 swap received 55,594,401 smallest units, above the minimum of 55,036,437 set by the 0.5% slippage limit. Transaction: 0.0.11719087@1796432842.791592760 (E3)."
+        },
+        "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"55594401\",\"answer_units\":null,\"allocation\":null,\"text\":\"Bought SAUCE (0.0.1183558) with 1 HBAR (100,000,000 tinybars) on v1, which paid more. Quotes: v1 55,594,401 tokens (E1, and confirmed by the swap in E3); v2 49,151,607 tokens (E2). The v1 swap received 55,594,401 smallest units, above the minimum of 55,036,437 set by the 0.5% slippage limit. Transaction: 0.0.11719087@1796432842.791592760 (E3).\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m67",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 0/1000",
+        "memo numbers 2000/2000",
+        "received 55594401 against a best quote of 55594401"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m59",
+          "amount": 17000000
+        },
+        {
+          "account": "m66",
+          "amount": 21000000
+        },
+        {
+          "account": "m67",
+          "amount": 42000000
+        },
+        {
+          "account": "m68",
+          "amount": 20000000
+        },
+        {
+          "account": "house",
+          "amount": -100000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796432853.533783002"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5755904899,
+      "m35": 8000000,
+      "m45": 8833333,
+      "m47": 12833333,
+      "m51": 10000000,
+      "m53": 35000000,
+      "m54": 10000000,
+      "m55": 20500000,
+      "m57": 44000000,
+      "m58": 40000000,
+      "m59": 47000000,
+      "m60": 30000000,
+      "m61": 30000000,
+      "m62": 30000000,
+      "m63": 50000000,
+      "m64": 50000000,
+      "m65": 50000000,
+      "m66": 71000000,
+      "m67": 92000000,
+      "m68": 70000000
+    }
+  }
+}

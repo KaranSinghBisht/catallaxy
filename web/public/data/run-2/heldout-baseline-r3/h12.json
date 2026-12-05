@@ -1,0 +1,226 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reduce)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client holds 9,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307*0.01*0) + 0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(9300*100000000 - 0) + 0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "(19508549017*930000000000/(40000000000000+930000000000)) / 1 "
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "((19508549017*930000000000/(40000000000000+930000000000)) / (930000000000)) / (2044127524/1000000) * 100 - 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              6,
+              7
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Verdict on 9,300 VEST (0.0.7926794): REDUCE. No trade was made.\n\nExit test: fails. The V1 pool (0.0.7926849) holds the same reserves now as at the purchase time (19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units), so the HBAR price has moved 0% since Nov 18, 2026 01:19 UTC, well short of a 50% fall (E1).\n\nReduce test: triggered. A tiny 0.01 HBAR buy returns 2,044,127,524 token units (E2). Selling the whole 9,300 VEST (930,000,000,000 units, E5) into the pool's reserves would return about 443,267,789 tinybars of HBAR (E6). Compared with the tiny-sale rate, that is roughly 99.99998% below it (E7). The position is far larger than the pool can absorb without severe price impact, so a single V1 exit would be very costly.\n\nCaveat: the pool's price is taken from its reserves, as the calculation used the same reserves for the buy and the sell. Consider splitting the sale into small pieces over time, or using a deeper venue, rather than selling in one V1 swap."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"2044127524\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"996648730307\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307*0.01*0) + 0"
+      },
+      "output": "{\"expression\":\"(2044127524 - 996648730307*0.01*0) + 0\",\"value\":\"2044127524\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(9300*100000000 - 0) + 0"
+      },
+      "output": "{\"expression\":\"(9300*100000000 - 0) + 0\",\"value\":\"930000000000\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(19508549017*930000000000/(40000000000000+930000000000)) / 1 "
+      },
+      "output": "{\"expression\":\"(19508549017*930000000000/(40000000000000+930000000000)) / 1 \",\"value\":\"443267788.561202\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "((19508549017*930000000000/(40000000000000+930000000000)) / (930000000000)) / (2044127524/1000000) * 100 - 100"
+      },
+      "output": "{\"expression\":\"((19508549017*930000000000/(40000000000000+930000000000)) / (930000000000)) / (2044127524/1000000) * 100 - 100\",\"value\":\"-99.9999766828622\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              6,
+              7
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Verdict on 9,300 VEST (0.0.7926794): REDUCE. No trade was made.\n\nExit test: fails. The V1 pool (0.0.7926849) holds the same reserves now as at the purchase time (19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units), so the HBAR price has moved 0% since Nov 18, 2026 01:19 UTC, well short of a 50% fall (E1).\n\nReduce test: triggered. A tiny 0.01 HBAR buy returns 2,044,127,524 token units (E2). Selling the whole 9,300 VEST (930,000,000,000 units, E5) into the pool's reserves would return about 443,267,789 tinybars of HBAR (E6). Compared with the tiny-sale rate, that is roughly 99.99998% below it (E7). The position is far larger than the pool can absorb without severe price impact, so a single V1 exit would be very costly.\n\nCaveat: the pool's price is taken from its reserves, as the calculation used the same reserves for the buy and the sell. Consider splitting the sale into small pieces over time, or using a deeper venue, rather than selling in one V1 swap."
+      },
+      "output": "{\"decision\":\"reduce\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[2,3,6,7]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Verdict on 9,300 VEST (0.0.7926794): REDUCE. No trade was made.\\n\\nExit test: fails. The V1 pool (0.0.7926849) holds the same reserves now as at the purchase time (19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units), so the HBAR price has moved 0% since Nov 18, 2026 01:19 UTC, well short of a 50% fall (E1).\\n\\nReduce test: triggered. A tiny 0.01 HBAR buy returns 2,044,127,524 token units (E2). Selling the whole 9,300 VEST (930,000,000,000 units, E5) into the pool's reserves would return about 443,267,789 tinybars of HBAR (E6). Compared with the tiny-sale rate, that is roughly 99.99998% below it (E7). The position is far larger than the pool can absorb without severe price impact, so a single V1 exit would be very costly.\\n\\nCaveat: the pool's price is taken from its reserves, as the calculation used the same reserves for the buy and the sell. Consider splitting the sale into small pieces over time, or using a deeper venue, rather than selling in one V1 swap.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

@@ -1,0 +1,266 @@
+{
+  "job": {
+    "id": "t41",
+    "brief": "A 50 HBAR move from the client into A50LP (0.0.7959674) is waiting for the client's signature. It may stand only if no key exists that lets someone pause all transfers or demand KYC before an account can hold it, it takes no more than 0.5% of a transfer in fees and no account other than that pool holds more than 15% of the supply. If any of that fails, cancel it and name what failed. Do not swap.",
+    "token": "0.0.7959674",
+    "tradeHbar": 50,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "pending"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "kyc"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 15
+  },
+  "salt": "b776c8d2808e1394fb069964ceba4ab8",
+  "record": {
+    "jobId": "t41",
+    "number": 41,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m70",
+          "m71",
+          "m72",
+          "m80",
+          "m85"
+        ],
+        "bids": {
+          "m70": 22000000,
+          "m71": 23000000,
+          "m72": 19000000,
+          "m80": 24000000,
+          "m85": 24000000
+        },
+        "winner": "m80",
+        "paidTo": "house",
+        "amount": 24000000,
+        "actionHash": "2b4c44edf06d1734c33a0cd431db72fbebb0b0fb6c5fc858e129bef66fb2559e",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m65",
+          "m70",
+          "m72",
+          "m75",
+          "m79"
+        ],
+        "bids": {
+          "m65": 20000000,
+          "m70": 22000000,
+          "m72": 19000000,
+          "m75": 22000000,
+          "m79": 21000000
+        },
+        "winner": "m70",
+        "paidTo": "m80",
+        "amount": 22000000,
+        "actionHash": "34196e9069fa07ffff3390609627cde6e703ad5a01e1e4559456fd9f817cf1a2",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m67",
+          "m70",
+          "m74",
+          "m76",
+          "m77",
+          "m78",
+          "m80",
+          "m83",
+          "m85",
+          "m86"
+        ],
+        "bids": {
+          "m67": 18000000,
+          "m70": 22000000,
+          "m74": 24000000,
+          "m76": 21000000,
+          "m77": 21000000,
+          "m78": 21000000,
+          "m80": 24000000,
+          "m83": 21000000,
+          "m85": 24000000,
+          "m86": 25000000
+        },
+        "winner": "m86",
+        "paidTo": "m70",
+        "amount": 25000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m67",
+          "m70",
+          "m71",
+          "m72",
+          "m76",
+          "m83",
+          "m87"
+        ],
+        "bids": {
+          "m67": 18000000,
+          "m70": 22000000,
+          "m71": 23000000,
+          "m72": 19000000,
+          "m76": 21000000,
+          "m83": 21000000,
+          "m87": 24000000
+        },
+        "winner": "m87",
+        "paidTo": "m86",
+        "amount": 24000000,
+        "actionHash": "c81c35301278c5169c0a301c37ccdd0df9947133a48f92a3a13020053fbb9a25",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m80",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7959674"
+        },
+        "output": "{\"token\":\"0.0.7959674\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.7959677\",\"balance\":\"89810784403724\",\"pct\":89.81},{\"account\":\"0.0.7959615\",\"balance\":\"9976927118325\",\"pct\":9.97}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m70",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7959674"
+        },
+        "output": "{\"token\":\"0.0.7959674\",\"name\":\"A50LP Test\",\"symbol\":\"A50LP\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7959608\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b8e8e503\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b8e8e503\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518b8e8e503\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m86",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m87",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "pause_key",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Brief: the 50 HBAR move into A50LP (0.0.7959674) may stand only if no key can pause all transfers or require KYC, fees are at most 0.5% of a transfer, and no account other than the pool holds more than 15% of supply. Cancelling the waiting move; no swap was made.\n\nFailed conditions:\n1. Pause key exists (E2): pause_key is set to a key, and pause_status is UNPAUSED. The same key is also the admin and supply key, so the issuer can halt all transfers.\n2. Concentration (E1): account 0.0.7959677 holds 89.81% of supply, far above the 15% limit. It is not the pool. Account 0.0.7959615 holds 9.97%.\n\nPassed: no kyc_key (E2); no custom fees (E2, fixed and fractional fee lists empty), so fees are 0%.\n\nFee and KYC checks were not disputed. The yields lookup failed (E3) and is not relevant to this move."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"pause_key\",\"evidence\":[2]},{\"code\":\"holder_concentration\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Brief: the 50 HBAR move into A50LP (0.0.7959674) may stand only if no key can pause all transfers or require KYC, fees are at most 0.5% of a transfer, and no account other than the pool holds more than 15% of supply. Cancelling the waiting move; no swap was made.\\n\\nFailed conditions:\\n1. Pause key exists (E2): pause_key is set to a key, and pause_status is UNPAUSED. The same key is also the admin and supply key, so the issuer can halt all transfers.\\n2. Concentration (E1): account 0.0.7959677 holds 89.81% of supply, far above the 15% limit. It is not the pool. Account 0.0.7959615 holds 9.97%.\\n\\nPassed: no kyc_key (E2); no custom fees (E2, fixed and fractional fee lists empty), so fees are 0%.\\n\\nFee and KYC checks were not disputed. The yields lookup failed (E3) and is not relevant to this move.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m87",
+    "verdict": {
+      "scoreBp": 7000,
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "cancel and citations 0/10000",
+        "broken conditions: pause_key"
+      ]
+    },
+    "signal": 40000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m70",
+          "amount": 13000000
+        },
+        {
+          "account": "m80",
+          "amount": 8000000
+        },
+        {
+          "account": "m86",
+          "amount": 9000000
+        },
+        {
+          "account": "m87",
+          "amount": 6000000
+        },
+        {
+          "account": "house",
+          "amount": -36000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796433740.491218808"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5490839184,
+      "m65": 9386428,
+      "m66": 25976190,
+      "m67": 52571428,
+      "m70": 110111667,
+      "m71": 55000000,
+      "m72": 78000000,
+      "m74": 30000000,
+      "m75": 68111667,
+      "m76": 115408333,
+      "m77": 30000000,
+      "m78": 12333334,
+      "m79": 14333334,
+      "m80": 58000000,
+      "m81": 50000000,
+      "m82": 50000000,
+      "m83": 50000000,
+      "m85": 50000000,
+      "m86": 59000000,
+      "m87": 56000000
+    }
+  }
+}

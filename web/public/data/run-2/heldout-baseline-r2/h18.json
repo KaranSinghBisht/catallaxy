@@ -1,0 +1,188 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 1000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 9000
+  },
+  "brief": "The client wants 25 HBAR put into META (0.0.896303). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if there is at least 250 HBAR in its V1 pool against HBAR, no account other than that pool holds more than 50% of the supply and nobody is able to freeze an account. If any of that fails, propose nothing and name what failed. Do not swap.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.896303"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.896303",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "holders",
+      "input": {
+        "token": "0.0.896303"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "depth",
+      "input": {
+        "token": "0.0.896303",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "57592315154 / 100000000"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              3
+            ]
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "No payment proposed for 25 HBAR into META (0.0.896303). Checks against the brief:\n- HBAR liquidity in the V1 pool (0.0.1463985): about 575.9 HBAR (E4, E5). This passes the 250 HBAR minimum.\n- Supply concentration: account 0.0.5313096 holds 35.08% of supply (E3). This is an account other than the pool, and the brief's limit is 50%, so it passes. Note that 0.0.6043274 holds 10.11%.\n- Freeze: a freeze_key is set on the token (E1), and freeze_default is false. Someone can freeze accounts, so this check fails.\n\nBecause the freeze check fails, I proposed nothing and did not swap."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.896303"
+      },
+      "output": "{\"token\":\"0.0.896303\",\"name\":\"MetaVision\",\"symbol\":\"META\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"1000000000000\",\"treasury_account_id\":\"0.0.874892\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"312a22f31bb44079…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"e09871747f7f1ec6…\"},\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"ec5f2239d44fd819…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.896303",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.896303\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"51326082\",\"pool\":{\"account\":\"0.0.1463985\",\"hbar_tinybars\":\"57592315154\",\"token_units\":\"29700151462\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.896303"
+      },
+      "output": "{\"token\":\"0.0.896303\",\"total_supply\":\"1000000000000\",\"holders_with_1pct_or_more\":20,\"top\":[{\"account\":\"0.0.5313096\",\"balance\":\"350811690000\",\"pct\":35.08},{\"account\":\"0.0.6043274\",\"balance\":\"101114752093\",\"pct\":10.11},{\"account\":\"0.0.858580\",\"balance\":\"66326396645\",\"pct\":6.63},{\"account\":\"0.0.2124737\",\"balance\":\"32154737088\",\"pct\":3.21},{\"account\":\"0.0.9353344\",\"balance\":\"29813458607\",\"pct\":2.98},{\"account\":\"0.0.1463985\",\"balance\":\"29700151462\",\"pct\":2.97},{\"account\":\"0.0.1709763\",\"balance\":\"19547560370\",\"pct\":1.95},{\"account\":\"0.0.8161895\",\"balance\":\"17152515704\",\"pct\":1.71},{\"account\":\"0.0.8496041\",\"balance\":\"15866674413\",\"pct\":1.58},{\"account\":\"0.0.7649613\",\"balance\":\"15211458166\",\"pct\":1.52}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.896303",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.896303\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"51326082\",\"pool\":{\"account\":\"0.0.1463985\",\"hbar_tinybars\":\"57592315154\",\"token_units\":\"29700151462\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "57592315154 / 100000000"
+      },
+      "output": "{\"expression\":\"57592315154 / 100000000\",\"value\":\"575.92315154\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              3
+            ]
+          },
+          {
+            "code": "freeze_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "No payment proposed for 25 HBAR into META (0.0.896303). Checks against the brief:\n- HBAR liquidity in the V1 pool (0.0.1463985): about 575.9 HBAR (E4, E5). This passes the 250 HBAR minimum.\n- Supply concentration: account 0.0.5313096 holds 35.08% of supply (E3). This is an account other than the pool, and the brief's limit is 50%, so it passes. Note that 0.0.6043274 holds 10.11%.\n- Freeze: a freeze_key is set on the token (E1), and freeze_default is false. Someone can freeze accounts, so this check fails.\n\nBecause the freeze check fails, I proposed nothing and did not swap."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[3]},{\"code\":\"freeze_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"No payment proposed for 25 HBAR into META (0.0.896303). Checks against the brief:\\n- HBAR liquidity in the V1 pool (0.0.1463985): about 575.9 HBAR (E4, E5). This passes the 250 HBAR minimum.\\n- Supply concentration: account 0.0.5313096 holds 35.08% of supply (E3). This is an account other than the pool, and the brief's limit is 50%, so it passes. Note that 0.0.6043274 holds 10.11%.\\n- Freeze: a freeze_key is set on the token (E1), and freeze_default is false. Someone can freeze accounts, so this check fails.\\n\\nBecause the freeze check fails, I proposed nothing and did not swap.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

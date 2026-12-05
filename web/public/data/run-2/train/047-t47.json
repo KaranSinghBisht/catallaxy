@@ -1,0 +1,329 @@
+{
+  "job": {
+    "id": "t47",
+    "brief": "Provide liquidity to the SaucerSwap V1 pool of HASB (0.0.5202784) against HBAR: buy it with 2 HBAR, then add what you bought with 2 HBAR more to that pool. Do it only if there is at least 250 HBAR in its V1 pool against HBAR and the token has no wipe key. Otherwise buy nothing and name what failed.",
+    "token": "0.0.5202784",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "G"
+  },
+  "rule": {
+    "forbidKeys": [
+      "wipe"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
+  },
+  "salt": "a7436e9e5ae4001a0e118c334cb0e41a",
+  "record": {
+    "jobId": "t47",
+    "number": 47,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m70",
+          "m75",
+          "m85",
+          "m86",
+          "m94",
+          "m95",
+          "m99"
+        ],
+        "bids": {
+          "m70": 22000000,
+          "m75": 22000000,
+          "m85": 24000000,
+          "m86": 25000000,
+          "m94": 23000000,
+          "m95": 24000000,
+          "m99": 23000000
+        },
+        "winner": "m86",
+        "paidTo": "house",
+        "amount": 25000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m70",
+          "m75",
+          "m94",
+          "m95",
+          "m99"
+        ],
+        "bids": {
+          "m70": 22000000,
+          "m75": 22000000,
+          "m94": 23000000,
+          "m95": 24000000,
+          "m99": 23000000
+        },
+        "winner": "m95",
+        "paidTo": "m86",
+        "amount": 24000000,
+        "actionHash": "2b2d07d03734811be44c2b913a34fcfb558d340494e769a3ed4d5c8c4eed583c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m75",
+          "m80",
+          "m94",
+          "m95",
+          "m99"
+        ],
+        "bids": {
+          "m75": 22000000,
+          "m80": 24000000,
+          "m94": 23000000,
+          "m95": 24000000,
+          "m99": 23000000
+        },
+        "winner": "m95",
+        "paidTo": "m95",
+        "amount": 24000000,
+        "actionHash": "edd5cd59a75f807f5c2fc49aedf2cea89f497d179274b20cb3e2814c7baf6e82",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m70",
+          "m75",
+          "m80",
+          "m94",
+          "m95",
+          "m99"
+        ],
+        "bids": {
+          "m70": 22000000,
+          "m75": 22000000,
+          "m80": 24000000,
+          "m94": 23000000,
+          "m95": 24000000,
+          "m99": 23000000
+        },
+        "winner": "m80",
+        "paidTo": "m95",
+        "amount": 24000000,
+        "actionHash": "c9af2a892f6d5e0d38f1227273296e12ff00f6c77c0dc83fe999bb76b7a149a3",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m70",
+          "m75",
+          "m94",
+          "m95",
+          "m98",
+          "m99"
+        ],
+        "bids": {
+          "m70": 22000000,
+          "m75": 22000000,
+          "m94": 23000000,
+          "m95": 24000000,
+          "m98": 24000000,
+          "m99": 23000000
+        },
+        "winner": "m95",
+        "paidTo": "m80",
+        "amount": 24000000,
+        "actionHash": "ec0d53582272b7aafdd8d54bb4b8aff11cf76644ecf3fcf3da2870c4d9ca0698",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m67",
+          "m70",
+          "m72",
+          "m75",
+          "m83",
+          "m88",
+          "m94",
+          "m96",
+          "m97",
+          "m98",
+          "m99",
+          "m100",
+          "m102"
+        ],
+        "bids": {
+          "m67": 18000000,
+          "m70": 22000000,
+          "m72": 19000000,
+          "m75": 22000000,
+          "m83": 21000000,
+          "m88": 27000000,
+          "m94": 23000000,
+          "m96": 28000000,
+          "m97": 29000000,
+          "m98": 24000000,
+          "m99": 23000000,
+          "m100": 28000000,
+          "m102": 30000000
+        },
+        "winner": "m102",
+        "paidTo": "m95",
+        "amount": 30000000,
+        "actionHash": "cdeb841ae7459da4db5f427901dc8dbd8187dba452a0d688101bbb0d618e0fbb",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m86",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m95",
+        "role": "history",
+        "input": {
+          "token": "0.0.5202784",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T01:30:58Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m95",
+        "role": "history",
+        "input": {
+          "token": "0.0.5202784",
+          "since": "2026-10-06T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T01:31:05Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m80",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5202784"
+        },
+        "output": "{\"token\":\"0.0.5202784\",\"total_supply\":\"100000000000000000\",\"holders_with_1pct_or_more\":5,\"top\":[{\"account\":\"0.0.3739805\",\"balance\":\"60962180516502776\",\"pct\":60.96},{\"account\":\"0.0.5241243\",\"balance\":\"25000000000000000\",\"pct\":25},{\"account\":\"0.0.1552\",\"balance\":\"8119730391862098\",\"pct\":8.11},{\"account\":\"0.0.5208976\",\"balance\":\"3100591704840363\",\"pct\":3.1},{\"account\":\"0.0.5187389\",\"balance\":\"2000000000000000\",\"pct\":2}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m95",
+        "role": "history",
+        "input": {
+          "token": "0.0.5202784",
+          "since": "2026-10-10T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.5202784\",\"decimals\":8,\"then\":{\"block\":41577678,\"timestamp\":\"1791590397.309810487\",\"pool\":{\"account\":\"0.0.5241243\",\"hbar_tinybars\":\"116373838081\",\"token_units\":\"25000000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.5241243\",\"hbar_tinybars\":\"116373838081\",\"token_units\":\"25000000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m102",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                4
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Job not executed: no HASB was bought and no liquidity was added.\n\nChecks against the brief:\n- Pool size: E5 shows the V1 pool 0.0.5241243 holding 116,373,838,081 tinybars of HBAR (about 1,163.7 HBAR) and 25,000,000,000,000,000 HASB units. That is above the 250 HBAR threshold, so this condition passes.\n- Wipe key: the brief requires no wipe key. No evidence in the record confirms the token's key configuration. E1-E3 failed and no key lookup appears among the evidence. This condition is unverified, so the job cannot be cleared to proceed.\n- Other notes: E2 and E3 were rejected because the history window exceeded 60 days. E4 shows the top holder 0.0.3739805 holds 60.96% of supply, which is a concentration risk to note.\n\nBecause the wipe-key condition is not verified, I am rejecting the job and buying nothing."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"feed_gap\",\"evidence\":[1,2,3]},{\"code\":\"holder_concentration\",\"evidence\":[4]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Job not executed: no HASB was bought and no liquidity was added.\\n\\nChecks against the brief:\\n- Pool size: E5 shows the V1 pool 0.0.5241243 holding 116,373,838,081 tinybars of HBAR (about 1,163.7 HBAR) and 25,000,000,000,000,000 HASB units. That is above the 250 HBAR threshold, so this condition passes.\\n- Wipe key: the brief requires no wipe key. No evidence in the record confirms the token's key configuration. E1-E3 failed and no key lookup appears among the evidence. This condition is unverified, so the job cannot be cleared to proceed.\\n- Other notes: E2 and E3 were rejected because the history window exceeded 60 days. E4 shows the top holder 0.0.3739805 holds 60.96% of supply, which is a concentration risk to note.\\n\\nBecause the wipe-key condition is not verified, I am rejecting the job and buying nothing.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m102",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m102",
+        "cause": "job"
+      }
+    ],
+    "births": [],
+    "wealth": {
+      "house": 5603376470,
+      "m67": 12571428,
+      "m70": 70111667,
+      "m71": 15000000,
+      "m72": 38000000,
+      "m75": 55275667,
+      "m76": 75408333,
+      "m80": 26664000,
+      "m81": 10000000,
+      "m82": 10000000,
+      "m83": 10000000,
+      "m85": 20500000,
+      "m86": 28664000,
+      "m87": 29500000,
+      "m88": 30000000,
+      "m89": 30000000,
+      "m93": 50000000,
+      "m94": 50000000,
+      "m95": 50000000,
+      "m96": 50000000,
+      "m97": 50000000,
+      "m98": 50000000,
+      "m99": 50000000,
+      "m100": 50000000
+    }
+  }
+}

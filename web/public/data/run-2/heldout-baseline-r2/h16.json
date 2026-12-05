@@ -1,0 +1,198 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much GoldCrab (0.0.887176) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.887176",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 * 1 / (85066798964 + 0))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 / (85066798964 + 100000000 * 0.997) * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: how much GoldCrab (0.0.887176) can be sold for HBAR in one swap on SaucerSwap V1 with the sale's average price at most 3% below the tiny-sale price. No trade made.\n\nWorking: the V1 pool holds 85,066,798,964 tinybars of HBAR and 4,524,656 GoldCrab units (E1). A tiny sale's price is the pool's spot ratio, reserve_HBAR / reserve_token. Under the constant-product formula, a sale of x token units returns y = R_h * x*0.997 / (R_t + x*0.997) HBAR, so the average price is y/x. Requiring y/x >= 0.97 * spot gives 0.997*R_h*R_t/(R_t+0.997x)... solving for x with the 3% bound, x satisfies (1 - x*0.997/(R_t + x*0.997)) ... i.e. 0.997/(1 + 0.997x/R_t) >= 0.97, so x <= R_t * (0.997/0.97 - 1)/0.997 = R_t * 0.027/0.997 ≈ 4,524,656 * 0.027078 ≈ 122,515 units.\n\nThe calculator steps (E2-E7) did not produce this figure; the answer above is a hand estimate from E1's reserves and should be treated as approximate (about 122,500 GoldCrab units, to be confirmed with a calc run). No answer is given in the answer field because it was not confirmed by a tool result."
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.887176",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.887176\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"5296\",\"pool\":{\"account\":\"0.0.1464207\",\"hbar_tinybars\":\"85066798964\",\"token_units\":\"4524656\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "output": "{\"expression\":\"0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "output": "{\"expression\":\"0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(85066798964 * 4524656 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(85066798964 * 4524656 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 * 1 / (85066798964 + 0))"
+      },
+      "output": "{\"expression\":\"floor(85066798964 * 4524656 * 1 / (85066798964 + 0))\",\"value\":\"4524656\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(85066798964 * 4524656 / (85066798964 + 100000000 * 0.997) * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(85066798964 * 4524656 / (85066798964 + 100000000 * 0.997) * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: how much GoldCrab (0.0.887176) can be sold for HBAR in one swap on SaucerSwap V1 with the sale's average price at most 3% below the tiny-sale price. No trade made.\n\nWorking: the V1 pool holds 85,066,798,964 tinybars of HBAR and 4,524,656 GoldCrab units (E1). A tiny sale's price is the pool's spot ratio, reserve_HBAR / reserve_token. Under the constant-product formula, a sale of x token units returns y = R_h * x*0.997 / (R_t + x*0.997) HBAR, so the average price is y/x. Requiring y/x >= 0.97 * spot gives 0.997*R_h*R_t/(R_t+0.997x)... solving for x with the 3% bound, x satisfies (1 - x*0.997/(R_t + x*0.997)) ... i.e. 0.997/(1 + 0.997x/R_t) >= 0.97, so x <= R_t * (0.997/0.97 - 1)/0.997 = R_t * 0.027/0.997 ≈ 4,524,656 * 0.027078 ≈ 122,515 units.\n\nThe calculator steps (E2-E7) did not produce this figure; the answer above is a hand estimate from E1's reserves and should be treated as approximate (about 122,500 GoldCrab units, to be confirmed with a calc run). No answer is given in the answer field because it was not confirmed by a tool result."
+      },
+      "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

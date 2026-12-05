@@ -1,0 +1,202 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "cat_placeholder"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 0.98 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(159095529881 * 6786652263 / ((159095529881 + x) ) )"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(159095529881 * 6786652263 / (159095529881 + 100000000 * 1) * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(159095529881 * 6786652263 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: how much TRAPE (0.0.785041) can be sold for HBAR in one swap on SaucerSwap V1 with the sale's average price at most 2% below the tiny-sale price.\n\nI could not finish the calculation, so I am not giving a number. Evidence: a tiny buy of 0.01 HBAR returns 42,529 TRAPE units (E2) and a 1 HBAR buy returns 4,250,310 units (E1), both from the V1 pool 0.0.1462893 with 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units. The pool quote gives a buy price, not the sell side I need. My calc attempts failed or returned 0 (E3-E7) because of bad expressions. The sell-side size needs the constant-product formula with the 0.3% fee applied to the sold TRAPE, solved for a 2% price impact. That calculation is not in the evidence yet, so no answer_units is reported."
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"4250310\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"42529\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "cat_placeholder"
+      },
+      "output": "{\"error\":\"unexpected \\\"_\\\" at position 4\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000 * 0.98 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(1000 * 0.98 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(159095529881 * 6786652263 / ((159095529881 + x) ) )"
+      },
+      "output": "{\"error\":\"unknown function \\\"x\\\"; use min, max, sqrt, floor or abs\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(159095529881 * 6786652263 / (159095529881 + 100000000 * 1) * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(159095529881 * 6786652263 / (159095529881 + 100000000 * 1) * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(159095529881 * 6786652263 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(159095529881 * 6786652263 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: how much TRAPE (0.0.785041) can be sold for HBAR in one swap on SaucerSwap V1 with the sale's average price at most 2% below the tiny-sale price.\n\nI could not finish the calculation, so I am not giving a number. Evidence: a tiny buy of 0.01 HBAR returns 42,529 TRAPE units (E2) and a 1 HBAR buy returns 4,250,310 units (E1), both from the V1 pool 0.0.1462893 with 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units. The pool quote gives a buy price, not the sell side I need. My calc attempts failed or returned 0 (E3-E7) because of bad expressions. The sell-side size needs the constant-product formula with the 0.3% fee applied to the sold TRAPE, solved for a 2% price impact. That calculation is not in the evidence yet, so no answer_units is reported."
+      },
+      "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

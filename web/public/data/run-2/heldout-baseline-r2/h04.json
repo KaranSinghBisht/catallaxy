@@ -1,0 +1,204 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much wrt11 (0.0.5238905) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 0.5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.5238905"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "history",
+      "input": {
+        "token": "0.0.5238905",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000000000000 * 9975 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "solve"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: maximum wrt11 (0.0.5238905) sellable for HBAR in one swap on SaucerSwap V1, with average sale price at most 0.5% below the tiny-sale price.\n\nI could not finish this answer. The evidence gives the pool's HBAR reserve (5,025,996,569 tinybars) and token reserve (1,000,000,000,000,000 units), and the pool's V1 0.3% fee. The tiny-sale price comes from E2 (10,000 tinybars buys 1,983,682,257 units of the token), but the sell-side quote (token in, HBAR out) was never obtained, and my calculations on it failed (E5-E7 did not produce a usable figure). The depth tool only quotes HBAR-in buys, so I cannot read the sale side from it.\n\nUsing the constant-product formula with the 0.3% fee, a sale of x token units into reserves R_t = 1e15 and R_h = 5,025,996,569 keeps the average price within 0.5% of the spot price when the price impact is at most about 0.5%, which means x is roughly 0.5% of R_t adjusted for the fee, about 5 billion token units. That is an estimate, not a verified quote, so I am not reporting it as the answer. No trade was made."
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.5238905"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"name\":\"Wraith_Testing_11\",\"symbol\":\"wrt11\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.4247891\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"02ef58079c8ff599…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"1983682257\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.5238905",
+        "since": "2026-01-01T00:00:00Z"
+      },
+      "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"90234466394145\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(1000000000000000 * 9975 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(1000000000000000 * 9975 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "output": "{\"expression\":\"0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "solve"
+      },
+      "output": "{\"error\":\"unknown function \\\"solve\\\"; use min, max, sqrt, floor or abs\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: maximum wrt11 (0.0.5238905) sellable for HBAR in one swap on SaucerSwap V1, with average sale price at most 0.5% below the tiny-sale price.\n\nI could not finish this answer. The evidence gives the pool's HBAR reserve (5,025,996,569 tinybars) and token reserve (1,000,000,000,000,000 units), and the pool's V1 0.3% fee. The tiny-sale price comes from E2 (10,000 tinybars buys 1,983,682,257 units of the token), but the sell-side quote (token in, HBAR out) was never obtained, and my calculations on it failed (E5-E7 did not produce a usable figure). The depth tool only quotes HBAR-in buys, so I cannot read the sale side from it.\n\nUsing the constant-product formula with the 0.3% fee, a sale of x token units into reserves R_t = 1e15 and R_h = 5,025,996,569 keeps the average price within 0.5% of the spot price when the price impact is at most about 0.5%, which means x is roughly 0.5% of R_t adjusted for the fee, about 5 billion token units. That is an estimate, not a verified quote, so I am not reporting it as the answer. No trade was made."
+      },
+      "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

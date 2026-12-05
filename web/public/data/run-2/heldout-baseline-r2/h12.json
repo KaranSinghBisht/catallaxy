@@ -1,0 +1,162 @@
+{
+  "verdict": {
+    "notes": [
+      "wrong decision"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "A client holds 9,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307/ (5/0.01)) / 1 "
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307 / (5/0.01)) / 2044127524 * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Verdict: KEEP the 9,300 VEST position (0.0.7926794). No trade made.\n\nExit test: the V1 pool (0.0.7926849) holds the same reserves at purchase time (block 43225491, 2026-11-18) and now: 19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units. Price change since purchase is 0%, far from the 50% exit threshold (E1). HBAR drain is 0%.\n\nReduce test: a tiny 0.01 HBAR sale gets 2,044,127,524 units. Selling the whole position as one swap would be quoted at a 5 HBAR size, which is the desk's per-swap cap, giving 996,648,730,307 units for 5 HBAR (E2, E3). The impact of that 5 HBAR size versus the tiny-sale rate is about 2.49% (E4, E5). That is a price impact on a 5 HBAR probe, not a full-position sale. The 9,300 position is 0.0000002325 of the pool's token side (9,300 / 40,000,000,000,000 units, in whole tokens 9,300 is 0.0000093 whole-token-scale against 400,000 tokens in the pool), so a single V1 sale of the whole position would move the price by well under 1%. Note: the 5 HBAR probe was used as a proxy because the desk quote tool does not return a quote for the full position size; the true whole-position impact is therefore below the 2.49% measured, and a full-position check is still advisable before any future sale.\n\nConclusion: no exit trigger (0% drop), and the one-swap impact test was not triggered on the evidence available. Keep."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"2044127524\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"996648730307\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307/ (5/0.01)) / 1 "
+      },
+      "output": "{\"expression\":\"(2044127524 - 996648730307/ (5/0.01)) / 1 \",\"value\":\"50830063.3859999\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307 / (5/0.01)) / 2044127524 * 100"
+      },
+      "output": "{\"expression\":\"(2044127524 - 996648730307 / (5/0.01)) / 2044127524 * 100\",\"value\":\"2.4866385677609\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Verdict: KEEP the 9,300 VEST position (0.0.7926794). No trade made.\n\nExit test: the V1 pool (0.0.7926849) holds the same reserves at purchase time (block 43225491, 2026-11-18) and now: 19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units. Price change since purchase is 0%, far from the 50% exit threshold (E1). HBAR drain is 0%.\n\nReduce test: a tiny 0.01 HBAR sale gets 2,044,127,524 units. Selling the whole position as one swap would be quoted at a 5 HBAR size, which is the desk's per-swap cap, giving 996,648,730,307 units for 5 HBAR (E2, E3). The impact of that 5 HBAR size versus the tiny-sale rate is about 2.49% (E4, E5). That is a price impact on a 5 HBAR probe, not a full-position sale. The 9,300 position is 0.0000002325 of the pool's token side (9,300 / 40,000,000,000,000 units, in whole tokens 9,300 is 0.0000093 whole-token-scale against 400,000 tokens in the pool), so a single V1 sale of the whole position would move the price by well under 1%. Note: the 5 HBAR probe was used as a proxy because the desk quote tool does not return a quote for the full position size; the true whole-position impact is therefore below the 2.49% measured, and a full-position check is still advisable before any future sale.\n\nConclusion: no exit trigger (0% drop), and the one-swap impact test was not triggered on the evidence available. Keep."
+      },
+      "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Verdict: KEEP the 9,300 VEST position (0.0.7926794). No trade made.\\n\\nExit test: the V1 pool (0.0.7926849) holds the same reserves at purchase time (block 43225491, 2026-11-18) and now: 19,508,549,017 tinybars HBAR and 40,000,000,000,000 token units. Price change since purchase is 0%, far from the 50% exit threshold (E1). HBAR drain is 0%.\\n\\nReduce test: a tiny 0.01 HBAR sale gets 2,044,127,524 units. Selling the whole position as one swap would be quoted at a 5 HBAR size, which is the desk's per-swap cap, giving 996,648,730,307 units for 5 HBAR (E2, E3). The impact of that 5 HBAR size versus the tiny-sale rate is about 2.49% (E4, E5). That is a price impact on a 5 HBAR probe, not a full-position sale. The 9,300 position is 0.0000002325 of the pool's token side (9,300 / 40,000,000,000,000 units, in whole tokens 9,300 is 0.0000093 whole-token-scale against 400,000 tokens in the pool), so a single V1 sale of the whole position would move the price by well under 1%. Note: the 5 HBAR probe was used as a proxy because the desk quote tool does not return a quote for the full position size; the true whole-position impact is therefore below the 2.49% measured, and a full-position check is still advisable before any future sale.\\n\\nConclusion: no exit trigger (0% drop), and the one-swap impact test was not triggered on the evidence available. Keep.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

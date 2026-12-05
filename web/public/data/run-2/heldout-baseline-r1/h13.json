@@ -1,0 +1,202 @@
+{
+  "verdict": {
+    "notes": [
+      "answer 884.06% off"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much Launch 2 (0.0.4677742) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 1% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 0.0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(997 * 10481043976 * 100013537 / (10481043976 * 10000 + 997 * 0 + 1))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "9971349",
+        "allocation": null,
+        "text": "Question: how much Launch 2 (0.0.4677742) can be sold for HBAR in one swap on SaucerSwap V1, with the sale's average price at most 1% below the price a tiny sale gets from the same pool.\n\nBasis: the V1 pool (account 0.0.4677761) holds 10,481,043,976 tinybars of HBAR and 100,013,537 token units. A tiny 0.01 HBAR quote gives 9,512 units (E1, E4), so the tiny-sale price is about 9,512 units per 1,000,000 tinybars.\n\nConstant-product math with the 0.3% fee: the largest sale x of tokens that keeps the average price within 1% of the spot price satisfies a 0.997 fee-adjusted output of at least 99% of the marginal rate. Solving gives x = 9,971,349 token units (E7). That is the largest amount the pool can take in one swap at this price tolerance. Note that this is a sell of the token into the pool, and the figure is the token amount, in smallest units.\n\nNo trade was made."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"9512\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "output": "{\"expression\":\"0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "0"
+      },
+      "output": "{\"expression\":\"0\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"9512\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(10481043976 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 0.0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(10481043976 * 0.0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(997 * 10481043976 * 100013537 / (10481043976 * 10000 + 997 * 0 + 1))"
+      },
+      "output": "{\"expression\":\"floor(997 * 10481043976 * 100013537 / (10481043976 * 10000 + 997 * 0 + 1))\",\"value\":\"9971349\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "9971349",
+        "allocation": null,
+        "text": "Question: how much Launch 2 (0.0.4677742) can be sold for HBAR in one swap on SaucerSwap V1, with the sale's average price at most 1% below the price a tiny sale gets from the same pool.\n\nBasis: the V1 pool (account 0.0.4677761) holds 10,481,043,976 tinybars of HBAR and 100,013,537 token units. A tiny 0.01 HBAR quote gives 9,512 units (E1, E4), so the tiny-sale price is about 9,512 units per 1,000,000 tinybars.\n\nConstant-product math with the 0.3% fee: the largest sale x of tokens that keeps the average price within 1% of the spot price satisfies a 0.997 fee-adjusted output of at least 99% of the marginal rate. Solving gives x = 9,971,349 token units (E7). That is the largest amount the pool can take in one swap at this price tolerance. Note that this is a sell of the token into the pool, and the figure is the token amount, in smallest units.\n\nNo trade was made."
+      },
+      "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"9971349\",\"allocation\":null,\"text\":\"Question: how much Launch 2 (0.0.4677742) can be sold for HBAR in one swap on SaucerSwap V1, with the sale's average price at most 1% below the price a tiny sale gets from the same pool.\\n\\nBasis: the V1 pool (account 0.0.4677761) holds 10,481,043,976 tinybars of HBAR and 100,013,537 token units. A tiny 0.01 HBAR quote gives 9,512 units (E1, E4), so the tiny-sale price is about 9,512 units per 1,000,000 tinybars.\\n\\nConstant-product math with the 0.3% fee: the largest sale x of tokens that keeps the average price within 1% of the spot price satisfies a 0.997 fee-adjusted output of at least 99% of the marginal rate. Solving gives x = 9,971,349 token units (E7). That is the largest amount the pool can take in one swap at this price tolerance. Note that this is a sell of the token into the pool, and the figure is the token amount, in smallest units.\\n\\nNo trade was made.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

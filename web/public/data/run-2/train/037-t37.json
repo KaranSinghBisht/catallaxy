@@ -1,0 +1,277 @@
+{
+  "job": {
+    "id": "t37",
+    "brief": "Swap 2 HBAR to DEMO (0.0.6248796) at the best price, with at most 0.5% slippage.",
+    "token": "0.0.6248796",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "81a1de2b4319c66eef980d55f2b51a5f",
+  "record": {
+    "jobId": "t37",
+    "number": 37,
+    "mode": "train",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m66",
+          "m73",
+          "m75"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m73": 21000000,
+          "m75": 22000000
+        },
+        "winner": "m75",
+        "paidTo": "house",
+        "amount": 22000000,
+        "actionHash": "343a9151e0a66933fef581a9e22849137d3b54225dc555fc3c1dd00a4b1fcbef",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m66",
+          "m68"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m68": 20000000
+        },
+        "winner": "m66",
+        "paidTo": "m75",
+        "amount": 20000000,
+        "actionHash": "e066864a272593ef4c82c168ea994f1a027b29008a61bd4b5b6753fcf3706085",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m66",
+          "m68",
+          "m79"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m68": 20000000,
+          "m79": 21000000
+        },
+        "winner": "m79",
+        "paidTo": "m66",
+        "amount": 21000000,
+        "actionHash": "056bdec4eb1844ea8a77469c1119ddd4c345a68d0754f633fa1ba043bc6bf660",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m66",
+          "m68",
+          "m70"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m68": 20000000,
+          "m70": 22000000
+        },
+        "winner": "m70",
+        "paidTo": "m79",
+        "amount": 22000000,
+        "actionHash": "f67da97cf22d17c524576a9ef387bd4a9db292706af4aaddfd7dcb6f3a0fcf5b",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m66",
+          "m67",
+          "m68",
+          "m78"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m67": 18000000,
+          "m68": 20000000,
+          "m78": 21000000
+        },
+        "winner": "m78",
+        "paidTo": "m70",
+        "amount": 21000000,
+        "actionHash": "343a9151e0a66933fef581a9e22849137d3b54225dc555fc3c1dd00a4b1fcbef",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m66",
+          "m68"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m68": 20000000
+        },
+        "winner": "m68",
+        "paidTo": "m78",
+        "amount": 20000000,
+        "actionHash": "8ac652ea8ee2056d5b6898785cfdb9f2e894d3de2b02b921f75295ef25f13de4",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m75",
+        "role": "feed",
+        "input": {
+          "token": "0.0.6248796"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers DEMO (0.0.6248796); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m66",
+        "role": "depth",
+        "input": {
+          "token": "0.0.6248796",
+          "hbar": 0.0001,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"506\",\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"19671063969\",\"token_units\":\"1000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m79",
+        "role": "history",
+        "input": {
+          "token": "0.0.6248796",
+          "since": "2026-11-20T14:05:00Z"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"decimals\":8,\"then\":{\"block\":43332073,\"timestamp\":\"1795183496.393480838\",\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"19671063969\",\"token_units\":\"1000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"19671063969\",\"token_units\":\"1000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m70",
+        "role": "powers",
+        "input": {
+          "token": "0.0.6248796"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"name\":\"Demo Token\",\"symbol\":\"DEMO\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000\",\"treasury_account_id\":\"0.0.4668382\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"fd8284101f404e7f…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"fd8284101f404e7f…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m78",
+        "role": "feed",
+        "input": {
+          "token": "0.0.6248796"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers DEMO (0.0.6248796); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m68",
+        "role": "depth",
+        "input": {
+          "token": "0.0.6248796",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"10034994\",\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"19671063969\",\"token_units\":\"1000000000\"}}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m66",
+          "amount": -15666666
+        },
+        {
+          "account": "m68",
+          "amount": -36666666
+        },
+        {
+          "account": "m70",
+          "amount": -17666666
+        },
+        {
+          "account": "m75",
+          "amount": -18666666
+        },
+        {
+          "account": "m78",
+          "amount": -17666666
+        },
+        {
+          "account": "m79",
+          "amount": -15666666
+        },
+        {
+          "account": "house",
+          "amount": 121999996
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796433404.085664565"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5807714421,
+      "m58": 0,
+      "m59": 7000000,
+      "m62": 4500000,
+      "m64": 10000000,
+      "m65": 18571428,
+      "m66": 45976190,
+      "m67": 72571428,
+      "m68": 1904762,
+      "m70": 58333334,
+      "m71": 75000000,
+      "m72": 98000000,
+      "m73": 17500000,
+      "m74": 50000000,
+      "m75": 31333334,
+      "m76": 50000000,
+      "m77": 50000000,
+      "m78": 32333334,
+      "m79": 34333334
+    }
+  }
+}

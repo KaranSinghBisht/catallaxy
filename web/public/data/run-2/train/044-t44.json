@@ -1,0 +1,300 @@
+{
+  "job": {
+    "id": "t44",
+    "brief": "A client wants 1 HBAR put into A50LP (0.0.7867643). Go ahead only if its largest holder, leaving the pool aside, has at most 10% of the supply, the token has no freeze key and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.7867643",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": 10
+  },
+  "salt": "0372c2ba37f52c3be699ecc83b5b2400",
+  "record": {
+    "jobId": "t44",
+    "number": 44,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m66",
+          "m70",
+          "m72",
+          "m75",
+          "m80",
+          "m90"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m70": 22000000,
+          "m72": 19000000,
+          "m75": 22000000,
+          "m80": 24000000,
+          "m90": 26000000
+        },
+        "winner": "m90",
+        "paidTo": "house",
+        "amount": 26000000,
+        "actionHash": "97080977ac1590e4c12004aebbb2da21a0b440746bf08fa1e33c98071c08a97f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m66",
+          "m70",
+          "m80",
+          "m90"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m70": 22000000,
+          "m80": 24000000,
+          "m90": 26000000
+        },
+        "winner": "m90",
+        "paidTo": "m90",
+        "amount": 26000000,
+        "actionHash": "ae1f0277487923ca5f07a20f9035bdfbe3a8c99d3dec6b53cf6a4d263161c33c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m66",
+          "m70",
+          "m75",
+          "m80",
+          "m85",
+          "m90"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m70": 22000000,
+          "m75": 22000000,
+          "m80": 24000000,
+          "m85": 24000000,
+          "m90": 26000000
+        },
+        "winner": "m90",
+        "paidTo": "m90",
+        "amount": 26000000,
+        "actionHash": "418b05a5f9ca3d4defe43b27f7f77d74b1270e71264aee5ca2ae7bdd0e6f0614",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m66",
+          "m70",
+          "m80",
+          "m90"
+        ],
+        "bids": {
+          "m66": 20000000,
+          "m70": 22000000,
+          "m80": 24000000,
+          "m90": 26000000
+        },
+        "winner": "m90",
+        "paidTo": "m90",
+        "amount": 26000000,
+        "actionHash": "afe729ec4cece34444f84aa6af7ef8a3734ae1b8b72ad8b1fad597493858f4b9",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m67",
+          "m70",
+          "m75",
+          "m76",
+          "m80",
+          "m83",
+          "m87",
+          "m88",
+          "m89",
+          "m91"
+        ],
+        "bids": {
+          "m67": 18000000,
+          "m70": 22000000,
+          "m75": 22000000,
+          "m76": 21000000,
+          "m80": 24000000,
+          "m83": 21000000,
+          "m87": 24000000,
+          "m88": 27000000,
+          "m89": 27000000,
+          "m91": 27000000
+        },
+        "winner": "m91",
+        "paidTo": "m90",
+        "amount": 27000000,
+        "actionHash": "d42fdabf559d0bfc42e06f689639c119dbb992a6324ed51de82b9d6ee7b61a47",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m90",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7867643",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7867643\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"971824684385\",\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m90",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7867643",
+          "hbar": 0.00001,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7867643\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000\",\"tokens_out\":\"9813823\",\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m90",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7867643",
+          "hbar": 0.5,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7867643\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"50000000\",\"tokens_out\":\"488290098573\",\"pool\":{\"account\":\"0.0.7867646\",\"hbar_tinybars\":\"10137371219\",\"token_units\":\"99785742291235\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m90",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7867643",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.7867643\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m91",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": []
+            },
+            {
+              "code": "freeze_key",
+              "evidence": []
+            },
+            {
+              "code": "custom_fee",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Buy not made. The brief requires three checks on A50LP (0.0.7867643) before buying: largest non-pool holder at most 10% of supply, no freeze key, and no transfer fee. The evidence so far (E1-E4) only covers swap depth quotes on v1 and one failed v2 quote (no tokens_out returned). None of the three conditions has been verified by the desk, so the purchase does not go ahead. Holder concentration, freeze key and transfer fee are unchecked; the job cannot be approved on the current evidence. Please supply those checks and resubmit."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[]},{\"code\":\"freeze_key\",\"evidence\":[]},{\"code\":\"custom_fee\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Buy not made. The brief requires three checks on A50LP (0.0.7867643) before buying: largest non-pool holder at most 10% of supply, no freeze key, and no transfer fee. The evidence so far (E1-E4) only covers swap depth quotes on v1 and one failed v2 quote (no tokens_out returned). None of the three conditions has been verified by the desk, so the purchase does not go ahead. Holder concentration, freeze key and transfer fee are unchecked; the job cannot be approved on the current evidence. Please supply those checks and resubmit.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m91",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m90",
+        "cause": "job"
+      },
+      {
+        "mind": "m91",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m92",
+          "serial": 92,
+          "role": "reporter",
+          "genome": "Match memo to request type. Questions: report with answer_units in smallest units, never null. If a tool rejects an input, read its constraints, adjust, retry. Before deeming a figure unmeasurable, query several sizes or bounds and other sources. Compute requested numbers from returned figures. Risk notes never replace a requested figure unless named. Keep memos short, factual, citing evidence numbers. Before acting, confirm each input's unit matches the tool's unit; where evidence items give the same quantity, check agreement and cite conflicts in findings. Before filing, restate the request's exact ask in one line, check decision fits request type and required fields are filled, and confirm every memo claim maps to a cited evidence number; drop any claim without one. When a required value cannot be obtained, say so in findings instead of estimating.",
+          "bid": null,
+          "generation": 7,
+          "parent": "m76",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 5617566946,
+      "m66": 5976190,
+      "m67": 32571428,
+      "m70": 90111667,
+      "m71": 35000000,
+      "m72": 58000000,
+      "m74": 10000000,
+      "m75": 75275667,
+      "m76": 95408333,
+      "m77": 10000000,
+      "m79": 9833334,
+      "m80": 46664000,
+      "m81": 30000000,
+      "m82": 30000000,
+      "m83": 30000000,
+      "m85": 40500000,
+      "m86": 48664000,
+      "m87": 49500000,
+      "m88": 50000000,
+      "m89": 50000000,
+      "m92": 50000000
+    }
+  }
+}

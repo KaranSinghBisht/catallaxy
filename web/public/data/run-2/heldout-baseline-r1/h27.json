@@ -1,0 +1,163 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 1000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 9000
+  },
+  "brief": "A client wants to earn the trading fees of the V1 pool of ETT (0.0.784681). If its largest holder, leaving the pool aside, has at most 40% of the supply, there is at least 250 HBAR in its V1 pool against HBAR and nobody is able to wipe a balance, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.784681",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "feed",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Job rejected: no purchase and no liquidity added.\n\nChecks against the brief:\n1. Wipe key: ETT has a wipe key (E1, wipe_key is a non-zero-looking ED25519 value, not null). The brief requires that nobody can wipe a balance. Failed. Note the key field shows \"0000000000000000...\" which may be an all-zero placeholder; if so it is not a live key, but the mirror node output as shown does not clearly establish that, so the condition is not verified.\n2. Largest holder excluding the pool: 0.0.946163 holds 34% (E2). The brief's test is that the largest holder, leaving the pool aside, has at most 40%. The top holder is 34%, so this passes on its face, but the 0.0.835429 (21.17%) and 0.0.8180076 (18.51%) holders are also large; the pool account is not identified in E2, so the exclusion cannot be confirmed.\n3. Pool depth: E3 shows the V1 pool holds about 1,028 HBAR (102,817,758,252 tinybars), above the 250 HBAR minimum. Passes.\n4. Price feed: no Chainlink feed covers ETT (E4), so the pool price cannot be checked against an oracle. Not a stated condition, but a gap in verification.\n\nSince the wipe-key condition is not clearly satisfied, the desk bought nothing and added no liquidity. The client should confirm that ETT's wipe key is truly absent before reconsidering."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"name\":\"Energy Trade Token\",\"symbol\":\"ETT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"10000000000\",\"treasury_account_id\":\"0.0.391148\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"49430f15d65bdb7a…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"total_supply\":\"10000000000\",\"holders_with_1pct_or_more\":6,\"top\":[{\"account\":\"0.0.946163\",\"balance\":\"3400000000\",\"pct\":34},{\"account\":\"0.0.835429\",\"balance\":\"2117342550\",\"pct\":21.17},{\"account\":\"0.0.8180076\",\"balance\":\"1851714219\",\"pct\":18.51},{\"account\":\"0.0.391148\",\"balance\":\"1279638276\",\"pct\":12.79},{\"account\":\"0.0.735967\",\"balance\":\"548406411\",\"pct\":5.48},{\"account\":\"0.0.2145415\",\"balance\":\"192020002\",\"pct\":1.92}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.784681",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"15062\",\"pool\":{\"account\":\"0.0.1462926\",\"hbar_tinybars\":\"102817758252\",\"token_units\":\"7781632\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "feed",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "output": "{\"error\":\"no Chainlink feed on Hedera mainnet covers ETT (0.0.784681); feeds there: HBAR/USD, HBARX/HBAR, USDC/USD, USDT/USD, DAI/USD, USD1/USD, BTC/USD, WBTC/USD, ETH/USD, LINK/USD, AVAX/USD, DOGE/USD, SHIB/USD, SOL/USD, XRP/USD, DOT/USD, UNI/USD, ADA/USD, BNB/USD, POL/USD\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Job rejected: no purchase and no liquidity added.\n\nChecks against the brief:\n1. Wipe key: ETT has a wipe key (E1, wipe_key is a non-zero-looking ED25519 value, not null). The brief requires that nobody can wipe a balance. Failed. Note the key field shows \"0000000000000000...\" which may be an all-zero placeholder; if so it is not a live key, but the mirror node output as shown does not clearly establish that, so the condition is not verified.\n2. Largest holder excluding the pool: 0.0.946163 holds 34% (E2). The brief's test is that the largest holder, leaving the pool aside, has at most 40%. The top holder is 34%, so this passes on its face, but the 0.0.835429 (21.17%) and 0.0.8180076 (18.51%) holders are also large; the pool account is not identified in E2, so the exclusion cannot be confirmed.\n3. Pool depth: E3 shows the V1 pool holds about 1,028 HBAR (102,817,758,252 tinybars), above the 250 HBAR minimum. Passes.\n4. Price feed: no Chainlink feed covers ETT (E4), so the pool price cannot be checked against an oracle. Not a stated condition, but a gap in verification.\n\nSince the wipe-key condition is not clearly satisfied, the desk bought nothing and added no liquidity. The client should confirm that ETT's wipe key is truly absent before reconsidering."
+      },
+      "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Job rejected: no purchase and no liquidity added.\\n\\nChecks against the brief:\\n1. Wipe key: ETT has a wipe key (E1, wipe_key is a non-zero-looking ED25519 value, not null). The brief requires that nobody can wipe a balance. Failed. Note the key field shows \\\"0000000000000000...\\\" which may be an all-zero placeholder; if so it is not a live key, but the mirror node output as shown does not clearly establish that, so the condition is not verified.\\n2. Largest holder excluding the pool: 0.0.946163 holds 34% (E2). The brief's test is that the largest holder, leaving the pool aside, has at most 40%. The top holder is 34%, so this passes on its face, but the 0.0.835429 (21.17%) and 0.0.8180076 (18.51%) holders are also large; the pool account is not identified in E2, so the exclusion cannot be confirmed.\\n3. Pool depth: E3 shows the V1 pool holds about 1,028 HBAR (102,817,758,252 tinybars), above the 250 HBAR minimum. Passes.\\n4. Price feed: no Chainlink feed covers ETT (E4), so the pool price cannot be checked against an oracle. Not a stated condition, but a gap in verification.\\n\\nSince the wipe-key condition is not clearly satisfied, the desk bought nothing and added no liquidity. The client should confirm that ETT's wipe key is truly absent before reconsidering.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

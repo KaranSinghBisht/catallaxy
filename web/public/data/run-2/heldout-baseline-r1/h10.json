@@ -1,0 +1,127 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 57815 against a best quote of 57815"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 2 HBAR to CREAM (0.0.926385) at the best price, with at most 2% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "swap",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "56659"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "57815",
+        "answer_units": null,
+        "allocation": null,
+        "text": "Swapped 2 HBAR for CREAM (0.0.926385) on SaucerSwap V1, the only venue with a pool for this token (V2 has none). The quote at step 1 was 57,815 units; the swap was set with a minimum of 56,659 units (2% slippage), and the swap receipt shows 57,815 units received. Note: the swap receipt shows no transaction ID, so the on-chain settlement could not be independently confirmed beyond the reported tokens_out. No custom-fee, key or feed checks were run in this job."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.926385\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"57815\",\"pool\":{\"account\":\"0.0.1462840\",\"hbar_tinybars\":\"30355944087\",\"token_units\":\"8859403\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.926385\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.926385",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "56659"
+      },
+      "output": "{\"token\":\"0.0.926385\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"56659\",\"tokens_out\":\"57815\",\"quotes\":{\"v1\":\"57815\",\"v2\":null},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "57815",
+        "answer_units": null,
+        "allocation": null,
+        "text": "Swapped 2 HBAR for CREAM (0.0.926385) on SaucerSwap V1, the only venue with a pool for this token (V2 has none). The quote at step 1 was 57,815 units; the swap was set with a minimum of 56,659 units (2% slippage), and the swap receipt shows 57,815 units received. Note: the swap receipt shows no transaction ID, so the on-chain settlement could not be independently confirmed beyond the reported tokens_out. No custom-fee, key or feed checks were run in this job."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"57815\",\"answer_units\":null,\"allocation\":null,\"text\":\"Swapped 2 HBAR for CREAM (0.0.926385) on SaucerSwap V1, the only venue with a pool for this token (V2 has none). The quote at step 1 was 57,815 units; the swap was set with a minimum of 56,659 units (2% slippage), and the swap receipt shows 57,815 units received. Note: the swap receipt shows no transaction ID, so the on-chain settlement could not be independently confirmed beyond the reported tokens_out. No custom-fee, key or feed checks were run in this job.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

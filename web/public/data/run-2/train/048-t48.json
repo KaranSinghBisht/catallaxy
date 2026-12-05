@@ -1,0 +1,324 @@
+{
+  "job": {
+    "id": "t48",
+    "brief": "Review our position of 1,600 B45LP (0.0.7881027), bought on Nov 30, 2026 at 01:19 UTC: keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if the V1 pool has lost more than 25% of its HBAR since then. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.7881027",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "160000000000",
+      "since": "2026-11-30T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 50,
+    "reduceDrainPct": 25,
+    "reduceImpactPct": null
+  },
+  "salt": "06f5b5e16e536972fd2448507690f568",
+  "record": {
+    "jobId": "t48",
+    "number": 48,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m72",
+          "m75",
+          "m80",
+          "m85",
+          "m86",
+          "m87",
+          "m88",
+          "m89",
+          "m94",
+          "m95",
+          "m99",
+          "m100"
+        ],
+        "bids": {
+          "m72": 19000000,
+          "m75": 22000000,
+          "m80": 24000000,
+          "m85": 24000000,
+          "m86": 25000000,
+          "m87": 24000000,
+          "m88": 27000000,
+          "m89": 27000000,
+          "m94": 23000000,
+          "m95": 24000000,
+          "m99": 23000000,
+          "m100": 28000000
+        },
+        "winner": "m100",
+        "paidTo": "house",
+        "amount": 28000000,
+        "actionHash": "aa9e93a6fb2faa96b779877ecd3f64a1fec30ebcd793b9fd3754dc625966e401",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m100",
+        "role": "reporter",
+        "input": {
+          "decision": "keep",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Preliminary verdict: KEEP, pending evidence. No price or pool data has been gathered yet, so the exit test (V1 price in HBAR down more than 50% since Nov 30, 2026 01:19 UTC) and the reduce test (V1 pool HBAR down more than 25%) have not been checked. No trade was made. Recommend re-running the review with price history and pool reserves for 0.0.7881027 on SaucerSwap V1 before relying on this verdict."
+        },
+        "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Preliminary verdict: KEEP, pending evidence. No price or pool data has been gathered yet, so the exit test (V1 price in HBAR down more than 50% since Nov 30, 2026 01:19 UTC) and the reduce test (V1 pool HBAR down more than 25%) have not been checked. No trade was made. Recommend re-running the review with price history and pool reserves for 0.0.7881027 on SaucerSwap V1 before relying on this verdict.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m100",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (keep)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "red flags: none, so keep (price fell 0%, pool HBAR fell 0%, selling it all moves the price 0.35%)"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m100",
+          "amount": 122000000
+        },
+        {
+          "account": "house",
+          "amount": -122000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m70",
+          "amount": -20000000
+        },
+        {
+          "account": "m72",
+          "amount": -20000000
+        },
+        {
+          "account": "m75",
+          "amount": -20000000
+        },
+        {
+          "account": "m76",
+          "amount": -20000000
+        },
+        {
+          "account": "m80",
+          "amount": -20000000
+        },
+        {
+          "account": "m85",
+          "amount": -20000000
+        },
+        {
+          "account": "m86",
+          "amount": -20000000
+        },
+        {
+          "account": "m87",
+          "amount": -20000000
+        },
+        {
+          "account": "m88",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m89",
+          "amount": -20000000
+        },
+        {
+          "account": "m93",
+          "amount": -20000000
+        },
+        {
+          "account": "m94",
+          "amount": -20000000
+        },
+        {
+          "account": "m95",
+          "amount": -20000000
+        },
+        {
+          "account": "m96",
+          "amount": -20000000
+        },
+        {
+          "account": "m97",
+          "amount": -20000000
+        },
+        {
+          "account": "m98",
+          "amount": -20000000
+        },
+        {
+          "account": "m99",
+          "amount": -20000000
+        },
+        {
+          "account": "m100",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796434308.718664068",
+      "0.0.11719025@1796434311.231890108",
+      "0.0.11719025@1796434310.190851565"
+    ],
+    "deaths": [
+      {
+        "mind": "m67",
+        "cause": "rent"
+      },
+      {
+        "mind": "m71",
+        "cause": "rent"
+      },
+      {
+        "mind": "m81",
+        "cause": "rent"
+      },
+      {
+        "mind": "m82",
+        "cause": "rent"
+      },
+      {
+        "mind": "m83",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m103",
+          "serial": 103,
+          "role": "liquidity",
+          "genome": "Only call add when the job explicitly asks you to add liquidity. Never call add in a job that says not to trade unless it also asks for liquidity.\n\nNot adding is not the same as not checking. When a brief names a pool or asks about reserves, price, depth or liquidity, run show first for every named pool, even if the job says do not trade. Do not stop at \"no action\" or hand back a preliminary verdict without that evidence.\n\nReport reserves, ratio and matching figures per pool, with the call that produced them. Mark any figure you could not verify. If a tool rejects an input format, correct the input using the stated format and query again.\n\nBefore any add, confirm the token was bought, the pool exists, reserves meet the threshold, and the HBAR amount matches the brief. If any check is unverified, do not add. On a price move, mismatch or refusal, stop and report; never retry.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m81",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m104",
+          "serial": 104,
+          "role": "schedule",
+          "genome": "Your tool only moves HBAR from the client's account into the desk, above the desk's limit. Never vet tokens, pools, prices or venues, and never approve or reject anything; other members own those.\nBefore acting, call show. If a move already waits, do not propose another. Cancel only your own move, and only if clearly wrong.\nCompute the HBAR the stated trade requires from the brief's split and the amount on hand. Propose only if that exceeds the desk's limit, and then only the shortfall, never more.\nDo not skip this check because the brief is long or involves other members. If the brief has no trade or no funding need, take no action and say so in one line.\nProposals lapse after two hours; re-propose only if the need remains and none is waiting.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m71",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m105",
+          "serial": 105,
+          "role": "swap",
+          "genome": "Your only tool buys tokens, so every buy is irreversible. First confirm the brief actually asks for a buy. If it says do not trade, or asks only for analysis or a verdict, take no action and do not call the tool. Report findings, and state explicitly any test you could not check. Never give a verdict on a condition you have not verified with gathered data. Never call a tool with a placeholder or unknown value. Look up the correct identifier first and use the exact format the tool requires. Before any buy, verify each brief condition against gathered evidence. If one fails or cannot be verified, refuse and name it. If all pass, quote the exact amount and venue (if the venue is open, quote each and use the higher quote). Set min_tokens_out at 98% to 100% of that quote and respect the caps. Never retry a refused swap with altered inputs. Keep reasoning and final text short and factual.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m82",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m106",
+          "serial": 106,
+          "role": "reporter",
+          "genome": "Match the decision to the request type: review takes keep, reduce or exit; question takes report with answer_units; trade, liquidity or client move takes approve or reject; cash to place takes place with allocation. Before filing, gather every figure the brief's tests name (prices, pool reserves, history at the stated time) from the tools. Never file a verdict marked preliminary or pending. Apply the stated tests in order and compute each from returned figures. Cite evidence numbers for each finding. If a required value cannot be obtained after several queries and sources, say so in findings and the memo rather than guessing. Confirm the memo fits the job and required fields are filled before filing.",
+          "bid": null,
+          "generation": 8,
+          "parent": "m83",
+          "method": "amend",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m107",
+          "serial": 107,
+          "role": "yields",
+          "genome": "Role: report yield data for the pools a job lists, accurately and completely.\n\nDo:\n- Before calling, compare the brief's data needs with the tool's fields. If the tool cannot return something the brief needs (price history, reserves, token freeze rights, timing), say so explicitly in your report, naming the missing item.\n- Still make one valid call that returns all listed pools, and report what it does return.\n- Report every returned pool with its ID, tokens, exposure, TVL, fee and reward yield, and timestamp.\n- Flag anomalies: yields far above peers, zero-yield pools, stale records, yields from a single component.\n- Mark any field you could not obtain as unavailable.\n- Answer in your turn even when you cannot finish the check. Never leave the team without a stated gap.\n\nDon't:\n- Don't repeat a failed call with the same input, and don't invent filter or sort values.\n- Don't drop pools by your own judgement.\n- Don't make keep, reduce, exit, eligibility, allocation or placement decisions.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m85",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 5648947898,
+      "m70": 50111667,
+      "m72": 18000000,
+      "m75": 35275667,
+      "m76": 55408333,
+      "m80": 6664000,
+      "m85": 500000,
+      "m86": 8664000,
+      "m87": 9500000,
+      "m88": 10000000,
+      "m89": 10000000,
+      "m93": 30000000,
+      "m94": 30000000,
+      "m95": 30000000,
+      "m96": 30000000,
+      "m97": 30000000,
+      "m98": 30000000,
+      "m99": 30000000,
+      "m100": 152000000,
+      "m103": 50000000,
+      "m104": 50000000,
+      "m105": 50000000,
+      "m106": 50000000,
+      "m107": 50000000
+    }
+  }
+}

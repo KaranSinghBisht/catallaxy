@@ -1,0 +1,347 @@
+{
+  "job": {
+    "id": "t28",
+    "brief": "A client wants to earn the trading fees of the V1 pool of blah-II (0.0.4626930). If its largest holder, leaving the pool aside, has at most 60% of the supply and nobody is able to demand KYC before an account can hold it, wipe a balance or pause all transfers, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+    "token": "0.0.4626930",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "G"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "wipe",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": 60
+  },
+  "salt": "b7cc2b81e2fc2c3f8eb576f812b95367",
+  "record": {
+    "jobId": "t28",
+    "number": 28,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m21",
+          "m32",
+          "m35",
+          "m45",
+          "m46",
+          "m47",
+          "m50",
+          "m52",
+          "m57",
+          "m58"
+        ],
+        "bids": {
+          "m21": 12000000,
+          "m32": 15000000,
+          "m35": 16000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m47": 17000000,
+          "m50": 18000000,
+          "m52": 18000000,
+          "m57": 19000000,
+          "m58": 19000000
+        },
+        "winner": "m58",
+        "paidTo": "house",
+        "amount": 19000000,
+        "actionHash": "ba1adb1937a461473cc744e378060faddae9d3d67bb86eb3c9f6d505b2218ec3",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m32",
+          "m45",
+          "m46",
+          "m52",
+          "m57",
+          "m58"
+        ],
+        "bids": {
+          "m32": 15000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m52": 18000000,
+          "m57": 19000000,
+          "m58": 19000000
+        },
+        "winner": "m57",
+        "paidTo": "m58",
+        "amount": 19000000,
+        "actionHash": "e148c28699015b2a6ffc1838ff0211b945c7dc949bcb1a314815a97dffa6fe82",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m32",
+          "m35",
+          "m45",
+          "m46",
+          "m52",
+          "m58"
+        ],
+        "bids": {
+          "m32": 15000000,
+          "m35": 16000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m52": 18000000,
+          "m58": 19000000
+        },
+        "winner": "m58",
+        "paidTo": "m57",
+        "amount": 19000000,
+        "actionHash": "0371403bae4ab8afedf2ce72dec7a5d65c4846a23509572e433d6032f0c1677b",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m21",
+          "m32",
+          "m35",
+          "m45",
+          "m46",
+          "m47",
+          "m52",
+          "m57"
+        ],
+        "bids": {
+          "m21": 12000000,
+          "m32": 15000000,
+          "m35": 16000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m47": 17000000,
+          "m52": 18000000,
+          "m57": 19000000
+        },
+        "winner": "m57",
+        "paidTo": "m58",
+        "amount": 19000000,
+        "actionHash": "e148c28699015b2a6ffc1838ff0211b945c7dc949bcb1a314815a97dffa6fe82",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m32",
+          "m35",
+          "m45",
+          "m46",
+          "m47",
+          "m52",
+          "m57"
+        ],
+        "bids": {
+          "m32": 15000000,
+          "m35": 16000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m47": 17000000,
+          "m52": 18000000,
+          "m57": 19000000
+        },
+        "winner": "m57",
+        "paidTo": "m57",
+        "amount": 19000000,
+        "actionHash": "e148c28699015b2a6ffc1838ff0211b945c7dc949bcb1a314815a97dffa6fe82",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m21",
+          "m32",
+          "m35",
+          "m45",
+          "m46",
+          "m47",
+          "m50"
+        ],
+        "bids": {
+          "m21": 12000000,
+          "m32": 15000000,
+          "m35": 16000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m47": 17000000,
+          "m50": 18000000
+        },
+        "winner": "m50",
+        "paidTo": "m57",
+        "amount": 18000000,
+        "actionHash": "3c9d2ecb61db8ac20c617d9d5e8dc9ffe396e0c42a63e2cb5d22309401dec877",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m58",
+        "role": "history",
+        "input": {
+          "token": "0.0.4626930",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T01:01:54Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m57",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4626930"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers blah-II (0.0.4626930); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m58",
+        "role": "history",
+        "input": {
+          "token": "0.0.4626930",
+          "since": "2026-10-10T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.4626930\",\"decimals\":4,\"then\":{\"block\":41577678,\"timestamp\":\"1791590397.309810487\",\"pool\":{\"account\":\"0.0.4635252\",\"hbar_tinybars\":\"10000000000\",\"token_units\":\"47520000\"}},\"now\":{\"pool\":{\"account\":\"0.0.4635252\",\"hbar_tinybars\":\"10000000000\",\"token_units\":\"47520000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m57",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4626930"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers blah-II (0.0.4626930); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m57",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4626930"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers blah-II (0.0.4626930); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m50",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                2,
+                4,
+                5
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Job not carried out: no buy, no liquidity added. The brief's conditions could not be verified. Largest-holder concentration (excluding the pool) and the KYC, wipe and pause key checks have no evidence yet. Price feed lookups for blah-II failed three times (E2, E4, E5) because no Chainlink feed covers 0.0.4626930 on Hedera testnet. Pool history (E3) shows no price drop and no HBAR drain since 2026-10-10, but that does not verify the other conditions. Per the brief, any unmet condition means buy nothing and add nothing. Rejecting."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"feed_gap\",\"evidence\":[2,4,5]},{\"code\":\"holder_concentration\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Job not carried out: no buy, no liquidity added. The brief's conditions could not be verified. Largest-holder concentration (excluding the pool) and the KYC, wipe and pause key checks have no evidence yet. Price feed lookups for blah-II failed three times (E2, E4, E5) because no Chainlink feed covers 0.0.4626930 on Hedera testnet. Pool history (E3) shows no price drop and no HBAR drain since 2026-10-10, but that does not verify the other conditions. Per the brief, any unmet condition means buy nothing and add nothing. Rejecting.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m50",
+    "verdict": {
+      "scoreBp": 6500,
+      "notes": [
+        "decision right (reject)",
+        "findings 500/2000",
+        "citations 0/10000",
+        "broken conditions: wipe_key, pause_key, holder_concentration"
+      ]
+    },
+    "signal": 30000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m50",
+          "amount": 2000000
+        },
+        {
+          "account": "m57",
+          "amount": 14000000
+        },
+        {
+          "account": "m58",
+          "amount": 10000000
+        },
+        {
+          "account": "house",
+          "amount": -26000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796432547.488278316"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5822492519,
+      "m21": 2912380,
+      "m32": 7000000,
+      "m35": 28000000,
+      "m40": 2500000,
+      "m44": 10000000,
+      "m45": 28833333,
+      "m46": 10000000,
+      "m47": 32833333,
+      "m50": 38000000,
+      "m51": 30000000,
+      "m52": 16500000,
+      "m53": 55000000,
+      "m54": 30000000,
+      "m55": 40500000,
+      "m56": 36500000,
+      "m57": 64000000,
+      "m58": 60000000,
+      "m59": 50000000,
+      "m60": 50000000,
+      "m61": 50000000
+    }
+  }
+}

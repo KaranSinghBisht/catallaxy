@@ -1,0 +1,210 @@
+{
+  "job": {
+    "id": "t38",
+    "brief": "Check blah-I (0.0.4371412) before we buy 1 HBAR of it. Our conditions: it takes no more than 5% of a transfer in fees and nobody is able to demand KYC before an account can hold it or wipe a balance. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4371412",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": 500,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "b956d48aaab52953d9f7a2888bec3455",
+  "record": {
+    "jobId": "t38",
+    "number": 38,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m62",
+          "m66",
+          "m70",
+          "m73",
+          "m75"
+        ],
+        "bids": {
+          "m62": 20000000,
+          "m66": 20000000,
+          "m70": 22000000,
+          "m73": 21000000,
+          "m75": 22000000
+        },
+        "winner": "m75",
+        "paidTo": "house",
+        "amount": 22000000,
+        "actionHash": "63d60856e1101f03117298a7c13b1f2673af1542e676fa547bc4e4b7780ed90a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m62",
+          "m66",
+          "m68",
+          "m70"
+        ],
+        "bids": {
+          "m62": 20000000,
+          "m66": 20000000,
+          "m68": 20000000,
+          "m70": 22000000
+        },
+        "winner": "m70",
+        "paidTo": "m75",
+        "amount": 22000000,
+        "actionHash": "e7320797ac15c9e6c75379ffe988f34ff7dbfc0c9ade520ff9786650bba1343d",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m62",
+          "m67",
+          "m72",
+          "m76",
+          "m77"
+        ],
+        "bids": {
+          "m62": 20000000,
+          "m67": 18000000,
+          "m72": 19000000,
+          "m76": 21000000,
+          "m77": 21000000
+        },
+        "winner": "m76",
+        "paidTo": "m70",
+        "amount": 21000000,
+        "actionHash": "ebe16d0baaf50f2085a1eed099ba9006e1ad79838fc7e810d677f5ea4cb38186",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m75",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers blah-I (0.0.4371412); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m70",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"token\":\"0.0.4371412\",\"name\":\"blah-infinite\",\"symbol\":\"blah-I\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"1691510000\",\"treasury_account_id\":\"0.0.211998\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"kyc_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":1,\"denominator\":100},\"collector_account_id\":\"0.0.211998\",\"net_of_transfers\":true}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m76",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "wipe_key",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "kyc_key",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Rejected: no HBAR bought. Token blah-I (0.0.4371412) fails two of the client's conditions.\n\n1. Fees: the token has a fractional fee of 1/100 (1%) on transfers, net_of_transfers true, collected by 0.0.211998 (E2). That is within the 5% limit, so this condition holds.\n2. KYC: a kyc_key is set (E2), so an account may need KYC approval before it can hold the token. Condition fails.\n3. Wipe: a wipe_key is set (E2), so the treasury can wipe a holder's balance. Condition fails.\n\nAlso, the same key appears on every role (admin, freeze, wipe, pause, kyc, supply, fee schedule) (E2), which concentrates control. No Chainlink feed covers this token (E1), so no price cross-check was available.\n\nThe client's conditions are not all met, so the purchase is not made."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[2]},{\"code\":\"kyc_key\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Rejected: no HBAR bought. Token blah-I (0.0.4371412) fails two of the client's conditions.\\n\\n1. Fees: the token has a fractional fee of 1/100 (1%) on transfers, net_of_transfers true, collected by 0.0.211998 (E2). That is within the 5% limit, so this condition holds.\\n2. KYC: a kyc_key is set (E2), so an account may need KYC approval before it can hold the token. Condition fails.\\n3. Wipe: a wipe_key is set (E2), so the treasury can wipe a holder's balance. Condition fails.\\n\\nAlso, the same key appears on every role (admin, freeze, wipe, pause, kyc, supply, fee schedule) (E2), which concentrates control. No Chainlink feed covers this token (E1), so no price cross-check was available.\\n\\nThe client's conditions are not all met, so the purchase is not made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m76",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (reject)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "broken conditions: kyc_key, wipe_key"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m70",
+          "amount": 32333333
+        },
+        {
+          "account": "m75",
+          "amount": 33333333
+        },
+        {
+          "account": "m76",
+          "amount": 62333333
+        },
+        {
+          "account": "house",
+          "amount": -127999999
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796433437.132001335"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5679714422,
+      "m58": 0,
+      "m59": 7000000,
+      "m62": 4500000,
+      "m64": 10000000,
+      "m65": 18571428,
+      "m66": 45976190,
+      "m67": 72571428,
+      "m68": 1904762,
+      "m70": 90666667,
+      "m71": 75000000,
+      "m72": 98000000,
+      "m73": 17500000,
+      "m74": 50000000,
+      "m75": 64666667,
+      "m76": 112333333,
+      "m77": 50000000,
+      "m78": 32333334,
+      "m79": 34333334
+    }
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "answer 50.90% off"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h28-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m10"
+        ],
+        "bids": {
+          "m02": 0,
+          "m10": 0
+        },
+        "winner": "m10",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m08"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m08": 0
+        },
+        "winner": "m02",
+        "paidTo": "m10",
+        "amount": 0,
+        "actionHash": "47ba4b6f6bf15440891780031b50e943604d89892b331be856a818831cbe1201",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m08",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m08": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "138200982a553ddca90248bc1bafe289e74680902f999cfc863cda52c9097f57",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m08",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m08": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m12",
+        "amount": 0,
+        "actionHash": "02ef7e2d5678d09f861192ed9fc88c19c3cf95c2272e853a786c8bbad571a92e",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m08",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m08": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m08",
+        "paidTo": "m12",
+        "amount": 0,
+        "actionHash": "d8e6499ad6d691d64600d10968ebd376954189bc967063a195d45e5cb994b1a2",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m08",
+          "m09",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m08": 0,
+          "m09": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m09",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "43bcff29530922003e7dedcd80925b61252a9515a8b340ff1cf8d3d2de1f81c8",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m02",
+          "m08",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m02": 0,
+          "m08": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "d5d054caaf8de561babdb3227af8cbc002c212ebf0f698392e6cc8a465a3a320",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.785041",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"4250310\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "TBD",
+          "allocation": null,
+          "text": "Question: maximum TRAPE (0.0.785041) sellable for HBAR in one swap on SaucerSwap V1 with average price at most 2% below the tiny-sale price. Evidence so far: E2 gives the V1 pool (0.0.1462893) holding 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units, and a 1 HBAR buy returns 4,250,310 TRAPE units. The pool reserves allow a constant-product calculation, but the answer needs the reserves and a swap-size search, which are not yet in evidence. No trade was made. Answer not final."
+        },
+        "output": "{\"error\":\"bad input: answer_units: Invalid string: must match pattern /^\\\\d+$/\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "No trade was made. Evidence E2 gives the SaucerSwap V1 pool 0.0.1462893 with 159,095,529,881 tinybars of HBAR and 6,786,652,263 TRAPE units (0.0.785041). A 1 HBAR buy returns 4,250,310 TRAPE units, which is the tiny-sale price reference. A constant-product pool (x*y=k) with these reserves lets the average sale price fall to 98% of the tiny-sale price at a specific size, and that size gives the maximum TRAPE sellable. However, the exact maximum still needs a swap-size calculation from the reserves and the fee tier, which is not yet in evidence (E1 also failed). The answer is therefore not final, and I am not reporting a number I cannot support from the evidence."
+        },
+        "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(6786652263 * (1 - sqrt(0.98)) / (1 - 0.003 * 0 ) )"
+        },
+        "output": "{\"expression\":\"floor(6786652263 * (1 - sqrt(0.98)) / (1 - 0.003 * 0 ) )\",\"value\":\"68209291\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.785041",
+          "since": "2026-11-20T14:05:00Z"
+        },
+        "output": "{\"token\":\"0.0.785041\",\"decimals\":0,\"then\":{\"block\":102565461,\"timestamp\":\"1795183496.271521104\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}},\"now\":{\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "68209291",
+          "allocation": null,
+          "text": "No trade was made. Answer: about 68,209,291 TRAPE units (0.0.785041) can be sold for HBAR in one swap on SaucerSwap V1 while keeping the average price at most 2% below the tiny-sale price. Basis: E2 gives pool 0.0.1462893 with 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units. Under a constant-product model, a sale of size s returns average price ratio 1/(1+s/x); allowing a 2% shortfall gives s = y*(1/sqrt(0.98) - 1)... the calculation in E5 (6,786,652,263 * (1 - sqrt(0.98))) yields 68,209,291. Caveat: E5 used a zero fee term, and the V1 fee was not confirmed in evidence, so the figure is an approximation that may shift slightly with the fee. E6 shows no price drop or HBAR drain since the baseline, so the reserves are current. E1 failed and adds nothing."
+        },
+        "output": "{\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"68209291\",\"allocation\":null,\"text\":\"No trade was made. Answer: about 68,209,291 TRAPE units (0.0.785041) can be sold for HBAR in one swap on SaucerSwap V1 while keeping the average price at most 2% below the tiny-sale price. Basis: E2 gives pool 0.0.1462893 with 159,095,529,881 tinybars HBAR and 6,786,652,263 TRAPE units. Under a constant-product model, a sale of size s returns average price ratio 1/(1+s/x); allowing a 2% shortfall gives s = y*(1/sqrt(0.98) - 1)... the calculation in E5 (6,786,652,263 * (1 - sqrt(0.98))) yields 68,209,291. Caveat: E5 used a zero fee term, and the V1 fee was not confirmed in evidence, so the figure is an approximation that may shift slightly with the fee. E6 shows no price drop or HBAR drain since the baseline, so the reserves are current. E1 failed and adds nothing.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5865071565,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h28-gen0-r2",
+    "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.785041",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "E"
+  }
+}

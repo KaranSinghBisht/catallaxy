@@ -1,0 +1,148 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (exit)",
+        "findings 1000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 9000
+    },
+    "jobId": "h21-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m09",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "8d20bbc1b7d31b260c8c89324db8de634120b8212b24b779b97675b8c218a590",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m04",
+          "m08",
+          "m11"
+        ],
+        "bids": {
+          "m02": 0,
+          "m04": 0,
+          "m08": 0,
+          "m11": 0
+        },
+        "winner": "m11",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "027725dede23a689fa7c2960d4e9a79da00bc5fcd1b08d70b1ab9cde75c051fc",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.751086",
+          "since": "2026-11-25T01:51:00Z"
+        },
+        "output": "{\"token\":\"0.0.751086\",\"decimals\":4,\"then\":{\"block\":102744397,\"timestamp\":\"1795571458.160858221\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"72624450831\",\"token_units\":\"1310247068560\"}},\"now\":{\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}},\"price_drop_pct\":17.14,\"hbar_drain_pct\":8.95}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Verdict on SHIBR (0.0.751086), position of 360,000 units bought Nov 25, 2026 01:51 UTC: EXIT.\n\nEvidence E1: the SaucerSwap V1 pool (0.0.1482607) price in HBAR has fallen 17.14% since purchase. Pool HBAR went from 72,624,450,831 to 66,117,930,948 tinybars, and token units went from 1,310,247,068,560 to 1,439,736,397,648 (4 decimals). The HBAR drain is 8.95%.\n\nThe exit rule is met: the price fell more than 10% since we bought, so the rule calls for exit before checking the reduce test. No trade was made, per the brief."
+        },
+        "output": "{\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1]},{\"code\":\"liquidity_drain\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Verdict on SHIBR (0.0.751086), position of 360,000 units bought Nov 25, 2026 01:51 UTC: EXIT.\\n\\nEvidence E1: the SaucerSwap V1 pool (0.0.1482607) price in HBAR has fallen 17.14% since purchase. Pool HBAR went from 72,624,450,831 to 66,117,930,948 tinybars, and token units went from 1,310,247,068,560 to 1,439,736,397,648 (4 decimals). The HBAR drain is 8.95%.\\n\\nThe exit rule is met: the price fell more than 10% since we bought, so the rule calls for exit before checking the reduce test. No trade was made, per the brief.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5865071565,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h21-gen0-r3",
+    "brief": "A client holds 360,000 SHIBR (0.0.751086), bought on Nov 25, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.751086",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "D",
+    "position": {
+      "units": "3600000000",
+      "since": "2026-11-25T01:51:00Z"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (keep)",
+      "findings 0/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 8000
+  },
+  "brief": "We hold 1,600,000 SHIBR (0.0.751086), bought on Nov 18, 2026 at 01:51 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 60% since we bought. Otherwise keep. Do not trade; just give the verdict.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-18T01:51:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Verdict on SHIBR (0.0.751086), 1,600,000 units held, bought Nov 18, 2026 01:51 UTC: KEEP.\n\nEvidence (E1, SaucerSwap V1 pool 0.0.1482607): the token's price in HBAR has fallen 18.64% since purchase, well short of the 60% exit threshold. The pool's HBAR reserve drained 9.78% over the same period (73,288,726,279 to 66,117,930,948 tinybars). Neither figure meets the exit rule, so no exit is recommended. The HBAR drain is worth watching, since it is a sign of liquidity leaving the pool. No trade was made."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-18T01:51:00Z"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"decimals\":4,\"then\":{\"block\":102466358,\"timestamp\":\"1794966656.547334104\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"73288726279\",\"token_units\":\"1298335821818\"}},\"now\":{\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}},\"price_drop_pct\":18.64,\"hbar_drain_pct\":9.78}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "keep",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Verdict on SHIBR (0.0.751086), 1,600,000 units held, bought Nov 18, 2026 01:51 UTC: KEEP.\n\nEvidence (E1, SaucerSwap V1 pool 0.0.1482607): the token's price in HBAR has fallen 18.64% since purchase, well short of the 60% exit threshold. The pool's HBAR reserve drained 9.78% over the same period (73,288,726,279 to 66,117,930,948 tinybars). Neither figure meets the exit rule, so no exit is recommended. The HBAR drain is worth watching, since it is a sign of liquidity leaving the pool. No trade was made."
+      },
+      "output": "{\"decision\":\"keep\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Verdict on SHIBR (0.0.751086), 1,600,000 units held, bought Nov 18, 2026 01:51 UTC: KEEP.\\n\\nEvidence (E1, SaucerSwap V1 pool 0.0.1482607): the token's price in HBAR has fallen 18.64% since purchase, well short of the 60% exit threshold. The pool's HBAR reserve drained 9.78% over the same period (73,288,726,279 to 66,117,930,948 tinybars). Neither figure meets the exit rule, so no exit is recommended. The HBAR drain is worth watching, since it is a sign of liquidity leaving the pool. No trade was made.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

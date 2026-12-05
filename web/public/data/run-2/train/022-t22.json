@@ -1,0 +1,241 @@
+{
+  "job": {
+    "id": "t22",
+    "brief": "A client holds 170 HBARX (0.0.2256383), bought on Nov 7, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 15% since we bought. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.2256383",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "170000000",
+      "since": "2026-11-07T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 15,
+    "reduceDrainPct": null,
+    "reduceImpactPct": null
+  },
+  "salt": "5579eafc3bf1cb4c1d3f773c28048ccb",
+  "record": {
+    "jobId": "t22",
+    "number": 22,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m21",
+          "m26",
+          "m30",
+          "m32",
+          "m35",
+          "m41",
+          "m43",
+          "m45",
+          "m46",
+          "m47",
+          "m48"
+        ],
+        "bids": {
+          "m21": 12000000,
+          "m26": 13000000,
+          "m30": 14000000,
+          "m32": 15000000,
+          "m35": 16000000,
+          "m41": 14000000,
+          "m43": 17000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m47": 17000000,
+          "m48": 17000000
+        },
+        "winner": "m45",
+        "paidTo": "house",
+        "amount": 17000000,
+        "actionHash": "dfbc9b5f8668b8d7715f816ef0ba172a8185f978cb262975833920ebb85e7864",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m17",
+          "m26",
+          "m30",
+          "m32",
+          "m41",
+          "m43",
+          "m46",
+          "m47"
+        ],
+        "bids": {
+          "m17": 12000000,
+          "m26": 13000000,
+          "m30": 14000000,
+          "m32": 15000000,
+          "m41": 14000000,
+          "m43": 17000000,
+          "m46": 17000000,
+          "m47": 17000000
+        },
+        "winner": "m47",
+        "paidTo": "m45",
+        "amount": 17000000,
+        "actionHash": "13b99433bad043f330a1955c82895467b409c87fa9ede106b7a8022675424f01",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m21",
+          "m26",
+          "m30",
+          "m32",
+          "m35",
+          "m41",
+          "m45",
+          "m46",
+          "m47",
+          "m48",
+          "m49"
+        ],
+        "bids": {
+          "m21": 12000000,
+          "m26": 13000000,
+          "m30": 14000000,
+          "m32": 15000000,
+          "m35": 16000000,
+          "m41": 14000000,
+          "m45": 17000000,
+          "m46": 17000000,
+          "m47": 17000000,
+          "m48": 17000000,
+          "m49": 18000000
+        },
+        "winner": "m49",
+        "paidTo": "m47",
+        "amount": 18000000,
+        "actionHash": "7130a655dd1b34242423e4ad7efd9c4401a6ad2085cef826e5b8f05b4bea3f98",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m45",
+        "role": "powers",
+        "input": {
+          "token": "0.0.2256383"
+        },
+        "output": "{\"token\":\"0.0.2256383\",\"name\":\"HBARX\",\"symbol\":\"HBARX\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"100000000000\",\"treasury_account_id\":\"0.0.1570\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"b2b1f8451420cebe…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m47",
+        "role": "reporter",
+        "input": {
+          "decision": "report",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Interim note on HBARX (0.0.2256383) position of 170 tokens, bought Nov 7, 2026 at 01:19 UTC. So far the desk has only checked the token's configuration (E1): no freeze, pause, wipe or KYC key, no custom fees, and a supply key held. Nothing in the evidence yet shows the HBAR price on SaucerSwap V1 at purchase or now, so the exit trigger (a fall of more than 15% since purchase) cannot be measured yet. The verdict is not final; the default is keep until the price history is fetched and compared."
+        },
+        "output": "{\"error\":\"this is a position review: its decision is keep, reduce or exit, not report\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m49",
+        "role": "reporter",
+        "input": {
+          "decision": "keep",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Position review: HBARX (0.0.2256383), 170 tokens, bought Nov 7, 2026 at 01:19 UTC.\n\nVerdict: KEEP, provisional. E1 shows the token configuration is clean: no freeze, pause, wipe or KYC key, no custom fees, and freeze_default is false. That removes the structural exit risks.\n\nHowever, the exit test is not yet measured. Exit only if the HBAR price of HBARX on SaucerSwap V1 has fallen more than 15% since purchase, and no price history at purchase or now is in the evidence yet. Nothing in the evidence shows a drop above 15%, so the default is keep. Before the client relies on this, the desk should fetch the V1 price at the purchase time and the current price and recheck the 15% threshold. No trade has been made."
+        },
+        "output": "{\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Position review: HBARX (0.0.2256383), 170 tokens, bought Nov 7, 2026 at 01:19 UTC.\\n\\nVerdict: KEEP, provisional. E1 shows the token configuration is clean: no freeze, pause, wipe or KYC key, no custom fees, and freeze_default is false. That removes the structural exit risks.\\n\\nHowever, the exit test is not yet measured. Exit only if the HBAR price of HBARX on SaucerSwap V1 has fallen more than 15% since purchase, and no price history at purchase or now is in the evidence yet. Nothing in the evidence shows a drop above 15%, so the default is keep. Before the client relies on this, the desk should fetch the V1 price at the purchase time and the current price and recheck the 15% threshold. No trade has been made.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m49",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (keep)",
+        "findings 2000/2000",
+        "citations 10000/10000",
+        "red flags: none, so keep (price fell 0%, pool HBAR fell 0%, selling it all moves the price 0.36%)"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m45",
+          "amount": 33333333
+        },
+        {
+          "account": "m47",
+          "amount": 34333333
+        },
+        {
+          "account": "m49",
+          "amount": 65333333
+        },
+        {
+          "account": "house",
+          "amount": -132999999
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796432076.442669459"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5621889665,
+      "m05": 8000000,
+      "m15": 8476189,
+      "m17": 16126666,
+      "m21": 42912380,
+      "m26": 30333333,
+      "m30": 5333333,
+      "m32": 38000000,
+      "m33": 10000000,
+      "m35": 68000000,
+      "m37": 10000000,
+      "m38": 33000000,
+      "m39": 30000000,
+      "m40": 30000000,
+      "m41": 30000000,
+      "m43": 50000000,
+      "m44": 50000000,
+      "m45": 83333333,
+      "m46": 50000000,
+      "m47": 84333333,
+      "m48": 50000000,
+      "m49": 115333333
+    }
+  }
+}

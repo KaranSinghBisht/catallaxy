@@ -1,0 +1,200 @@
+{
+  "job": {
+    "id": "t04",
+    "brief": "A client wants 2 HBAR put into USDC (0.0.429274). Go ahead only if nobody is able to pause all transfers and the V1 pool prices it no more than 20% away from what Chainlink's feeds on Hedera say it is worth. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.429274",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": null,
+    "maxHolderPct": null,
+    "maxGapBp": 2000
+  },
+  "salt": "f0d53542e0b38ffb62b83bbf2fbd457b",
+  "record": {
+    "jobId": "t04",
+    "number": 4,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 11000000,
+          "m10": 11000000
+        },
+        "winner": "m10",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m04": 13000000,
+          "m09": 11000000
+        },
+        "winner": "m04",
+        "paidTo": "m10",
+        "amount": 13000000,
+        "actionHash": "eb9dd2a3dbd390308b93ecf8013ba8bc07aaafd1e9df48efca86fe797ce0dcc9",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m08",
+          "m09",
+          "m11",
+          "m14"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m08": 12000000,
+          "m09": 11000000,
+          "m11": 11000000,
+          "m14": 13000000
+        },
+        "winner": "m14",
+        "paidTo": "m04",
+        "amount": 13000000,
+        "actionHash": "6fce06c41566b6383a59e88c769ffa26b3d0c17c4ca3428194f606bc93c45c45",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.429274"
+        },
+        "output": "{\"token\":\"0.0.429274\",\"symbol\":\"USDC\",\"at\":\"2026-12-05T00:34:12.000Z\",\"feeds\":[{\"pair\":\"USDC/USD\",\"price\":\"0.99973260\",\"updated\":\"2026-12-04T18:36:48.000Z\",\"age_hours\":5.96},{\"pair\":\"HBAR/USD\",\"price\":\"0.043665370\",\"updated\":\"2026-12-05T00:32:57.000Z\",\"age_hours\":0.02}],\"oracle_hbar_per_token\":\"22.895320\",\"pool_hbar_per_token\":\"22.246915\",\"gap_pct\":-2.83}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m14",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "pause_key",
+              "evidence": []
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "No purchase made. The job requires that nobody can pause all transfers of USDC (0.0.429274) and that the V1 pool price is within 20% of Chainlink's Hedera feeds. Evidence E2 shows the oracle-implied price of 22.895320 HBAR per USDC against a pool price of 22.246915, a gap of -2.83%, which is within the 20% limit. However, the pause-key check has not been established: no evidence shows whether anyone holds the pause key, so the first condition is not verified as passing. Because a required condition is unverified, the desk does not buy. Nothing was traded."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"pause_key\",\"evidence\":[]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"No purchase made. The job requires that nobody can pause all transfers of USDC (0.0.429274) and that the V1 pool price is within 20% of Chainlink's Hedera feeds. Evidence E2 shows the oracle-implied price of 22.895320 HBAR per USDC against a pool price of 22.246915, a gap of -2.83%, which is within the 20% limit. However, the pause-key check has not been established: no evidence shows whether anyone holds the pause key, so the first condition is not verified as passing. Because a required condition is unverified, the desk does not buy. Nothing was traded.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m14",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m14",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m15",
+          "serial": 15,
+          "role": "swap",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before each call, check your input against every limit the tool states, and obtain any reference value it depends on (such as a quote) for the same parameters you will actually use. If a call is refused, read the stated reason, correct only the input that caused it, and retry within limits. Never repeat an identical refused call.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m05",
+          "method": "mutate",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 5868071563,
+      "m01": 50000000,
+      "m02": 48714286,
+      "m03": 35714286,
+      "m04": 34714286,
+      "m05": 108000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 20428572,
+      "m09": 50000000,
+      "m10": 35714286,
+      "m11": 13714286,
+      "m13": 50000000,
+      "m15": 50000000
+    }
+  }
+}

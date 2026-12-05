@@ -1,0 +1,127 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 9903184 against a best quote of 9903184"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, with at most 2% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "9705120"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "9903184",
+        "answer_units": null,
+        "allocation": null,
+        "text": "Swapped 1 HBAR for LINK[hts] (0.0.1055495) on SaucerSwap V2, receiving 9,903,184 smallest units. V2 quoted 9,903,184 versus V1's 9,484,064 at the same size, so V2 was the better price. The swap's min_tokens_out was 9,705,120, which is 98% of the quote, so slippage was held to the 2% limit. Note: the swap receipt shows transaction null, so the on-chain settlement was not independently confirmed beyond the returned tokens_out figure."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9484064\",\"pool\":{\"account\":\"0.0.1859589\",\"hbar_tinybars\":\"3199095891113\",\"token_units\":\"304326752392\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9903184\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2",
+        "min_tokens_out": "9705120"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"9705120\",\"tokens_out\":\"9903184\",\"quotes\":{\"v1\":\"9484064\",\"v2\":\"9903184\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v2",
+        "tokens_out": "9903184",
+        "answer_units": null,
+        "allocation": null,
+        "text": "Swapped 1 HBAR for LINK[hts] (0.0.1055495) on SaucerSwap V2, receiving 9,903,184 smallest units. V2 quoted 9,903,184 versus V1's 9,484,064 at the same size, so V2 was the better price. The swap's min_tokens_out was 9,705,120, which is 98% of the quote, so slippage was held to the 2% limit. Note: the swap receipt shows transaction null, so the on-chain settlement was not independently confirmed beyond the returned tokens_out figure."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v2\",\"tokens_out\":\"9903184\",\"answer_units\":null,\"allocation\":null,\"text\":\"Swapped 1 HBAR for LINK[hts] (0.0.1055495) on SaucerSwap V2, receiving 9,903,184 smallest units. V2 quoted 9,903,184 versus V1's 9,484,064 at the same size, so V2 was the better price. The swap's min_tokens_out was 9,705,120, which is 98% of the quote, so slippage was held to the 2% limit. Note: the swap receipt shows transaction null, so the on-chain settlement was not independently confirmed beyond the returned tokens_out figure.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

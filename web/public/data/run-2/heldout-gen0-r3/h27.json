@@ -1,0 +1,207 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 9000
+    },
+    "jobId": "h27-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m01",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "de6b58797b1a521943b9ba24176d85f4793b587a922aa924d6a3e19f463f5e4e",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m03",
+          "m04",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m04",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "a147a879c45c46dda77f35e25558050b5cfdd4adce3fa2b1bd0ded0102f8934e",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m03",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m10",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "20e49791c25d226edadf0d8c6ee09de8ead67de74771d2ccb7025354a6f1b2a0",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m03",
+          "m09",
+          "m12"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m09": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m10",
+        "amount": 0,
+        "actionHash": "de95e09b8f6c02dd89d35bf767604e335b0cc41cf1e36dc2e92c8305a629b624",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.784681"
+        },
+        "output": "{\"token\":\"0.0.784681\",\"name\":\"Energy Trade Token\",\"symbol\":\"ETT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"10000000000\",\"treasury_account_id\":\"0.0.391148\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"49430f15d65bdb7a…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.784681"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera mainnet covers ETT (0.0.784681); feeds there: HBAR/USD, HBARX/HBAR, USDC/USD, USDT/USD, DAI/USD, USD1/USD, BTC/USD, WBTC/USD, ETH/USD, LINK/USD, AVAX/USD, DOGE/USD, SHIB/USD, SOL/USD, XRP/USD, DOT/USD, UNI/USD, ADA/USD, BNB/USD, POL/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "apy"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "wipe_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "feed_gap",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "We did not buy any ETT and did not add liquidity to the V1 pool of ETT (0.0.784681). The brief requires that nobody can wipe a balance of the token. E1 shows a wipe key is set (the key field is not empty/null), so a holder's balance could be wiped. That condition fails, so under the brief we buy nothing and add nothing. We also could not verify the other conditions: the largest-holder share (40% limit), the 250 HBAR pool depth, and the price check were not confirmed. The price feed lookup (E2) failed because no Chainlink feed covers ETT. Yield-pool data (E3) was also unavailable for this job. Decision: reject."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[1]},{\"code\":\"feed_gap\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"We did not buy any ETT and did not add liquidity to the V1 pool of ETT (0.0.784681). The brief requires that nobody can wipe a balance of the token. E1 shows a wipe key is set (the key field is not empty/null), so a holder's balance could be wiped. That condition fails, so under the brief we buy nothing and add nothing. We also could not verify the other conditions: the largest-holder share (40% limit), the 250 HBAR pool depth, and the price check were not confirmed. The price feed lookup (E2) failed because no Chainlink feed covers ETT. Yield-pool data (E3) was also unavailable for this job. Decision: reject.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5865071565,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h27-gen0-r3",
+    "brief": "A client wants to earn the trading fees of the V1 pool of ETT (0.0.784681). If its largest holder, leaving the pool aside, has at most 40% of the supply, there is at least 250 HBAR in its V1 pool against HBAR and nobody is able to wipe a balance, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+    "token": "0.0.784681",
+    "tradeHbar": 2,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "G"
+  }
+}

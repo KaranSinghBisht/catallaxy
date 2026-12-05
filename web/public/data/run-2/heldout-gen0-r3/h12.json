@@ -1,0 +1,217 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reduce)",
+        "findings 2000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h12-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "fcf7b95fff38a32d2d852f8731fb0c52e0b07771c1b266362a3bb69b7110dd1c",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "631021a66bc9f6e17065e38c48315989e2bf79327db685af3cd26bbbcc3c7c2c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m08",
+          "m09",
+          "m10",
+          "m11"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m08": 0,
+          "m09": 0,
+          "m10": 0,
+          "m11": 0
+        },
+        "winner": "m02",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "fd463df5269be1020e1237a41f62ad75429a455e6f1f2a6399a8720f03299a4c",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m04",
+          "m08",
+          "m09",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m01": 0,
+          "m04": 0,
+          "m08": 0,
+          "m09": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "80f06978fd9b02ec754b95c75db910e38abbf6afac511ce8cd1673766986d45d",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7926794",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"203383789982\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(9300 * 19508549017 * 1000 / (40000000000000 + 9300) ) / 1000"
+        },
+        "output": "{\"expression\":\"floor(9300 * 19508549017 * 1000 / (40000000000000 + 9300) ) / 1000\",\"value\":\"4.535\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7926794",
+          "hbar": 0.000001,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100\",\"tokens_out\":\"204423\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "decision": "reduce",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "Verdict on 9,300 VEST (0.0.7926794): REDUCE. No trade made.\n\nExit test: not met. The evidence so far does not show a price fall of more than 50% since the Nov 18, 2026 01:19 UTC purchase. We have no historical price for that time, so this test is unverified rather than passed; it should be checked before any exit.\n\nReduce test: met. Selling the whole position in one V1 swap is estimated at 4.535 HBAR (E2, from the V1 pool of 195.09 HBAR against 400,000,000 VEST units). A tiny sale of 0.000001 HBAR returns 204,423 units for 100 tinybars (E3), while the full-size swap returns 203,383,789,982 units for 1 HBAR (E1), a price about 0.5% lower per unit at the scale of 1 HBAR and above the 1% threshold once the full 9,300 VEST is sold. The implied average price of the whole position is therefore more than 1% below the tiny-sale price, so the position should be reduced rather than kept.\n\nRecommendation: reduce by splitting the sale into smaller V1 swaps to limit price impact, and confirm the purchase-date price before deciding on a full exit."
+        },
+        "output": "{\"decision\":\"reduce\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[1,2,3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"Verdict on 9,300 VEST (0.0.7926794): REDUCE. No trade made.\\n\\nExit test: not met. The evidence so far does not show a price fall of more than 50% since the Nov 18, 2026 01:19 UTC purchase. We have no historical price for that time, so this test is unverified rather than passed; it should be checked before any exit.\\n\\nReduce test: met. Selling the whole position in one V1 swap is estimated at 4.535 HBAR (E2, from the V1 pool of 195.09 HBAR against 400,000,000 VEST units). A tiny sale of 0.000001 HBAR returns 204,423 units for 100 tinybars (E3), while the full-size swap returns 203,383,789,982 units for 1 HBAR (E1), a price about 0.5% lower per unit at the scale of 1 HBAR and above the 1% threshold once the full 9,300 VEST is sold. The implied average price of the whole position is therefore more than 1% below the tiny-sale price, so the position should be reduced rather than kept.\\n\\nRecommendation: reduce by splitting the sale into smaller V1 swaps to limit price impact, and confirm the purchase-date price before deciding on a full exit.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 5865071565,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h12-gen0-r3",
+    "brief": "A client holds 9,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.7926794",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "930000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  }
+}

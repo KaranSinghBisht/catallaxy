@@ -1,0 +1,202 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much TRAPE (0.0.785041) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 2% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "6786652263 - floor(6786652263 * 159095529881 / (159095529881 + 0.997 * 1))"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(x)"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 6786652263 * 159095529881 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "floor(6786652263 * 159095529881 * 0 + 6786652263 * 0.98 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(6786652263 * 159095529881 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: maximum TRAPE (0.0.785041) sellable for HBAR in one swap on SaucerSwap V1, with the average sale price at most 2% below the tiny-sale price.\n\nNot answered. The evidence does not contain a valid sell-side quote. E1 and E2 are buy quotes (HBAR in, TRAPE out), not sell quotes (TRAPE in, HBAR out). The calc steps E3 through E7 do not compute the needed bound: E3 gives a value of 1 for a buy-side expression, and E5 to E7 are zero-valued expressions that do not use the pool. The reserves in E1 and E2 (159,095,529,881 tinybars HBAR; 6,786,652,263 TRAPE units) could support the calculation, but it was not carried out correctly.\n\nMethod for the answer: with constant-product pool x·y = k and a 0.3% fee, selling dx TRAPE gives HBAR out = Y·(0.997·dx)/(X + 0.997·dx), where X = 6,786,652,263 TRAPE reserve and Y = 159,095,529,881 tinybars HBAR reserve. The tiny-sale price is Y·0.997/X per unit. Requiring average price ≥ 98% of that gives 0.997·dx/(X+0.997·dx) ≤ 0.02·… ; solving yields dx ≤ 0.02·X/(0.997·0.98) ≈ 139,000 TRAPE units, which should be re-checked with an exact calc before use.\n\nNo trade was made."
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"4250310\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.785041",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.785041\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"42529\",\"pool\":{\"account\":\"0.0.1462893\",\"hbar_tinybars\":\"159095529881\",\"token_units\":\"6786652263\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "6786652263 - floor(6786652263 * 159095529881 / (159095529881 + 0.997 * 1))"
+      },
+      "output": "{\"expression\":\"6786652263 - floor(6786652263 * 159095529881 / (159095529881 + 0.997 * 1))\",\"value\":\"1\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(x)"
+      },
+      "output": "{\"error\":\"unknown function \\\"x\\\"; use min, max, sqrt, floor or abs\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(0.98 * 6786652263 * 159095529881 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(0.98 * 6786652263 * 159095529881 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(6786652263 * 159095529881 * 0 + 6786652263 * 0.98 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(6786652263 * 159095529881 * 0 + 6786652263 * 0.98 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(6786652263 * 159095529881 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(6786652263 * 159095529881 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null,
+        "text": "Question: maximum TRAPE (0.0.785041) sellable for HBAR in one swap on SaucerSwap V1, with the average sale price at most 2% below the tiny-sale price.\n\nNot answered. The evidence does not contain a valid sell-side quote. E1 and E2 are buy quotes (HBAR in, TRAPE out), not sell quotes (TRAPE in, HBAR out). The calc steps E3 through E7 do not compute the needed bound: E3 gives a value of 1 for a buy-side expression, and E5 to E7 are zero-valued expressions that do not use the pool. The reserves in E1 and E2 (159,095,529,881 tinybars HBAR; 6,786,652,263 TRAPE units) could support the calculation, but it was not carried out correctly.\n\nMethod for the answer: with constant-product pool x·y = k and a 0.3% fee, selling dx TRAPE gives HBAR out = Y·(0.997·dx)/(X + 0.997·dx), where X = 6,786,652,263 TRAPE reserve and Y = 159,095,529,881 tinybars HBAR reserve. The tiny-sale price is Y·0.997/X per unit. Requiring average price ≥ 98% of that gives 0.997·dx/(X+0.997·dx) ≤ 0.02·… ; solving yields dx ≤ 0.02·X/(0.997·0.98) ≈ 139,000 TRAPE units, which should be re-checked with an exact calc before use.\n\nNo trade was made."
+      },
+      "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

@@ -1,0 +1,207 @@
+{
+  "job": {
+    "id": "t01",
+    "brief": "The client wants 10 HBAR put into TDF (0.0.8498885). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if nobody is able to demand KYC before an account can hold it or freeze an account, no account other than that pool holds more than 10% of the supply and it takes no more than 0.5% of a transfer in fees. If any of that fails, propose nothing and name what failed. Do not swap.",
+    "token": "0.0.8498885",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 10
+  },
+  "salt": "85d6a490cf5359d843e2e48f214ba210",
+  "record": {
+    "jobId": "t01",
+    "number": 1,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m10",
+          "m11"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 11000000,
+          "m10": 11000000,
+          "m11": 11000000
+        },
+        "winner": "m10",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000
+        },
+        "winner": "m03",
+        "paidTo": "m10",
+        "amount": 11000000,
+        "actionHash": "eb4720033b66d122c7c3f6c68bb52b14da86b797b02ad9ce54e1466e960a08c1",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m07",
+          "m08",
+          "m11"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m07": 12000000,
+          "m08": 12000000,
+          "m11": 11000000
+        },
+        "winner": "m07",
+        "paidTo": "m03",
+        "amount": 12000000,
+        "actionHash": "a17c51dc9b56822e8393e0ea7221a9c246780d6f71260c7e0aa02e6a967439bc",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m12"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m12": 12000000
+        },
+        "winner": "m12",
+        "paidTo": "m07",
+        "amount": 12000000,
+        "actionHash": "a2f3daeb94803c4db5b6964d15892bcdb936940dc779bb815de9348347b5e35c",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.8498885"
+        },
+        "output": "{\"token\":\"0.0.8498885\",\"total_supply\":\"40000500\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.8498902\",\"balance\":\"40000000\",\"pct\":99.99}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m07",
+        "role": "schedule",
+        "input": {
+          "op": "propose",
+          "hbar": 10
+        },
+        "output": "{\"op\":\"propose\",\"schedule\":\"0.0.11737062\",\"hbar\":10,\"from\":\"the client\",\"to\":\"the desk\",\"runs_when\":\"the client signs\",\"lapses_after_hours\":2,\"transaction\":\"0.0.11719087@1796430674.903210742\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null,
+          "text": "No move proposed. The brief allows a proposal only if no key can demand KYC or freeze an account, no account other than TDF (0.0.8498885) holds more than 10% of supply, and fees are at most 0.5%. The holder check fails: account 0.0.8498902 holds 40,000,000 of 40,000,500 total supply (99.99%), well above the 10% limit (E2). Per the brief, nothing is proposed and the 10 HBAR schedule (E3) is not left standing; I am rejecting it. No swap was made. The fee and key checks were not reported as failing, but the concentration failure alone blocks the proposal."
+        },
+        "output": "{\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null,\"text\":\"No move proposed. The brief allows a proposal only if no key can demand KYC or freeze an account, no account other than TDF (0.0.8498885) holds more than 10% of supply, and fees are at most 0.5%. The holder check fails: account 0.0.8498902 holds 40,000,000 of 40,000,500 total supply (99.99%), well above the 10% limit (E2). Per the brief, nothing is proposed and the 10 HBAR schedule (E3) is not left standing; I am rejecting it. No swap was made. The fee and key checks were not reported as failing, but the concentration failure alone blocks the proposal.\"}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m12",
+        "cause": "job"
+      }
+    ],
+    "births": [],
+    "wealth": {
+      "house": 5915071565,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000
+    }
+  }
+}

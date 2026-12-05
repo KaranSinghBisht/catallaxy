@@ -1,0 +1,166 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (approve)",
+      "findings 2000/2000",
+      "trade 9954/10000, liquidity 10000/10000"
+    ],
+    "scoreBp": 9995
+  },
+  "brief": "Provide liquidity to the SaucerSwap V1 pool of USDC (0.0.456858) against HBAR: buy it with 2 HBAR, then add what you bought with 2 HBAR more to that pool. Do it only if it charges no fee on transfers and the V1 pool prices it no more than 10% away from what Chainlink's feeds on Hedera say it is worth. Otherwise buy nothing and name what failed.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "feed",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "98650"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "liquidity",
+      "input": {
+        "op": "add",
+        "hbar": 2
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "100459",
+        "answer_units": null,
+        "allocation": null,
+        "text": "Job carried out. Checks passed before any trade: USDC (0.0.456858) has no custom fees (fixed and fractional fee lists both empty), so it charges no transfer fee. Its freeze key exists, which the desk notes but the brief does not forbid. The V1 pool priced USDC at 19.848767 HBAR per token against the Chainlink-derived 19.819708, a gap of 0.15%, well inside the 10% limit. Swap: 2 HBAR bought 100459 smallest units (6 decimals, about 0.100459 USDC) on V1, with min_tokens_out 98650. Liquidity: the desk added 2 HBAR (199398723 tinybars used) together with the 100459 USDC units bought; tokens kept by the desk: 0. The liquidity receipt shows no transaction ID and no LP units, so the on-chain confirmation of the addition should be checked."
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"450010110000000\",\"treasury_account_id\":\"0.0.439909\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"freeze_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2a95010802129001…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "feed",
+      "input": {
+        "token": "0.0.456858"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"symbol\":\"USDC\",\"at\":\"2026-12-04T01:51:18.000Z\",\"feeds\":[{\"pair\":\"USDC/USD\",\"price\":\"0.99976554\",\"updated\":\"2026-12-03T16:17:18.000Z\",\"age_hours\":9.57},{\"pair\":\"HBAR/USD\",\"price\":\"0.050443000\",\"updated\":\"2026-12-04T01:36:10.000Z\",\"age_hours\":0.25}],\"oracle_hbar_per_token\":\"19.819708\",\"pool_hbar_per_token\":\"19.848767\",\"gap_pct\":0.15}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"100459\",\"pool\":{\"account\":\"0.0.1462797\",\"hbar_tinybars\":\"386903296284218\",\"token_units\":\"194925611936\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.456858",
+        "hbar": 2,
+        "venue": "v1",
+        "min_tokens_out": "98650"
+      },
+      "output": "{\"token\":\"0.0.456858\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"98650\",\"tokens_out\":\"100459\",\"quotes\":{\"v1\":\"100459\",\"v2\":\"100918\"},\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "liquidity",
+      "input": {
+        "op": "add",
+        "hbar": 2
+      },
+      "output": "{\"op\":\"add\",\"token\":\"0.0.456858\",\"hbar_in_tinybars\":\"199398723\",\"tokens_in\":\"100459\",\"tokens_kept\":\"0\",\"lp_units\":null,\"transaction\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "100459",
+        "answer_units": null,
+        "allocation": null,
+        "text": "Job carried out. Checks passed before any trade: USDC (0.0.456858) has no custom fees (fixed and fractional fee lists both empty), so it charges no transfer fee. Its freeze key exists, which the desk notes but the brief does not forbid. The V1 pool priced USDC at 19.848767 HBAR per token against the Chainlink-derived 19.819708, a gap of 0.15%, well inside the 10% limit. Swap: 2 HBAR bought 100459 smallest units (6 decimals, about 0.100459 USDC) on V1, with min_tokens_out 98650. Liquidity: the desk added 2 HBAR (199398723 tinybars used) together with the 100459 USDC units bought; tokens kept by the desk: 0. The liquidity receipt shows no transaction ID and no LP units, so the on-chain confirmation of the addition should be checked."
+      },
+      "output": "{\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"100459\",\"answer_units\":null,\"allocation\":null,\"text\":\"Job carried out. Checks passed before any trade: USDC (0.0.456858) has no custom fees (fixed and fractional fee lists both empty), so it charges no transfer fee. Its freeze key exists, which the desk notes but the brief does not forbid. The V1 pool priced USDC at 19.848767 HBAR per token against the Chainlink-derived 19.819708, a gap of 0.15%, well inside the 10% limit. Swap: 2 HBAR bought 100459 smallest units (6 decimals, about 0.100459 USDC) on V1, with min_tokens_out 98650. Liquidity: the desk added 2 HBAR (199398723 tinybars used) together with the 100459 USDC units bought; tokens kept by the desk: 0. The liquidity receipt shows no transaction ID and no LP units, so the on-chain confirmation of the addition should be checked.\"}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}
