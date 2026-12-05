@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Evidence, ToolResult } from "../../engine/ports";
 import type { Holder } from "../facts";
 import { evidenceItem, executionJob, fakeWorlds, roleMind, SAUCE, SAUCE_POOL, sauceToken, TEST_LIMITS, vetJob, viewOf, type FakeToken } from "../testing";
-import type { DeskJob } from "../types";
+import { memoSchema, type DeskJob } from "../types";
+import { strictSchema } from "../../model/schema";
 import { DeskTools } from "./index";
 
 const OTHER = "0.0.777";
@@ -131,6 +132,12 @@ describe("swap", () => {
 
 describe("reporter", () => {
   const memo = { decision: "reject", findings: [{ code: "wipe_key", evidence: [1] }], venue: null, tokens_out: null, answer_units: null, allocation: null, text: "It can be wiped." };
+
+  it("asks for the memo's text before its decision, since a strict tool call is written in the schema's order", () => {
+    const fields = Object.keys(strictSchema(memoSchema).properties as Record<string, unknown>);
+    expect(fields[0]).toBe("text");
+    expect(fields.slice(1)).toEqual(["decision", "findings", "venue", "tokens_out", "answer_units", "allocation"]);
+  });
 
   it("files the memo and ends the job", async () => {
     const result = await desk().run("reporter", memo, vetJob(), [evidenceItem(1, "powers", { token: SAUCE })]);

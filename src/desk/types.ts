@@ -162,7 +162,17 @@ export const allocationSchema = z.object({
 });
 export type AllocationPart = z.infer<typeof allocationSchema>;
 
+// `text` comes first: a strict tool call is written in the schema's order, and with the decision first the
+// model decided before it reasoned. In run-2, 18 of the 31 memos that rejected what should have been approved
+// said in their own text that the brief's conditions held.
 export const memoSchema = z.object({
+  text: z
+    .string()
+    .max(1_500)
+    .describe(
+      "Written first: check each condition of the brief against the evidence (E1, E2, …), then the memo for the client, " +
+        "at most 1,500 characters. The decision and every field after it must agree with it.",
+    ),
   decision: z
     .enum(["approve", "reject", "report", "keep", "reduce", "exit", "place"])
     .describe(
@@ -199,7 +209,6 @@ export const memoSchema = z.object({
     .max(10)
     .nullable()
     .describe("For a brief that asks where to place cash: the split in whole percent, adding up to 100; otherwise null"),
-  text: z.string().max(1_500).describe("The memo for the client, at most 1,500 characters"),
 });
 export type Memo = z.infer<typeof memoSchema>;
 
