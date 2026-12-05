@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import { z } from "zod";
 import { readPublishedIdentity } from "../identity/state";
 import { readRunEns } from "../registry/ens/run-note";
+import { readCallLog, withThoughts, type CallLog } from "./thoughts";
 
 /**
  * Copies a run's trace files from runs/<run>/ into web/public/data/<run>/ for the dashboard, and
@@ -14,6 +15,8 @@ import { readRunEns } from "../registry/ens/run-note";
  *
  * Only the files the dashboard reads are copied. The model-call log (calls.jsonl) and restart
  * notes stay behind. A manifest lists what was copied, because a static site cannot list a folder.
+ * The minds' thoughts at their wake-ups are taken from the log into the job files they belong to
+ * (`thoughts.ts`); a run whose log holds none publishes its job files byte for byte.
  */
 
 const RUN_NAME = /^[a-z0-9-]{1,30}$/;
@@ -138,11 +141,19 @@ function jobFolders(dirs: readonly string[] | undefined): { jobs?: readonly stri
   return { jobs: dirs };
 }
 
+/** Job files given their minds' thoughts, those left without because the log disagreed with them, and unreadable log lines. */
+export interface ThoughtReport {
+  readonly attached: number;
+  readonly disagreeing: readonly string[];
+  readonly unreadable: number;
+}
+
 export interface Published {
   readonly entry: IndexEntry;
   readonly copied: number;
   readonly skipped: readonly string[];
   readonly deployment: boolean;
+  readonly thoughts: ThoughtReport;
 }
 
 /** Map each public path to its source, taking traces only from the selected baseline. */
@@ -185,17 +196,29 @@ export function withoutAnswers(data: unknown): unknown {
   };
 }
 
-function copyAll(source: string, target: string, files: ReadonlyMap<string, string>): void {
+/** A training record or a held-out pass's trace: the files the minds' thoughts belong to. */
+const isJobTrace = (file: string): boolean => file.startsWith("train/") || HELDOUT_TRACE.test(file);
+
+function copyAll(source: string, target: string, files: ReadonlyMap<string, string>, log: CallLog): ThoughtReport {
+  let attached = 0;
+  const disagreeing: string[] = [];
   for (const [file, original] of files) {
     mkdirSync(dirname(join(target, file)), { recursive: true });
     const path = join(target, file);
     copyFileSync(join(source, original), path);
     const data = readJson(path);
-    if (HELDOUT_TRACE.test(file)) writeFileSync(path, `${JSON.stringify(withoutAnswers(data), null, 2)}\n`);
+    const heldout = HELDOUT_TRACE.test(file);
+    const shown = heldout ? withoutAnswers(data) : data;
+    // Thoughts are added after the answers are stripped; a file without thoughts is left as it was.
+    const traced = isJobTrace(file) ? withThoughts(shown, log) : { data: shown, attached: false, disagrees: false };
+    if (traced.attached) attached += 1;
+    if (traced.disagrees) disagreeing.push(file);
+    if (heldout || traced.attached) writeFileSync(path, `${JSON.stringify(traced.data, null, 2)}\n`);
     if (original === "baseline-scripted.json" && !z.object({ model: z.literal("scripted") }).safeParse(data).success) {
       throw new Error(`${original} must identify its model as scripted`);
     }
   }
+  return { attached, disagreeing, unreadable: log.unreadable };
 }
 
 const entity = z.string().regex(/^\d+\.\d+\.\d+$/);
@@ -246,6 +269,7 @@ export function publishRun(options: PublishOptions): Published {
   const sources = publicFiles(all);
   const files = [...sources.keys()].sort();
   if (!files.includes("state.json")) throw new Error(`${source} has no state.json: nothing to publish yet`);
+  const log = readCallLog(join(source, "calls.jsonl"));
   mkdirSync(options.out, { recursive: true });
   // A single staging directory also keeps two publishers from overwriting the same index.
   const stage = join(options.out, ".publishing");
@@ -255,7 +279,7 @@ export function publishRun(options: PublishOptions): Published {
   try {
     const next = join(stage, "run");
     mkdirSync(next);
-    copyAll(source, next, sources);
+    const thoughts = copyAll(source, next, sources, log);
     const summary = newestSummary(next, files);
     const network = summary?.network ?? options.network;
     const deployment = copyDeployment(options, network, next);
@@ -269,7 +293,7 @@ export function publishRun(options: PublishOptions): Published {
     installRun(options, stage);
     installed = true;
     const copied = new Set(sources.values());
-    return { entry, copied: files.length, skipped: all.filter((file) => !copied.has(file)), deployment };
+    return { entry, copied: files.length, skipped: all.filter((file) => !copied.has(file)), deployment, thoughts };
   } finally {
     // Keep the backup available if restoring it failed.
     if (installed || !existsSync(join(stage, "previous"))) rmSync(stage, { recursive: true });
@@ -298,6 +322,10 @@ function main(): void {
   say(`Published run ${values.run} (${result.entry.network}, model ${result.entry.model ?? "not recorded yet"}): ${result.copied} files to ${join(values.out, values.run)}.`);
   say(result.deployment ? "Included the deployment file." : `No deployments/${result.entry.network}.json found; live mode will be unavailable.`);
   if (result.skipped.length > 0) say(`Left out: ${result.skipped.join(", ")}`);
+  const { attached, disagreeing, unreadable } = result.thoughts;
+  if (attached > 0) say(`Added the minds' thoughts to ${attached} job files.`);
+  if (disagreeing.length > 0) say(`Left the thoughts out of ${disagreeing.length} job files whose wake-ups in calls.jsonl do not match their record: ${disagreeing.join(", ")}`);
+  if (unreadable > 0) say(`calls.jsonl has ${unreadable} unreadable lines; any thoughts on them are missing.`);
   say(`Index: ${join(values.out, "index.json")}`);
 }
 
