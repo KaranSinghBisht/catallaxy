@@ -1,1 +1,1 @@
-Should you take action now, given the current state? Call `decide` with act set to true or false.
+Should you take action now, given the current state? Call `decide`: first `thought`, one short sentence (at most about 20 words) on what the job needs now and whether your tool provides it; then `act`, true or false.
