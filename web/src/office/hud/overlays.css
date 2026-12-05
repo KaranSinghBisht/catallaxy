@@ -260,25 +260,51 @@
   background: var(--role);
 }
 
-/* ---------- Hidden panels, empty run ---------- */
+/* ---------- Clean view: a slim bar along the bottom edge, nothing else ---------- */
 
-.hud-reveal {
+.hud-slim {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  display: inline-flex;
+  right: 16px;
+  bottom: 8px;
+  left: 16px;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border: 1px solid var(--hud-line-2);
-  border-radius: 999px;
-  background: var(--hud-glass-strong);
-  box-shadow: var(--hud-shadow);
-  color: var(--hud-ink);
-  font: 500 12px/1 var(--hud-sans);
+  gap: 8px;
   pointer-events: auto;
-  cursor: pointer;
-  animation: hud-fade 200ms ease both;
+  animation: hud-fade 260ms ease both;
+}
+
+.hud-slim .hud-track {
+  flex: 1;
+  height: 22px;
+}
+
+.hud-slim .hud-track__rail {
+  top: 9px;
+  height: 4px;
+  background: rgb(24 35 43 / 16%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 45%);
+}
+
+.hud-slim .hud-track__head {
+  top: 11px;
+  width: 10px;
+  height: 10px;
+}
+
+.hud-slim .hud-track__marks {
+  display: none;
+}
+
+.hud-slim__show {
+  background: var(--hud-glass);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.hud-slim:hover .hud-slim__show,
+.hud-slim__show:focus-visible {
+  opacity: 1;
 }
 
 .hud-panel.hud-empty {

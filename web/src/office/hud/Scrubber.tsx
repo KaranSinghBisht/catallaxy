@@ -139,6 +139,34 @@ function Track({
   );
 }
 
+/**
+ * The clean view's only control: the bar alone, slim, along the bottom edge, with a switch to bring the
+ * panels back that shows when pointed at or focused. The keys still work (Space, ←/→, H).
+ */
+export function SlimScrubber({
+  timeline,
+  jobIndex,
+  onSeek,
+  onShow,
+}: Pick<ScrubberProps, "timeline" | "jobIndex" | "onSeek"> & { readonly onShow: () => void }) {
+  const { track } = useClockPaint(timeline);
+  return (
+    <section className="hud-slim" aria-label="Replay position">
+      <Track timeline={timeline} jobIndex={jobIndex} onSeek={onSeek} trackRef={track} />
+      <button
+        type="button"
+        className="hud-iconbtn hud-slim__show"
+        onClick={onShow}
+        aria-label="Show the panels"
+        aria-keyshortcuts="H"
+        title="Show the panels (H)"
+      >
+        <Icon name="eye" />
+      </button>
+    </section>
+  );
+}
+
 export function Scrubber({ timeline, jobIndex, playing, speed, onToggle, onSeek, onPrevious, onNext, onSpeed, extra }: ScrubberProps) {
   const { track, time } = useClockPaint(timeline);
   return (

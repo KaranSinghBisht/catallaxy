@@ -11,10 +11,13 @@
   --hud-faint: #9aa5ab;
   --hud-line: rgb(24 35 43 / 8%);
   --hud-line-2: rgb(24 35 43 / 15%);
-  --hud-glass: rgb(255 255 255 / 76%);
+  --hud-glass: rgb(255 255 255 / 82%);
   --hud-glass-strong: rgb(255 255 255 / 93%);
+  --hud-hairline: rgb(24 35 43 / 10%);
   --hud-sheet: rgb(255 255 255 / 64%);
   --hud-shadow: 0 1px 2px rgb(16 24 32 / 6%), 0 12px 32px -14px rgb(16 24 32 / 32%);
+  /* Frosted glass: a hairline edge, a bright inner rim, a soft drop. */
+  --hud-frost: inset 0 1px 0 rgb(255 255 255 / 75%), var(--hud-shadow);
   --hud-radius: 12px;
   --hud-accent: #1f3b70;
   --hud-accent-2: #2f55a4;
@@ -59,9 +62,13 @@
     visibility 0s 220ms;
 }
 
+/*
+ * The scene is the star: the columns stay narrow so at least half the width is clear at 1280 px, and about
+ * 1,200 px of floor shows in the middle of a 1,900-px window.
+ */
 .hud__body {
   display: grid;
-  grid-template-columns: minmax(0, 330px) minmax(0, 1fr) minmax(0, 310px);
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr) minmax(0, 310px);
   grid-template-areas: "left . right";
   gap: var(--hud-gap);
   min-height: 0;
@@ -83,15 +90,25 @@
   grid-area: right;
 }
 
-@container hud (min-width: 1500px) {
+@container hud (min-width: 1400px) {
+  .hud__chrome {
+    padding: 14px 16px;
+  }
+
   .hud__body {
-    grid-template-columns: minmax(0, 380px) minmax(0, 1fr) minmax(0, 360px);
+    grid-template-columns: minmax(0, 310px) minmax(0, 1fr) minmax(0, 330px);
   }
 }
 
-@container hud (max-width: 1000px) {
+@container hud (min-width: 1800px) {
   .hud__body {
-    grid-template-columns: minmax(0, 290px) minmax(0, 1fr) minmax(0, 270px);
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 340px);
+  }
+}
+
+@container hud (max-width: 1100px) {
+  .hud__body {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 290px);
   }
 }
 

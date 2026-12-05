@@ -3,7 +3,9 @@ import { useRunTimeline } from "./useHud";
 import "./hud.css";
 import "./bar.css";
 import "./panels.css";
+import "./bids.css";
 import "./side.css";
+import "./dossier.css";
 import "./overlays.css";
 
 /** The panels over the floor: they wait for the run's timeline, then follow the office's clock. */

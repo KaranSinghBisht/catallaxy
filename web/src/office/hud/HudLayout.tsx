@@ -15,8 +15,7 @@ import { mindsById, type Moment } from "./moment";
 import { revealedTo } from "./race";
 import { RaceChart, RaceExpanded } from "./RaceChart";
 import { RunPicker } from "./RunPicker";
-import { Scrubber } from "./Scrubber";
-import { Icon } from "./icons";
+import { Scrubber, SlimScrubber } from "./Scrubber";
 import { headlineStats } from "./stats";
 import { MemoBlock } from "./TicketParts";
 import { TopBar } from "./TopBar";
@@ -163,7 +162,7 @@ function ControlBar({ timeline, moment, controls, overlays }: Pick<ColumnProps, 
   );
 }
 
-/** What opens over the panels: the full-screen race and the landing card. */
+/** What opens over the panels: the clean view's slim bar, the full-screen race and the landing card. */
 function OverlayLayer({ timeline, moment, controls, overlays }: Pick<ColumnProps, "timeline" | "moment" | "controls" | "overlays">) {
   const selected = useOffice((state) => state.selected);
   const highlights = useMemo(() => pickHighlights(timeline), [timeline]);
@@ -172,9 +171,7 @@ function OverlayLayer({ timeline, moment, controls, overlays }: Pick<ColumnProps
   return (
     <>
       {overlays.hidden ? (
-        <button type="button" className="hud-reveal" onClick={overlays.toggleHidden} aria-keyshortcuts="H">
-          <Icon name="eye" size={14} /> Show the panels
-        </button>
+        <SlimScrubber timeline={timeline} jobIndex={moment.jobIndex} onSeek={(t) => overlays.manual(() => controls.seek(t))()} onShow={overlays.toggleHidden} />
       ) : null}
       {overlays.raceOpen ? (
         <RaceExpanded timeline={timeline} reveal={reveal} selected={selected} onSelect={controls.select} onClose={() => overlays.setRaceOpen(false)} />

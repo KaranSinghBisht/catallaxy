@@ -82,8 +82,8 @@ export function TopBar(props: TopBarProps) {
           onClick={onHide}
           aria-pressed={panelsHidden}
           aria-keyshortcuts="H"
-          title="Hide the panels (H)"
-          aria-label="Hide the panels"
+          title="Clean view: hide the panels (H)"
+          aria-label="Clean view: hide the panels"
         >
           <Icon name={panelsHidden ? "eye" : "eyeOff"} />
         </button>
