@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { OfficeHud } from "./hud/OfficeHud";
 import "./office.css";
+import { SoundToggle } from "./sound/SoundToggle";
 
 // three.js is loaded only when someone opens the office, so the rest of the dashboard stays light.
 const OfficeScene = lazy(() => import("./scene/OfficeScene").then((module) => ({ default: module.OfficeScene })));
@@ -13,6 +14,7 @@ export function OfficePage() {
         <OfficeScene />
       </Suspense>
       <OfficeHud />
+      <SoundToggle />
     </div>
   );
 }
