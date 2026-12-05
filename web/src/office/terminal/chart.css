@@ -1,0 +1,310 @@
+/* The terminal's chart strip, its transport and status line, and the help card. See terminal.css for the palette. */
+
+/* ---------- 7 Chart ---------- */
+
+.term-chart .term-pane__meta {
+  gap: 12px;
+}
+
+.term-key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  margin-right: 4px;
+  background: currentcolor;
+  vertical-align: middle;
+}
+
+.term-key--total {
+  color: var(--term-amber);
+}
+
+.term-key--mind {
+  color: var(--term-cool);
+}
+
+.term-key--selected {
+  color: var(--term-white);
+}
+
+.term-key--pass {
+  color: var(--term-up);
+}
+
+.term-key--fail,
+.term-key--bankrupt {
+  color: var(--term-down);
+}
+
+.term-key--void {
+  color: var(--term-faint);
+}
+
+.term-key--born {
+  color: var(--term-cool);
+}
+
+.term-key--pass::before,
+.term-key--fail::before,
+.term-key--void::before {
+  width: 4px;
+  height: 9px;
+}
+
+.term-key--born::before,
+.term-key--bankrupt::before {
+  content: none;
+}
+
+/* --p is the cursor's place along the run, 0 to 1, written per frame by useCursor. */
+.term-plot {
+  --p: 0;
+
+  position: relative;
+  display: grid;
+  grid-template-rows: 84px 10px 16px;
+  flex: none;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.term-plot__lines {
+  position: relative;
+  min-height: 0;
+  border-bottom: 1px solid var(--term-rule);
+}
+
+.term-plot__svg {
+  position: absolute;
+  inset: 3px 0 0;
+  width: 100%;
+  height: calc(100% - 3px);
+  overflow: visible;
+}
+
+.term-plot__svg polyline {
+  fill: none;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.term-plot__grid {
+  stroke: var(--term-rule);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The whole run's total, faint; the part already played is drawn over it, bright. */
+.term-plot__total {
+  stroke: var(--term-faint);
+}
+
+.term-plot__played {
+  clip-path: inset(-4px calc((1 - var(--p)) * 100%) 0 0);
+}
+
+.term-plot__played .term-plot__total {
+  stroke: var(--term-amber);
+  stroke-width: 1.5;
+}
+
+.term-plot__area {
+  fill: rgb(255 176 0 / 10%);
+  stroke: none;
+}
+
+.term-plot__mind {
+  stroke: var(--term-cool);
+  opacity: 0.75;
+}
+
+.term-plot__mind.is-selected {
+  stroke: var(--term-white);
+  stroke-width: 1.5;
+  opacity: 1;
+}
+
+.term-plot__scale {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  padding: 0 3px;
+  background: var(--term-pane);
+  color: var(--term-dim);
+  font-size: 10px;
+  line-height: 12px;
+  pointer-events: none;
+}
+
+.term-plot__scale--mind {
+  right: 4px;
+  left: auto;
+  color: var(--term-cool);
+}
+
+.term-plot__marks {
+  position: relative;
+  overflow: hidden;
+}
+
+.term-mark {
+  position: absolute;
+  top: 0;
+  font-size: 10px;
+  line-height: 10px;
+  transform: translateX(-100%);
+}
+
+.term-mark--bankrupt {
+  color: var(--term-down);
+}
+
+.term-mark--born {
+  color: var(--term-cool);
+  transform: translateX(0);
+}
+
+.term-bars {
+  display: block;
+  width: 100%;
+  height: 16px;
+}
+
+.term-bar--pass {
+  fill: var(--term-up);
+}
+
+.term-bar--fail {
+  fill: var(--term-down);
+}
+
+.term-bar--void {
+  fill: var(--term-faint);
+  opacity: 0.55;
+}
+
+.term-plot__cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--p) * 100%);
+  width: 1px;
+  background: var(--term-white);
+  pointer-events: none;
+}
+
+.term-plot__cursor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -3px;
+  border: 3.5px solid transparent;
+  border-top-color: var(--term-white);
+}
+
+/* ---------- Transport and status line ---------- */
+
+.term-transport {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 6px;
+  border-top: 1px solid var(--term-rule);
+}
+
+.term .term-btn--main {
+  min-width: 8ch;
+  text-align: center;
+}
+
+.term-statusline {
+  flex: 1;
+  min-width: 0;
+  padding-left: 8px !important;
+  overflow: hidden;
+  color: var(--term-white);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.term-statusline.is-resting {
+  color: var(--term-dim);
+}
+
+.term-statusline--good:not(.is-resting) {
+  color: var(--term-up);
+}
+
+.term-statusline--bad:not(.is-resting) {
+  color: var(--term-down);
+}
+
+/* ---------- Help ---------- */
+
+.term-help {
+  position: absolute;
+  top: 50px;
+  left: 6px;
+  z-index: 5;
+  width: min(760px, calc(100% - 12px));
+  border: 1px solid var(--term-amber);
+  background: var(--term-bg);
+}
+
+.term-help .term-pane__head {
+  justify-content: space-between;
+}
+
+.term-help__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0 18px;
+  padding: 4px 8px 8px;
+}
+
+.term-help__list > div {
+  display: grid;
+  grid-template-columns: 18ch minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.term-help__list dt {
+  color: var(--term-white);
+}
+
+.term-help__list dd {
+  color: var(--term-dim);
+}
+
+/* A short window: the chart gives its height to the panes above it. */
+@media (height < 800px) {
+  .term-plot {
+    grid-template-rows: 58px 10px 14px;
+  }
+
+  .term-bars {
+    height: 14px;
+  }
+}
+
+@media (width < 1180px) {
+  .term-transport {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 3px;
+  }
+
+  .term-statusline {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+
+  .term-help__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
