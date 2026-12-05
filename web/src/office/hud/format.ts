@@ -35,6 +35,13 @@ export function clock(seconds: number): string {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
+/** Seconds as minutes rounded to the half, for "1½ min": never less than "½". */
+export function halfMinutes(seconds: number): string {
+  const halves = Number.isFinite(seconds) ? Math.max(1, Math.round(seconds / 30)) : 1;
+  const whole = Math.floor(halves / 2);
+  return `${whole === 0 ? "" : whole}${halves % 2 === 1 ? "½" : ""}`;
+}
+
 const DASHED_TRANSACTION = /^\d+\.\d+\.\d+-\d+-\d+$/;
 const EVM_HASH = /^0x[0-9a-fA-F]{64}$/;
 

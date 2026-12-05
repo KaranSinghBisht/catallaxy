@@ -44,6 +44,8 @@ describe("the office's keys", () => {
     expect(keyAction(press("ArrowRight"))).toEqual({ kind: "next" });
     expect(keyAction(press("6"))).toEqual({ kind: "speed", speed: 16 });
     expect(keyAction(press("H"))).toEqual({ kind: "hide" });
+    expect(keyAction(press("c"))).toEqual({ kind: "captions" });
+    expect(keyAction(press("N"))).toEqual({ kind: "skip" });
     expect(keyAction(press("Escape"))).toEqual({ kind: "close" });
     expect(speedKey(0.5)).toBe("1");
   });
@@ -56,8 +58,15 @@ describe("the office's keys", () => {
 });
 
 describe("the run picker", () => {
-  const entry = (name: string, model: string, jobsRun: number): IndexEntry => ({ name, network: "testnet", model, jobsRun, minds: 12, dead: 0, heldout: [] }) as IndexEntry;
-  const index = [entry("pilot-4", "claude", 3), entry("run-1", "claude", 60), entry("run-2", "claude", 63), entry("run-3", "claude", 63), entry("sample-3", "scripted", 9)];
+  const entry = (name: string, model: string, jobsRun: number): IndexEntry =>
+    ({ name, network: "testnet", model, jobsRun, minds: 12, dead: 0, heldout: [] }) as IndexEntry;
+  const index = [
+    entry("pilot-4", "claude", 3),
+    entry("run-1", "claude", 60),
+    entry("run-2", "claude", 63),
+    entry("run-3", "claude", 63),
+    entry("sample-3", "scripted", 9),
+  ];
 
   it("offers the full runs latest first, then the pilot, and leaves the scripted test out", () => {
     expect(runChoices(index, "run-3")).toEqual([

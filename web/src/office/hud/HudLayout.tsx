@@ -3,8 +3,10 @@ import { SoundToggle } from "../sound/SoundToggle";
 import { useOffice } from "../store";
 import { pickHighlights } from "../timeline/highlights";
 import type { BoardNow } from "../timeline/now";
+import { tourSeconds } from "../timeline/tour";
 import type { JobTimeline, MindId, MindInfo, Timeline } from "../timeline/types";
 import { BidLadder } from "./BidLadder";
+import { Captions } from "./CaptionBar";
 import { controlsFor, type Controls } from "./controls";
 import { Dossier } from "./Dossier";
 import { buildFeed } from "./feed";
@@ -19,6 +21,7 @@ import { Scrubber, SlimScrubber } from "./Scrubber";
 import { headlineStats } from "./stats";
 import { MemoBlock } from "./TicketParts";
 import { TopBar } from "./TopBar";
+import { CaptionsToggle, TourCard } from "./TourCard";
 import { useEnsName } from "./useEns";
 import { useBoard, useHudKeys, useMoment, useReducedMotion, useTypedLength } from "./useHud";
 import { useOverlays, type Overlays } from "./useOverlays";
@@ -143,7 +146,9 @@ function RightColumn({ timeline, job, moment, board, controls, overlays, folded,
   );
 }
 
-function ControlBar({ timeline, moment, controls, overlays }: Pick<ColumnProps, "timeline" | "moment" | "controls" | "overlays">) {
+type BarProps = Pick<ColumnProps, "timeline" | "moment" | "controls" | "overlays">;
+
+function ControlBar({ timeline, moment, controls, overlays }: BarProps) {
   const playing = useOffice((state) => state.playing);
   const speed = useOffice((state) => state.speed);
   return (
@@ -157,17 +162,33 @@ function ControlBar({ timeline, moment, controls, overlays }: Pick<ColumnProps, 
       onPrevious={overlays.manual(controls.previous)}
       onNext={overlays.manual(controls.next)}
       onSpeed={controls.speed}
-      extra={<SoundToggle />}
+      extra={
+        <>
+          <CaptionsToggle on={overlays.captions} onToggle={overlays.toggleCaptions} />
+          <SoundToggle />
+        </>
+      }
     />
   );
 }
 
+/** The middle of the floor: the tour's card at the top, the captions at the bottom. Both stay in the clean view. */
+function Stage({ timeline, moment, controls, overlays }: BarProps) {
+  return (
+    <div className="hud__stage">
+      {overlays.tour === null ? null : <TourCard tour={overlays.tour} onSkip={overlays.skip} />}
+      {overlays.captions ? <Captions timeline={timeline} moment={moment} onSelect={controls.select} /> : null}
+    </div>
+  );
+}
+
 /** What opens over the panels: the clean view's slim bar, the full-screen race and the landing card. */
-function OverlayLayer({ timeline, moment, controls, overlays }: Pick<ColumnProps, "timeline" | "moment" | "controls" | "overlays">) {
+function OverlayLayer({ timeline, moment, controls, overlays }: BarProps) {
   const selected = useOffice((state) => state.selected);
   const highlights = useMemo(() => pickHighlights(timeline), [timeline]);
   const stats = useMemo(() => headlineStats(timeline), [timeline]);
   const reveal = revealedTo(moment.jobIndex, moment.phase === "gap");
+  const length = overlays.stops.length === 0 ? null : tourSeconds(overlays.stops);
   return (
     <>
       {overlays.hidden ? (
@@ -181,8 +202,10 @@ function OverlayLayer({ timeline, moment, controls, overlays }: Pick<ColumnProps
           run={timeline.run}
           network={timeline.network}
           stats={stats}
+          tourSeconds={length}
           bankruptcy={highlights.bankruptcy}
           birth={highlights.birth}
+          onTour={overlays.takeTour}
           onWatchJob={overlays.watchJob}
           onWatchRun={overlays.watchRun}
           onExplore={overlays.explore}
@@ -205,7 +228,7 @@ export function HudLayout({ timeline }: { readonly timeline: Timeline }) {
   const columns: ColumnProps = { timeline, job, moment, board, controls, overlays, folded, fold };
   return (
     <div className={`office-hud hud${overlays.hidden ? " is-hidden" : ""}`} aria-label="Office panels">
-      <div className="hud__chrome" inert={overlays.modal || overlays.hidden}>
+      <div className="hud__chrome" inert={overlays.modal}>
         <TopBar
           run={<RunPicker current={timeline.run} />}
           network={timeline.network}
@@ -224,6 +247,7 @@ export function HudLayout({ timeline }: { readonly timeline: Timeline }) {
         />
         <div className="hud__body">
           <LeftColumn {...columns} />
+          <Stage timeline={timeline} moment={moment} controls={controls} overlays={overlays} />
           <RightColumn {...columns} />
         </div>
         <ControlBar timeline={timeline} moment={moment} controls={controls} overlays={overlays} />

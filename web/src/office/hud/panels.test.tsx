@@ -5,6 +5,7 @@ import type { NameResult } from "../../names/resolveName";
 import { compileTimeline } from "../timeline/compile";
 import { stateAt } from "../timeline/stateAt";
 import { loadPublished } from "../timeline/testing";
+import { tourOf, tourSeconds } from "../timeline/tour";
 import type { Timeline } from "../timeline/types";
 import { BidLadder } from "./BidLadder";
 import { Dossier } from "./Dossier";
@@ -115,14 +116,25 @@ describe("the panels", () => {
 
   it("landing: the pitch, the run in four figures and the ways in", () => {
     const stats = headlineStats(run3);
-    const html = renderToStaticMarkup(
-      <Landing run="run-3" network="testnet" stats={stats} bankruptcy={4} birth={56} onWatchJob={ignore} onWatchRun={ignore} onExplore={ignore} />,
-    );
+    const props = {
+      run: "run-3",
+      network: "testnet",
+      stats,
+      bankruptcy: 4,
+      birth: 56,
+      onTour: ignore,
+      onWatchJob: ignore,
+      onWatchRun: ignore,
+      onExplore: ignore,
+    };
+    const html = renderToStaticMarkup(<Landing {...props} tourSeconds={tourSeconds(tourOf(run3))} />);
     expect(html).toContain(PITCH);
     expect(html).toContain(`>${stats.minds}<`);
-    expect(html).toContain("Watch a job");
+    expect(html).toContain("Take the tour · 1½ min");
     expect(html).toContain("Watch the whole run");
+    expect(html).toContain("Explore on my own");
     expect(html).toContain("a bankruptcy (job 5)");
+    expect(renderToStaticMarkup(<Landing {...props} tourSeconds={null} />)).toContain("Watch a job");
   });
 
   it("dossier: the ENS records read live, the account on HashScan, family and strategy", () => {

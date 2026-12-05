@@ -2,7 +2,8 @@ import { SPEEDS, type Speed } from "../store";
 
 /**
  * The office's keyboard: Space plays or pauses, ← and → go to the previous or next job, 1 to 6 set the
- * speed, H hides the panels, Escape closes what is open. Pure, so the mapping can be tested.
+ * speed, H switches the clean view, C the captions, N skips to the tour's next stop, Escape closes what is
+ * open. Pure, so the mapping can be tested.
  */
 
 export type KeyAction =
@@ -11,7 +12,11 @@ export type KeyAction =
   | { readonly kind: "next" }
   | { readonly kind: "speed"; readonly speed: Speed }
   | { readonly kind: "hide" }
+  | { readonly kind: "captions" }
+  | { readonly kind: "skip" }
   | { readonly kind: "close" };
+
+const LETTERS: Readonly<Record<string, KeyAction>> = { h: { kind: "hide" }, c: { kind: "captions" }, n: { kind: "skip" } };
 
 export interface KeyPress {
   readonly key: string;
@@ -37,10 +42,9 @@ export function keyAction(press: KeyPress): KeyAction | null {
       return { kind: "next" };
     case "Escape":
       return { kind: "close" };
-    case "h":
-    case "H":
-      return { kind: "hide" };
     default: {
+      const letter = LETTERS[press.key.toLowerCase()];
+      if (letter !== undefined) return letter;
       const speed = /^[1-6]$/.test(press.key) ? SPEEDS[Number(press.key) - 1] : undefined;
       return speed === undefined ? null : { kind: "speed", speed };
     }

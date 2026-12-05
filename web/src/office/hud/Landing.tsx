@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { hbar } from "./format";
+import { halfMinutes, hbar } from "./format";
 import { Icon } from "./icons";
 import type { HeadlineStats } from "./stats";
 
@@ -11,9 +11,12 @@ export interface LandingProps {
   readonly run: string;
   readonly network: string;
   readonly stats: HeadlineStats;
+  /** How long the tour plays, or null for a run with nothing to tour (then the main way in is one job). */
+  readonly tourSeconds: number | null;
   /** Jobs worth a look besides the showcase: one a bankruptcy voided, one where a mind was born. */
   readonly bankruptcy: number | null;
   readonly birth: number | null;
+  readonly onTour: () => void;
   readonly onWatchJob: (job?: number) => void;
   readonly onWatchRun: () => void;
   readonly onExplore: () => void;
@@ -41,7 +44,26 @@ function Highlights({ bankruptcy, birth, onWatchJob }: Pick<LandingProps, "bankr
   );
 }
 
-export function Landing({ run, network, stats, bankruptcy, birth, onWatchJob, onWatchRun, onExplore }: LandingProps) {
+function Figures({ stats }: { readonly stats: HeadlineStats }) {
+  const figures = [
+    { value: wholeNumber.format(stats.minds), label: "minds lived" },
+    { value: wholeNumber.format(stats.bankruptcies), label: "went bankrupt" },
+    { value: wholeNumber.format(stats.jobs), label: "client jobs" },
+    { value: hbar(stats.paidOut), label: "HBAR paid out" },
+  ];
+  return (
+    <dl className="hud-landing__stats">
+      {figures.map((figure, index) => (
+        <div key={figure.label} className="hud-landing__stat" style={{ animationDelay: `${120 + index * 70}ms` }}>
+          <dt>{figure.label}</dt>
+          <dd>{figure.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function Landing({ run, network, stats, tourSeconds, bankruptcy, birth, onTour, onWatchJob, onWatchRun, onExplore }: LandingProps) {
   const primary = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const previous = document.activeElement;
@@ -50,12 +72,6 @@ export function Landing({ run, network, stats, bankruptcy, birth, onWatchJob, on
       if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
     };
   }, []);
-  const figures = [
-    { value: wholeNumber.format(stats.minds), label: "minds lived" },
-    { value: wholeNumber.format(stats.bankruptcies), label: "went bankrupt" },
-    { value: wholeNumber.format(stats.jobs), label: "client jobs" },
-    { value: hbar(stats.paidOut), label: "HBAR paid out" },
-  ];
   return (
     <div className="hud-overlay hud-landing" role="dialog" aria-modal="true" aria-labelledby="hud-landing-title" aria-describedby="hud-landing-pitch">
       <div className="hud-overlay__card hud-landing__card">
@@ -68,23 +84,22 @@ export function Landing({ run, network, stats, bankruptcy, birth, onWatchJob, on
         <p id="hud-landing-pitch" className="hud-landing__pitch">
           {PITCH}
         </p>
-        <dl className="hud-landing__stats">
-          {figures.map((figure, index) => (
-            <div key={figure.label} className="hud-landing__stat" style={{ animationDelay: `${120 + index * 70}ms` }}>
-              <dt>{figure.label}</dt>
-              <dd>{figure.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Figures stats={stats} />
         <div className="hud-landing__actions">
-          <button ref={primary} type="button" className="hud-button hud-button--primary" onClick={() => onWatchJob()}>
-            <Icon name="play" /> Watch a job
-          </button>
+          {tourSeconds === null ? (
+            <button ref={primary} type="button" className="hud-button hud-button--primary" onClick={() => onWatchJob()}>
+              <Icon name="play" /> Watch a job
+            </button>
+          ) : (
+            <button ref={primary} type="button" className="hud-button hud-button--primary" onClick={onTour}>
+              <Icon name="play" /> Take the tour · {halfMinutes(tourSeconds)} min
+            </button>
+          )}
           <button type="button" className="hud-button" onClick={onWatchRun}>
             <Icon name="next" /> Watch the whole run <span className="hud-button__hint">16×</span>
           </button>
           <button type="button" className="hud-button hud-button--quiet" onClick={onExplore}>
-            Explore
+            Explore on my own
           </button>
         </div>
         <Highlights bankruptcy={bankruptcy} birth={birth} onWatchJob={onWatchJob} />
