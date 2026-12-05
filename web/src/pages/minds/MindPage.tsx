@@ -123,14 +123,14 @@ export function MindPage() {
             <dd className="mono">{account === null ? <span className="muted">not in this run&rsquo;s registry file</span> : <ExternalLink href={accountUrl(run.network, account)}>{account}</ExternalLink>}</dd>
           </div>
           {run.deployment?.identity === undefined ? null : (
-            <div>
+            <div className="facts__wide">
               <dt>ERC-8004 identity</dt>
               <dd>
                 <Identity agent={run.deployment.identity.agents[mind.id]} />
               </dd>
             </div>
           )}
-          <div>
+          <div className="facts__wide">
             <dt>ENS name</dt>
             <dd>
               {ensName === null ? (

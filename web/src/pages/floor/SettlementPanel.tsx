@@ -54,7 +54,11 @@ export function SettlementPanel({ record, network }: { readonly record: JobRecor
       {transfers.length === 0 ? (
         <p>{record.void ? "No transfer was sent: the job was void, so the survivors stand as they were." : "No money moved for this job."}</p>
       ) : (
-        transfers.map((transfer, index) => <TransferTable key={`${transfer.kind}-${index}`} transfer={transfer} network={network} />)
+        <div className="transfers">
+          {transfers.map((transfer, index) => (
+            <TransferTable key={`${transfer.kind}-${index}`} transfer={transfer} network={network} />
+          ))}
+        </div>
       )}
       {unpaired && record.transactions.length > 0 ? (
         <div>

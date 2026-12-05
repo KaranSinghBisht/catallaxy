@@ -1,3 +1,5 @@
+/* The frame of every page: header, session strip, panes, bands of figures, tags, buttons. */
+
 .skip-link {
   position: absolute;
   left: 0.5rem;
@@ -6,87 +8,138 @@
   padding: 0.5rem 0.75rem;
   background: var(--accent);
   color: var(--accent-ink);
-  border-radius: var(--radius);
 }
 .skip-link:focus {
   top: 0.5rem;
 }
 
 .site-header {
-  background: var(--surface);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .site-header__inner,
 .page,
-.site-footer__inner {
-  width: min(100% - 2rem, var(--page));
+.site-footer__inner,
+.strip__inner {
+  width: min(100% - 2 * var(--gutter), var(--page));
   margin-inline: auto;
 }
 .site-header__inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding-block: 0.75rem;
+  align-items: stretch;
+  gap: 0 2rem;
+  min-height: 2.875rem;
 }
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--ink);
   text-decoration: none;
-  font: 600 1.15rem/1 var(--font-sans);
-  letter-spacing: -0.02em;
+  font: 600 0.9375rem/1 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.brand:hover {
+  color: var(--ink);
 }
 .brand__mark {
-  align-self: center;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.05rem;
+  height: 1.05rem;
   color: var(--accent);
 }
 .brand__run {
-  font: 500 0.8rem/1 var(--font-mono);
-  color: var(--muted);
+  padding: 0.2rem 0.4rem;
+  background: var(--surface-2);
+  font: 500 0.75rem/1 var(--font-mono);
+  color: var(--ink-2);
 }
 
+/* Sections are tabs on the header's own rule: the current one carries the mark, nothing is a pill. */
 .nav {
   display: flex;
-  gap: 0.25rem;
-  overflow-x: auto;
   margin-left: auto;
-  padding-bottom: 2px;
+  overflow-x: auto;
 }
 .nav a {
-  padding: 0.4rem 0.7rem;
-  border-radius: 999px;
-  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.8rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
   text-decoration: none;
-  font: 500 0.85rem/1.2 var(--font-mono);
+  font: 500 0.8125rem/1 var(--font-sans);
   white-space: nowrap;
 }
 .nav a:hover {
-  background: var(--surface-2);
+  color: var(--ink);
 }
 .nav a[aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--ink);
+  border-bottom-color: var(--accent);
 }
-@media (max-width: 40rem) {
+@media (max-width: 52rem) {
   .nav {
     margin-left: 0;
     width: 100%;
   }
+  .nav a {
+    padding-block: 0.6rem;
+  }
+  .brand {
+    padding-top: 0.7rem;
+  }
+}
+
+/* The session strip: the run's figures in one ruled line, under the header on every page of a run. */
+.strip {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  overflow-x: auto;
+}
+.strip__inner {
+  display: flex;
+  margin-block: 0;
+}
+.strip__cell {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 1.25rem;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+.strip__cell:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.strip__cell dt {
+  font: 400 0.6875rem/1.3 var(--font-sans);
+  color: var(--muted);
+}
+.strip__cell dd {
+  margin: 0;
+  font: 500 0.8125rem/1.3 var(--font-mono);
+  color: var(--ink);
+}
+.strip__cell dd small {
+  font: inherit;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .page {
   display: grid;
-  gap: 1.5rem;
-  padding-block: 1.5rem 3rem;
+  gap: 1.25rem;
+  padding-block: 1.5rem 3.5rem;
 }
 .page__head {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
+}
+.page__head p {
+  color: var(--ink-2);
 }
 .lede {
   color: var(--ink-2);
@@ -95,27 +148,48 @@
 .site-footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
 }
 .site-footer__inner {
   display: grid;
-  gap: 0.25rem;
-  padding-block: 1.25rem;
+  gap: 0.15rem;
+  padding-block: 1rem 1.5rem;
+}
+.site-footer p {
+  max-width: none;
 }
 
+/* A pane: a flat ruled box. Its first heading is its title bar. */
 .card {
+  --pad: 1rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1rem 1.1rem;
+  padding: var(--pad);
   display: grid;
   gap: 0.75rem;
+  min-width: 0;
+}
+.card > h2:first-child,
+.card > .card__head:first-child {
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+  padding: 0.55rem var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.card h2 {
+  font: 600 0.8125rem/1.4 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ink);
 }
 .card--flush {
-  padding: 0;
+  --pad: 0rem;
   gap: 0;
   overflow: hidden;
+}
+.card--flush > h2:first-child,
+.card--flush > .card__head:first-child {
+  margin: 0;
+  padding: 0.55rem 0.9rem;
 }
 .card__head {
   display: flex;
@@ -124,56 +198,57 @@
   justify-content: space-between;
   gap: 0.25rem 1rem;
 }
+.card__head p {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
 
+/* Positioned, so a visually hidden label inside a wide table is clipped with it and cannot widen the page. */
 .scroll-x {
+  position: relative;
   overflow-x: auto;
 }
 
 .notice {
   display: grid;
   gap: 0.25rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line-strong);
-  background: var(--surface-2);
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line-strong);
+  background: var(--surface);
 }
 .notice--scripted {
-  border-color: var(--win);
-  background: var(--win-soft);
-  color: var(--ink);
+  border-left-color: var(--win);
+  color: var(--win);
   font-weight: 500;
 }
 .notice--problem {
-  border-color: var(--loss);
-  background: var(--loss-soft);
+  border-left-color: var(--loss);
 }
 .notice--todo {
   border-style: dashed;
 }
 
+/* A state, in a word. Square, small, and coloured only when the state means something. */
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font: 500 0.75rem/1.5 var(--font-mono);
+  padding: 0.05rem 0.4rem;
+  background: var(--surface-2);
+  font: 500 0.6875rem/1.6 var(--font-mono);
   white-space: nowrap;
   color: var(--ink-2);
 }
 .tag--good {
-  border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
 }
 .tag--bad {
-  border-color: var(--loss);
   color: var(--loss);
   background: var(--loss-soft);
 }
 .tag--win {
-  border-color: var(--win);
   color: var(--win);
   background: var(--win-soft);
 }
@@ -188,72 +263,95 @@
   color: var(--muted);
 }
 
+/* A band of figures: joined cells, a quiet label over each value. */
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.75rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   margin: 0;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.facts > div {
+  padding: 0.55rem 0.9rem 0.6rem;
+  box-shadow:
+    1px 0 0 var(--line),
+    0 1px 0 var(--line);
+  min-width: 0;
+}
+/* A cell that holds a sentence or a long name takes two columns where there is room. */
+@media (min-width: 40rem) {
+  .facts > .facts__wide {
+    grid-column: span 2;
+  }
+}
+/* Inside a pane the band lies against the pane's own rules, with no box of its own. */
+.card > .facts {
+  margin: calc(-1 * var(--pad));
+  border: 0;
+}
+.card > h2:first-child + .facts,
+.card > .card__head:first-child + .facts {
+  margin-top: -0.75rem;
 }
 .facts dt {
-  font: 500 0.72rem/1.3 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 400 0.6875rem/1.4 var(--font-sans);
   color: var(--muted);
 }
 .facts dd {
-  margin: 0.15rem 0 0;
+  margin: 0.1rem 0 0;
+  overflow-wrap: anywhere;
 }
 
 .text-block {
   unicode-bidi: isolate;
   overflow-wrap: anywhere;
   padding: 0.75rem 0.9rem;
-  background: var(--surface-2);
+  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
   max-height: 22rem;
   overflow: auto;
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 
 .empty {
   padding: 1.5rem;
   border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
   color: var(--ink-2);
 }
 
 .button {
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.85rem;
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  border-radius: var(--radius);
+  background: transparent;
   cursor: pointer;
-  font-weight: 500;
+  font: 500 0.8125rem/1 var(--font-sans);
 }
 .button:hover {
-  background: var(--surface-2);
+  border-color: var(--ink-2);
+  color: var(--ink);
 }
 .button--primary {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+  font-weight: 600;
 }
 .button--primary:hover {
-  background: var(--accent);
-  filter: brightness(1.08);
+  background: #5fe6ad;
+  border-color: #5fe6ad;
+  color: var(--accent-ink);
 }
 .button[aria-pressed="true"] {
-  background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
+/* Pages used to rise in one by one; a record does not need an entrance. */
 .rise {
-  animation: rise 0.35s ease-out both;
+  animation: none;
 }

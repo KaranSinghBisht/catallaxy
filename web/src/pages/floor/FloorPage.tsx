@@ -7,7 +7,7 @@ import { JobDetail } from "./JobDetail";
 import { JobRail } from "./JobRail";
 import { LivePanel } from "./LivePanel";
 
-/** The floor: jobs in order, and for the selected one every auction. Live mode adds jobs still in progress. */
+/** The records: jobs in order, and for the selected one every auction. Live mode adds jobs still in progress. */
 export function FloorPage() {
   const { run } = useRun();
   const { jobId } = useParams();
@@ -22,7 +22,7 @@ export function FloorPage() {
   return (
     <>
       <div className="page__head">
-        <h1>The floor</h1>
+        <h1>Records</h1>
         <p className="lede">
           Every job in order. At each step the minds that woke bid; the highest bid wins, pays the mind that acted before it, and acts once. The score pays the minds on the path back.
         </p>

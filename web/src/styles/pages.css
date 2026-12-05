@@ -1,63 +1,45 @@
 /* Home, minds, tree, results, resolve, replay. */
 
+/* Home: the way in, then the board of runs. */
 .hero {
+  display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem 2rem;
-  padding: 1.5rem 1.6rem;
-  border-color: var(--accent);
-  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%);
+  gap: 1rem 3rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
 }
-@media (min-width: 52rem) {
+@media (min-width: 56rem) {
   .hero {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
 }
 .hero__text {
   display: grid;
-  gap: 0.4rem;
-  max-width: var(--measure);
+  gap: 0.3rem;
 }
 .hero__text h2 {
-  font-size: 1.6rem;
-  letter-spacing: -0.02em;
+  font-size: 1.0625rem;
 }
 .hero__text p {
-  margin: 0;
   color: var(--ink-2);
 }
-.hero__text .hero__eyebrow {
-  font: 500 0.75rem/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.hero__ways,
-.run-card__ways {
+.hero__ways {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem;
   margin: 0;
-}
-.run-card__ways {
-  font: 500 0.8rem/1.4 var(--font-mono);
-}
-.run-card__tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
 }
 .hero__ens {
   grid-column: 1 / -1;
-  margin: 0;
-  padding-top: 0.9rem;
+  padding-top: 0.8rem;
   border-top: 1px solid var(--line);
-  color: var(--ink-2);
-  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: none;
 }
 a.button {
-  display: inline-flex;
-  align-items: center;
   color: var(--ink);
   text-decoration: none;
 }
@@ -65,18 +47,53 @@ a.button--primary {
   color: var(--accent-ink);
 }
 
-.run-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-  gap: 1rem;
+.board td,
+.board th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.board__run {
+  font: 500 0.875rem/1.4 var(--font-mono);
+}
+.board__ways {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: flex-end;
+  font-size: 0.8125rem;
 }
 
+/* A score from 0 to 1 with its length drawn under it, so a column of them reads as a chart. */
+.meter {
+  display: inline-grid;
+  gap: 0.2rem;
+  width: 5.5rem;
+  font-family: var(--font-mono);
+}
+.meter__track {
+  height: 3px;
+  background: var(--line);
+}
+.meter__fill {
+  display: block;
+  height: 100%;
+  background: var(--ink-2);
+}
+.meter--down .meter__fill {
+  background: var(--loss);
+}
+.meter--up .meter__fill {
+  background: var(--accent);
+}
+.meter--down .meter__value {
+  color: var(--loss);
+}
+.meter--up .meter__value {
+  color: var(--accent);
+}
+
+/* Minds. */
 .role__head {
-  padding: 0.85rem 1.1rem;
-  background: var(--surface-2);
+  padding: 0.55rem 0.9rem;
   border-bottom: 1px solid var(--line);
 }
 .row--dead td,
@@ -86,11 +103,11 @@ a.button--primary {
 .row--dead a {
   color: inherit;
 }
-
 .text-block--tall {
   max-height: 30rem;
 }
 
+/* Charts: thin marks on hairline grids. */
 .chart {
   margin: 0;
   display: grid;
@@ -100,6 +117,10 @@ a.button--primary {
   display: block;
   max-width: 100%;
   height: auto;
+}
+.chart figcaption {
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 .chart__grid {
   stroke: var(--line);
@@ -111,7 +132,7 @@ a.button--primary {
 }
 .chart__line {
   stroke: var(--accent);
-  stroke-width: 2.5;
+  stroke-width: 1.5;
   stroke-linejoin: round;
 }
 .chart__dot {
@@ -128,7 +149,7 @@ a.button--primary {
 .chart__bar--void {
   fill: var(--loss-soft);
   stroke: var(--loss);
-  stroke-width: 1.5;
+  stroke-width: 1;
 }
 .chart__pass {
   stroke: var(--ink-2);
@@ -136,7 +157,7 @@ a.button--primary {
   stroke-dasharray: 4 3;
 }
 .chart a:focus-visible rect {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
 }
 
 .range-cell {
@@ -145,30 +166,26 @@ a.button--primary {
 .range {
   position: relative;
   display: block;
-  height: 0.7rem;
-  margin-block: 0.35rem;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--line-strong);
+  height: 3px;
+  margin-block: 0.55rem;
+  background: var(--line);
 }
 .range__span {
   position: absolute;
   top: 0;
   bottom: 0;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
+  background: var(--ink-2);
 }
 .range__mean {
   position: absolute;
-  top: -4px;
-  bottom: -4px;
-  width: 3px;
-  margin-left: -1.5px;
-  background: var(--ink);
-  border-radius: 2px;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
 }
 
+/* The family tree. */
 .tree {
   display: block;
 }
@@ -177,21 +194,24 @@ a.button--primary {
 }
 .tree__edge {
   stroke: var(--line-strong);
-  stroke-width: 1.5;
+  stroke-width: 1;
 }
 .tree__node rect {
-  fill: var(--surface);
+  fill: var(--surface-2);
   stroke: var(--accent);
-  stroke-width: 1.5;
+  stroke-width: 1;
 }
 .tree__node--dead rect {
-  fill: var(--surface-2);
-  stroke: var(--loss);
-  stroke-dasharray: 5 3;
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-dasharray: 4 3;
 }
 .tree__id {
   fill: var(--ink);
   font: 500 12.5px var(--font-mono);
+}
+.tree__node--dead .tree__id {
+  fill: var(--muted);
 }
 .tree__meta {
   fill: var(--muted);
@@ -201,13 +221,14 @@ a.button--primary {
   fill: var(--accent-soft);
 }
 .tree a:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
 }
 
+/* Resolve a name. */
 .resolve-form {
   display: grid;
   gap: 0.4rem;
-  max-width: 34rem;
+  max-width: 40rem;
 }
 .resolve-form label {
   font-weight: 500;
@@ -219,11 +240,16 @@ a.button--primary {
 .resolve-form input {
   flex: 1;
   min-width: 0;
-  padding: 0.5rem 0.7rem;
-  background: var(--surface);
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  background: var(--bg);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   font-family: var(--font-mono);
+}
+.resolve-form input:focus {
+  border-color: var(--accent);
+  outline: none;
 }
 
 .steps-list {
