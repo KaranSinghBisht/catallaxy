@@ -263,6 +263,32 @@ testnet client account (spike 07) stood in for a mind, since run-1 was using the
   `0x00010000020128148004a818bfb912233c491871b3d84c89a494bd9e`: chain 296 written in the fewest bytes, as CAIP-350's
   eip155 profile requires, and the same encoder reproduces ENSIP-25's own example for Ethereum mainnet.
 
+## 10 — The memo's field order decides the reporter's decision ✅
+
+Sat Dec 5, ~7:45–8:00 AM IST, `npx tsx spikes/10-memo-order.ts run-2 <folder/job> …`. Nothing touches a chain;
+each case is 6 calls to the minds' model (Claude Haiku 5.5 through OpenRouter, about $0.002 a case). The spike
+replays a run's own decision point (a job's reporter, brief and evidence just before its memo) and asks the same
+reporter three times with the memo's decision first, as run-2 played, and three times with its text first.
+
+**Why.** In run-2's memos the decision came first and the text last, and a strict tool call is written in the
+schema's order. Of the 31 memos that rejected what should have been approved, 18 said in their own text that the
+brief's conditions held (5 of 12 in training alone). A founder's memo on held-out job h01 ends: "Both tests pass, so
+this rejection is not supported by the evidence."
+
+- **Seven cases run-2 got wrong** (h01–h03 in generation 0 and in the final population, tokens that should have
+  been approved; and h05 in the final population, a review where keep was right): decision first 1 of 21 right,
+  text first 12 of 21. An earlier run of the same comparison with an 800-token cap gave 0 of 21 and 13 of 21, with
+  2 text-first replies cut off by the cap.
+- **Seven controls run-2 got right** (final h12, h14, h20 and generation 0 h05, h24, h28, h15: reviews, guarded
+  moves, an execution, a vetting reject, a depth question and a placement): both orders kept the right decision 3
+  of 3 in six of them. In the seventh, execution h20, text first approved only 1 of 3: the reporter read the
+  simulated swap's `transaction: null` as a swap that never happened. With a note on the receipt that a simulated
+  action counts as done, text first approved h20 3 of 3, and generation 0's execution h10 3 of 3.
+
+**What it settled.** From run-3 on, the memo asks for its text first, the cap on an action is 1,600 tokens, and a
+receipt without a transaction says the action was simulated and counts. The cases come from run-2's held-out jobs,
+which run-3 plays again; the change names no job, and every population and the baseline get it alike.
+
 ## Fees charged (read back from the mirror node)
 
 Testnet priced HBAR at $0.0494 when these ran. Fees are set in USD, so the HBAR amounts move with that rate.
