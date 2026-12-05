@@ -59,6 +59,13 @@ made before the start. The spec in this repo was written after the start, from t
 - A second view of the office, a trading terminal, that the viewer can switch to.
 - The look of the dashboard's record pages.
 
+## The demo video
+
+- The builder asked for a short film, narrates it in their own voice, picks its music and approves each cut.
+- Claude drafted the script from the project's records and built the edit in code, from screen recordings of the
+  dashboard and HashScan and public-domain archive film.
+- No generated voice, image or video is used.
+
 ## Files
 
 | Path | Written by | Notes |
