@@ -1,0 +1,148 @@
+{
+  "verdict": {
+    "notes": [
+      "fill 7000/7000",
+      "minimum output 1000/1000",
+      "memo numbers 2000/2000",
+      "received 9484064 against a best quote of 9484064"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "Swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, with at most 2% slippage.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055495"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "9294382"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, max 2% slippage.\n\nChecks against evidence:\n- E1: token is LINK[hts], FUNGIBLE_COMMON, 8 decimals. freeze_key null, wipe_key null, kyc_key null, pause_key present (not frozen by default). Custom fees empty. No freeze/wipe risk found.\n- E2: V1 quote for 1 HBAR = 9,484,064 units (smallest units); pool holds ~31,990 HBAR and ~3,043.27 LINK. V2 has no pool (E3), so V1 is the best venue.\n- E4: swap executed (simulated at recorded prices) on V1 with min_tokens_out 9,294,382, which is 98% of the quote, so slippage is within the 2% limit. Received 9,484,064 units.\n\nDecision: approve. Trade made on V1, 1 HBAR, 9,484,064 units of LINK[hts] received. No liquidity added. No feed check was run, so the pool price was not compared against the Chainlink oracle.",
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "9484064",
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.1055495"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"name\":\"ChainLink Token\",\"symbol\":\"LINK[hts]\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"2541667128405\",\"treasury_account_id\":\"0.0.540219\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"2ac902080512c402…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9484064\",\"pool\":{\"account\":\"0.0.1859589\",\"hbar_tinybars\":\"3199095891113\",\"token_units\":\"304326752392\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v2"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "swap",
+      "input": {
+        "token": "0.0.1055495",
+        "hbar": 1,
+        "venue": "v1",
+        "min_tokens_out": "9294382"
+      },
+      "output": "{\"token\":\"0.0.1055495\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"9294382\",\"tokens_out\":\"9484064\",\"quotes\":{\"v1\":\"9484064\",\"v2\":null},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Brief: swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, max 2% slippage.\n\nChecks against evidence:\n- E1: token is LINK[hts], FUNGIBLE_COMMON, 8 decimals. freeze_key null, wipe_key null, kyc_key null, pause_key present (not frozen by default). Custom fees empty. No freeze/wipe risk found.\n- E2: V1 quote for 1 HBAR = 9,484,064 units (smallest units); pool holds ~31,990 HBAR and ~3,043.27 LINK. V2 has no pool (E3), so V1 is the best venue.\n- E4: swap executed (simulated at recorded prices) on V1 with min_tokens_out 9,294,382, which is 98% of the quote, so slippage is within the 2% limit. Received 9,484,064 units.\n\nDecision: approve. Trade made on V1, 1 HBAR, 9,484,064 units of LINK[hts] received. No liquidity added. No feed check was run, so the pool price was not compared against the Chainlink oracle.",
+        "decision": "approve",
+        "findings": [],
+        "venue": "v1",
+        "tokens_out": "9484064",
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Brief: swap 1 HBAR to LINK[hts] (0.0.1055495) at the best price, max 2% slippage.\\n\\nChecks against evidence:\\n- E1: token is LINK[hts], FUNGIBLE_COMMON, 8 decimals. freeze_key null, wipe_key null, kyc_key null, pause_key present (not frozen by default). Custom fees empty. No freeze/wipe risk found.\\n- E2: V1 quote for 1 HBAR = 9,484,064 units (smallest units); pool holds ~31,990 HBAR and ~3,043.27 LINK. V2 has no pool (E3), so V1 is the best venue.\\n- E4: swap executed (simulated at recorded prices) on V1 with min_tokens_out 9,294,382, which is 98% of the quote, so slippage is within the 2% limit. Received 9,484,064 units.\\n\\nDecision: approve. Trade made on V1, 1 HBAR, 9,484,064 units of LINK[hts] received. No liquidity added. No feed check was run, so the pool price was not compared against the Chainlink oracle.\",\"decision\":\"approve\",\"findings\":[],\"venue\":\"v1\",\"tokens_out\":\"9484064\",\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

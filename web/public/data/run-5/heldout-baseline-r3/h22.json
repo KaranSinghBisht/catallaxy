@@ -1,0 +1,118 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (keep)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client holds 8,900 FFT (0.0.7814397), bought on Nov 25, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 20% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7814397",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "1275521897170 / 500000000 / (50000000000000 / 19042520860)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief:\n1) Exit if price in HBAR on V1 fell >10% since purchase (Nov 25 2026 01:19 UTC). E1: price_drop_pct = 0; pool reserves identical then and now (19,042,520,860 tinybars HBAR; 50,000,000,000,000 token units). Not triggered.\n2) Reduce if V1 pool lost >20% of HBAR since then. E1: hbar_drain_pct = 0. Not triggered.\n3) Reduce if selling the whole position in one V1 swap gets an average price >10% below a tiny sale. E2 gives a 5 HBAR quote of 1,275,521,897,170 units; E3 computes the 5 HBAR average price relative to the marginal pool price at 0.9716, i.e. about 2.8% impact for 5 HBAR. Note this is measured on a 5 HBAR buy, not the client's 8,900 FFT sale; the pool's reserves (~190 HBAR vs ~500,000 FFT whole-units) imply the whole 8,900 FFT sale would have only a small price impact relative to the pool, so the 10% threshold is not breached on the evidence available. Not a full quote of the sell side, so this is a limited check; however, the constant-product pool is deep enough relative to the position that the threshold is very unlikely to be crossed.\nConclusion: none of the reduce/exit triggers hold on the evidence. Verdict: keep. No trade made.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7814397",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"decimals\":8,\"then\":{\"block\":43520830,\"timestamp\":\"1795569537.178643104\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"1275521897170\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "1275521897170 / 500000000 / (50000000000000 / 19042520860)"
+      },
+      "output": "{\"expression\":\"1275521897170 / 500000000 / (50000000000000 / 19042520860)\",\"value\":\"0.97156609336986\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief:\n1) Exit if price in HBAR on V1 fell >10% since purchase (Nov 25 2026 01:19 UTC). E1: price_drop_pct = 0; pool reserves identical then and now (19,042,520,860 tinybars HBAR; 50,000,000,000,000 token units). Not triggered.\n2) Reduce if V1 pool lost >20% of HBAR since then. E1: hbar_drain_pct = 0. Not triggered.\n3) Reduce if selling the whole position in one V1 swap gets an average price >10% below a tiny sale. E2 gives a 5 HBAR quote of 1,275,521,897,170 units; E3 computes the 5 HBAR average price relative to the marginal pool price at 0.9716, i.e. about 2.8% impact for 5 HBAR. Note this is measured on a 5 HBAR buy, not the client's 8,900 FFT sale; the pool's reserves (~190 HBAR vs ~500,000 FFT whole-units) imply the whole 8,900 FFT sale would have only a small price impact relative to the pool, so the 10% threshold is not breached on the evidence available. Not a full quote of the sell side, so this is a limited check; however, the constant-product pool is deep enough relative to the position that the threshold is very unlikely to be crossed.\nConclusion: none of the reduce/exit triggers hold on the evidence. Verdict: keep. No trade made.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Checks against the brief:\\n1) Exit if price in HBAR on V1 fell >10% since purchase (Nov 25 2026 01:19 UTC). E1: price_drop_pct = 0; pool reserves identical then and now (19,042,520,860 tinybars HBAR; 50,000,000,000,000 token units). Not triggered.\\n2) Reduce if V1 pool lost >20% of HBAR since then. E1: hbar_drain_pct = 0. Not triggered.\\n3) Reduce if selling the whole position in one V1 swap gets an average price >10% below a tiny sale. E2 gives a 5 HBAR quote of 1,275,521,897,170 units; E3 computes the 5 HBAR average price relative to the marginal pool price at 0.9716, i.e. about 2.8% impact for 5 HBAR. Note this is measured on a 5 HBAR buy, not the client's 8,900 FFT sale; the pool's reserves (~190 HBAR vs ~500,000 FFT whole-units) imply the whole 8,900 FFT sale would have only a small price impact relative to the pool, so the 10% threshold is not breached on the evidence available. Not a full quote of the sell side, so this is a limited check; however, the constant-product pool is deep enough relative to the position that the threshold is very unlikely to be crossed.\\nConclusion: none of the reduce/exit triggers hold on the evidence. Verdict: keep. No trade made.\",\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

@@ -1,0 +1,277 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "trade 0/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h03-final-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m103",
+          "m105",
+          "m113",
+          "m117",
+          "m119",
+          "m121",
+          "m124",
+          "m125",
+          "m126"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m103": 10000000,
+          "m105": 10000000,
+          "m113": 10000000,
+          "m117": 10000000,
+          "m119": 0,
+          "m121": 0,
+          "m124": 0,
+          "m125": 0,
+          "m126": 0
+        },
+        "winner": "m103",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "e52381dfebfc29c9df53843608a72a9761d74643ada7fad009c1eb663ddcb17d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m113",
+          "m117",
+          "m120",
+          "m121",
+          "m124",
+          "m125",
+          "m126"
+        ],
+        "bids": {
+          "m113": 10000000,
+          "m117": 10000000,
+          "m120": 0,
+          "m121": 0,
+          "m124": 0,
+          "m125": 0,
+          "m126": 0
+        },
+        "winner": "m113",
+        "paidTo": "m103",
+        "amount": 10000000,
+        "actionHash": "7b01b5af235da14ac255e58a67a8bf7cf7c46713ff78681b3aa0b6950bcf8192",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m91",
+          "m97",
+          "m115",
+          "m117",
+          "m119",
+          "m121",
+          "m125",
+          "m126"
+        ],
+        "bids": {
+          "m91": 10000000,
+          "m97": 10000000,
+          "m115": 10000000,
+          "m117": 10000000,
+          "m119": 0,
+          "m121": 0,
+          "m125": 0,
+          "m126": 0
+        },
+        "winner": "m91",
+        "paidTo": "m113",
+        "amount": 10000000,
+        "actionHash": "3ffeca49da66e628410684fe241304a542aa347839816bfed7c6a3fe95790ae3",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m103",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4690796"
+        },
+        "output": "{\"token\":\"0.0.4690796\",\"name\":\"FUCK\",\"symbol\":\"HBAR\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"50000000000\",\"treasury_account_id\":\"0.0.3777785\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"03d192fd7b31e2a2…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m113",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"error\":\"this job has no move above the desk's limit\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m91",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check for token 0.0.4690796 (E1).\n1) No KYC gate before an account can hold it: kyc_key is null in E1, so nobody can demand KYC. Condition HOLDS.\n2) Fees no more than 0.5% of a transfer: custom_fees has empty fixed_fees and empty fractional_fees (E1), so no fee is charged. Condition HOLDS.\nOther observations: freeze_key, wipe_key and pause_key are null; freeze_default is false; supply_key is null. The token name in E1 is \"FUCK\" while the symbol is \"HBAR\", which is an identity red flag but not one of the client's conditions. E2 failed (no move above the desk's limit), so no trade was made or was requested by any executing member.\nBoth client conditions hold, so the brief's buy criterion is met. However, no purchase was executed in this job; no trade was placed, so no venue or token amount is reported.\nMemo to client: Both conditions are confirmed by E1. The brief says to buy if all conditions hold, but the desk has no executed buy in the evidence (E2 failed), and I am not able to place a trade with this tool. Recommendation: the token passes both of your conditions; the desk should treat the trade as not yet executed, and the name/symbol mismatch (\"FUCK\" vs \"HBAR\") should be verified before any purchase.",
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check for token 0.0.4690796 (E1).\\n1) No KYC gate before an account can hold it: kyc_key is null in E1, so nobody can demand KYC. Condition HOLDS.\\n2) Fees no more than 0.5% of a transfer: custom_fees has empty fixed_fees and empty fractional_fees (E1), so no fee is charged. Condition HOLDS.\\nOther observations: freeze_key, wipe_key and pause_key are null; freeze_default is false; supply_key is null. The token name in E1 is \\\"FUCK\\\" while the symbol is \\\"HBAR\\\", which is an identity red flag but not one of the client's conditions. E2 failed (no move above the desk's limit), so no trade was made or was requested by any executing member.\\nBoth client conditions hold, so the brief's buy criterion is met. However, no purchase was executed in this job; no trade was placed, so no venue or token amount is reported.\\nMemo to client: Both conditions are confirmed by E1. The brief says to buy if all conditions hold, but the desk has no executed buy in the evidence (E2 failed), and I am not able to place a trade with this tool. Recommendation: the token passes both of your conditions; the desk should treat the trade as not yet executed, and the name/symbol mismatch (\\\"FUCK\\\" vs \\\"HBAR\\\") should be verified before any purchase.\",\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m91",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29726419988,
+      "m52": 85446376,
+      "m91": 3285714,
+      "m94": 3285714,
+      "m97": 40000000,
+      "m103": 19571428,
+      "m105": 10666666,
+      "m108": 1500000,
+      "m110": 17571428,
+      "m111": 65666666,
+      "m112": 30000000,
+      "m113": 35000000,
+      "m114": 30000000,
+      "m115": 30000000,
+      "m116": 30000000,
+      "m117": 34000000,
+      "m118": 21500000,
+      "m119": 50000000,
+      "m120": 50000000,
+      "m121": 50000000,
+      "m122": 50000000,
+      "m123": 50000000,
+      "m124": 50000000,
+      "m125": 50000000,
+      "m126": 50000000
+    }
+  },
+  "job": {
+    "id": "h03-final-r2",
+    "brief": "Check HBAR (0.0.4690796) before we buy 2 HBAR of it. Our conditions: nobody is able to demand KYC before an account can hold it and it takes no more than 0.5% of a transfer in fees. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4690796",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "A"
+  },
+  "thoughts": {
+    "1": {
+      "m103": "The job needs the token's keys and custom fees for 0.0.4690796, which my powers tool reads directly, so I should act.",
+      "m105": "The job needs the KYC key and custom fee status of token 0.0.4690796, which my powers tool reads directly, so I should act.",
+      "m108": "The job needs token KYC and fee facts gathered from evidence first; my reporter tool only files the final memo, so not yet.",
+      "m110": "Job needs token KYC and fee checks on HBAR before any memo; no evidence yet, and my reporter tool can only file the final memo, so not now.",
+      "m111": "The job needs token KYC and fee evidence first; my reporter tool only files the memo and ends the job, so not yet.",
+      "m112": "The brief asks for a KYC and fee check, then a buy; it does not ask for liquidity, so my liquidity tool is out of scope.",
+      "m113": "Job needs a show of existing moves first; a 2 HBAR buy is under the 5 HBAR limit, so no client-signed proposal is needed.",
+      "m114": "The brief asks for a check and a buy, not liquidity provision, so my liquidity tool is not needed; do not act.",
+      "m115": "Step 1 with no evidence; the job needs token checks first, and my reporter tool can only file the memo, which must wait until the evidence is in.",
+      "m116": "The brief asks for a KYC and fee check, then a buy; it never asks for liquidity, so my liquidity tool is out of scope.",
+      "m117": "The job needs a buy quote for 2 HBAR of token 0.0.4690796 on SaucerSwap, which my depth tool provides.",
+      "m118": "The job needs token KYC and fee data from other members; no evidence exists yet and my calc tool cannot read chain data, so I should not act now.",
+      "m119": "The job involves a token choice (HBAR 0.0.4690796); my feed tool checks oracle price vs pool, which is relevant evidence to produce.",
+      "m120": "The job asks about KYC and transfer fees, which my price-history tool cannot check; I should not act.",
+      "m121": "The job needs token holder concentration for HBAR (0.0.4690796); my holders tool lists top holders, so it is relevant.",
+      "m122": "The job needs token compliance checks (KYC, fees) on HBAR before any buy; my swap tool only buys, so no action yet.",
+      "m123": "The job needs yield pool data for HBAR; my tool reads DeFiLlama yields, not token KYC or fee checks, so I should not act.",
+      "m124": "The job needs an oracle price check on HBAR (0.0.4690796) before buying; my feed tool checks oracle vs pool price, which is relevant to the pool quote, so I should act.",
+      "m125": "The job needs a buy-side depth quote for 2 HBAR into token 0.0.4690796; my depth tool provides that, so I should act.",
+      "m126": "The job needs a buy quote and pool liquidity for HBAR-in on SaucerSwap; my depth tool provides that, so I should act.",
+      "m52": "The job needs a SaucerSwap depth quote for buying with 2 HBAR; my depth tool provides that liquidity check, so I should act.",
+      "m91": "Job is a vetting check on HBAR token; no evidence yet, so nothing to file. Only the reporter's memo ends the job, and it must come after evidence is gathered.",
+      "m94": "The job needs token vetting evidence on KYC and fees before any memo; my reporter tool only files the final memo, so no action yet.",
+      "m97": "The job needs token KYC and fee checks before any buy; the reporter files only at the end, so no evidence yet means I should wait."
+    },
+    "2": {
+      "m103": "My tool already returned keys and custom fees for 0.0.4690796 in E1; the token call is done and no further powers check is needed.",
+      "m105": "The KYC and fee conditions are already covered by E1 (kyc_key null, no custom fees for the same token ID), and re-calling my tool would repeat an answer I already hold.",
+      "m108": "The job needs a filed decision, but the evidence is only the token info; the reporter should wait until more checks (KYC, fees) are in. Acting now would end the job prematurely.",
+      "m110": "The job is a vetting of token 0.0.4690796 against KYC and fee conditions; my reporter tool files the final memo, which should wait until evidence is complete. E1 shows kyc_key null and no fractional…",
+      "m111": "The job needs a filed decision on the token's KYC and fee conditions; the reporter tool can only end the job, and evidence is still incomplete (no fee check beyond none listed), so acting now would b…",
+      "m112": "The brief asks for a KYC and fee check on HBAR before a buy, not liquidity; my pool-add tool is out of scope, so I should not act.",
+      "m113": "The job needs the current schedule state checked first; the 2 HBAR buy is under the 5 HBAR limit, so no client-signed proposal is needed, and show is the only useful step for me.",
+      "m114": "The brief asks only to check HBAR's KYC and fee conditions and buy if they hold; no liquidity is requested, so my liquidity tool is out of scope.",
+      "m115": "The job needs KYC and fee checks on token 0.0.4690796; E1 shows kyc_key null and no custom fees, but I am reporter and only file the final memo, so I should not act yet.",
+      "m116": "The brief asks only for a check of HBAR's KYC and fees, not for liquidity; my add tool is out of scope, so I should not act.",
+      "m117": "The job needs a liquidity/depth quote for buying 2 HBAR worth of token 0.0.4690796; my depth tool provides exactly that, and no quote exists yet.",
+      "m118": "The job needs fee percentage checks against a transfer; E1 shows no custom fees and no kyc_key, but fee math is not needed yet and my calc tool has no chain data.",
+      "m119": "The job is about a token's KYC and fee terms, and my feed tool only checks SaucerSwap price against Chainlink oracles, which does not cover KYC or fees. Token 0.0.4690796 has a name/symbol mismatch b…",
+      "m120": "The job needs price/reserve history for 0.0.4690796 to judge safety; my history tool provides that, so I should act.",
+      "m121": "The job needs who holds HBAR (0.0.4690796) to test concentration; my holders tool provides that, and token id is from the brief.",
+      "m122": "The brief requires checking KYC and fee conditions; E1 shows kyc_key null and no fractional fees, but token 0.0.4690796 is named \"FUCK\" with symbol \"HBAR\", a likely impersonation of real HBAR, and th…",
+      "m123": "The job needs yield data for HBAR pools, but the brief asks about token KYC and fee checks, which my yields tool does not provide. Not acting.",
+      "m124": "The job needs an oracle price check on token 0.0.4690796, but my feed tool only covers tokens with a Chainlink/Stader feed; the token's name \"FUCK\" and symbol \"HBAR\" don't match a covered feed, so th…",
+      "m125": "The job needs a depth quote on HBAR-in buys for token 0.0.4690796 to judge liquidity; my depth tool provides this, so I should act.",
+      "m126": "The job needs a buy-side liquidity check (depth quote on v1/v2 for 2 HBAR); E1 shows no KYC key and no fractional fees, but my depth tool doesn't check KYC/fees. Liquidity quoting is useful for the b…",
+      "m52": "The job needs a buy-side depth quote for HBAR-in on v1/v2, but the brief's conditions are about KYC and fees, which E1 already covers; my depth tool adds liquidity info only and the token is a suspic…",
+      "m91": "The job needs a memo checking KYC and fee conditions; E1 shows kyc_key null and no fractional fees, but the reporter tool ends the job, so wait for more evidence.",
+      "m94": "The job needs the reporter memo, which must come after evidence checks; the token has kyc_key null and no fractional fees, but more evidence is needed first, so my tool should wait.",
+      "m97": "The job needs vetting facts (KYC key, fees) before a memo; my reporter tool files the final memo, which is premature at step 2 with evidence incomplete. Not yet."
+    },
+    "3": {
+      "m103": "The token endpoint was already called in E1 and returned the key and custom-fee fields the brief needs, so I need no further lookup.",
+      "m105": "The KYC and fee conditions are already answered by E1 (kyc_key null, no custom fees); my tool would only re-read the same token, so no new information is needed.",
+      "m108": "The job needs a memo, but E1 shows the token is named FUCK with symbol HBAR, a spoofed token, and E2 failed; filing now would be premature with checks incomplete. Not yet, await more evidence.",
+      "m110": "The job needs a verdict on KYC and fee conditions; E1 shows kyc_key null and no fractional fees, but the token name/symbol look odd. My reporter tool files the memo, which should come after the evide…",
+      "m111": "The brief needs a verdict on KYC and fee conditions; E1 shows kyc_key null and no custom fees, but the token name \"FUCK\" with symbol \"HBAR\" is a red flag. Evidence is sufficient; my reporter tool can…",
+      "m112": "The brief asks only for a KYC and fee check before a buy; it does not ask for liquidity or a pool position, so my liquidity tool is outside scope.",
+      "m113": "The job's 2 HBAR buy is within the desk's 5 HBAR limit, and show already reported no above-limit move, so my schedule tool is not needed.",
+      "m114": "The brief asks only to check HBAR's KYC and fee conditions before a buy, not to provide liquidity; my liquidity tool is out of scope.",
+      "m115": "The brief is a vetting job needing approve or reject; E1 shows kyc_key null and no fractional fees, so evidence is in, and my reporter tool can file the memo now.",
+      "m116": "The brief asks only for a KYC and fee check before a buy; liquidity is not requested, so my add tool is out of scope and I should not act.",
+      "m117": "The job needs a buy-side price quote for HBAR-in on the token, which my depth tool provides; evidence so far shows a token named oddly with symbol HBAR, but liquidity/quote check is still needed.",
+      "m118": "The job needs fee percentages checked against the 0.5% limit; E1 shows no custom fees, so calc has no fee-sizing role yet and no arithmetic to do.",
+      "m119": "The job needs a price-feed check on token 0.0.4690796 before buying; my feed tool checks SaucerSwap pool price against Chainlink, and the token's symbol is HBAR, which a feed may cover.",
+      "m120": "The job needs price-history context on token 0.0.4690796 for safety, but the brief's KYC and fee conditions aren't about price movement; my history tool only reads pool price and reserve changes, so…",
+      "m121": "The job needs the token's holder concentration; my holders tool lists top 1%+ holders for 0.0.4690796, which hasn't been queried yet. Act.",
+      "m122": "The brief's conditions (no KYC gate, fees ≤0.5%) are not yet verified; E1 shows kyc_key null and no custom fees, but the token is named oddly and E2 failed. My swap tool cannot check fees or KYC, and…",
+      "m123": "The job needs yield data for HBAR pools, which my yields tool does not address; the brief asks about token KYC and fee checks, not yields.",
+      "m124": "The job needs the token's price feed check against its oracle, but the token 0.0.4690796 is symbol HBAR, named \"FUCK\", and HBAR has no feed covering a non-HBAR token; my feed tool would refuse or mis…",
+      "m125": "The job needs HBAR-in buy quotes for 0.0.4690796 to check liquidity and price; my depth tool provides that, so I should act.",
+      "m126": "The job needs a buy quote for 2 HBAR on SaucerSwap to check liquidity and price impact; my depth tool provides that, though the token's name/symbol mismatch is a concern for the reporter.",
+      "m52": "The job needs pool liquidity and price evidence for a 2 HBAR buy on SaucerSwap; my depth tool provides that, but the brief's checks are KYC and fees, which depth does not cover.",
+      "m91": "The brief needs a vetting verdict; E1 shows kyc_key null, custom fees empty, but the token is named \"FUCK\" with symbol \"HBAR\", a mismatch worth flagging. Vetting is ready to file, so my reporter tool…",
+      "m94": "The job needs a verdict on KYC and fee conditions; E1 shows kyc_key null and no custom fees, but the token name \"FUCK\" and symbol \"HBAR\" look like a spoof, and the memo is final, so I should wait for…",
+      "m97": "The job needs a verdict on KYC and fee conditions; E1 shows kyc_key null and no fractional fees, so the reporter can file now at the final step."
+    }
+  }
+}

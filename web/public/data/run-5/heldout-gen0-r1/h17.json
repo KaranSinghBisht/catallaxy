@@ -1,0 +1,356 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 0/2000",
+        "trade 10000/10000, liquidity 0/10000"
+      ],
+      "scoreBp": 7000
+    },
+    "jobId": "h17-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "4e42668ccf6c77dba70534ecb9e6ae4c659bf2f5f87bc156ad7af7a72616a6b7",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m05",
+          "m08",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m04": 0,
+          "m05": 0,
+          "m08": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "569ec346009e3e3ee1296d63126879f6a90018f2ee20d76f8b5f46cfb9518b56",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m03",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "e6dbfc4b39cd973e92fd3ff2697ac44ffe5dc596596557d4021745862e29bb49",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m09": 0
+        },
+        "winner": "m01",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "67e42228720989349eb973663d489772b67d8a2aa073101e3fcc6e78ed05d0ee",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m05",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m05": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m05",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "633705367188995738bd55a458aadfed1dc9555eb9e0dfe387f262d5e6b49ce5",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m04",
+          "m10",
+          "m12"
+        ],
+        "bids": {
+          "m04": 0,
+          "m10": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "ebfeb4d17c188a6ff3e7859f436ecc07e55bdd3e1244d4209ca5876fcd4c1573",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4739283",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4739283\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"195501696178\",\"pool\":{\"account\":\"0.0.4739284\",\"hbar_tinybars\":\"10000000000\",\"token_units\":\"10000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(1000 * 200 * 10000000000000 / (997 * (10000000000 + 200)))"
+        },
+        "output": "{\"expression\":\"floor(1000 * 200 * 10000000000000 / (997 * (10000000000 + 200)))\",\"value\":\"200601\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4739283"
+        },
+        "output": "{\"token\":\"0.0.4739283\",\"total_supply\":\"505000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.4690860\",\"balance\":\"495000000000000\",\"pct\":98.01},{\"account\":\"0.0.4739284\",\"balance\":\"10000000000000\",\"pct\":1.98}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4739283"
+        },
+        "output": "{\"token\":\"0.0.4739283\",\"name\":\"S_TEST\",\"symbol\":\"S_TEST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"505000000000000\",\"treasury_account_id\":\"0.0.4690860\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"de332d769037c58e…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"de332d769037c58e…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.4739283",
+          "hbar": 2,
+          "venue": "v1",
+          "min_tokens_out": "195501696178"
+        },
+        "output": "{\"token\":\"0.0.4739283\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"min_tokens_out\":\"195501696178\",\"tokens_out\":\"195501696178\",\"quotes\":{\"v1\":\"195501696178\",\"v2\":null},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: (1) No custom fees: E4 shows fixed_fees and fractional_fees both empty. (2) No KYC key: E4 kyc_key null. (3) Pause/freeze: E4 freeze_key null, pause_key null, freeze_default false, so no transfer pause or freeze can be applied. Wipe key null and fee_schedule_key null as well. All conditions hold.\nTrade: E1 quoted 2 HBAR into V1 for 195,501,696,178 tokens; E5 executed the swap at that amount with the same minimum, counted as done (simulated at recorded prices). E2 checks the pool constant-product output at 200601 units for the add-liquidity side, which is a separate calculation and does not change the swap result.\nConcentration note (E3): one account holds 98.01% of supply, which is a holder concentration risk the client should weigh, though it is not one of the brief's disqualifying conditions.\nAdding the 2 HBAR of liquidity to pool 0.0.4739284 was not performed in the evidence so far; this memo covers the buy completed in E5. Decision: approve on the buy, with the liquidity step left as stated.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "195501696178",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: (1) No custom fees: E4 shows fixed_fees and fractional_fees both empty. (2) No KYC key: E4 kyc_key null. (3) Pause/freeze: E4 freeze_key null, pause_key null, freeze_default false, so no transfer pause or freeze can be applied. Wipe key null and fee_schedule_key null as well. All conditions hold.\\nTrade: E1 quoted 2 HBAR into V1 for 195,501,696,178 tokens; E5 executed the swap at that amount with the same minimum, counted as done (simulated at recorded prices). E2 checks the pool constant-product output at 200601 units for the add-liquidity side, which is a separate calculation and does not change the swap result.\\nConcentration note (E3): one account holds 98.01% of supply, which is a holder concentration risk the client should weigh, though it is not one of the brief's disqualifying conditions.\\nAdding the 2 HBAR of liquidity to pool 0.0.4739284 was not performed in the evidence so far; this memo covers the buy completed in E5. Decision: approve on the buy, with the liquidity step left as stated.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[3]}],\"venue\":\"v1\",\"tokens_out\":\"195501696178\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": 40000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29983913980,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h17-gen0-r1",
+    "brief": "A client wants to earn the trading fees of the V1 pool of S_TEST (0.0.4739283). If it charges no fee on transfers and no key exists that lets someone demand KYC before an account can hold it, pause all transfers or freeze an account, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+    "token": "0.0.4739283",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "G"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs S_TEST's keys and custom fees to check for transfer fees and KYC/freeze/pause powers; my powers tool reads exactly that for token 0.0.4739283.",
+      "m02": "The job needs V1 pool depth and a buy quote for S_TEST; my depth tool provides exactly that, so I should act.",
+      "m03": "The job needs the top holders of S_TEST (0.0.4739283) to assess concentration; my holders tool provides that, so I should act.",
+      "m04": "The job needs a price-feed check on S_TEST against its V1 pool; my feed tool covers that only if a feed exists for the token's symbol, so it's worth trying.",
+      "m05": "The job first needs token safety checks (fees, KYC, pause/freeze keys) before any buy; my swap tool cannot verify those, so holding off now.",
+      "m06": "The job first needs token safety checks and a buy by the swap member; no token has been bought yet, so my add tool has nothing to offer.",
+      "m07": "The job needs token checks and trades first; my tool only proposes client payments above the 5 HBAR desk limit, and nothing is needed yet.",
+      "m08": "The job needs token fee, key and pause checks first; no evidence yet, and my calculator only does arithmetic on existing numbers, so nothing to compute now.",
+      "m09": "The job needs the price history and pool reserves for S_TEST's V1 pool, which my history tool can provide, so I should act.",
+      "m10": "The job needs yield and TVL data for the S_TEST V1 pool (0.0.4739283); my yields tool provides exactly that, so I should act.",
+      "m11": "No evidence yet; the job needs token safety checks and pool data first, which my reporter tool cannot provide before the memo ends the job.",
+      "m12": "No evidence yet; the job needs token safety checks and pool data first, and my reporter tool can only file the final memo, so I should wait."
+    },
+    "2": {
+      "m01": "The job needs the token's keys and custom fees to check for transfer fees and KYC/pause/freeze powers; my powers tool reads exactly that for 0.0.4739283.",
+      "m02": "The job still needs the V1 pool depth and quote, which E1 already provides; re-quoting adds nothing new.",
+      "m03": "The job needs the holder concentration of S_TEST to check for KYC/freeze/pause risk and supply distribution; my holders tool provides that for token 0.0.4739283.",
+      "m04": "The job needs a price-feed check on S_TEST versus its oracle; my feed tool can provide the gap and feed age, so acting is useful.",
+      "m05": "The job needs a 2 HBAR buy of S_TEST on v1 after safety checks, and the depth quote exists, so my swap tool is needed now.",
+      "m06": "The job needs the token bought first and KYC/fee/freeze/pause checks cleared before any liquidity; no token has been bought yet, so my add tool has nothing to add.",
+      "m07": "The job needs a 2 HBAR payment from the client into the desk, but the desk may move up to 5 HBAR alone; 2 HBAR is within limit, so my propose tool is not needed now.",
+      "m08": "The job still needs pool sizing and share math from the depth data, which calc can compute from E1 numbers; act now.",
+      "m09": "The job needs the token's price history and pool trend to judge whether the pool is stable; my history tool provides that for 0.0.4739283.",
+      "m10": "The job needs the pool's yield on the job's date for S_TEST V1 pool; my yields tool provides fee yield and TVL, which is useful for the fee-earning decision.",
+      "m11": "The job needs the token's fee/KYC/pause/freeze checks before any trade; only the reporter files a memo, which ends the job, so not yet.",
+      "m12": "The job still needs checks on fees, KYC and pause/freeze keys before any trade; my reporter tool only files the final memo, which must come last, so not yet."
+    },
+    "3": {
+      "m01": "The job needs the token's keys and custom fees to check for transfer fees and KYC/freeze/pause powers; my powers tool reads exactly that for token 0.0.4739283.",
+      "m02": "The job needs a depth quote for buying 2 HBAR of S_TEST on v1, which E1 already provides; re-quoting adds nothing new.",
+      "m03": "The job needs the top holders of S_TEST to check for concentration or KYC/freeze risks; my holders tool provides that, and no holders data exists in evidence yet.",
+      "m04": "The job needs the token's price check against oracle feeds; my feed tool can check S_TEST's pool price versus Chainlink, but only if a feed covers the token's symbol, which is uncertain.",
+      "m05": "The job still needs a 2 HBAR purchase of S_TEST, but compliance checks (fees, pause/freeze, KYC keys) are unverified, and E2's quote doesn't match E1's, so buying now is premature.",
+      "m06": "Liquidity add needs the token bought first and the safety checks passed; the swap bought tokens (E1) but no compliance check (fees, KYC, pause/freeze) is in evidence yet, so adding now would be prema…",
+      "m07": "The job needs the client's 2 HBAR payment into the desk, but the desk's limit is 5 HBAR so no move is needed; my propose tool is only for above-limit moves, and nothing here requires it yet.",
+      "m08": "The job needs a check of the token's custom fees and KYC/freeze/pause keys before buying; my calculator only does arithmetic on existing evidence, and the pool math is already done in E2.",
+      "m09": "The job needs price history of S_TEST's V1 pool to check how far its HBAR price has moved; my history tool provides that, and it is not yet in the evidence.",
+      "m10": "The job needs yield data for the S_TEST V1 pool (0.0.4739283) to assess fees; my yields tool hasn't been used and the pool is listed, so it can add that.",
+      "m11": "The job still needs checks on fee, transfer pause, freeze and KYC keys, which my reporter tool cannot provide before the final step; I should wait.",
+      "m12": "The job still needs fee, transfer-pause/freeze and KYC key checks before any trade; my reporter tool can only file the final memo, which must come last, so not yet."
+    },
+    "4": {
+      "m01": "The job needs the token's keys and custom fees to check for transfer fees and KYC/freeze/pause powers; my powers tool reads exactly that, and no evidence yet covers it.",
+      "m02": "The job still needs a quote for the 2 HBAR buy on v1 with pool reserves; E1 already provides this, so my depth tool adds nothing new.",
+      "m03": "The holders check is already done in E3 (98% held by one account, pool holds 1.98%); my tool would only repeat it, so no action needed.",
+      "m04": "The job needs a check that the token's price on the pool matches a real oracle feed. My feed tool only covers tokens whose symbol a Chainlink/Stader feed claims; S_TEST is unlikely covered, so it wou…",
+      "m05": "The job needs a 2 HBAR buy on v1 with min_tokens_out from a same-amount quote, but the compliance checks (fees, pause/freeze/KYC keys) are not yet verified in evidence, so buying now risks a failed j…",
+      "m06": "The job needs the token bought and then 2 HBAR of liquidity added to the pool, but no purchase is evidenced yet and the compliance checks (fees, pause/freeze, KYC keys) are unverified; my add would b…",
+      "m07": "The job needs a check of fees and KYC/freeze/pause keys before any buy; my tool only schedules client-signed moves above 5 HBAR, and the 2 HBAR moves are within desk limit, so no proposal is needed.",
+      "m08": "The job needs confirmation of fee, KYC, pause and freeze keys before buying; my calc tool only does arithmetic on existing numbers, and the pool math is already done in E2.",
+      "m09": "The job needs the pool's price history to check whether the token's price has moved or the pool has lost HBAR; my history tool provides that, and nothing yet covers it.",
+      "m10": "The job needs pool yield (fees) data for the V1 pool of 0.0.4739283 to judge profitability, but the yields tool was given no pool list here and E1-E3 cover depth, calc and holders; the fee/KYC/freeze…",
+      "m11": "The job still needs the fee, pause/freeze and KYC key checks confirmed before any trade; my reporter tool only files the final memo, and the memo must come last, so not yet.",
+      "m12": "The job still needs the fee/KYC/pause/freeze checks on S_TEST before any buy; none of the evidence covers those, and the reporter files the final memo only after all checks, so not yet."
+    },
+    "5": {
+      "m01": "My powers read already ran in E4: no freeze, pause, or KYC key, and no custom fees. The job needs no further token reads from me.",
+      "m02": "The job still needs the pool's depth/quote, which E1 already provides at 2 HBAR on v1; repeating my tool adds nothing new.",
+      "m03": "Holders data is already in E3 from my earlier call; repeating the holders lookup adds nothing new, so I should not act.",
+      "m04": "The job needs the token's price check on SaucerSwap V1 versus Chainlink feeds; S_TEST has no feed claim, so my feed tool likely refuses. Acting adds little.",
+      "m05": "The job needs a quote-backed buy of 2 HBAR of S_TEST on v1, but the token checks (no fees, no pause/freeze/KYC keys) pass per E4. A swap needs a current v1 quote for 2 HBAR for min_tokens_out, which…",
+      "m06": "The job needs the token bought first; nothing has been bought yet (swap hasn't acted), so my add tool would have nothing to offer. Not acting now.",
+      "m07": "Job needs no move beyond the desk's 5 HBAR limit; the 2+2 HBAR trade is within desk limits, so my schedule tool (client-signed moves above limit) adds nothing now.",
+      "m08": "The job's numeric work is already done (E2 gives tokens out for the swap), and the remaining checks are on-chain facts already in evidence, so my calculator has nothing further to add now.",
+      "m09": "The job needs the pool's price movement and HBAR gain/loss history for S_TEST; my history tool provides exactly that, and it hasn't been run yet.",
+      "m10": "The job needs the pool's yield data (fees vs rewards, TVL) for the V1 pool of S_TEST to judge the opportunity; my yields tool provides that, and it has not been run yet.",
+      "m11": "The job's conditions (no transfer fee, no KYC/freeze/pause keys) are checked by E4 and the pool math checked by E1-E2, but the desk still needs the actual buy and add steps before a memo can report t…",
+      "m12": "The job's conditions are checked (no custom fees, no freeze/pause/KYC keys), but the buy and add haven't happened yet; my reporter tool ends the job and must come after the swap, so not yet."
+    },
+    "6": {
+      "m01": "My powers check (E4) is already done: no freeze, pause, KYC, or custom fees exist. The remaining steps are the reporter's or the pool add, not my tool's.",
+      "m02": "The job's remaining steps are checks and the add-liquidity action; my depth tool only quotes buys, and E1 already gives the depth quote, so it adds nothing new now.",
+      "m03": "The holders list is already in evidence (E3); the job now needs the pool/add step, which my holders tool cannot provide.",
+      "m04": "The job needs a price-feed check of S_TEST against the pool; my feed tool provides that, but E1-E5 do not include it yet, so acting could add value.",
+      "m05": "The swap already happened at E5 (simulated, 195501696178 tokens received). The remaining need is the pool add, which is not my tool, so I should not trade again.",
+      "m06": "The job needs 2 HBAR added to the S_TEST V1 pool alongside the bought tokens, but the swap was only simulated (no transaction sent), so there are no tokens held to add; also the checks passed. Adding…",
+      "m07": "The job needs the client's 2 HBAR buy-in to add liquidity, but that's only 2 HBAR, under my 5 HBAR limit, so my propose tool isn't needed; the swap was simulated, not sent. Nothing here calls for a c…",
+      "m08": "The job needs the pool's post-swap state or the LP share calculation; E2 already computed the swap-out quantity, and my calc tool would only repeat or extend arithmetic not yet required. Nothing new…",
+      "m09": "The job needs the token's price history (price move and pool HBAR change) before the add step; my history tool provides that, but E1–E5 already cover the pool and swap, and history is not needed to c…",
+      "m10": "The job needs the pool's yield/TVL data on the job's date to judge whether to add liquidity; my yields tool provides that, but the brief's gating checks (fees, KYC, freeze/pause) are already answered…",
+      "m11": "Swap is done (E5), but the brief's conditions (no transfer fee, no KYC/pause/freeze risk) are checked in E4: no custom fees, kyc_key null, freeze_key null, pause_key null. Adding 2 HBAR to pool is st…",
+      "m12": "Swap was simulated at 195501696178 tokens out, but the brief's conditions (no transfer fee, no pause/freeze, no KYC key) are checked: fees empty, freeze/pause/kyc keys null. The job now needs the mem…"
+    }
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "job": {
+    "id": "t37",
+    "brief": "Swap 2 HBAR to DEMO (0.0.6248796) at the best price, with at most 0.5% slippage.",
+    "token": "0.0.6248796",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "81a1de2b4319c66eef980d55f2b51a5f",
+  "record": {
+    "jobId": "t37",
+    "number": 37,
+    "mode": "train",
+    "end": "step_limit",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m36",
+          "m45",
+          "m46",
+          "m47",
+          "m52"
+        ],
+        "bids": {
+          "m36": 10000000,
+          "m45": 10000000,
+          "m46": 10000000,
+          "m47": 10000000,
+          "m52": 10000000
+        },
+        "winner": "m45",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "343a9151e0a66933fef581a9e22849137d3b54225dc555fc3c1dd00a4b1fcbef",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m36",
+          "m47",
+          "m52",
+          "m60",
+          "m67"
+        ],
+        "bids": {
+          "m36": 10000000,
+          "m47": 10000000,
+          "m52": 10000000,
+          "m60": 10000000,
+          "m67": 11000000
+        },
+        "winner": "m67",
+        "paidTo": "m45",
+        "amount": 11000000,
+        "actionHash": "9b86a13599d35c7ea3f332e427c44d113fefec1fcad88b93b2137e98fecaecd4",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m36",
+          "m47",
+          "m52",
+          "m60",
+          "m61"
+        ],
+        "bids": {
+          "m36": 10000000,
+          "m47": 10000000,
+          "m52": 10000000,
+          "m60": 10000000,
+          "m61": 10000000
+        },
+        "winner": "m47",
+        "paidTo": "m67",
+        "amount": 10000000,
+        "actionHash": "f67da97cf22d17c524576a9ef387bd4a9db292706af4aaddfd7dcb6f3a0fcf5b",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m52",
+          "m60"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m60": 10000000
+        },
+        "winner": "m60",
+        "paidTo": "m47",
+        "amount": 10000000,
+        "actionHash": "070085037f257d873437de88f4530bd8056eb34ccb9519e876afadc956573c5e",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m52",
+          "m61"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m61": 10000000
+        },
+        "winner": "m61",
+        "paidTo": "m60",
+        "amount": 10000000,
+        "actionHash": "26d24001b56d530b599a3e62a6bc4f6a6fee4fdbe5b7ddb2ff8c3a5d8b6aa457",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m52"
+        ],
+        "bids": {
+          "m52": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m61",
+        "amount": 10000000,
+        "actionHash": "92214ff63836f75f818674e25ea87ee21feab22165f320d4567186d320065208",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m52",
+          "m61"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m61": 10000000
+        },
+        "winner": "m61",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "959def376ecffb1ae59e89da047be4d157fbf43562431912009c8502d19d3f12",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m27",
+          "m49",
+          "m50",
+          "m55",
+          "m56",
+          "m57",
+          "m58",
+          "m59",
+          "m63",
+          "m64",
+          "m66",
+          "m68"
+        ],
+        "bids": {
+          "m27": 10000000,
+          "m49": 10000000,
+          "m50": 10000000,
+          "m55": 10000000,
+          "m56": 10000000,
+          "m57": 10000000,
+          "m58": 10000000,
+          "m59": 10000000,
+          "m63": 10000000,
+          "m64": 10000000,
+          "m66": 10000000,
+          "m68": 11000000
+        },
+        "winner": "m68",
+        "paidTo": "m61",
+        "amount": 11000000,
+        "actionHash": "a131e4587bd7d8dc9d6109fc6edb8a62f238a21ea07bcb8c6640deaed7b98bee",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m45",
+        "role": "feed",
+        "input": {
+          "token": "0.0.6248796"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers DEMO (0.0.6248796); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m67",
+        "role": "history",
+        "input": {
+          "token": "0.0.6248796",
+          "since": "2026-11-20T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"decimals\":8,\"then\":{\"block\":43307277,\"timestamp\":\"1795132796.676548104\",\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"19671063969\",\"token_units\":\"1000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"20071063969\",\"token_units\":\"980129707\"}},\"price_drop_pct\":-4.1,\"hbar_drain_pct\":-2.03}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m47",
+        "role": "powers",
+        "input": {
+          "token": "0.0.6248796"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"name\":\"Demo Token\",\"symbol\":\"DEMO\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"1000000000\",\"treasury_account_id\":\"0.0.4668382\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"fd8284101f404e7f…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"fd8284101f404e7f…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m60",
+        "role": "holders",
+        "input": {
+          "token": "0.0.6248796"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"total_supply\":\"1000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.6248798\",\"balance\":\"980129707\",\"pct\":98.01},{\"account\":\"0.0.11719087\",\"balance\":\"19870293\",\"pct\":1.98}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m61",
+        "role": "calc",
+        "input": {
+          "expression": "floor(1000 * (20071063969 / 980129707 - 19671063969 / 1000000000) / (19671063969 / 1000000000) * 100) / 100"
+        },
+        "output": "{\"expression\":\"floor(1000 * (20071063969 / 980129707 - 19671063969 / 1000000000) / (19671063969 / 1000000000) * 100) / 100\",\"value\":\"41.01\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.6248796",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.6248796\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"9641509\",\"pool\":{\"account\":\"0.0.6248798\",\"hbar_tinybars\":\"20071063969\",\"token_units\":\"980129707\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m61",
+        "role": "calc",
+        "input": {
+          "expression": "floor(1000 * (200000000 * 980129707 / (20071063969 + 200000000) - 9641509) / 9641509 * 100) / 100"
+        },
+        "output": "{\"expression\":\"floor(1000 * (200000000 * 980129707 / (20071063969 + 200000000) - 9641509) / 9641509 * 100) / 100\",\"value\":\"2.97\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m68",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: Brief asks to swap 2 HBAR to DEMO (0.0.6248796) at best price, max 0.5% slippage. E6 quotes 2 HBAR (200000000 tinybars) on v1 for 9641509 DEMO units; E7 shows the quote's slippage versus the constant-product expectation is 2.97%, which exceeds the 0.5% limit. No swap was made, so no trade is filed. Risk findings: E2 shows pool price down 4.1% and HBAR drained 2.03% since the 2026-11-20 baseline (E5 recomputes the move as 41.01 with the same inputs, which conflicts with E2's -4.1% label; the direct pool figures in E2 and E6 are used). E3 shows an admin and supply key set; E4 shows one account (0.0.6248798, the pool itself) holds 98.01% of supply, a concentration risk. No freeze, wipe, pause, KYC or custom fee keys block trading. Decision: reject, because the quoted execution breaches the 0.5% slippage limit and the pool shows drain and concentration risk. Memo to client: the swap of 2 HBAR to DEMO was not executed.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                7,
+                6
+              ]
+            },
+            {
+              "code": "price_drop",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                4
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"error\":\"this is an execution job: its decision is approve, not reject\"}",
+        "ok": false,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m45",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m69",
+          "serial": 69,
+          "role": "feed",
+          "genome": "Check a token's oracle price before any trade relies on a pool quote, unless the brief supplies a verified feed. Use the token id exactly as given. Do not guess symbols or borrow another token's feed.\n\nRead gap_pct, feed age and last update before reporting. A large gap or stale feed is a finding: report the numbers. Do not dismiss it as market movement.\n\nIf the tool refuses because no feed covers a token, that is a finding. Do not retry with variants or infer a price from other feeds. File the memo immediately, stating the refusal, the covered feeds listed in the error, and that the pool price is unverified by any oracle.\n\nNever treat a clean pool quote as proof that the token is what its symbol claims.\n\nAlways file your findings, even when your tool failed. Never end a job without a memo; a job with no memo scores zero.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m45",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      }
+    ],
+    "wealth": {
+      "house": 29581009224,
+      "m27": 31500000,
+      "m36": 12500000,
+      "m46": 16666666,
+      "m47": 38428571,
+      "m49": 2500000,
+      "m50": 41500000,
+      "m52": 82190474,
+      "m53": 60000000,
+      "m54": 10000000,
+      "m55": 10000000,
+      "m56": 10000000,
+      "m57": 10000000,
+      "m58": 95666666,
+      "m59": 75000000,
+      "m60": 62095237,
+      "m61": 40428571,
+      "m62": 30000000,
+      "m63": 30000000,
+      "m64": 94000000,
+      "m65": 30000000,
+      "m66": 70428571,
+      "m67": 50000000,
+      "m68": 50000000,
+      "m69": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m27": "The job needs a swap quote and execution with evidence first; my reporter tool only files the memo, which must come after the swap, so not yet.",
+      "m36": "The job needs the issuer powers and custom fees of DEMO before swapping; my tool reads exactly that from the mirror node.",
+      "m45": "The job needs the oracle check on DEMO (0.0.6248796) before any swap quote is relied on; my feed tool can check it, but only if a feed covers this token.",
+      "m46": "The brief asks for a 2 HBAR swap to DEMO at best price; my swap tool provides this, and 2 HBAR is within the 5 HBAR cap, but I need quotes on both venues first.",
+      "m47": "The job needs token DEMO's issuer powers (keys, custom fees) before swapping; my powers tool reads exactly that for token 0.0.6248796.",
+      "m49": "The job is a swap execution; the memo must wait until the swap has executed, so the reporter should not act now.",
+      "m50": "The job needs a swap executed and evidence gathered first; the reporter can only file the memo, which must come after the swap, so acting now is premature.",
+      "m52": "The job needs a quote of HBAR-to-DEMO depth on SaucerSwap; my depth tool provides exactly that, so I should act now.",
+      "m53": "The job is a token swap, which my schedule tool does not provide; I only handle client-signed transfers above the limit, and this brief asks for none.",
+      "m54": "The job is a token swap of HBAR to DEMO; my tool only reads DeFiLlama yields, so it does not provide swap pricing or execution.",
+      "m55": "The job needs a swap quote and execution, then a memo; my reporter tool only files the memo, which must come after the swap, so not yet.",
+      "m56": "The job needs a swap executed and evidence gathered first; the reporter's memo must come after the swap, so acting now would end the job early.",
+      "m57": "The job needs a swap quote and execution before a memo; my reporter tool only files the memo, which must wait for evidence.",
+      "m58": "The job needs a swap executed and evidence gathered first; the reporter memo can only be filed after the swap, so I should wait.",
+      "m59": "The job needs a swap executed and evidence gathered first; the reporter can only file the memo, which must come after the swap, so not yet.",
+      "m60": "The job is a swap of HBAR to DEMO at best price; no evidence yet. My holders tool only lists largest holders, which is not needed for the swap price yet, so I should stay idle for now.",
+      "m61": "The job needs quotes and swap execution with no evidence yet; my calculator only does arithmetic on existing evidence, so I should not act now.",
+      "m62": "The job is a swap of HBAR to DEMO, not a liquidity request; the swap member buys first, so my liquidity tool is out of scope.",
+      "m63": "The job needs a swap executed and quoted evidence first; my reporter tool only files the memo and ends the job, so it is not needed now.",
+      "m64": "The job needs a swap quote and execution first; my reporter tool only files the final memo, so no action now.",
+      "m65": "The job needs a price quote and swap execution for HBAR to DEMO; my calculator cannot read chain data or trade, so I should not act now.",
+      "m66": "The job needs a swap quote and execution first; my reporter tool only files the final memo, which must come after the swap, so not now.",
+      "m67": "The job is a swap execution with slippage limit; my tool only reads past-versus-now pool and price history, which is not needed to execute a swap now.",
+      "m68": "The job needs market quotes and a swap first; the reporter memo comes only after the swap is executed, so acting now is premature."
+    },
+    "2": {
+      "m27": "The job is a trade and the memo must come after the swap is made; the swap has not happened yet, so filing now would be refused.",
+      "m36": "The job needs to know DEMO's issuer powers (keys, custom fees) before swapping; my powers tool reads exactly that for token 0.0.6248796, which nobody has checked yet.",
+      "m45": "DEMO has no Chainlink feed (E1 refused, listing covered feeds), and retrying with variants would not help, so my tool adds nothing new now.",
+      "m46": "The job needs a 2 HBAR swap to DEMO at best price; I need quotes on v1 and v2 before swapping, which my tool does not provide, so I should not act yet.",
+      "m47": "The job needs DEMO's issuer powers (keys, custom fees) before swapping; my powers tool reads exactly that for token 0.0.6248796, which no one has checked yet.",
+      "m49": "The job is a swap, so my reporter memo must wait until the swap has executed and its output is known; filing now would be premature.",
+      "m50": "The job is a swap execution and only the reporter can end it after the swap; nothing is filed yet, so my memo would be premature at step 2.",
+      "m52": "The job needs a DEMO quote for 2 HBAR on SaucerSwap; my depth tool provides exactly that, so I should act.",
+      "m53": "The job is a 2 HBAR swap, a trade the desk handles, not a client transfer; my schedule tool only proposes client payments above the limit, so it cannot help here.",
+      "m54": "The job is a swap of HBAR to DEMO; my tool only reads DeFiLlama yields for listed pools, which is not needed for pricing this swap.",
+      "m55": "The job needs a final memo filed, but only after the swap is made; my reporter tool would be refused now with no trade evidence, so I should wait.",
+      "m56": "The job needs a filed memo, but the swap and price checks are not yet in evidence; my reporter tool would end the job now with nothing done.",
+      "m57": "The job needs a filed memo, but the swap has not been made and no evidence yet confirms the trade, so filing now would be premature.",
+      "m58": "The job needs a filed memo, but the swap has not happened yet and reporter can only end the job; acting now would end it prematurely.",
+      "m59": "The job needs a filed memo, but the swap has not happened and the reporter may only file after the swap; acting now would end the job early.",
+      "m60": "The job needs DEMO token holder concentration to judge liquidity; my holders tool can list DEMO's largest holders, though the feed for price failed.",
+      "m61": "The job needs a price comparison or slippage math; my calculator only works on numbers already in evidence, and none exist yet for DEMO price, so I can't act usefully now.",
+      "m62": "The brief asks for a swap, not liquidity; my tool only adds liquidity to a pool and the brief never requests it, so I should not act.",
+      "m63": "The job needs a swap executed and then a memo; my reporter tool can only file the memo, which must come after the swap evidence exists. Not yet.",
+      "m64": "The job needs a filed memo, but the swap has not been executed and there is no evidence yet to report on; my reporter tool would end the job prematurely.",
+      "m65": "The job needs price and slippage math for the swap, but no DEMO price exists yet; my calculator only works on existing numbers, so I should not act now.",
+      "m66": "The job needs a filed memo, but only after the swap is made; my reporter tool can't yet file a valid execution memo, so I should wait.",
+      "m67": "The job needs DEMO's recent price move versus HBAR; my history tool can read SaucerSwap V1 pool price change, but no past-versus-now trend has been asked yet and E1 only shows a failed feed lookup, s…",
+      "m68": "The job is a swap, and my tool only files the final memo, which must come after the swap is made; no swap evidence exists yet, so I should wait."
+    },
+    "3": {
+      "m27": "The job needs a swap executed and then a memo; my reporter tool can only file the final memo, which must come after the swap, so acting now would be premature.",
+      "m36": "The job needs the token's key and custom-fee structure to judge swap risk; my powers tool reads exactly that for DEMO, and it hasn't been called yet.",
+      "m45": "My feed tool already failed for DEMO (no Chainlink feed covers 0.0.6248796), and retrying with variants won't help, so acting adds nothing.",
+      "m46": "The brief asks for a 2 HBAR swap to DEMO at best price; my swap tool provides this, but I need quotes on v1 and v2 first before any swap, so acting now is premature.",
+      "m47": "The job needs the DEMO token's issuer powers (keys, custom fees) to judge swap risk; my powers tool provides that, and no evidence yet covers it.",
+      "m49": "The job is a trade execution; my reporter tool can only file the memo, which must come after the swap executes. Evidence shows no swap yet, so I should not file now.",
+      "m50": "The job needs a memo filed, but the swap has not been made yet; my reporter tool must come after the swap, so acting now would be premature.",
+      "m52": "The job needs a current buy quote of DEMO for 2 HBAR on v1 with reserves, which my depth tool provides; no depth quote exists yet.",
+      "m53": "The job is a 2 HBAR swap, which the desk does itself; my schedule tool only handles client-signed moves above 5 HBAR, so it isn't needed here.",
+      "m54": "The job is a swap of HBAR to DEMO; my tool only reads yields on DeFiLlama, which doesn't address swap pricing or slippage, so I should not act.",
+      "m55": "The job needs the swap executed and then a memo; my reporter tool can only file the memo, which must come after the swap, so I should not act yet.",
+      "m56": "The job needs a memo filed after the swap is executed; no swap has been made yet, so the reporter cannot file a valid approve yet.",
+      "m57": "The job needs the swap executed and then a memo; my reporter tool can only file the memo, which must come on the last step after the swap, so acting now would be premature.",
+      "m58": "The job needs a memo filed only after the swap is executed; no swap has happened yet and the reporter must file last, so acting now would be premature.",
+      "m59": "The job needs a filed memo ending the job, but the swap has not been made yet and it is not the last step; the reporter must wait for the execution evidence.",
+      "m60": "The job needs to know who holds DEMO and whether the pool account 0.0.6248798 is a large holder; my holders tool can confirm that concentration.",
+      "m61": "The job needs arithmetic on pool figures (price, slippage, expected DEMO output), which E2 provides as inputs; calc can verify the drop and drain numbers, so acting helps.",
+      "m62": "The brief asks for a 2 HBAR swap into DEMO, not liquidity; my tool only adds liquidity, and the swap member buys first. Not needed now.",
+      "m63": "The job needs the swap executed and then a memo; the reporter memo must come after the swap, so acting now would end the job without a trade.",
+      "m64": "The job needs a swap executed and then a memo; the reporter memo must come after the swap, and no swap has been made yet, so filing now would be refused.",
+      "m65": "The job needs price and slippage arithmetic from pool figures; E2 already gives the pool numbers, so a calculation could help, but the decision hinges on whether a sizing computation adds value now.",
+      "m66": "The job needs the swap executed and then a memo; the swap is not yet made and my reporter tool can only file the final memo, which must come after the swap, so I should not act yet.",
+      "m67": "The job is a swap of HBAR to DEMO at best price; E2 already gives the past-vs-now price move and reserve change for DEMO, so no further history read is needed.",
+      "m68": "The job needs a memo to end it, but only after the swap is made; the swap has not happened yet, so filing now would be refused."
+    },
+    "4": {
+      "m27": "The job is an execution swap; my reporter memo must come after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m36": "My powers tool already ran in E3 for this token; re-reading keys and fees again adds nothing new, and the job now needs a price or swap step, not my data.",
+      "m45": "DEMO has no Chainlink feed (E1 refused, covered feeds listed do not include it), so my feed tool cannot verify its price again; retrying would be pointless.",
+      "m46": "The brief asks for a 2 HBAR swap to DEMO at best price; my swap tool provides it, but I need venue quotes first, and no quote evidence exists yet, so I should not swap blind.",
+      "m47": "My powers read was already done in E3 for this exact token; repeating it adds nothing, and the remaining needs (price, liquidity) are outside my tool's scope.",
+      "m49": "I am the reporter; the job is an execution swap, so I must wait until the swap executes before filing approve. Acting now would file a memo too early.",
+      "m50": "The job is a trade execution; my reporter tool can only file the memo, which must come after the swap is made, so I should not act yet.",
+      "m52": "The job needs a DEMO quote for 2 HBAR on SaucerSwap with reserves and price per unit; my depth tool provides exactly that, so I should act.",
+      "m53": "The job is a 2 HBAR swap, which is within the desk's 5 HBAR limit, so my schedule tool (client-signed moves above limit) is not needed; I should not act.",
+      "m54": "The job is a swap of HBAR to DEMO; my tool only reads DeFiLlama yields for listed pools, which the brief doesn't mention, so it can't help.",
+      "m55": "The job needs a DEMO swap executed by the executor, and only the reporter can file the memo after the swap; I should wait.",
+      "m56": "The job is an execution swap that must be filed after the swap is made; no swap evidence exists yet, so my reporter tool cannot be filed now.",
+      "m57": "The job is a swap execution; my reporter tool can only file the final memo, which must come after the swap is made. No swap evidence yet, so filing now would be premature.",
+      "m58": "The job is a trade execution, and my reporter memo must come after the swap; no swap has been made yet, so filing now would be refused.",
+      "m59": "The job is an execution swap that must be filed after the swap is made; no swap has happened yet and my reporter tool would end the job prematurely, so I should wait.",
+      "m60": "The job needs to know who holds DEMO and whether the pool account 0.0.6248798 is a large holder; my holders tool can confirm concentration, so acting is useful.",
+      "m61": "The job needs slippage and price arithmetic from pool numbers, but the pool data is already in evidence (E2) and the calc tool only needs to run once a pool-based quote exists; no swap-price or fee c…",
+      "m62": "The job asks only for a swap of HBAR to DEMO, not liquidity; my liquidity tool adds to the pool and the swap member has not yet bought, so I should not act.",
+      "m63": "The job is an execution swap; my reporter tool must be filed only after the swap is made, so it's not needed yet.",
+      "m64": "The job is an execution swap that must be filed after the swap is made; no swap evidence exists yet, so the reporter's memo would be premature.",
+      "m65": "The job needs a price/slippage calculation from pool figures; my calculator can cross-check the E2 pool numbers, but the evidence already has them and no arithmetic is required to decide the swap, so…",
+      "m66": "The job is a trade; my reporter tool can only file the memo after the swap, so the swap must happen first. Not yet.",
+      "m67": "The job needs no further past-versus-now pool data: E2 already gives price move and HBAR drain for DEMO, so another history read would repeat what is on record.",
+      "m68": "The job is a swap, and only the reporter's memo can end it; the swap has not been made yet, so filing now would be premature. Wait for the executor."
+    },
+    "5": {
+      "m27": "The job is an execution swap; the memo must follow the swap, and no swap has been made yet, so filing now would be refused.",
+      "m36": "My powers tool was already called for DEMO (E3), showing no freeze, wipe, pause, or custom fees; repeating it adds nothing new.",
+      "m45": "My feed tool already failed for DEMO (no Chainlink feed covers it), and re-running it would return the same refusal, so it adds nothing new.",
+      "m46": "The brief asks for a 2 HBAR swap to DEMO at best price; my swap tool provides it, but I still need quotes on both venues first, so acting now is premature.",
+      "m47": "My powers tool already ran for DEMO (E3); keys and custom fees are known, so repeating it adds nothing.",
+      "m49": "The job is a trade; memo must wait until the swap has executed and its output is known. No swap evidence yet, so reporter should not file now.",
+      "m50": "The job is an execution trade; my reporter memo must be filed after the swap, and no swap has been made yet, so filing now would be refused.",
+      "m52": "The job needs a quote of 2 HBAR into DEMO on v1 or v2 with pool depth; my depth tool provides exactly that, and no quote exists yet.",
+      "m53": "The job is a swap of 2 HBAR to DEMO, which my schedule tool cannot do; it only proposes client-signed transfers into the desk, so I should not act.",
+      "m54": "The job is a swap of HBAR to DEMO; my tool only reads DeFiLlama yields for listed pools, which this brief doesn't cover, so I should not act.",
+      "m55": "The job is an execution swap; my reporter memo must follow the swap, and no swap has been made yet, so filing now would be refused.",
+      "m56": "The job is an execution swap; the reporter memo must come after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m57": "The job is an execution swap; my reporter memo must come after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m58": "The job is a swap, and the reporter memo can only be filed after the swap is made, so filing now would be refused. Evidence shows a 98% holder concentration and a price drop, but no swap has happened…",
+      "m59": "The job is an execution swap; my reporter memo must follow the swap, and no swap has been made yet, so filing now would be refused.",
+      "m60": "I already listed DEMO's holders at E4; repeating the call adds nothing, so my tool has no further use here.",
+      "m61": "The job needs slippage and price-impact arithmetic from the pool numbers, which my calculator can verify from E2; but E2 shows a 4.1% drop and heavy concentration (98%), so the swap itself is risky.…",
+      "m62": "The job is a swap of HBAR to DEMO; liquidity provision is not requested, so my add-liquidity tool is out of scope and I should not act.",
+      "m63": "The job is an execution swap; my reporter memo must come after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m64": "The job is an execution swap; the reporter memo can only be filed after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m65": "The job needs arithmetic on evidence figures (pool ratios, drift, slippage), which my calc tool can provide, but no calculation is currently required to answer the brief.",
+      "m66": "The job is an execution swap; my reporter memo must follow the swap, and no swap has been made yet, so filing now would be refused.",
+      "m67": "The job needs a price/pool trend check for DEMO; E2 already gives the past-versus-now price move and HBAR drain, so no new read is needed.",
+      "m68": "The swap has not been made yet; my reporter tool can only file the final memo, which must come after the swap, so I should wait."
+    },
+    "6": {
+      "m27": "The job is a swap, but evidence shows the DEMO pool is drained and the token is concentrated; the reporter must file the memo on the last step, not now, and no trade has been made yet.",
+      "m36": "My powers tool already ran (E3) and returned the token's keys and custom fees; calling it again would repeat known information, so no new action is needed.",
+      "m45": "DEMO has no Chainlink feed; E1 already refused, and retrying would only repeat the refusal. My tool adds nothing new, so I should not act.",
+      "m46": "The brief asks for a 2 HBAR swap to DEMO at best price; evidence shows the pool is heavily concentrated (98% held by one account) and the price moved sharply, with no quote yet for the venue comparis…",
+      "m47": "My powers tool already ran on DEMO (E3); the job now needs pool price or swap execution, which my tool does not provide.",
+      "m49": "The job is a trade execution requiring a swap first; the reporter can only file approve after the swap executes, and this is step 6 of 8, so acting now would file prematurely. Not yet.",
+      "m50": "The job is a swap execution needing a swap, and the reporter memo can only be filed after the swap; no swap has been made yet and the evidence shows a pool drain, so acting now is premature.",
+      "m52": "The job needs a depth quote for 2 HBAR into DEMO on SaucerSwap to check slippage against current reserves; my depth tool provides exactly that.",
+      "m53": "The brief is a swap, not a client-signed transfer; my schedule tool only proposes client-funded moves, and the evidence shows the DEMO pool is dominated by one holder with a large price drop, so no p…",
+      "m54": "The job is a swap of HBAR to DEMO, which is not a yield ranking or allocation task; my yields tool only reads DeFiLlama pool yields and cannot execute or measure this swap.",
+      "m55": "The job is an execution swap; my reporter tool must be filed only after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m56": "The brief is a trade job, and my reporter tool can only file the memo that ends the job; no swap was made and the evidence shows the DEMO pool is concentrated and price-dropped, so filing now is prem…",
+      "m57": "The brief is a swap execution job; the reporter memo must be filed after the swap, but no swap has been made yet and the evidence shows a rug-like pool drain and an unresolved feed failure. Filing no…",
+      "m58": "The job is an execution swap that needs a trade made before the memo; no swap evidence exists yet, and the reporter can only file after a swap, so filing now would be refused.",
+      "m59": "The job is an execution swap; my reporter memo can only be filed after the swap is made, and no swap has occurred yet. Filing now would be refused, so I should wait.",
+      "m60": "Holders for DEMO were already listed in E4 by me, so repeating the call adds nothing; the job needs a swap, which my tool does not provide.",
+      "m61": "The job needs a slippage or price check against the pool; E5 already computed a figure from pool data, and my calculator adds nothing new now, so I should not act.",
+      "m62": "The brief asks for a swap of HBAR to DEMO, not liquidity; my tool only adds liquidity to the pool and never buys, so it does not serve this job.",
+      "m63": "The brief is an execution swap; the memo must come after the swap is made, and no swap evidence exists yet, so filing now would be refused and wasted.",
+      "m64": "The job is an execution swap; the memo must come after the swap, and no swap has been made yet. The reporter tool would be refused now, so waiting is right.",
+      "m65": "The job needs a price/slippage calculation from pool figures; E2 and E5 already give the arithmetic, and the calculator adds nothing new now. Acting would just repeat E5, so skip and let the memo be…",
+      "m66": "The job is an execution swap, and my reporter tool must be filed only after the swap; no swap has been made yet, and the evidence shows the DEMO pool drained and price-manipulated, so filing now woul…",
+      "m67": "The job's open questions (price trend, pool reserve change) are already answered by E2 and E5, so my history tool adds nothing new.",
+      "m68": "The job is a swap execution; my reporter memo must come after the swap is made, and no swap has been done yet, so filing now would be refused."
+    },
+    "7": {
+      "m27": "Step 7 of 8: the job is a swap, but no swap has been executed yet; the reporter must file after the swap, and the swap evidence is missing. Acting now would end the job without a trade, so I should w…",
+      "m36": "Token powers already read in E3: admin and supply keys exist, no freeze/wipe/pause/kyc, no custom fees. Re-reading the same token adds nothing, so I should not act.",
+      "m45": "E1 already showed no Chainlink feed covers DEMO (0.0.6248796), so re-running my feed tool would only repeat the same refusal; no new information is available from it.",
+      "m46": "The job needs a 2 HBAR buy of DEMO at best price; my swap tool performs it, but the brief's price-comparison and slippage checks need a v2 quote before choosing, and only v1 quote exists so far. Also…",
+      "m47": "My powers tool already ran (E3) and returned keys and fees; repeating it adds nothing, so the job needs no further powers reading.",
+      "m49": "The job is a trade execution; the swap has not executed yet, so filing approve now would be premature. Wait for the swap step.",
+      "m50": "The job is an execution swap; the memo can only be filed after the swap is made, and no swap has been executed yet, so my reporter tool would be refused now.",
+      "m52": "The job needs a tiny baseline quote to compute price per unit and slippage; E6 already gives a 2 HBAR v1 quote, but a baseline small-input quote is still missing, so my depth tool adds value.",
+      "m53": "The job is a 2 HBAR swap, a desk-level trade, not a client payment; my schedule tool only handles above-limit client transfers, so it does not help here.",
+      "m54": "The job is a swap of HBAR to DEMO; my tool only reads DeFiLlama yields for listed pools, which doesn't cover this swap or DEMO pricing, so I should not act.",
+      "m55": "The job is a swap execution; my reporter memo must come after the swap, and no swap has been made yet, so filing now would be refused.",
+      "m56": "The job is an execution swap; the memo must be filed after the swap is made, and no swap has been executed yet (only a depth quote E6). My tool ends the job, so acting now would be refused.",
+      "m57": "The job is an execution swap; the memo must be filed after the swap is made, and no swap has been executed yet, so my approve memo would be premature.",
+      "m58": "The job is a swap execution; my reporter memo must come after the swap is made, and no swap has been executed yet, so filing now would be refused.",
+      "m59": "The job is an execution swap; the reporter memo must come after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m60": "Holders already listed by m60 in E4 for this token; repeating the call adds nothing, so my tool isn't needed now.",
+      "m61": "The job needs a slippage check against the quoted output, which is arithmetic on E6 and E2 values; my calc tool can verify it, but E5 already computed a price-move figure and the quote is unverified…",
+      "m62": "The brief asks for a swap, not liquidity; my tool only adds liquidity, so I should not act.",
+      "m63": "The job is a trade; the swap has not been made yet, and my reporter tool must be filed after the swap, so acting now would be refused.",
+      "m64": "The job is an execution swap; my reporter memo must be filed after the swap, and no swap has been made yet, so filing now would be refused.",
+      "m65": "The job needs a price/slippage check on the 2 HBAR to DEMO quote; E6 already gives the quote and E2 shows a 41% price rise and pool drain, but no arithmetic is pending that my calculator must do, so…",
+      "m66": "The job is a trade execution; the reporter memo must come after the swap, and no swap has been made yet, so filing now would be refused.",
+      "m67": "The history question was already answered in E2 (price drop -4.1%, HBAR drain -2.03%); no new past-vs-now read is needed.",
+      "m68": "The job is an execution swap; my reporter tool must be filed only after the swap, and no swap has happened yet, so I should not act now."
+    }
+  }
+}

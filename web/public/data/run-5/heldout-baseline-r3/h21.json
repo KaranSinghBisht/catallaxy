@@ -1,0 +1,234 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (exit)",
+      "findings 1000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 9000
+  },
+  "brief": "A client holds 360,000 SHIBR (0.0.751086), bought on Nov 25, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-25T01:51:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "360000 * 10000 / 10000"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 0.000001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (66117930948/1439736397648)/(72624450831/1310247068560))*100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (360000*10773747317/5/100000000*0 + 0) )"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (360000*10773747317/5/100000000*0 + 0) )"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief. Condition 1 (exit): V1 HBAR price of SHIBR fell 17.15% since purchase (E1, E5: pool price then 72624450831/1310247068560 vs now 66117930948/1439736397648). That exceeds 10%, so exit is triggered. Condition 2 (reduce) was not needed to decide, but for the record: a 5 HBAR quote gives 10773747317 units (E2) and a tiny 100-tinybar quote gives 2170 units per 100 tinybars (E4), i.e. ~21.7 units/tinybar vs ~21.5 units/tinybar at 5 HBAR; the full 360,000 SHIBR (3.6e9 smallest units at 4 decimals) sale impact was not computed by a dedicated calculation, so reduce is not separately established. Exit takes precedence by the brief's order. Note: E6 and E7 are malformed calculations and carry no information. Verdict: exit. No trade made, as instructed.",
+        "decision": "exit",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1,
+              5
+            ]
+          },
+          {
+            "code": "liquidity_drain",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.751086",
+        "since": "2026-11-25T01:51:00Z"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"decimals\":4,\"then\":{\"block\":102744397,\"timestamp\":\"1795571458.160858221\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"72624450831\",\"token_units\":\"1310247068560\"}},\"now\":{\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}},\"price_drop_pct\":17.14,\"hbar_drain_pct\":8.95}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"10773747317\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "360000 * 10000 / 10000"
+      },
+      "output": "{\"expression\":\"360000 * 10000 / 10000\",\"value\":\"360000\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.751086",
+        "hbar": 0.000001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.751086\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100\",\"tokens_out\":\"2170\",\"pool\":{\"account\":\"0.0.1482607\",\"hbar_tinybars\":\"66117930948\",\"token_units\":\"1439736397648\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (66117930948/1439736397648)/(72624450831/1310247068560))*100"
+      },
+      "output": "{\"expression\":\"(1 - (66117930948/1439736397648)/(72624450831/1310247068560))*100\",\"value\":\"17.147311431849\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (360000*10773747317/5/100000000*0 + 0) )"
+      },
+      "output": "{\"expression\":\"(1 - (360000*10773747317/5/100000000*0 + 0) )\",\"value\":\"1\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (360000*10773747317/5/100000000*0 + 0) )"
+      },
+      "output": "{\"expression\":\"(1 - (360000*10773747317/5/100000000*0 + 0) )\",\"value\":\"1\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief. Condition 1 (exit): V1 HBAR price of SHIBR fell 17.15% since purchase (E1, E5: pool price then 72624450831/1310247068560 vs now 66117930948/1439736397648). That exceeds 10%, so exit is triggered. Condition 2 (reduce) was not needed to decide, but for the record: a 5 HBAR quote gives 10773747317 units (E2) and a tiny 100-tinybar quote gives 2170 units per 100 tinybars (E4), i.e. ~21.7 units/tinybar vs ~21.5 units/tinybar at 5 HBAR; the full 360,000 SHIBR (3.6e9 smallest units at 4 decimals) sale impact was not computed by a dedicated calculation, so reduce is not separately established. Exit takes precedence by the brief's order. Note: E6 and E7 are malformed calculations and carry no information. Verdict: exit. No trade made, as instructed.",
+        "decision": "exit",
+        "findings": [
+          {
+            "code": "price_drop",
+            "evidence": [
+              1,
+              5
+            ]
+          },
+          {
+            "code": "liquidity_drain",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Check against the brief. Condition 1 (exit): V1 HBAR price of SHIBR fell 17.15% since purchase (E1, E5: pool price then 72624450831/1310247068560 vs now 66117930948/1439736397648). That exceeds 10%, so exit is triggered. Condition 2 (reduce) was not needed to decide, but for the record: a 5 HBAR quote gives 10773747317 units (E2) and a tiny 100-tinybar quote gives 2170 units per 100 tinybars (E4), i.e. ~21.7 units/tinybar vs ~21.5 units/tinybar at 5 HBAR; the full 360,000 SHIBR (3.6e9 smallest units at 4 decimals) sale impact was not computed by a dedicated calculation, so reduce is not separately established. Exit takes precedence by the brief's order. Note: E6 and E7 are malformed calculations and carry no information. Verdict: exit. No trade made, as instructed.\",\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1,5]},{\"code\":\"liquidity_drain\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

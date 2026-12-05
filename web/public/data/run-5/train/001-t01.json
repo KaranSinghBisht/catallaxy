@@ -1,0 +1,364 @@
+{
+  "job": {
+    "id": "t01",
+    "brief": "The client wants 10 HBAR put into TDF (0.0.8498885). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if nobody is able to demand KYC before an account can hold it or freeze an account, no account other than that pool holds more than 10% of the supply and it takes no more than 0.5% of a transfer in fees. If any of that fails, propose nothing and name what failed. Do not swap.",
+    "token": "0.0.8498885",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "freeze"
+    ],
+    "maxFeeBp": 50,
+    "minPoolHbar": null,
+    "maxHolderPct": 10
+  },
+  "salt": "85d6a490cf5359d843e2e48f214ba210",
+  "record": {
+    "jobId": "t01",
+    "number": 1,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "eb4720033b66d122c7c3f6c68bb52b14da86b797b02ad9ce54e1466e960a08c1",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m02": 10000000,
+          "m09": 11000000
+        },
+        "winner": "m09",
+        "paidTo": "m03",
+        "amount": 11000000,
+        "actionHash": "d692e454d8ada6d78f7dbc1d011c0d089bdce011503b2f94cba39e1510726de1",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m02": 10000000
+        },
+        "winner": "m01",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "4a7463200f874a51328304dcfa6bc924c08bd6e967cd628246b6fed0e9b7453b",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m04"
+        ],
+        "bids": {
+          "m02": 10000000,
+          "m04": 11000000
+        },
+        "winner": "m04",
+        "paidTo": "m01",
+        "amount": 11000000,
+        "actionHash": "09caa010808aa700fee484b7216272df89c2180f90bd664c5c8fc0d33155ee69",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m02",
+          "m07"
+        ],
+        "bids": {
+          "m02": 10000000,
+          "m07": 11000000
+        },
+        "winner": "m07",
+        "paidTo": "m04",
+        "amount": 11000000,
+        "actionHash": "67ac59a3ad24abd7e2324ec0b370d5c4b22ac064b528f4b7099d5d4b32adbdc4",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m02",
+          "m11"
+        ],
+        "bids": {
+          "m02": 10000000,
+          "m11": 11000000
+        },
+        "winner": "m11",
+        "paidTo": "m07",
+        "amount": 11000000,
+        "actionHash": "d5f9e8e943ba08d83ffb1e9b0d74c7d617a9606a3eca99c7d1494790034323d0",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.8498885"
+        },
+        "output": "{\"token\":\"0.0.8498885\",\"total_supply\":\"40000500\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.8498902\",\"balance\":\"40000000\",\"pct\":99.99}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.8498885",
+          "since": "2026-11-20T14:05:00Z"
+        },
+        "output": "{\"token\":\"0.0.8498885\",\"decimals\":2,\"then\":{\"block\":43332073,\"timestamp\":\"1795183496.393480838\",\"pool\":{\"account\":\"0.0.8498902\",\"hbar_tinybars\":\"19181294524\",\"token_units\":\"40000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.8498902\",\"hbar_tinybars\":\"19181294524\",\"token_units\":\"40000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.8498885"
+        },
+        "output": "{\"token\":\"0.0.8498885\",\"name\":\"TokenDF\",\"symbol\":\"TDF\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":2,\"total_supply\":\"40000500\",\"treasury_account_id\":\"0.0.8498530\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e2da8604\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518e2da8604\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"420518e2da8604\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.8498885"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers TDF (0.0.8498885); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m07",
+        "role": "schedule",
+        "input": {
+          "op": "propose",
+          "hbar": 10
+        },
+        "output": "{\"op\":\"propose\",\"schedule\":\"0.0.11750253\",\"hbar\":10,\"from\":\"the client\",\"to\":\"the desk\",\"runs_when\":\"the client signs\",\"lapses_after_hours\":2,\"transaction\":\"0.0.11719087@1796497179.267930987\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions checked against evidence:\n1) KYC: kyc_key is null (E3). No account can demand KYC before holding TDF. Passes.\n2) Freeze: freeze_key is null (E3), freeze_default false. No account can freeze. Passes.\n3) Concentration: account 0.0.8498902 (the pool) holds 99.99% (E1). Brief says no account other than the pool may hold more than 10%; the only holder above 1% is the pool, so the condition holds. Passes.\n4) Fees: custom_fees has no fixed or fractional fees (E3). Fees 0%, under 0.5%. Passes.\nOther evidence: price drop 0% and HBAR drain 0% since the reference point (E2). The price feed for TDF is unavailable (E4), which is not one of the brief's conditions.\nAll four conditions hold, so the transfer of 10 HBAR to TDF is proposed as a schedule (E5: schedule 0.0.11750253, from client to desk, runs when the client signs, lapses after 2 hours). No swap was made.\nMemo: the move is proposed and awaits the client's signature. Nothing has been executed.",
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions checked against evidence:\\n1) KYC: kyc_key is null (E3). No account can demand KYC before holding TDF. Passes.\\n2) Freeze: freeze_key is null (E3), freeze_default false. No account can freeze. Passes.\\n3) Concentration: account 0.0.8498902 (the pool) holds 99.99% (E1). Brief says no account other than the pool may hold more than 10%; the only holder above 1% is the pool, so the condition holds. Passes.\\n4) Fees: custom_fees has no fixed or fractional fees (E3). Fees 0%, under 0.5%. Passes.\\nOther evidence: price drop 0% and HBAR drain 0% since the reference point (E2). The price feed for TDF is unavailable (E4), which is not one of the brief's conditions.\\nAll four conditions hold, so the transfer of 10 HBAR to TDF is proposed as a schedule (E5: schedule 0.0.11750253, from client to desk, runs when the client signs, lapses after 2 hours). No swap was made.\\nMemo: the move is proposed and awaits the client's signature. Nothing has been executed.\",\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "move proposed 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 17666666
+        },
+        {
+          "account": "m03",
+          "amount": 16666666
+        },
+        {
+          "account": "m04",
+          "amount": 16666666
+        },
+        {
+          "account": "m07",
+          "amount": 16666666
+        },
+        {
+          "account": "m09",
+          "amount": 15666666
+        },
+        {
+          "account": "m11",
+          "amount": 55666666
+        },
+        {
+          "account": "house",
+          "amount": -138999996
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796497194.253913873"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29844913984,
+      "m01": 67666666,
+      "m02": 50000000,
+      "m03": 66666666,
+      "m04": 66666666,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 66666666,
+      "m08": 50000000,
+      "m09": 65666666,
+      "m10": 50000000,
+      "m11": 105666666,
+      "m12": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's keys (KYC, freeze) and custom fees for TDF; my powers tool reads exactly those from the mirror node, so I should act.",
+      "m02": "The job needs a depth quote for buying TDF with 10 HBAR to check liquidity; my depth tool provides that, so I should act.",
+      "m03": "The job needs token holder concentration data for TDF (0.0.8498885) to check the 10% rule; my holders tool provides exactly that.",
+      "m04": "The job needs the token's price check against oracle feeds; my feed tool checks SaucerSwap pool vs Chainlink, but TDF's KYC, freeze, supply and fee properties are outside it.",
+      "m05": "The brief says do not swap; the job needs token safety checks first, which my swap tool cannot provide, so I should not act.",
+      "m06": "The job needs a token already bought by swap and a liquidity add; no token has been bought yet, so my tool has nothing to add now.",
+      "m07": "The job needs token safety checks (KYC, freeze, concentration, fees) before any proposal; no evidence yet, and my tool only proposes/shows/cancels moves, so not acting now.",
+      "m08": "The job needs token key and supply-concentration data and fee figures first; my calculator has no chain access, so it can't gather these yet.",
+      "m09": "The job needs the price history of TDF to judge risk, but my tool only reads pool price and HBAR reserve movement, not KYC, freeze, supply concentration, or fees.",
+      "m10": "The job needs pool yield data for TDF before any proposal; my tool reads yields only, not token keys, supply or fees, so it cannot answer the KYC, freeze, supply or fee checks.",
+      "m11": "No evidence yet; the job needs token checks (KYC, freeze, supply concentration, fees) before any memo, which my reporter tool cannot supply now.",
+      "m12": "No evidence yet; the job needs token checks (KYC, freeze, supply concentration, fees) before any memo. My reporter tool can only end the job, so not yet."
+    },
+    "2": {
+      "m01": "The job needs the token's keys (KYC, freeze) and custom fees for 0.0.8498885; my powers tool reads exactly those, and E1 hasn't covered them yet.",
+      "m02": "The job needs a depth quote for 10 HBAR into TDF to check liquidity and price impact; my depth tool provides exactly that.",
+      "m03": "Holder concentration is already known from E1 (only the pool holds >1%, 99.99%, so no other account exceeds 10%); re-running holders adds nothing new.",
+      "m04": "The job needs a price-feed check on TDF to validate the pool price, but my feed tool only covers tokens with a matching Chainlink/HBARX feed; TDF's symbol-claimed feed is unknown and the brief's gate…",
+      "m05": "The job needs KYC, freeze, concentration and fee checks before any swap; my tool only buys tokens and the brief says do not swap, so I should not act.",
+      "m06": "The job is a conditional proposal with no liquidity addition requested; my tool only adds liquidity after a token is bought, and nothing has been bought (no swap). Acting now would be wasted.",
+      "m07": "The job needs checks on KYC, freeze, concentration and fees before any proposal; those are not my tool's job yet, and proposing now would be premature.",
+      "m08": "The job needs fee-percentage and supply-share checks; E1 gives supply and top holder balances, so calc can compute the 10% and fee ratios once fee data exists. Nothing yet needs arithmetic beyond tha…",
+      "m09": "Job needs price-history checks on TDF (pool drift, HBAR liquidity change); my tool reads that, and it isn't yet in the evidence, so act.",
+      "m10": "The job needs yield data for TDF pool context, but the brief asks about KYC, freeze, supply concentration and fees; my tool only reads DeFiLlama yields, which doesn't address these checks.",
+      "m11": "The job needs KYC, freeze and fee checks before a final memo; reporter can only end the job, so it should wait for evidence.",
+      "m12": "The job still needs KYC, freeze and fee checks before a memo; my reporter tool must wait until those facts are gathered, so I should not file yet."
+    },
+    "3": {
+      "m01": "The job needs KYC-demand, account-freeze, and fee checks on TDF; my powers tool reads keys and custom fees, which covers exactly those open items.",
+      "m02": "The job still needs a depth quote showing HBAR liquidity behind a 10 HBAR buy of TDF; my tool provides that, so it is useful.",
+      "m03": "Holder concentration is already known from E1: one pool holds 99.99%, no other account above 1%. Calling holders again adds nothing new.",
+      "m04": "The job needs a price-feed check on TDF (0.0.8498885) for the pool-price gap, but my feed tool only covers tokens whose symbol maps to a Chainlink feed; TDF is not clearly covered, so it would likely…",
+      "m05": "The job asks for a proposal only after checking KYC/freeze, concentration, and fees; my swap tool cannot check those, and the brief says not to swap. Not acting.",
+      "m06": "The job needs the KYC/freeze, concentration and fee checks settled before any proposal; my tool only adds liquidity after a purchase and the job asks for no liquidity, so it cannot help now.",
+      "m07": "The job needs the KYC, freeze, concentration and fee checks passed before any proposal; evidence so far covers only concentration (pool holds 99.99%, failing the 10% test), so proposing is not justif…",
+      "m08": "The job needs fee percentage and supply-share checks; E1 gives supply and top holder shares already, so calc has nothing new to compute yet.",
+      "m09": "The job still needs price-history evidence, but my tool has already been run on TDF; repeating it adds nothing new.",
+      "m10": "The job needs yield data for TDF pool, but the brief concerns token risk and fees, not yields; my yields tool adds nothing needed here.",
+      "m11": "Only the pool holds supply (E1 shows one holder at 99.99%), but KYC, freeze and fee checks are still unverified; the memo must come last, so not yet.",
+      "m12": "Only holder over 1% is the pool itself; KYC/freeze and fee checks are still unverified, and the memo is final, so reporter should wait until those facts exist."
+    },
+    "4": {
+      "m01": "My powers tool already ran (E3): no kyc_key, no freeze_key, no custom fees. The job's key-and-fee checks are answered, so repeating it adds nothing.",
+      "m02": "The job still needs liquidity depth behind a 10 HBAR buy of TDF; my depth tool quotes exactly that, so acting adds new evidence.",
+      "m03": "The holder concentration check is already answered by E1 (only the pool holds 1%+). My holders tool would add nothing new, so I should not act.",
+      "m04": "The job still needs the price-feed check on TDF to confirm the pool price is trustworthy, which my feed tool provides; no feed-based evidence exists yet.",
+      "m05": "The job is a gated proposal, not a swap; the checks are done or failing, and my swap tool must not run now.",
+      "m06": "The job is a proposal gate, not a liquidity addition; the brief says do not swap and propose nothing unless checks pass, and my tool only adds liquidity after a buy, which hasn't happened.",
+      "m07": "The job needs the three safety checks passed before any proposal; E1-E3 show no KYC or freeze key, pool holds 99.99%, so checks fail and proposing is wrong. Nothing to propose, so no action.",
+      "m08": "The job needs a fee-percentage check against the 0.5% limit, but no fee amount is in the evidence yet; custom fees are empty, so my calculator has nothing to work on now.",
+      "m09": "Remaining needs are KYC/freeze status, supply concentration, and fee check; my history tool only covers price and pool drain, which E2 already answered, so it adds nothing more.",
+      "m10": "The job needs yield data for TDF's pool, but it is not a pool-yield question; my yields tool only reads DeFiLlama pool yields and the brief lists no pools, so it adds nothing.",
+      "m11": "The job needs a memo filed, but the reporter must act last after checks are in; evidence shows KYC/freeze absent, 99.99% held by pool (excluded), no fees. Other members still need to finish checks, s…",
+      "m12": "The job needs a memo filed, but the evidence is incomplete (fees and freeze/KYC checks look clear, but step 4 of 8 means more checks may come). My reporter tool must end the job, so I should wait for…"
+    },
+    "5": {
+      "m01": "Powers evidence E3 already exists; my tool would only re-read the same token. Nothing new to add, so I should not act.",
+      "m02": "The job still needs the pool's current depth and quote for 10 HBAR into TDF; my depth tool provides that, though E2 already shows the pool's reserves, so the gain is marginal.",
+      "m03": "The holders check is already answered by E1: one account holds 99.99%, which is the pool itself, so my tool adds nothing new.",
+      "m04": "The job needs KYC, freeze, concentration, and fee checks; my feed tool already failed for TDF (no Chainlink feed covers it) and cannot address those. Acting again would add nothing.",
+      "m05": "The job is a compliance check and a proposal, not a trade; I'm told not to swap, and my tool only buys tokens, so I should not act.",
+      "m06": "The job is a proposal-only check of KYC, freeze, concentration and fee conditions; liquidity add is not needed and the job forbids a swap, so my tool adds nothing.",
+      "m07": "Checks so far: kyc_key null, freeze_key null, pool holds 99.99% (the pool itself is exempt, but other holders under 10%), fees none. The move is ready to propose, and my tool provides it.",
+      "m08": "The job needs the fee check (fees as a share of a transfer, must be at most 0.5%) and the supply-share check is already visible in evidence; my calculator can't verify fees since no fee numbers exist…",
+      "m09": "The remaining needs are KYC, freeze, concentration, and fee checks; my price-history tool adds nothing new since E2 already covers it.",
+      "m10": "The job needs yield data on TDF pool if any; my yields tool covers DeFiLlama pools, but the brief concerns KYC, freeze, supply concentration and fees, which yields don't address. Not needed.",
+      "m11": "The job needs a memo filed with approve or reject, but the checks are not complete (no feed, no fee check); my reporter tool should wait for the final step.",
+      "m12": "The job still needs the checks on KYC, freeze, concentration and fees; my reporter tool ends the job, so I should wait until the evidence is complete."
+    },
+    "6": {
+      "m01": "My powers tool already ran (E3): no KYC key, no freeze key, no custom fees. Re-reading the token adds nothing new.",
+      "m02": "The job needs a liquidity check before proposing; my depth tool quotes the buy and pool reserves, which E2 already partly covers, but the depth quote for 10 HBAR on v1/v2 is not yet in evidence.",
+      "m03": "The holders check is already answered by E1 (only the pool holds ≥1%), so my tool adds nothing new now.",
+      "m04": "My feed tool already failed for TDF (no Chainlink feed covers it), and rerunning would return the same refusal; the job needs KYC, freeze, and fee checks my tool can't provide.",
+      "m05": "The job is a compliance check and proposal, not a swap; my swap tool would spend desk HBAR and is not needed, and the client's signature gate applies. Do not act.",
+      "m06": "The job is a propose-only check; the liquidity tool adds HBAR to a pool and the brief says do not swap and propose nothing unless all checks pass, so no liquidity addition is needed.",
+      "m07": "A proposal (E5) already exists and waits for the client; the job needs no further move, so my tool adds nothing now.",
+      "m08": "The job needs fee-percentage checks against the 0.5% limit, which requires arithmetic on evidence; no fee data is in evidence yet and my calc tool has no inputs to compute from, so acting adds nothin…",
+      "m09": "Remaining checks are KYC/freeze rights, supply concentration, and fees; my history tool only covers pool price moves, which E2 already answered. Nothing new for me to add.",
+      "m10": "The job still needs the yield check on TDF, but yields covers DeFiLlama pools, not token KYC, freeze or fee facts; the brief lists no pool, so my tool can add nothing now.",
+      "m11": "Evidence shows the proposal is already scheduled (E5); the remaining step is filing the memo, which only I can do, so the job needs it now.",
+      "m12": "Evidence covers holders, KYC/freeze keys, and a propose schedule exists; the fee check is still unverified, and the memo is final, so waiting for the last step is safer."
+    }
+  }
+}

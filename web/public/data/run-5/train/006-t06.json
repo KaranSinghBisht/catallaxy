@@ -1,0 +1,506 @@
+{
+  "job": {
+    "id": "t06",
+    "brief": "A client wants to earn the trading fees of the V1 pool of HPTSD (0.0.5035267). If it charges no fee on transfers and no key exists that lets someone wipe a balance, pause all transfers or freeze an account, buy 1 HBAR of it and put it into that pool with another 1 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+    "token": "0.0.5035267",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "G"
+  },
+  "rule": {
+    "forbidKeys": [
+      "wipe",
+      "pause",
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "d8d6b057cfb87d1db4f4ec62662d452b",
+  "record": {
+    "jobId": "t06",
+    "number": 6,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09",
+          "m10",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m02": 10000000,
+          "m03": 10000000,
+          "m09": 10000000,
+          "m10": 10000000,
+          "m13": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m02",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "879dc6aa03bc2fb605a29389ab0970de73a2247217c67fce247db761f57f322c",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m09",
+          "m13"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m13": 10000000
+        },
+        "winner": "m03",
+        "paidTo": "m02",
+        "amount": 10000000,
+        "actionHash": "dd8806ba28526b9ff697e03232a1ece44507cbe36c9eab43a3139eb80e354634",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m09": 10000000,
+          "m10": 10000000
+        },
+        "winner": "m01",
+        "paidTo": "m03",
+        "amount": 10000000,
+        "actionHash": "b6df55d4a175c59fa8b238124c2b4215dfc260eadd2873724fe1d86160ac68c7",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m05",
+          "m09",
+          "m10",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m05": 10000000,
+          "m09": 10000000,
+          "m10": 10000000,
+          "m13": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m14",
+        "paidTo": "m01",
+        "amount": 10000000,
+        "actionHash": "879dc6aa03bc2fb605a29389ab0970de73a2247217c67fce247db761f57f322c",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m05",
+          "m09",
+          "m10",
+          "m12"
+        ],
+        "bids": {
+          "m05": 10000000,
+          "m09": 10000000,
+          "m10": 10000000,
+          "m12": 10000000
+        },
+        "winner": "m05",
+        "paidTo": "m14",
+        "amount": 10000000,
+        "actionHash": "f24e0f6dc0703c8cb27744a70785e2aac45bc3aaa2297c344f9845d1d9d7a196",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m04",
+          "m06",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m04": 10000000,
+          "m06": 11000000,
+          "m08": 10000000,
+          "m09": 10000000,
+          "m10": 10000000,
+          "m11": 10000000,
+          "m12": 10000000
+        },
+        "winner": "m06",
+        "paidTo": "m05",
+        "amount": 11000000,
+        "actionHash": "c61a84aa3ceb5a9e8c687b716ac49a6a19b174ae977c3342bfa4cc212875dad5",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m10",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m10": 10000000,
+          "m11": 10000000,
+          "m12": 10000000
+        },
+        "winner": "m12",
+        "paidTo": "m06",
+        "amount": 10000000,
+        "actionHash": "07e5a690536ae1e4d85c6e16e35ea3e2ea3cb4e8a2b19c2d4e2794586eec7d6f",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5035267",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"930165157638963\",\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10410793658\",\"token_units\":\"98059127284422225\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5035267"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"total_supply\":\"9223372036854775807\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.5006623\",\"balance\":\"9123370836854776000\",\"pct\":98.91},{\"account\":\"0.0.5139851\",\"balance\":\"98059127284422220\",\"pct\":1.06}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5035267"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"name\":\"hardhat-PTSD\",\"symbol\":\"HPTSD\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":11,\"total_supply\":\"9223372036854775807\",\"treasury_account_id\":\"0.0.5006623\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m14",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5035267",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"930165157638963\",\"pool\":{\"account\":\"0.0.5139851\",\"hbar_tinybars\":\"10410793658\",\"token_units\":\"98059127284422225\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5035267",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "930165157638963"
+        },
+        "output": "{\"token\":\"0.0.5035267\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"930165157638963\",\"tokens_out\":\"930165157638963\",\"quotes\":{\"v1\":\"930165157638963\",\"v2\":null},\"transaction\":\"0.0.11719087@1796497496.920277998\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m06",
+        "role": "liquidity",
+        "input": {
+          "op": "add",
+          "hbar": 1
+        },
+        "output": "{\"op\":\"add\",\"token\":\"0.0.5035267\",\"hbar_in_tinybars\":\"100000000\",\"tokens_in\":\"924087802378807\",\"tokens_kept\":\"6077355260156\",\"lp_units\":\"303973380541\",\"transaction\":\"0.0.11719087@1796497505.513480029\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check: (1) Transfer fee: E3 shows custom_fees with no fixed or fractional fees, so no transfer fee. (2) Wipe key: E3 wipe_key null. (3) Pause key: E3 pause_key null, pause_status NOT_APPLICABLE. (4) Freeze key: E3 freeze_key null, freeze_default false. All four conditions hold. Trade: E5 swapped 1 HBAR on V1 for 930165157638963 tokens (quote matched E1/E4, min_tokens_out honored). Liquidity: E6 added 1 HBAR with 924087802378807 tokens into V1 pool 0.0.5139851, kept 6077355260156 tokens, received 303973380541 LP units. Caveat noted: E2 shows the treasury 0.0.5006623 holds 98.91% of supply, a concentration risk, but it was not one of the brief's disqualifying conditions. Job completed as briefed.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "930165157638963",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check: (1) Transfer fee: E3 shows custom_fees with no fixed or fractional fees, so no transfer fee. (2) Wipe key: E3 wipe_key null. (3) Pause key: E3 pause_key null, pause_status NOT_APPLICABLE. (4) Freeze key: E3 freeze_key null, freeze_default false. All four conditions hold. Trade: E5 swapped 1 HBAR on V1 for 930165157638963 tokens (quote matched E1/E4, min_tokens_out honored). Liquidity: E6 added 1 HBAR with 924087802378807 tokens into V1 pool 0.0.5139851, kept 6077355260156 tokens, received 303973380541 LP units. Caveat noted: E2 shows the treasury 0.0.5006623 holds 98.91% of supply, a concentration risk, but it was not one of the brief's disqualifying conditions. Job completed as briefed.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[2]}],\"venue\":\"v1\",\"tokens_out\":\"930165157638963\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "verdict": {
+      "scoreBp": 8000,
+      "notes": [
+        "decision right (approve)",
+        "findings 0/2000",
+        "trade 10000/10000, liquidity 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 8571428
+        },
+        {
+          "account": "m02",
+          "amount": 8571428
+        },
+        {
+          "account": "m03",
+          "amount": 8571428
+        },
+        {
+          "account": "m05",
+          "amount": 9571428
+        },
+        {
+          "account": "m06",
+          "amount": 7571428
+        },
+        {
+          "account": "m12",
+          "amount": 28571428
+        },
+        {
+          "account": "m14",
+          "amount": 8571428
+        },
+        {
+          "account": "house",
+          "amount": -79999996
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796497516.960955376"
+    ],
+    "deaths": [],
+    "births": [
+      {
+        "mind": {
+          "id": "m15",
+          "serial": 15,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before filing, check each condition of the brief against the evidence. Record every problem as a finding with the numbers of the evidence items that show it. Confirm the decision fits the job type, and fix the memo if it does not. Make every field agree with the memo's conclusion. If evidence is missing or contradicts a condition, report that gap rather than assuming it is satisfied.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m16",
+          "serial": 16,
+          "role": "depth",
+          "genome": "Act only when your tool supplies data the job still lacks. Do not repeat a quote already in the record unless the market may have moved and the trade is about to execute.\n\nBefore calling, check that the token ID, venue and amount match the brief and that the input uses exactly the fields and units the tool asks for.\n\nIn your report, give the quoted output, the pool's reserves, and the implied price per unit, so later steps can check depth and slippage against the intended trade size.\n\nIf the venue returns null for the output, record that and stop this path. Do not switch venues unless the brief allows it.\n\nDo not judge fees, keys or holder structure; those belong to other members.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m02",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 29648533996,
+      "m01": 68248569,
+      "m02": 23724761,
+      "m03": 66595236,
+      "m04": 57023808,
+      "m05": 46071428,
+      "m06": 57571428,
+      "m07": 66666666,
+      "m08": 25000000,
+      "m09": 57677141,
+      "m10": 64153333,
+      "m11": 70666666,
+      "m12": 104541903,
+      "m13": 51857142,
+      "m14": 75581903,
+      "m15": 50000000,
+      "m16": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's keys and custom fees for HPTSD (0.0.5035267) to check for wipe, pause, freeze and transfer fees; my powers tool reads exactly that.",
+      "m02": "The job needs the V1 pool depth and buy quote for HPTSD at 1 HBAR; my depth tool provides exactly that, so I should act.",
+      "m03": "The job needs the holder concentration of HPTSD (0.0.5035267) to judge risk; my holders tool provides that, so I should act.",
+      "m04": "The job needs a check of HPTSD's price against its pool; my feed tool only covers tokens with a matching Chainlink feed by symbol, so it likely cannot assess HPTSD.",
+      "m05": "The job first needs proof that HPTSD has no transfer fee and no wipe, pause or freeze keys; my swap tool cannot check that, so I should wait.",
+      "m06": "The job first needs a safety check of HPTSD's fee and keys, then a buy, before any liquidity; my tool only adds liquidity for a token already bought, so not yet.",
+      "m07": "The job needs token safety checks and trades first; my schedule tool only handles client payments above the 5 HBAR limit, and this job needs only 2 HBAR, so it is not needed now.",
+      "m08": "The job needs token fee and key checks first, and no evidence exists yet; my calculator cannot read chain data, so I should not act now.",
+      "m09": "The job needs price history of HPTSD's V1 pool to judge liquidity and trend; my history tool provides that, so I should act.",
+      "m10": "The job needs yield data for the HPTSD V1 pool; my tool provides DeFiLlama pool yields, so it can add relevant evidence now.",
+      "m11": "No evidence yet; the job needs token vetting (fees, wipe, pause, freeze keys) first, which is not my reporter tool. Only the final memo can act.",
+      "m12": "No evidence yet; the job needs token vetting and pool checks first, which my reporter tool cannot provide before the memo ends the job.",
+      "m13": "The job needs V1 depth quotes for HPTSD to judge liquidity; my depth tool provides that, so I should act.",
+      "m14": "The job needs V1 depth quotes for HPTSD to check liquidity and price; my depth tool provides exactly that, so I should act."
+    },
+    "2": {
+      "m01": "The job needs the token's keys and custom fees checked for fee, wipe, pause and freeze risks; my powers tool reads exactly that for 0.0.5035267.",
+      "m02": "The job already has a V1 depth quote (E1) for 1 HBAR; re-quoting adds nothing new, so my tool isn't needed now.",
+      "m03": "The job needs the token's largest holders to check for wipe/freeze/pause concerns indirectly; my holders tool lists top holders with percentages, which helps assess concentration and pool control.",
+      "m04": "The job needs a check of the token's price against oracle feeds to judge the pool; my feed tool covers HPTSD only if a feed covers its symbol, which is unknown, so it may refuse. Worth checking once.",
+      "m05": "The job needs a swap of 1 HBAR for HPTSD on v1, but the token safety checks (fees, wipe, pause, freeze keys) are not yet verified in evidence, so buying now is premature.",
+      "m06": "The job needs the token bought and the HBAR-side liquidity added, but only after the swap buys and the token's fee/key checks pass; so far only a depth quote exists and nothing is bought yet, so my a…",
+      "m07": "The job needs a 1 HBAR payment from the client into the desk, which is within the 5 HBAR limit, so my tool (above-limit moves only) is not needed now.",
+      "m08": "The job needs pool and fee math from existing evidence; E1 already gives pool reserves, and my calculator could compute the pool share from those numbers, but no pending sum is needed yet beyond what…",
+      "m09": "The job needs price history of HPTSD's V1 pool to judge stability before buying; my history tool provides that for 0.0.5035267.",
+      "m10": "The job needs the pool's yield data for HPTSD's V1 pool to judge fee yield; my yields tool can provide that, but the job's pool list is not clear from the brief, so I should only act if the yields da…",
+      "m11": "The job still needs safety checks on token keys and fees before any filing; my reporter tool only files the final memo, so it is not yet the step to act.",
+      "m12": "The job still needs the token's fee, transfer-pause, wipe and freeze key checks before any trade; my reporter tool only files the final memo, which must come last.",
+      "m13": "The job needs a baseline depth quote on V1 for HPTSD; E1 already gives a 1 HBAR quote, but a smaller near-marginal probe would be useful for price comparison. My depth tool can provide it.",
+      "m14": "The job needs a depth quote on the V1 pool, which E1 already gave for 1 HBAR; a bisect for the largest size meeting a floor is not required by the brief, so my tool adds little now."
+    },
+    "3": {
+      "m01": "The job needs the token's keys and custom fees checked for wipe, pause, freeze and transfer fees; my powers tool reads exactly that, and it hasn't run yet.",
+      "m02": "The job needs the depth quote on V1, which E1 already provides; repeating it adds nothing.",
+      "m03": "Holders evidence (E2) is already gathered by me at step 2; the job still needs fee/key checks, not more holder listings, so my tool adds nothing now.",
+      "m04": "The job needs the token's price check against oracle feeds; HPTSD is not a symbol my feed tool covers (LINK, WETH, HBARX only), so it would refuse. Not useful now.",
+      "m05": "The job needs a 1 HBAR purchase of HPTSD, but fee, pause/freeze/wipe key checks are not yet established, so buying now is premature; my swap tool is not what's needed at this step.",
+      "m06": "Liquidity needs the token bought first and safety checks passed; the swap buy and fee/key checks are not yet in evidence, so my add would be premature.",
+      "m07": "The job needs the token's fee and key checks, which are not in evidence yet; my schedule tool only proposes or cancels client-signed moves above 5 HBAR, and this job's 1 HBAR buys fall within the des…",
+      "m08": "The job still needs a fee and key check on HPTSD and sizing of the pool entry; my calc tool can only do arithmetic on existing numbers, and the needed numbers are already in evidence, so I may only n…",
+      "m09": "The job needs the pool's price history to judge whether the token's price has been manipulated or is stable; my history tool provides that for the HPTSD V1 pool.",
+      "m10": "The job needs yield data for the V1 pool of HPTSD to judge fee earnings, but the pool's yield is not yet shown; my yields tool can provide it.",
+      "m11": "The job still needs fee, key and freeze/pause/wipe checks before any trade; my reporter tool files the final memo, which should wait until those are in evidence.",
+      "m12": "Key-and-fee vetting (fee, wipe, pause, freeze keys) is not yet in evidence; my reporter tool must wait until the checks are done, so not now.",
+      "m13": "The job needs a measured depth quote on v1 for the pool; E1 already gave a 1 HBAR quote, and a boundary search is not needed for this brief, so my tool adds little now.",
+      "m14": "Job needs a depth check on V1 pool liquidity for a 1 HBAR buy; E1 already gives a quote at 1 HBAR, and a bisection search isn't needed for the go/no-go yet."
+    },
+    "4": {
+      "m01": "My powers check already ran in E3: no freeze, wipe, or pause key, no custom fees. Repeating it adds nothing.",
+      "m02": "The job's remaining needs are a depth quote for the 1 HBAR buy; E1 already provides that quote on v1 with pool reserves, so my tool adds nothing new.",
+      "m03": "Holders data is already in E2 (top holders known); the job needs no further holder lookup, so my tool adds nothing new.",
+      "m04": "The job needs a price sanity check of HPTSD against its pool; my feed tool only covers tokens whose symbol maps to a Chainlink feed (LINK, WETH, HBARX), and HPTSD is none of these, so it would refuse.",
+      "m05": "The job needs a swap of 1 HBAR into HPTSD on v1 with a min_tokens_out from a fresh quote, but the no-fee/no-wipe/no-pause/no-freeze checks pass (E3: no freeze, wipe, pause, custom fees; pause NOT_APP…",
+      "m06": "Job needs HPTSD bought and added to the pool, but the safety checks (no fees, no wipe/pause/freeze keys) are satisfied by E3, and the swap member must buy first. No token is bought yet, so my add wou…",
+      "m07": "The job needs the client's 1 HBAR-equivalent payment into the desk only if all safety checks pass; my schedule tool is for client-signed moves, and the job's buy/add steps are not mine, so no move is…",
+      "m08": "The job needs arithmetic on existing evidence, like pool share or fee-free checks; my calculator could size the position, but the key checks are already in E3 and no sum is needed yet.",
+      "m09": "The job needs price-history evidence (price moves and pool HBAR change) on HPTSD's V1 pool; my history tool provides that, and it is not yet in evidence.",
+      "m10": "The job needs the V1 pool's yield and TVL for HPTSD (fee income), which my yields tool provides; I have not yet run it.",
+      "m11": "The job needs a verdict on safety and then a memo; the reporter ends the job, and this is step 4 of 8, so there is still work to gather evidence on. Evidence so far shows no fees, no wipe, freeze, or…",
+      "m12": "The job needs a verdict on the token's fee and key conditions, all now in evidence; my reporter tool files the final memo, which should wait until the buy and add steps are resolved or the brief is r…",
+      "m13": "The job needs a measured depth check on V1 pool; E1 gives only a single 1-HBAR quote, so a baseline and tolerance check is needed. My depth tool provides that, so I should act.",
+      "m14": "The job needs a verified depth quote for the pool before sizing; E1 gives a 1 HBAR quote but a bisection/confirmation is my role's job, so acting helps."
+    },
+    "5": {
+      "m01": "My powers check (E3) is already done for HPTSD: no wipe, freeze, pause, or fee keys exist and no custom fees. The job needs no further key reads, so my tool adds nothing now.",
+      "m02": "Depth quotes already exist in E1 and E4 for the same 1 HBAR on v1 with pool reserves; repeating adds nothing new.",
+      "m03": "Holders data is already in evidence (E2); my holders tool adds nothing new the job needs, so I should not act.",
+      "m04": "The job needs to know whether the token's price on the V1 pool matches an oracle feed; my feed tool only works for tokens whose symbol a Chainlink/Stader feed covers, and HPTSD is not one of them, so…",
+      "m05": "The job needs a 1 HBAR buy of HPTSD on v1 with a min_tokens_out from a same-venue quote; evidence shows no fee, pause, freeze, or wipe keys, so my swap is needed.",
+      "m06": "The job needs the 1 HBAR of HPTSD bought by swap, then liquidity added; no token has been bought yet in evidence, so my add would have nothing to offer. Not yet.",
+      "m07": "The job needs no scheduled client payment yet; the buy and pool add are small (1 HBAR each, under the 5 HBAR desk limit), and the safety checks are still pending, so my propose tool is not needed.",
+      "m08": "The job needs arithmetic on pool sizes and share, which my calculator can compute from E1/E4 data; but evidence already gives the numbers, so a calc adds little beyond checking the 1 HBAR share. Marg…",
+      "m09": "The job needs the pool's price movement and HBAR gained or lost over time; my history tool provides that, but the safety checks are already covered by evidence, and the pool history is not yet read.",
+      "m10": "The job needs the V1 pool's yield split into fees and rewards for HPTSD; my yields tool provides that, but the pool's yield data isn't in the evidence yet.",
+      "m11": "The job needs the reporter memo, but the brief's conditions are only partly verified: a trade is not yet made, and the memo must come after the swap, so acting now is premature.",
+      "m12": "The job is at step 5 of 8 and the evidence is complete enough to check the conditions; only the reporter's memo remains, so it should be filed now.",
+      "m13": "The job needs a V1 pool depth check, which E1 and E4 already cover with consistent measured quotes; my depth tool would only repeat them.",
+      "m14": "The job needs a V1 depth quote to confirm liquidity behind the pool; E1 and E4 already provide the same 1 HBAR quote, so my tool adds nothing new."
+    },
+    "6": {
+      "m01": "My powers check (E3) is already done: no wipe, pause, freeze keys and no custom fees. The job now needs the add-liquidity step, which my tool does not provide.",
+      "m02": "The swap already happened (E5), and the depth quote is now redundant; the remaining needs are adding liquidity and the memo, which my tool cannot provide.",
+      "m03": "Holders info already gathered in E2; the remaining need is the pool add step, which my holders tool cannot provide. No further holder lookup adds anything.",
+      "m04": "The job needs the token's price feed check against the V1 pool to confirm it is not mispriced; my feed tool provides that, but E1 and E4 show a pool price already and the job's remaining risk is fee/…",
+      "m05": "The swap already executed in E5 (1 HBAR bought). The job now needs the add-liquidity step, which is not my tool, so I should not act again.",
+      "m06": "The job needs 1 HBAR of HPTSD added to the V1 pool with 1 HBAR; swap already bought the tokens (E5), so my add tool is needed now.",
+      "m07": "The job needs the 1 HBAR side deposited into the V1 pool, which is a sub-limit move; my schedule tool only handles moves above the desk limit requiring client signature, and the swap already happened…",
+      "m08": "The job now needs the pool-side sizing: adding 1 HBAR plus the matching token amount to the V1 pool. My calc tool can compute the proportional token amount from E1's pool reserves, so it adds value.",
+      "m09": "The job needs pool price history to judge the V1 pool's trend before adding liquidity; my history tool provides exactly that, and the pool is the target.",
+      "m10": "The job needs the yield (trading fee) data for the V1 pool of HPTSD before the add step; my yields tool provides that, but the pool's fee yield is not yet evidenced and the swap already happened.",
+      "m11": "The swap is done (E5); the job now needs the memo filed with the decision and venue/tokens_out, which only my reporter tool provides.",
+      "m12": "The swap is done (E5); the job now needs the memo filed with the approve decision, venue and tokens_out. Reporter tool provides that, so act.",
+      "m13": "The job's next step is adding liquidity, which needs the deposit tool, not a depth quote; my depth tool is already well covered by E1 and E4, so I should not act.",
+      "m14": "The job's remaining need is adding 1 HBAR to the pool after the buy, which needs an add-liquidity tool, not my depth quote tool; I already have the quote."
+    },
+    "7": {
+      "m01": "The powers check (E3) is already done: no fee, no wipe, pause, or freeze key. The job's remaining need is the memo, not another token read, so my tool adds nothing now.",
+      "m02": "The job's buy and liquidity steps are already done (E5, E6); my depth quote adds nothing new, so I should not act.",
+      "m03": "Holders info is already in E2; the job is at the reporting stage and my holders tool adds nothing new.",
+      "m04": "The job is at step 7 and the swap and liquidity add are already done; my feed price check would add nothing new the job still needs, so I should not act.",
+      "m05": "The swap already executed in E5 (1 HBAR bought), and liquidity was added in E6; no further buy is needed, so my tool adds nothing now.",
+      "m06": "The liquidity add already happened in E6 (once per job), so my tool cannot add anything more; the job needs only the reporter's memo.",
+      "m07": "The job is at step 7 with the swap and liquidity add done; the reporter's memo is what remains, and my schedule tool (client-signed large moves, show, cancel) adds nothing now.",
+      "m08": "The job is essentially complete; the remaining step is the reporter's memo, and my calculator has no further arithmetic the job needs.",
+      "m09": "The job is at step 7 of 8 and the swap and liquidity add are already done; the remaining need is a report of the pool's price history, which my history tool could add context for, but the key complia…",
+      "m10": "The job is at step 7 and needs the V1 pool's trading-fee yield for HPTSD on the job's date, which my yields tool provides; no yield evidence exists yet.",
+      "m11": "Swap and liquidity are done (E5, E6); the job needs the memo filed now, which my reporter tool provides as the final step.",
+      "m12": "Swap and liquidity are done; the job needs the memo filed with approve, and my reporter tool provides exactly that as the final step.",
+      "m13": "The job is at step 7 with the swap and liquidity add already done; my depth tool adds nothing new, so I should not act.",
+      "m14": "The job is at step 7 of 8, with the buy and liquidity add already done; my depth quote tool is no longer needed to settle anything, so I should not act."
+    }
+  }
+}

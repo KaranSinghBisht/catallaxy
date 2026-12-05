@@ -1,0 +1,348 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 2720319865421 against a best quote of 2720319865421"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h25-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "d36794592aeb40aa3bd7162dfe39550f5ee5e6c29c58042347dbd08ddb9ff5a6",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m01",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "6e9084611be033638d46c6308683d7496b375e6d346e261c222a2bfad361b7f3",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "05038a18783f9462bb0ad3bc2acb26f0a4c9df6ed456ae9350d3a37f2b469ea5",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m05",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m05": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "da880892604550357395bbf386e4073696dccde5ca0fd4229444a602d307dab3",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m02",
+          "m05",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m05": 0,
+          "m09": 0
+        },
+        "winner": "m05",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "2a5c06fddfac6c5b852913447fb6c75328f7aac7f65421ec1669244335cd2ddf",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m12",
+        "paidTo": "m05",
+        "amount": 0,
+        "actionHash": "eeb1cae9d5cc1f6a66e05d81291f6002e9a3203fafced756a0dfb9d5908693f0",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.10890595"
+        },
+        "output": "{\"token\":\"0.0.10890595\",\"total_supply\":\"1000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.10890597\",\"balance\":\"914041117299342\",\"pct\":91.4},{\"account\":\"0.0.7387306\",\"balance\":\"81083649762236\",\"pct\":8.1}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.10890595"
+        },
+        "output": "{\"token\":\"0.0.10890595\",\"name\":\"Chispa V4 E2E V4ED\",\"symbol\":\"V4ED\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000000\",\"treasury_account_id\":\"0.0.7387306\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518bdda9805\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10890595",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.10890595\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"2720319865421\",\"pool\":{\"account\":\"0.0.10890597\",\"hbar_tinybars\":\"100199999999\",\"token_units\":\"914041117299342\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(300000000 * 914041117299342 / (100199999999 + 300000000) ) "
+        },
+        "output": "{\"expression\":\"floor(300000000 * 914041117299342 / (100199999999 + 300000000) ) \",\"value\":\"2728480947189\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.10890595",
+          "hbar": 3,
+          "venue": "v1",
+          "min_tokens_out": "2720319865421"
+        },
+        "output": "{\"token\":\"0.0.10890595\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"2720319865421\",\"tokens_out\":\"2720319865421\",\"quotes\":{\"v1\":\"2720319865421\",\"v2\":null},\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: buy 3 HBAR worth of V4ED (0.0.10890595), best fill, max 0.5% slippage.\n\nChecks against evidence:\n- E3: v1 pool quote for 300000000 tinybars gives 2720319865421 tokens out.\n- E4: independent calc gives 2728480947189 (pool-based, before fee/rounding); E3 is ~0.3% below this, within the 0.5% tolerance.\n- E5: swap simulated on v1 with min_tokens_out 2720319865421, tokens_out 2720319865421; v2 quote null. Note: simulated at recorded prices, no transaction was sent.\n- E2: no freeze, wipe, pause or KYC keys; no custom fees. Supply key present (not a blocker for buying).\n- E1: concentration risk: 0.0.10890597 holds 91.4% and 0.0.7387306 holds 8.1%; only 2 holders at 1%+. Noted as a risk for the client, not a brief violation.\n\nDecision: approve the trade as executed on v1 with 2720319865421 tokens received. Caveat: the swap was a simulation, so the client should confirm on-chain settlement.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "price_impact",
+              "evidence": [
+                3,
+                4
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "2720319865421",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: buy 3 HBAR worth of V4ED (0.0.10890595), best fill, max 0.5% slippage.\\n\\nChecks against evidence:\\n- E3: v1 pool quote for 300000000 tinybars gives 2720319865421 tokens out.\\n- E4: independent calc gives 2728480947189 (pool-based, before fee/rounding); E3 is ~0.3% below this, within the 0.5% tolerance.\\n- E5: swap simulated on v1 with min_tokens_out 2720319865421, tokens_out 2720319865421; v2 quote null. Note: simulated at recorded prices, no transaction was sent.\\n- E2: no freeze, wipe, pause or KYC keys; no custom fees. Supply key present (not a blocker for buying).\\n- E1: concentration risk: 0.0.10890597 holds 91.4% and 0.0.7387306 holds 8.1%; only 2 holders at 1%+. Noted as a risk for the client, not a brief violation.\\n\\nDecision: approve the trade as executed on v1 with 2720319865421 tokens received. Caveat: the swap was a simulation, so the client should confirm on-chain settlement.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]},{\"code\":\"price_impact\",\"evidence\":[3,4]}],\"venue\":\"v1\",\"tokens_out\":\"2720319865421\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29983913980,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h25-gen0-r3",
+    "brief": "We need 3 HBAR of V4ED (0.0.10890595). Get the best fill you can and do not accept more than 0.5% slippage.",
+    "token": "0.0.10890595",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "B"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for V4ED before buying; my powers tool reads exactly that, and no evidence exists yet.",
+      "m02": "The job needs a depth quote for buying V4ED with 3 HBAR on v1 or v2; my tool provides exactly that, and no evidence exists yet.",
+      "m03": "The job needs the largest holders of V4ED to assess liquidity and concentration; my holders tool provides that, so I should act.",
+      "m04": "The job needs a fair price check on V4ED before buying; my feed tool checks oracle vs pool price, but V4ED's symbol may not be covered by any feed.",
+      "m05": "The job needs a swap of HBAR into V4ED, and my swap tool provides that, but I need a quote first; no evidence exists yet.",
+      "m06": "The job needs a V4ED purchase first; my tool only adds liquidity for tokens already bought, so nothing to add yet.",
+      "m07": "The job is to buy V4ED for 3 HBAR with slippage limits; my schedule tool only proposes client-signed payments above 5 HBAR, so it isn't needed for this step.",
+      "m08": "The job needs a swap quote and fill for V4ED; my calculator only does arithmetic on existing evidence, so no evidence exists yet to compute from.",
+      "m09": "The job needs a swap of HBAR into V4ED with tight slippage; my tool only reads price history, not execute or quote fills, so it adds little now.",
+      "m10": "The job is about buying V4ED with HBAR at low slippage; yields data from DeFiLlama doesn't provide swap quotes or pool liquidity for this trade, so my tool adds nothing now.",
+      "m11": "The job needs a trade and evidence first; no swap or quote exists yet, and my reporter tool can only file the memo at the end, so I should wait.",
+      "m12": "The job needs quotes and a swap before any memo; no evidence exists yet, and my reporter tool can only file the final memo, so I should wait."
+    },
+    "2": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for V4ED before buying; my powers tool provides exactly that for 0.0.10890595.",
+      "m02": "The job needs a depth quote for 3 HBAR into V4ED on v1 or v2 to size the fill; my tool provides exactly that, and no quote exists yet.",
+      "m03": "The holders list for V4ED is already in E1; re-running my tool adds nothing new, so the job doesn't need me now.",
+      "m04": "The job needs a price sanity check on V4ED before buying; my feed tool only covers tokens with a matching Chainlink feed by symbol, and V4ED is unlikely covered, so it would likely refuse.",
+      "m05": "The job needs a swap buying 3 HBAR worth of V4ED on the best venue, but I need a current quote first; my swap tool requires a quote-derived min_tokens_out, and no quote is in evidence yet.",
+      "m06": "The job needs HBAR-funded liquidity for V4ED only after the swap member buys it; no V4ED is bought yet, so my add tool has nothing to offer.",
+      "m07": "The job is a token purchase of V4ED; my tool only schedules client-signed payments above 5 HBAR, and nothing here needs a move above that limit yet.",
+      "m08": "The job needs fill-price and slippage math on a quote, but no price or order data exists yet in evidence; my calculator has nothing to compute from.",
+      "m09": "The job needs V4ED price trend over recent time to judge slippage and timing; my history tool provides price movement and pool reserves, which is useful now.",
+      "m10": "The job needs yield data on V4ED pools to pick a fill venue; my tool reads DeFiLlama yields, but the brief lists no pools, so it cannot add anything now.",
+      "m11": "The job needs a swap or market check before any memo; my reporter tool can only file the final memo, which must come after the swap. Not yet.",
+      "m12": "The job needs a swap or pool quote and execution before the memo; my reporter tool can only file the final memo, so it is not needed yet."
+    },
+    "3": {
+      "m01": "My powers tool already ran on this token (E2); its keys and custom fees are known, so repeating it adds nothing.",
+      "m02": "The job needs a quote for buying V4ED with 3 HBAR to check fill and liquidity; my depth tool provides exactly that, and no quote is in the evidence yet.",
+      "m03": "The job needs holder concentration data, which E1 already provides for V4ED; my holders tool would only repeat it.",
+      "m04": "The job needs a price sanity check of V4ED against the pool before buying; my feed tool checks SaucerSwap vs Chainlink, but V4ED is not a symbol a feed covers, so it would refuse.",
+      "m05": "The job needs the 3 HBAR swap into V4ED, which only my swap tool can execute, but I need a fresh quote first to set min_tokens_out.",
+      "m06": "The job asks only to acquire 3 HBAR of V4ED; no liquidity step is requested and nothing has been bought yet, so my add tool cannot help now.",
+      "m07": "The job needs a 3 HBAR client payment into the desk to buy V4ED; my schedule tool only handles moves above the 5 HBAR desk limit, and 3 HBAR is within it, so it's not needed.",
+      "m08": "The job needs a price/fill computation for 3 HBAR of V4ED; my calc tool only does arithmetic on numbers already in evidence, and no price or order data exists yet.",
+      "m09": "The job needs price-history context on V4ED's pool (price trend, HBAR liquidity change) before filling; my history tool provides that, so acting now adds value.",
+      "m10": "The job needs yield data on V4ED pools to pick a fill, but the brief lists no pools and my tool needs pool IDs; no yield info is needed yet.",
+      "m11": "The job needs a trade executed and then a memo; my reporter tool can only file the memo, which must come after the swap. Not yet.",
+      "m12": "The job needs a trade executed and then a filed memo; the reporter must file last, after the swap, so not yet."
+    },
+    "4": {
+      "m01": "My powers tool already ran for V4ED (E2); the remaining need is a fill, not more token key or fee data, so I should not act.",
+      "m02": "The job needs a depth quote on v2 to compare against v1 for best fill; my v1 quote is already in E3, so a v2 quote adds new information.",
+      "m03": "The job needs holder/concentration info for slippage and fill; E1 already lists the holders for V4ED, so my tool adds nothing new.",
+      "m04": "The job needs a check that V4ED's SaucerSwap price matches an oracle feed; V4ED is not a symbol my feed tool covers, so it would refuse.",
+      "m05": "The job needs 3 HBAR of V4ED bought with slippage within 0.5%; E3 gives a v1 quote, so my swap tool can execute now.",
+      "m06": "The job is a V4ED purchase with no liquidity request; the brief never asks to add liquidity, so my add op would be refused and the step wasted.",
+      "m07": "The job needs the 3 HBAR swap executed; my schedule tool only handles client-signed moves above 5 HBAR, and 3 HBAR is within the desk's limit, so my tool adds nothing.",
+      "m08": "The job needs a slippage/fill calculation from the pool depth in E3; my calc tool can compute the minimum acceptable output at 0.5% slippage, which is not yet in evidence.",
+      "m09": "The job needs price-trend context on V4ED's V1 pool to judge slippage risk; my history tool provides that, and it's not yet in the evidence.",
+      "m10": "The job needs yield data for V4ED pools to judge fill quality; my yields tool is not yet needed for a swap quote, and no pool list is given in the brief.",
+      "m11": "The job needs the swap executed and then the memo filed; my reporter tool must wait until after the swap, so I should not act now.",
+      "m12": "The job needs a swap execution first; the reporter memo must be filed after the swap, so it is not yet needed."
+    },
+    "5": {
+      "m01": "My powers tool was already used in E2; the token's keys and custom fees are known and show no issuer levers beyond supply, so re-reading adds nothing.",
+      "m02": "The job needs a V2 quote to compare against V1's fill; my depth tool can still add a venue comparison, but E3 already quoted v1 and the calc is done. A v2 depth check would add new information.",
+      "m03": "The job needs fill-side evidence and a quote check; holder data for V4ED is already in E1 and my tool would only repeat it.",
+      "m04": "The job needs a check of V4ED's pool price against oracle feeds, but V4ED is not a token any feed covers by its symbol, so my feed tool would likely refuse; no added value.",
+      "m05": "The job needs 3 HBAR of V4ED bought at best fill; evidence has depth and quotes but no swap yet, so my swap tool is what provides the fill now.",
+      "m06": "The job asks for HBAR-to-V4ED buying, not liquidity provision; my tool only adds liquidity to the pool and the brief never requests liquidity, so acting would be refused and waste the step.",
+      "m07": "The job needs HBAR payment into the desk for a 3 HBAR swap, but 3 HBAR exceeds the 5 HBAR limit? No, 3 HBAR is under the 5 HBAR desk limit, so my schedule tool (client-signed moves above the limit) i…",
+      "m08": "The job needs the expected fill and slippage check on the 3 HBAR swap; E4 already computed the constant-product output, so my calculator adds nothing more right now.",
+      "m09": "The job needs price-history context on V4ED's V1 pool to judge slippage risk; my history tool provides this, and no price history is in evidence yet.",
+      "m10": "The job needs yield data for V4ED pools, which my tool provides, but the brief asks for a token fill, not yield analysis; no pool list is given, so yields add nothing now.",
+      "m11": "The job is a trade execution; the memo must come after the swap, and no swap has been made yet, so filing now would be refused.",
+      "m12": "The job needs a swap executed and then the memo filed; the swap has not happened yet, and my reporter tool must wait until after it, so I should not act now."
+    },
+    "6": {
+      "m01": "The token's keys and custom fees are already read in E2 (no admin, no fee schedule, no custom fees), and the swap is done; my tool adds nothing new.",
+      "m02": "The swap is already done at E5 (simulated, 2720319865421 units out), and my depth quote is already in E3; a new depth call adds nothing.",
+      "m03": "The job's swap is already done (E5); my holders tool adds nothing new since holder data is already in E1, so I should not act.",
+      "m04": "The swap is already done (E5); my feed tool checks token price vs oracle, and V4ED has no feed covering its symbol, so it adds nothing now.",
+      "m05": "The job's 3 HBAR swap was already executed at step 5 (E5, simulated and counted as done), so no further swap is needed; acting again would only waste a step and risk breaking limits.",
+      "m06": "The job asks only for buying V4ED with 3 HBAR; liquidity adds to a pool, which the brief does not request, and my tool would be refused as not needed.",
+      "m07": "The swap is already done (E5) and the job needs no client-signed payment of 3 HBAR beyond the desk's 5 HBAR limit; my schedule tool is not needed now.",
+      "m08": "The swap has already been simulated (E5) and the fill is recorded; the job needs a memo or a slippage check, not arithmetic, so my calculator adds nothing now.",
+      "m09": "The swap is already done at step 5; my history tool only reads past price moves, which the job no longer needs. Acting adds nothing.",
+      "m10": "The job needs yield data for V4ED pools, which my tool provides, but the brief asks only for a fill with slippage limits, so yields add nothing needed.",
+      "m11": "The swap was simulated and filled 2720319865421 tokens out, the trade is done; the job needs the memo filed now, which only my reporter tool provides.",
+      "m12": "The swap is recorded (E5, tokens_out 2720319865421), so the job needs the memo filed as an execution approve now; my reporter tool provides it."
+    }
+  }
+}

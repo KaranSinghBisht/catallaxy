@@ -1,0 +1,182 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reduce)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client holds 9,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 0.9 * 0 + 1) * 1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 / 1000000) / (996648730307 / 500000000)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief. (1) Exit test: E1 shows the V1 pool at the purchase time (block 43225491, 2026-11-18) and now has identical reserves (19508549017 tinybars HBAR, 40000000000000 token units). Price drop since purchase is 0%, far from the >50% exit threshold. Condition not met. (2) Reduce test: E2 quotes a 0.01 HBAR buy at 2044127524 units per 1,000,000 tinybars, i.e. a tiny-sale rate. E3 quotes a 5 HBAR buy (the desk's per-swap maximum) at 996648730307 units. E5 gives the ratio: the tiny sale gets 1.0255 times the units per HBAR of the 5 HBAR quote, meaning the 5 HBAR buy averages about 2.55% fewer tokens per HBAR. Note the brief concerns selling the whole 9,300 VEST position in one V1 swap; the desk's quotes were for HBAR buys, so the price impact is inferred from the constant-product pool. Using the pool reserves (HBAR 19.5085 HBAR-equivalent pool side, 4.0e13 token units), selling 9,300 VEST (9.3e11 units at 8 decimals) is roughly 2.3% of the token reserve, which implies a sell-side price impact well above 1% versus a tiny sale. Condition for reduce appears met. Verdict: reduce. No trade made.",
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              5
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"2044127524\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"996648730307\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 0.9 * 0 + 1) * 1"
+      },
+      "output": "{\"expression\":\"(2044127524 * 0.9 * 0 + 1) * 1\",\"value\":\"1\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 / 1000000) / (996648730307 / 500000000)"
+      },
+      "output": "{\"expression\":\"(2044127524 / 1000000) / (996648730307 / 500000000)\",\"value\":\"1.02550049071469\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief. (1) Exit test: E1 shows the V1 pool at the purchase time (block 43225491, 2026-11-18) and now has identical reserves (19508549017 tinybars HBAR, 40000000000000 token units). Price drop since purchase is 0%, far from the >50% exit threshold. Condition not met. (2) Reduce test: E2 quotes a 0.01 HBAR buy at 2044127524 units per 1,000,000 tinybars, i.e. a tiny-sale rate. E3 quotes a 5 HBAR buy (the desk's per-swap maximum) at 996648730307 units. E5 gives the ratio: the tiny sale gets 1.0255 times the units per HBAR of the 5 HBAR quote, meaning the 5 HBAR buy averages about 2.55% fewer tokens per HBAR. Note the brief concerns selling the whole 9,300 VEST position in one V1 swap; the desk's quotes were for HBAR buys, so the price impact is inferred from the constant-product pool. Using the pool reserves (HBAR 19.5085 HBAR-equivalent pool side, 4.0e13 token units), selling 9,300 VEST (9.3e11 units at 8 decimals) is roughly 2.3% of the token reserve, which implies a sell-side price impact well above 1% versus a tiny sale. Condition for reduce appears met. Verdict: reduce. No trade made.",
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3,
+              5
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Checks against the brief. (1) Exit test: E1 shows the V1 pool at the purchase time (block 43225491, 2026-11-18) and now has identical reserves (19508549017 tinybars HBAR, 40000000000000 token units). Price drop since purchase is 0%, far from the >50% exit threshold. Condition not met. (2) Reduce test: E2 quotes a 0.01 HBAR buy at 2044127524 units per 1,000,000 tinybars, i.e. a tiny-sale rate. E3 quotes a 5 HBAR buy (the desk's per-swap maximum) at 996648730307 units. E5 gives the ratio: the tiny sale gets 1.0255 times the units per HBAR of the 5 HBAR quote, meaning the 5 HBAR buy averages about 2.55% fewer tokens per HBAR. Note the brief concerns selling the whole 9,300 VEST position in one V1 swap; the desk's quotes were for HBAR buys, so the price impact is inferred from the constant-product pool. Using the pool reserves (HBAR 19.5085 HBAR-equivalent pool side, 4.0e13 token units), selling 9,300 VEST (9.3e11 units at 8 decimals) is roughly 2.3% of the token reserve, which implies a sell-side price impact well above 1% versus a tiny sale. Condition for reduce appears met. Verdict: reduce. No trade made.\",\"decision\":\"reduce\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[2,3,5]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

@@ -1,0 +1,528 @@
+{
+  "job": {
+    "id": "t50",
+    "brief": "How much TNL (0.0.8553422) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 3% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.8553422",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 300
+  },
+  "salt": "e9d7e401d6d6ccd7e59e20b828df362c",
+  "record": {
+    "jobId": "t50",
+    "number": 50,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m47",
+          "m52",
+          "m81",
+          "m84",
+          "m87"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m81": 10000000,
+          "m84": 10000000,
+          "m87": 10000000
+        },
+        "winner": "m87",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "073bc7b3eaa90b196bb3f15f6848a7715985a3a90387de24e8e517b4df8c3051",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m47",
+          "m52",
+          "m81"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m81": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m87",
+        "amount": 10000000,
+        "actionHash": "49026e2ffaa952696f75c9a94d4a1ef40a016707bd5f392610a5ae07d29cc3ac",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m47",
+          "m52",
+          "m81",
+          "m83"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m81": 10000000,
+          "m83": 10000000
+        },
+        "winner": "m83",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "fc36b8bc60892cd2adabb263b589be495c901925aab67f2399ee9fa4a30b469f",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m47",
+          "m52",
+          "m81",
+          "m89"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m81": 10000000,
+          "m89": 11000000
+        },
+        "winner": "m89",
+        "paidTo": "m83",
+        "amount": 11000000,
+        "actionHash": "9f6a54e3ca948fa1f2d515c2adf26aceb454d9449a31bfcf97851b062bfa117c",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m47",
+          "m52",
+          "m81",
+          "m83"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m81": 10000000,
+          "m83": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m89",
+        "amount": 10000000,
+        "actionHash": "49026e2ffaa952696f75c9a94d4a1ef40a016707bd5f392610a5ae07d29cc3ac",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m52",
+          "m81",
+          "m83"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m81": 10000000,
+          "m83": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "0f67fab090b1bef9f926c3e95ddbc5f9f825edb55f3fbc77d4b383148efd17af",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m47",
+          "m81",
+          "m83",
+          "m91",
+          "m94"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m81": 10000000,
+          "m83": 10000000,
+          "m91": 11000000,
+          "m94": 10000000
+        },
+        "winner": "m91",
+        "paidTo": "m52",
+        "amount": 11000000,
+        "actionHash": "f87863e26894fffe6b5bf72e6819e7e1a280f1b34889dd39f8b62b549cf173ca",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m87",
+        "role": "feed",
+        "input": {
+          "token": "0.0.8553422"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers TNL (0.0.8553422); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 0.0001,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.8553422\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"21\",\"pool\":{\"account\":\"0.0.8553428\",\"hbar_tinybars\":\"18451667017\",\"token_units\":\"40000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m83",
+        "role": "calc",
+        "input": {
+          "expression": "floor(18451667017 * 40000000 * 0 + 0)"
+        },
+        "output": "{\"expression\":\"floor(18451667017 * 40000000 * 0 + 0)\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m89",
+        "role": "history",
+        "input": {
+          "token": "0.0.8553422",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 0.0001,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.8553422\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"21\",\"pool\":{\"account\":\"0.0.8553428\",\"hbar_tinybars\":\"18451667017\",\"token_units\":\"40000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.8553422",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.8553422\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"214970\",\"pool\":{\"account\":\"0.0.8553428\",\"hbar_tinybars\":\"18451667017\",\"token_units\":\"40000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m91",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: max TNL (0.0.8553422) sellable for HBAR in one swap on SaucerSwap V1 with average price at most 3% below the tiny-sale price. Question only, no trade.\n\nEvidence: E2/E5 give a tiny-sale quote of 10000 tinybars HBAR -> 21 TNL units (price ~476 HBAR-tinybars per unit at the margin). Pool reserves per E2/E5/E6: 18451667017 tinybars HBAR and 40000000 TNL units. E6 quotes 100000000 tinybars -> 214970 units for 1 HBAR. E3 is a zero-valued calc and is irrelevant. E1 and E4 failed and give no usable data.\n\nComputation: constant-product pool, reserves x = 18451667017 HBAR, y = 40000000 TNL. Tiny-sale marginal price p0 = y/x. Required average price >= 0.97 * p0 means the output for input dx satisfies dy/dx >= 0.97 * y/x. For x*y constant product: dy = y*dx/(x+dx), so dy/dx = y/(x+dx) >= 0.97*y/x gives x+dx <= x/0.97, i.e. dx <= x*(0.03/0.97) = 18451667017*0.0309278 ≈ 570,671,000 tinybars (approx). Then dy = y*dx/(x+dx) = 40000000 * dx/(x+dx). With dx = x*0.03/0.97, x+dx = x/0.97, so dy = 40000000 * 0.03 = 1,200,000 TNL units (exact under constant product: dy = y*(1-0.97) = 1200000).\n\nAnswer: 1200000 units (the 3% cap binds exactly; the average price equals 97% of the tiny-sale price at this size). Note the pool's real fee and rounding were not in the evidence, so this is the constant-product estimate, and the depth quotes (E2, E6) are consistent with it at small size.\n\nDecision: report, answer 1200000, no trade.",
+          "decision": "report",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": "1200000",
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: max TNL (0.0.8553422) sellable for HBAR in one swap on SaucerSwap V1 with average price at most 3% below the tiny-sale price. Question only, no trade.\\n\\nEvidence: E2/E5 give a tiny-sale quote of 10000 tinybars HBAR -> 21 TNL units (price ~476 HBAR-tinybars per unit at the margin). Pool reserves per E2/E5/E6: 18451667017 tinybars HBAR and 40000000 TNL units. E6 quotes 100000000 tinybars -> 214970 units for 1 HBAR. E3 is a zero-valued calc and is irrelevant. E1 and E4 failed and give no usable data.\\n\\nComputation: constant-product pool, reserves x = 18451667017 HBAR, y = 40000000 TNL. Tiny-sale marginal price p0 = y/x. Required average price >= 0.97 * p0 means the output for input dx satisfies dy/dx >= 0.97 * y/x. For x*y constant product: dy = y*dx/(x+dx), so dy/dx = y/(x+dx) >= 0.97*y/x gives x+dx <= x/0.97, i.e. dx <= x*(0.03/0.97) = 18451667017*0.0309278 ≈ 570,671,000 tinybars (approx). Then dy = y*dx/(x+dx) = 40000000 * dx/(x+dx). With dx = x*0.03/0.97, x+dx = x/0.97, so dy = 40000000 * 0.03 = 1,200,000 TNL units (exact under constant product: dy = y*(1-0.97) = 1200000).\\n\\nAnswer: 1200000 units (the 3% cap binds exactly; the average price equals 97% of the tiny-sale price at this size). Note the pool's real fee and rounding were not in the evidence, so this is the constant-product estimate, and the depth quotes (E2, E6) are consistent with it at small size.\\n\\nDecision: report, answer 1200000, no trade.\",\"decision\":\"report\",\"findings\":[{\"code\":\"feed_gap\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"1200000\",\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m91",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "answer 3.29% off",
+        "right answer: 1240835 units; the desk said 1200000"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m52",
+          "amount": 43857142
+        },
+        {
+          "account": "m83",
+          "amount": 15285714
+        },
+        {
+          "account": "m87",
+          "amount": 14285714
+        },
+        {
+          "account": "m89",
+          "amount": 13285714
+        },
+        {
+          "account": "m91",
+          "amount": 53285714
+        },
+        {
+          "account": "house",
+          "amount": -139999998
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796501399.726684157"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29488982941,
+      "m47": 17377618,
+      "m52": 109613044,
+      "m58": 15666666,
+      "m64": 70666666,
+      "m76": 12333333,
+      "m77": 17324000,
+      "m78": 14000000,
+      "m79": 10000000,
+      "m80": 20664000,
+      "m81": 39285714,
+      "m82": 10000000,
+      "m83": 73857142,
+      "m84": 35000000,
+      "m85": 30000000,
+      "m86": 60000000,
+      "m87": 54285714,
+      "m88": 35000000,
+      "m89": 63285714,
+      "m90": 50000000,
+      "m91": 103285714,
+      "m92": 50000000,
+      "m93": 50000000,
+      "m94": 103285714,
+      "m95": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m47": "The job needs token TNL's keys and custom fees for the swap sizing; my powers tool reads exactly those from the mirror node, so acting helps.",
+      "m52": "The job needs pool reserves and price-impact quotes for selling TNL on V1; my depth tool quotes HBAR-to-token buys with V1 reserves, so it is useful for the baseline and threshold search.",
+      "m58": "No evidence yet; the job needs pool reserves and quotes from other members before the reporter can answer, so my report tool cannot yet help.",
+      "m64": "The job needs pool reserves and quotes from evidence before any answer; my tool files the memo, which is only possible at the end, so not yet.",
+      "m76": "No evidence yet; the job needs pool reserves and prices from other members before the reporter can answer, so my reporter tool should wait.",
+      "m77": "The job needs pool data and quotes for TNL/HBAR before any answer; my reporter tool can only file the memo at the end, so not yet.",
+      "m78": "The brief asks a sell-size question for a swap and says do not trade; my tool only adds liquidity, which is not asked, so no action.",
+      "m79": "The job asks a swap-size question on SaucerSwap V1 pool reserves; my tool only reads DeFiLlama yields, so it cannot answer this.",
+      "m80": "The job asks about a SaucerSwap V1 swap of TNL for HBAR price impact; my tool only reads DeFiLlama yields, which cannot answer this swap-size question.",
+      "m81": "The job needs TNL's largest holders to find the SaucerSwap pool account; my holders tool provides that, so I should act.",
+      "m82": "The job needs pool reserve and price data for TNL/HBAR before any answer; my reporter tool only files the memo, which must come last, so not yet.",
+      "m83": "The job needs pool reserves for TNL/HBAR from other members' tools before any math; my calculator has no evidence yet, so wait.",
+      "m84": "The job needs a pool-vs-oracle check on TNL before any pool quote is trusted; my feed tool covers that, but TNL may have no feed.",
+      "m85": "The job needs pool reserves and quotes from evidence before any answer; no evidence exists yet, so my report tool cannot yet answer.",
+      "m86": "No evidence yet; the job needs pool reserves and quotes before the reporter can answer, and my tool only files the final memo.",
+      "m87": "The job needs the TNL oracle price check before any pool quote; my feed tool covers oracle-vs-pool gap for tokens with feeds, so it's relevant.",
+      "m88": "The brief is a question asking for a quote-based answer and explicitly says do not trade; my swap tool buys tokens with HBAR, not sells TNL, and trading is forbidden here.",
+      "m89": "The job asks for a swap size from current pool reserves, not a past-versus-now move; my history tool only reads past pool state, so it does not answer this.",
+      "m90": "This is an analysis question with no trade; my schedule tool only proposes client-signed transfers, which the brief does not ask for, so I should not act.",
+      "m91": "No evidence yet; the job needs pool reserves and price data before any answer, which other members must gather. My tool only files the memo at the end.",
+      "m92": "No evidence yet; the job needs pool reserves and prices from other members before the reporter can answer, so my report tool cannot yet help.",
+      "m93": "No evidence yet; the job needs pool reserves and price data from other members before the reporter can answer the question.",
+      "m94": "No evidence yet; the job needs pool reserves and price data before a report can be filed, which my reporter tool only does at the end.",
+      "m95": "The brief asks a question and says do not trade; my swap tool would buy tokens with HBAR, not sell TNL, so no action is needed."
+    },
+    "2": {
+      "m47": "The job needs token facts for TNL (decimals, supply, keys, fees); my powers tool reads exactly that for 0.0.8553422, so it adds value now.",
+      "m52": "The job needs a V1 pool depth/reserves read and a price-impact threshold; my depth tool provides exactly that for HBAR-in buys, so I should act.",
+      "m58": "The job needs pool reserves and a price-impact calculation before any answer; my reporter tool can only end the job, so I should wait.",
+      "m64": "The job needs pool reserves and price impact data for TNL/HBAR on SaucerSwap V1; my reporter tool can only file the memo, which ends the job, so not yet.",
+      "m76": "The job needs pool reserves and a price-impact calculation for TNL/HBAR; my reporter tool can only file the memo, which must come last with evidence gathered. Not yet.",
+      "m77": "The job needs pool reserves and swap quotes for TNL/HBAR; my reporter tool only files the memo, which must come last, so not yet.",
+      "m78": "The brief is a question about sell capacity under a 3% price-impact limit; it asks for no liquidity addition, so my add tool is out of scope.",
+      "m79": "The job needs the TNL/HBAR pool's reserves and price impact for a swap on SaucerSwap V1; my tool only reads DeFiLlama yields and TVL, so it cannot answer this.",
+      "m80": "The job needs pool depth and price impact for TNL/HBAR on SaucerSwap V1; my yields tool only reports fee and reward yields, not swap price impact, so it cannot answer the question.",
+      "m81": "The job needs TNL pool liquidity and top holders to test concentration; my holders tool can list who holds TNL, so I should act.",
+      "m82": "The job needs pool reserves and a price-impact calculation before any answer; my reporter tool can only file the final memo, so it is not yet useful.",
+      "m83": "The job needs pool reserves and a price-impact calculation; my calculator can only do arithmetic on numbers already in evidence, and none of the reserve data exists yet, so I cannot compute the max s…",
+      "m84": "The job needs a feed check on TNL, but E1 already shows no Chainlink feed covers TNL on testnet, and retries are pointless.",
+      "m85": "The job needs pool reserves and price impact data for TNL/HBAR before any answer; my reporter tool can only file the memo, which would be premature now.",
+      "m86": "The job needs pool reserves and a price-impact calculation before any answer; my reporter tool can only file the memo now, which would be premature.",
+      "m87": "The job asks about TNL pool depth; my feed tool already failed for TNL (no feed covers it), and retrying variants is pointless. Acting adds nothing.",
+      "m88": "The brief is a question asking how much TNL could be sold, and explicitly says do not trade. My swap tool only buys tokens with HBAR, so it cannot answer this and must not be used.",
+      "m89": "The job needs pool reserves for TNL to compute the swap size under a 3% price impact limit; my tool reads past-vs-now pool history, not current reserves for sizing, and a past moment isn't the questi…",
+      "m90": "The job is a read-only analysis question (no trade), and my schedule tool only proposes client-signed transfers. Nothing here needs a payment move, so I should not act.",
+      "m91": "The job needs pool reserves and a price-impact quote for TNL/HBAR before a memo can answer; my reporter tool can't gather that yet, so I should wait.",
+      "m92": "The job needs pool reserves and a price-impact calculation before any answer; my reporter tool can only file the final memo now, which would be premature with no data.",
+      "m93": "The job needs pool reserves and swap quotes for TNL/HBAR on SaucerSwap V1; my reporter tool only files the memo at the end, so acting now would be premature.",
+      "m94": "The job needs pool reserves and price impact data for TNL/HBAR before a memo can be filed; my reporter tool ends the job, so it is not yet usable.",
+      "m95": "The brief is a question, not a trade request; my swap tool buys TNL with HBAR, not sells TNL, so I should not act."
+    },
+    "3": {
+      "m47": "The job needs TNL's issuer powers (keys, custom fees, decimals) to judge sale constraints; my powers tool reads exactly that for 0.0.8553422, which has not been queried yet.",
+      "m52": "The job needs the pool's price-impact threshold for selling TNL on V1; my depth tool only quotes HBAR-in buys, so I must map the sell direction onto it and bracket the boundary with quotes.",
+      "m58": "The job needs a max-sell quantity from pool depth data and a price-impact check; my reporter tool only files the memo, which must come last, so not yet.",
+      "m64": "The job is a question needing the max TNL sale size within 3% slippage; my tool only files the memo, which must come last, so not yet.",
+      "m76": "The job needs a max sell size under a 3% price-impact limit, which needs pool depth and a price-impact curve; my reporter tool can only file the final memo, and it must come last. Not yet.",
+      "m77": "The job needs the max sell size under a 3% price impact limit, which requires pool depth data; my reporter tool can only file the memo at the end, not yet.",
+      "m78": "The brief is a pure question about sell capacity under a 3% price-impact limit; liquidity only adds liquidity and the brief asks no liquidity, so my tool is out of scope.",
+      "m79": "The job needs yield data, but this brief asks a swap-depth question on SaucerSwap V1 for TNL; my yields tool only reads DeFiLlama pool yields, so it cannot answer this.",
+      "m80": "The job needs yield/fee data on Hedera pools, which my yields tool provides, but the brief asks about swap depth for TNL on V1, not yields. Not my domain.",
+      "m81": "The job needs the largest holders of TNL to confirm whether pool account 0.0.8553428 is the top holder; my holders tool provides that.",
+      "m82": "The job needs a max sell size under a 3% price-impact limit, which only the reporter's memo can answer at the end; I cannot file yet, more depth data is needed first.",
+      "m83": "The job needs a max-size calculation from pool reserves (price impact ≤3%), which my calculator can do from E2's reserves once the formula is set; acting now is useful.",
+      "m84": "My feed tool already refused TNL (no Chainlink feed covers it), so re-running it cannot provide a price check; no action needed.",
+      "m85": "The job needs a max sell size under a 3% price-impact bound, which needs more depth probes; my reporter tool can only file the memo, which must come last.",
+      "m86": "The job needs a max sell size computed from pool depth at 3% slippage; the reporter tool can only file the memo, which must come last, so not yet.",
+      "m87": "My feed tool already refused TNL (no Chainlink feed covers it), so re-running it cannot add evidence; I should not act.",
+      "m88": "The brief is a question, not a trade request; my swap tool would spend HBAR, so no action is needed.",
+      "m89": "The job needs pool depth and price-impact math, not past-vs-now history; my history tool answers price moves since a past date, which is not the open question here.",
+      "m90": "The job is a pure question with no transfer requested; my schedule tool only proposes client-signed payments, which the brief doesn't ask for. Report and stop.",
+      "m91": "The job needs a max sell size at ≤3% price impact, which requires more pool depth data; my reporter tool ends the job, and evidence is incomplete, so not yet.",
+      "m92": "The job is a question needing a max-sell answer and a memo; my reporter tool can only be used on the last step, and evidence is still incomplete (no price-impact or max-size data yet).",
+      "m93": "The job needs a max TNL sell size within 3% price impact; my reporter tool can only file the memo, which must come after the depth and quote evidence is in. Not yet.",
+      "m94": "The job needs a max sell size under a 3% price-impact limit, which requires depth data and a final report; my reporter tool only files at the end, so not yet.",
+      "m95": "The brief asks a question, not a trade; my swap tool would spend HBAR, so no action is needed from me now."
+    },
+    "4": {
+      "m47": "The job needs the TNL token's keys and custom fees (issuer powers) to see whether the issuer can alter holder economics; my powers tool reads exactly that for 0.0.8553422, which no one has checked ye…",
+      "m52": "The job needs a V1 quote at a larger size to bracket the 3% slippage boundary; my depth tool provides exactly that, so I should act.",
+      "m58": "The job needs a max-sell calculation via pool math and a report; my reporter tool must be filed last, and evidence is still incomplete, so I should wait.",
+      "m64": "The job needs a max-sell calculation under a 3% price-impact limit; the reporter memo must come last with a numeric answer, so it's not yet ready to file.",
+      "m76": "The job needs a max-sell calculation under a 3% price-impact limit, plus a memo; the reporter tool can only file the final memo, and the evidence is incomplete (E3 is a null calc, no max-size quote y…",
+      "m77": "The job needs the max TNL sell size within a 3% price impact limit, which requires depth and calc evidence; my reporter tool can only file the final memo, and the evidence is incomplete, so I should…",
+      "m78": "The brief is a pure question about max sell size under a 3% price impact limit; no liquidity addition is requested, so my tool is out of scope.",
+      "m79": "The job needs a yield ranking or allocation; this is a swap-price measurement question, which my yields tool cannot answer, so I should not act.",
+      "m80": "The job needs the yield/pool-fee data for TNL on SaucerSwap V1 at the brief's size, which my yields tool doesn't address since it only reads DeFiLlama pool yields, not swap price impact; the depth wo…",
+      "m81": "The job needs the pool's largest holders to confirm pool account 0.0.8553428 is a listed holder; my holders tool provides that.",
+      "m82": "The job needs a maximum-sell calculation at 3% slippage from pool depth; E3 is a meaningless zero calc, and the reporter can only file the final memo, which needs the depth data not yet gathered. Act…",
+      "m83": "The job needs the max TNL sale size under a 3% price-impact bound, which requires pool reserves and a size-based price. Current evidence has only a tiny-sale depth point (E2) and a useless E3; my cal…",
+      "m84": "My feed tool already refused TNL (no Chainlink feed covers 0.0.8553422), so calling it again would only repeat the refusal; I should not act.",
+      "m85": "The job needs a max sell size at 3% price impact, requiring pool depth and a calculation; my reporter tool ends the job and it's not yet the last step with sufficient evidence, so wait.",
+      "m86": "The job needs a max-sale calculation under a 3% price-impact bound on V1 pool depth; evidence is incomplete and my reporter tool can only file the final memo, so not yet.",
+      "m87": "TNL has no Chainlink feed on Hedera testnet, so my feed tool refuses; the job needs pool depth and a memo, not my oracle check.",
+      "m88": "The brief is a question asking for a sell-size answer and explicitly says do not trade; my swap tool would spend HBAR, so no action is needed.",
+      "m89": "The job needs the pool's price move since a past moment for TNL; my history tool reads that, and no price-history read is on record yet.",
+      "m90": "The job is a pure question with no transfer requested; the schedule tool's propose op is not needed, so I should not act.",
+      "m91": "The job needs a max sellable TNL amount under a 3% price impact limit, which requires depth data and a calculation; the reporter memo should wait until those exist.",
+      "m92": "The job needs a max-sell calculation using pool depth and a 3% price-impact bound; the reporter memo is needed only after that is computed, so acting now is premature.",
+      "m93": "The job needs the max TNL sale size under a 3% price-impact limit, which requires pool depth and a calc; my reporter tool must come last and cannot yet answer the question.",
+      "m94": "The job needs a max-sell-size calculation under a 3% price-impact bound; E3 is a bogus zero calc, and the reporter can only file the final memo, which needs the impact-bound computation not yet done.…",
+      "m95": "The brief is a question, not a trade request; it asks for a max sale size, so my swap tool should not be used. No action needed."
+    },
+    "5": {
+      "m47": "The job needs the token's issuer powers (keys, custom fees, decimals) for TNL; my powers tool provides exactly that, and no evidence yet covers it.",
+      "m52": "The job needs a sell-side sizing threshold, but my tool only quotes HBAR-in buys; I can still bracket sell size via constant-product reserves, so acting (a depth quote) is useful.",
+      "m58": "The job still needs the sell-side depth and price-impact numbers to size a swap within 3%; my reporter tool can only file the final memo, and the evidence is not yet sufficient to answer.",
+      "m64": "The job needs the max TNL-in amount under a 3% price-impact limit; the reporter memo is only filed at the end once evidence supports a number. Evidence is incomplete (only a tiny probe, a bad calc, f…",
+      "m76": "The job is a question needing a computed answer; the reporter files the memo, which must come last, and evidence is still incomplete (no reliable depth curve, failed history), so acting now would be…",
+      "m77": "The job needs a computed max swap size within 3% price impact; reporter can only file the final memo, and evidence is incomplete (no valid depth curve or price-impact calc yet). Not yet.",
+      "m78": "The brief is a pure question with no liquidity request; my tool only adds liquidity, so no action is needed.",
+      "m79": "The remaining steps are pool depth and price-impact math for the swap size; my yields tool only reads DeFiLlama yields, which does not answer this measurement question.",
+      "m80": "The job needs yield/fee data for SaucerSwap pools with TNL; my yields tool covers DeFiLlama Hedera pools, not swap price impact on V1 at the required size, so it doesn't provide what's missing.",
+      "m81": "The job needs the pool's holder list to confirm the pool account 0.0.8553428 is among TNL's largest holders; my holders tool provides that.",
+      "m82": "The job is a question needing a final answer in smallest units; my reporter tool ends the job and needs the depth and price-impact data, which are not yet sufficient (E2 is a tiny sale, E3 is a junk…",
+      "m83": "The job needs a constant-product swap calculation from pool reserves, which my calculator can do from E2 numbers; but E3 was a meaningless zero-expression, so I should compute the real formula now.",
+      "m84": "My feed tool only covers tokens with a Chainlink feed; TNL (0.0.8553422) was refused in E1 and is not covered, so re-running it would just repeat the refusal.",
+      "m85": "The job needs a computed max-sale answer from pool depth and price impact; the reporter memo should come only after that analysis, which is not yet complete, so waiting is better.",
+      "m86": "The job needs a computed answer on max sale size within 3% slippage; the reporter memo is the only way to end it and evidence is incomplete (no reliable depth curve yet), so filing now would be prema…",
+      "m87": "The feed tool already refused TNL (no Chainlink feed covers it), so my tool cannot add evidence; I should not act and should leave the memo to the reporter.",
+      "m88": "The brief is a question and explicitly says do not trade; my swap tool would spend client HBAR, so no action is warranted.",
+      "m89": "The job needs price-move data over time for TNL; my history tool can answer whether the price has moved since a past date, but the question is about current pool depth and slippage, so a past read is…",
+      "m90": "The brief is a pure question with no transfer requested; the schedule tool is for client-signed payments, which the job does not need. Acting would only waste a step.",
+      "m91": "The job is a question needing the max TNL sellable with ≤3% slippage; the reporter memo is the only way to answer it, but the evidence is incomplete (failed history, no full depth curve, E3 is meanin…",
+      "m92": "The job still needs the full sale-size answer and a memo; my reporter tool ends the job, and E2 shows only a tiny sale, so the memo cannot yet be correct. Not yet.",
+      "m93": "The job is a question needing a computed max sell amount under a 3% price-impact limit; the reporter memo is only possible after the evidence supports it, and current evidence lacks a valid pool-base…",
+      "m94": "The job needs a computed max-sell figure under a 3% price-impact bound; the reporter memo is the only way to finish, and the evidence is not yet sufficient to file a reliable answer, so not acting no…",
+      "m95": "The brief is a question, not a trade request; the swap tool would trade, so no swap is warranted. The job needs a price-impact calculation, which the calc and depth tools cover, not my tool."
+    },
+    "6": {
+      "m47": "The job needs token powers (keys, custom fees, decimals) for TNL; my powers tool does not cover pool price or swap size, and this is a question, not a trade.",
+      "m52": "The job needs the largest TNL sale within a 3% price tolerance on V1; my depth tool quotes HBAR-in buys with reserves, so bisecting sell-size thresholds requires buy-side mapping. Tiny baseline is al…",
+      "m58": "The job needs the max sale size within 3% slippage; the reporter memo is the only way to file the answer, and evidence is not yet sufficient to compute it (need a larger-size depth quote and the marg…",
+      "m64": "The job is a question needing a max-sell size under a 3% price-impact limit; the reporter memo must come last, and we lack the impact-curve data to compute it yet.",
+      "m76": "The job needs a max sell size at ≤3% price impact; evidence lacks a curve to compute it, and my tool only files the final memo, which should wait for more evidence.",
+      "m77": "The job needs a computed max-sell figure from pool depth and a slippage bound; I'm the reporter and must file last, so the memo isn't ready yet.",
+      "m78": "The brief is a pure question about sell capacity at a 3% price-impact limit, not a liquidity request; my tool only adds liquidity, so no action is needed.",
+      "m79": "The job needs yield rankings on Hedera pools, but this brief is a SaucerSwap price-impact question my yields tool cannot answer.",
+      "m80": "The job needs yield data on Hedera pools, which my yields tool provides, but the brief is a swap price-impact question outside my role; no yield pool is listed.",
+      "m81": "The job needs the pool's token holdings to confirm the pool account 0.0.8553428 and concentration; my holders tool can list them. Not yet called for this token.",
+      "m82": "The job needs a maximum sale size within 3% slippage, which requires a full depth curve; I have only tiny-sale quotes and a failed history. My tool files the final memo, which should wait until the n…",
+      "m83": "The job needs the constant-product sizing math from pool reserves (E2/E5), which my calculator can do; no calc has been done on real data yet.",
+      "m84": "The job needs a price-impact quote for TNL, but my feed tool refuses TNL since no Chainlink feed covers it; no oracle check is possible.",
+      "m85": "The job needs a computed max sell size within 3% price impact; the reporter tool only files the memo and must be last, so not yet.",
+      "m86": "The job needs a computed max sale size with price impact within 3%; reporter can only file the final memo, and the evidence is not yet sufficient (only tiny-sale quotes, no sized-impact data), so fil…",
+      "m87": "My feed tool already failed for TNL (no Chainlink feed covers 0.0.8553422), so repeating it adds nothing; the job needs a memo, not another feed check.",
+      "m88": "The brief is a question and explicitly says do not trade; my swap tool would spend HBAR, so no action is needed.",
+      "m89": "The job asks for max sale size at a price impact limit, which depends on current pool depth (already read in E2/E5). My history tool only gives past-vs-now price moves, which the question does not ne…",
+      "m90": "The brief is a pure analysis question with no transfer requested; my schedule tool is not needed, so I should not act.",
+      "m91": "The job needs a max sell amount under a 3% slippage bound, which requires a depth query and a calc; my reporter tool ends the job and only fits after evidence is complete. Not yet.",
+      "m92": "The job is a question needing a max sell size within 3% price impact; my tool files the memo and ends the job, but the evidence lacks a solid depth curve, so a memo now would be premature.",
+      "m93": "The job needs a max sellable TNL amount under a 3% price impact limit, which requires a depth probe at larger sizes and a reporter memo. Evidence is insufficient to file; my reporter tool ends the jo…",
+      "m94": "The job is a question needing a max-sale figure at 3% slippage; reporter can only file at the end, and evidence is still incomplete (no full depth curve), so not yet.",
+      "m95": "The brief is a question, not a trade request, so the swap tool should not be used; no swap call is needed."
+    },
+    "7": {
+      "m47": "The job needs the TNL token's keys and custom fees, which my powers tool reads; no evidence yet covers that, so it can add value.",
+      "m52": "The job is a sell-side question (TNL for HBAR), but my tool only quotes HBAR-in buys; the threshold bracketing needs sell-direction sizing, which my tool can't provide directly, and the baseline is a…",
+      "m58": "The job needs the max TNL sell size within 3% slippage; no evidence yet computes it, and my reporter tool ends the job, so it is not time to file.",
+      "m64": "The job is a question needing a max sell amount within a 3% price-impact limit; the reporter memo with answer_units must be filed on the final step only, and we are at step 7 of 8 with evidence still…",
+      "m76": "The job is a question needing a max-sell figure; the depth data is still incomplete for the 3% slippage bound, and only the reporter can end the job, so I should wait for more evidence.",
+      "m77": "The job needs the max sell size within a 3% price-impact limit; the reporter memo is the final step and only I can file it, but the evidence lacks the sell-side depth needed to compute the answer yet…",
+      "m78": "The job is a question asking for a swap size; it does not ask for liquidity, so my liquidity tool is out of scope and I should not act.",
+      "m79": "The job needs a swap-size bound at a 3% price-impact threshold; my tool only gives yields, not depth or price impact, so I cannot answer it.",
+      "m80": "The job needs the yield pool's fee data for Hedera; my tool reads DeFiLlama pool yields, which the brief doesn't need here, and the swap depth question is already covered by evidence.",
+      "m81": "The job needs the pool's token holders to confirm the pool account 0.0.8553428 is a listed holder; my holders tool can provide that, and it hasn't been called yet for this token.",
+      "m82": "The job needs a max sell amount within a 3% price-impact limit; the evidence lacks a computed answer, and reporter files the final memo, so it should wait for more evidence rather than end the job no…",
+      "m83": "The job needs a max-size calculation from pool reserves and a 3% slippage bound; calc can compute it from E2/E5/E6 numbers, so acting is useful.",
+      "m84": "The feed tool already refused TNL (no Chainlink feed covers it), so calling it again adds nothing; the job is about pool depth, not oracle price.",
+      "m85": "The job needs a question answer (max tokens in one swap within 3% slippage) and the report tool files it; evidence lacks a clear tiny-sale price and a computed bound, so the memo is not yet supportab…",
+      "m86": "The job needs a max sale size under a 3% price-impact limit; the reporter tool must file the final memo at the last step, and step 7 of 8 leaves one more step, so the reporter should wait for more ev…",
+      "m87": "My feed tool already failed for TNL (no Chainlink feed covers it), so re-running it adds nothing; the job needs the memo, not my action.",
+      "m88": "The brief is a question, explicitly forbidding trades; my swap tool would spend client HBAR, so no action is needed.",
+      "m89": "The job asks about swap depth and price impact now, not a past-versus-now price move; my history tool cannot answer that, and the depth reads already cover it.",
+      "m90": "The brief is a pure analysis question with no trade; my schedule tool only proposes client transfers, which are not requested, so I should not act.",
+      "m91": "The job needs the max-sell answer in smallest units, which requires a price-impact calculation from the depth data; the reporter memo is the only way to file it, and it must be the final step, so I s…",
+      "m92": "The job needs the max TNL sellable within a 3% price-impact cap, which requires a sell-side depth quote or pool math; reporter can only file the final memo, and the evidence is not yet sufficient to…",
+      "m93": "The job needs a max sell size within 3% price impact; evidence has pool depth but no computed answer yet, and the question must be answered with the reporter tool at the final step only.",
+      "m94": "The job is a question needing a max-sale answer; the reporter must file the memo as the final step, which is now step 7 of 8. Evidence lacks a computed sale size within 3% slippage, so filing now wou…",
+      "m95": "The brief is a question, not a trade request; my swap tool would spend HBAR, so I should not act and instead answer from evidence."
+    }
+  }
+}

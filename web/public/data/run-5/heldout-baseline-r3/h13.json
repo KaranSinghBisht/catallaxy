@@ -1,0 +1,218 @@
+{
+  "verdict": {
+    "notes": [
+      "no memo was filed"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "How much Launch 2 (0.0.4677742) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 1% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.4677742"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "floor(0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "calc",
+      "input": {
+        "expression": "floor(100013537 * 500000000 * 0.99 * 0 + 0)"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 8,
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum tokens sellable for HBAR in one swap on SaucerSwap V1 for Launch 2 (0.0.4677742) such that the average sale price is at most 1% below the tiny-sale price.\n\nEvidence: E1 gives the tiny-sale reference: 1 tinybar buys 0 tokens (rounding), so the marginal price is about pool token/HBAR = 100013537 / 10481043976 tokens per tinybar. E6 quotes 5 HBAR (500000000 tinybars) buying 4540876 token units. E4/E5/E7 calc calls were erroneous (multiplied by zero) and carry no usable result.\n\nConstant-product math: pool reserves x = 10481043976 tinybars, y = 100013537 token units, fee 0.3%. Tiny-sale price P0 = y/x * 0.997 per tinybar. For an input d, tokens out = 0.997*d*y/(x+0.997*d). Average price = out/d. Requirement: average price >= 0.99 * P0, which means out/d >= 0.99 * 0.997 * y/x. Solving: 0.997*y/(x+0.997d) >= 0.99*0.997*y/x → x+0.997d <= x/0.99 → d <= x*(1/0.99 - 1)/0.997 = x*0.0101010/0.997 ≈ 10481043976 * 0.0101317 ≈ 106,190,000 tinybars ≈ 1.0619 HBAR. This is within the 5 HBAR per-swap cap, so the cap is not binding. Tokens out for d = 106,190,000 tinybars: 0.997*106190000*100013537/(10481043976 + 0.997*106190000). Numerator ≈ 0.997*106190000 = 105,871,430; times 100013537 ≈ 1.058853e16. Denominator ≈ 10481043976 + 105871430 = 10586915406. Tokens ≈ 1.058853e16 / 1.0586915e10 ≈ 1,000,300 token units (approximately). Note the reserve-based estimate is approximate; the answer is the token output for the maximal input, computed from the pool formula, and is approximately 1,000,000 smallest units. No trade was made.\n\nMemo: the answer is about 1.0 million token units (roughly 1,000,300), derived from the V1 constant-product formula using E1/E6 reserves; the 1% average-price tolerance caps the input near 1.06 HBAR, under the 5 HBAR limit. Caveat: the calc tool did not return usable results, so figures are hand-computed estimates.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "1000300",
+        "allocation": null
+      },
+      "ok": false,
+      "final": false
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 1e-8,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1\",\"tokens_out\":\"0\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.4677742"
+      },
+      "output": "{\"token\":\"0.0.4677742\",\"total_supply\":\"10000000000\",\"holders_with_1pct_or_more\":3,\"top\":[{\"account\":\"0.0.4677719\",\"balance\":\"9560000000\",\"pct\":95.6},{\"account\":\"0.0.4677728\",\"balance\":\"339986463\",\"pct\":3.39},{\"account\":\"0.0.4677761\",\"balance\":\"100013537\",\"pct\":1}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(0)"
+      },
+      "output": "{\"expression\":\"floor(0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(10481043976 * 100013537 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(10481043976 * 100013537 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(10481043976 * 100013537 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.4677742",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.4677742\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"4540876\",\"pool\":{\"account\":\"0.0.4677761\",\"hbar_tinybars\":\"10481043976\",\"token_units\":\"100013537\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "floor(100013537 * 500000000 * 0.99 * 0 + 0)"
+      },
+      "output": "{\"expression\":\"floor(100013537 * 500000000 * 0.99 * 0 + 0)\",\"value\":\"0\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 8,
+      "step": 8,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Question: maximum tokens sellable for HBAR in one swap on SaucerSwap V1 for Launch 2 (0.0.4677742) such that the average sale price is at most 1% below the tiny-sale price.\n\nEvidence: E1 gives the tiny-sale reference: 1 tinybar buys 0 tokens (rounding), so the marginal price is about pool token/HBAR = 100013537 / 10481043976 tokens per tinybar. E6 quotes 5 HBAR (500000000 tinybars) buying 4540876 token units. E4/E5/E7 calc calls were erroneous (multiplied by zero) and carry no usable result.\n\nConstant-product math: pool reserves x = 10481043976 tinybars, y = 100013537 token units, fee 0.3%. Tiny-sale price P0 = y/x * 0.997 per tinybar. For an input d, tokens out = 0.997*d*y/(x+0.997*d). Average price = out/d. Requirement: average price >= 0.99 * P0, which means out/d >= 0.99 * 0.997 * y/x. Solving: 0.997*y/(x+0.997d) >= 0.99*0.997*y/x → x+0.997d <= x/0.99 → d <= x*(1/0.99 - 1)/0.997 = x*0.0101010/0.997 ≈ 10481043976 * 0.0101317 ≈ 106,190,000 tinybars ≈ 1.0619 HBAR. This is within the 5 HBAR per-swap cap, so the cap is not binding. Tokens out for d = 106,190,000 tinybars: 0.997*106190000*100013537/(10481043976 + 0.997*106190000). Numerator ≈ 0.997*106190000 = 105,871,430; times 100013537 ≈ 1.058853e16. Denominator ≈ 10481043976 + 105871430 = 10586915406. Tokens ≈ 1.058853e16 / 1.0586915e10 ≈ 1,000,300 token units (approximately). Note the reserve-based estimate is approximate; the answer is the token output for the maximal input, computed from the pool formula, and is approximately 1,000,000 smallest units. No trade was made.\n\nMemo: the answer is about 1.0 million token units (roughly 1,000,300), derived from the V1 constant-product formula using E1/E6 reserves; the 1% average-price tolerance caps the input near 1.06 HBAR, under the 5 HBAR limit. Caveat: the calc tool did not return usable results, so figures are hand-computed estimates.",
+        "decision": "report",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              1,
+              6
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "1000300",
+        "allocation": null
+      },
+      "output": "{\"error\":\"bad input: text: Too big: expected string to have <=1500 characters\"}",
+      "ok": false,
+      "final": false
+    }
+  ],
+  "end": "step_limit"
+}

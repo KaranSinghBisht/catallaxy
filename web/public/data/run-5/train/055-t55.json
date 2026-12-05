@@ -1,0 +1,419 @@
+{
+  "job": {
+    "id": "t55",
+    "brief": "Swap 3 HBAR to ALPHA (0.0.5599) at the best price, with at most 2% slippage.",
+    "token": "0.0.5599",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 200
+  },
+  "salt": "72ce811ccdcda6964ee542b064583de1",
+  "record": {
+    "jobId": "t55",
+    "number": 55,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m87",
+          "m101",
+          "m105"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m87": 10000000,
+          "m101": 10000000,
+          "m105": 11000000
+        },
+        "winner": "m105",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "3e014d7bbf5e5469b793924d85feb3eff798ef5b44cfbe7b777bdbd263039869",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m81",
+          "m87",
+          "m101"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m81": 10000000,
+          "m87": 10000000,
+          "m101": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m105",
+        "amount": 10000000,
+        "actionHash": "91cdad78c68670bb57e87c8d349b45d63af5d504ce9111606085e34060e9a404",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m52",
+          "m81",
+          "m83",
+          "m87"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m81": 10000000,
+          "m83": 10000000,
+          "m87": 10000000
+        },
+        "winner": "m87",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "7a9364a3769fde3a45070a727939e47732b9a704c04206f207e689dd18b349e5",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m52",
+          "m81",
+          "m95"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m81": 10000000,
+          "m95": 11000000
+        },
+        "winner": "m95",
+        "paidTo": "m87",
+        "amount": 11000000,
+        "actionHash": "99837c5ea077b9e18d317d8aee0094c3d57b461569857603a2882413eb43f1e6",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m64",
+          "m86",
+          "m91",
+          "m93",
+          "m94",
+          "m97",
+          "m99",
+          "m106",
+          "m107",
+          "m108"
+        ],
+        "bids": {
+          "m64": 10000000,
+          "m86": 10000000,
+          "m91": 10000000,
+          "m93": 10000000,
+          "m94": 10000000,
+          "m97": 10000000,
+          "m99": 10000000,
+          "m106": 11000000,
+          "m107": 11000000,
+          "m108": 11000000
+        },
+        "winner": "m108",
+        "paidTo": "m95",
+        "amount": 11000000,
+        "actionHash": "b26f3e0fff74230fa055f3141d60b27e08787d1571f00fde4b80d8cd7ed49bf6",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m105",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5599"
+        },
+        "output": "{\"token\":\"0.0.5599\",\"name\":\"Alpha\",\"symbol\":\"ALPHA\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"700000000000000\",\"treasury_account_id\":\"0.0.3923\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5214e9443d143d04…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5599",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5599\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"2871163977\",\"pool\":{\"account\":\"0.0.2661048\",\"hbar_tinybars\":\"22456632919741\",\"token_units\":\"215571829719792\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m87",
+        "role": "feed",
+        "input": {
+          "token": "0.0.5599"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers ALPHA (0.0.5599); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m95",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5599",
+          "hbar": 3,
+          "venue": "v1",
+          "min_tokens_out": "2813740697"
+        },
+        "output": "{\"token\":\"0.0.5599\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"2813740697\",\"tokens_out\":\"2871163977\",\"quotes\":{\"v1\":\"2871163977\",\"v2\":null},\"transaction\":\"0.0.11719087@1796501913.655535779\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m108",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: Brief asks to swap 3 HBAR to ALPHA (0.0.5599) at best price with at most 2% slippage. E2: quote on v1 for 300000000 tinybars (3 HBAR) gives 2871163977 tokens out. E4: swap executed on v1 with min_tokens_out 2813740697 (2% below quote, consistent with 2% slippage limit: 2871163977 * 0.98 = 2813740697.5). Actual tokens_out 2871163977 >= min, so slippage within limit. Only v2 quote was null, so v1 was the only venue available; best price is unconfirmed against v2. E1 token info: no freeze, wipe, pause, kyc or custom fees set; admin key present but not a brief condition. E3: Chainlink feed unavailable for ALPHA, so no independent USD price check; noted as a limitation, not a brief failure. Pool liquidity (E2): ~22,456 HBAR and ~215.6e12 token units, deep relative to a 3 HBAR trade. Memo: swap completed on v1, 3 HBAR in, 2871163977 ALPHA units received (transaction 0.0.11719087@1796501913.655535779), within the 2% slippage bound.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "2871163977",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: Brief asks to swap 3 HBAR to ALPHA (0.0.5599) at best price with at most 2% slippage. E2: quote on v1 for 300000000 tinybars (3 HBAR) gives 2871163977 tokens out. E4: swap executed on v1 with min_tokens_out 2813740697 (2% below quote, consistent with 2% slippage limit: 2871163977 * 0.98 = 2813740697.5). Actual tokens_out 2871163977 >= min, so slippage within limit. Only v2 quote was null, so v1 was the only venue available; best price is unconfirmed against v2. E1 token info: no freeze, wipe, pause, kyc or custom fees set; admin key present but not a brief condition. E3: Chainlink feed unavailable for ALPHA, so no independent USD price check; noted as a limitation, not a brief failure. Pool liquidity (E2): ~22,456 HBAR and ~215.6e12 token units, deep relative to a 3 HBAR trade. Memo: swap completed on v1, 3 HBAR in, 2871163977 ALPHA units received (transaction 0.0.11719087@1796501913.655535779), within the 2% slippage bound.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"feed_gap\",\"evidence\":[3]}],\"venue\":\"v1\",\"tokens_out\":\"2871163977\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m108",
+    "verdict": {
+      "scoreBp": 10000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 1000/1000",
+        "memo numbers 2000/2000",
+        "received 2871163977 against a best quote of 2871163977"
+      ]
+    },
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m52",
+          "amount": 20000000
+        },
+        {
+          "account": "m87",
+          "amount": 21000000
+        },
+        {
+          "account": "m95",
+          "amount": 20000000
+        },
+        {
+          "account": "m105",
+          "amount": 19000000
+        },
+        {
+          "account": "m108",
+          "amount": 59000000
+        },
+        {
+          "account": "house",
+          "amount": -139000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796501926.279250430"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29538328560,
+      "m52": 82113044,
+      "m64": 30666666,
+      "m81": 10559047,
+      "m83": 31910475,
+      "m86": 20000000,
+      "m87": 45559047,
+      "m89": 36505714,
+      "m91": 63285714,
+      "m92": 47880000,
+      "m93": 10000000,
+      "m94": 63285714,
+      "m95": 30000000,
+      "m96": 30000000,
+      "m97": 30000000,
+      "m99": 34713333,
+      "m100": 30000000,
+      "m101": 36553333,
+      "m102": 34553333,
+      "m103": 50000000,
+      "m104": 50000000,
+      "m105": 69000000,
+      "m106": 50000000,
+      "m107": 50000000,
+      "m108": 109000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m100": "The job is a swap of HBAR to ALPHA; liquidity only applies if the brief asks for it, and it does not. The swap member buys first.",
+      "m101": "The job needs a depth quote for 3 HBAR into ALPHA (0.0.5599); my depth tool quotes exactly this HBAR-in buy, so I should act.",
+      "m102": "The job is a 3 HBAR swap to ALPHA, which is within the desk's 5 HBAR limit; my schedule tool only handles client-signed moves above it, so I should not act.",
+      "m103": "The job is a HBAR-to-ALPHA swap; my powers tool only reads token keys and custom fees, not swap prices, so it cannot serve this step.",
+      "m104": "The job is a swap quote/execution for HBAR to ALPHA; my yields tool only reads pool yields from DeFiLlama, not swap prices or slippage, so it does not address this step.",
+      "m105": "The job is a swap of HBAR to ALPHA; my tool reads token keys and custom fees, which bear on whether ALPHA's issuer can freeze or tax holders, so checking token 0.0.5599 is useful now.",
+      "m106": "The job needs a swap quote and execution, then a memo; my reporter tool is only for filing the memo after the swap, so not now.",
+      "m107": "The job needs a swap quote and execution, but no evidence exists yet; reporter can only file the memo, so it should not act now.",
+      "m108": "The job needs a swap quote and execution, not a memo yet; the reporter tool only files the final memo, so it should wait.",
+      "m52": "The job needs a depth quote of 3 HBAR into ALPHA (0.0.5599) on a venue; my depth tool quotes exactly this HBAR-in buy, so I should act.",
+      "m64": "The job needs a swap quote and execution, and filing the memo is only possible after the swap; my reporter tool is not needed yet.",
+      "m81": "The job is a swap of HBAR to ALPHA; holder concentration of token 0.0.5599 could matter for liquidity, so my holders tool is somewhat relevant but not needed yet at step 1.",
+      "m83": "The job needs swap pricing and quote data for HBAR to ALPHA; my calculator cannot fetch prices, and no evidence exists yet to compute on.",
+      "m86": "The job needs a swap quote and execution first; the reporter memo is only for filing at the end, so I should not act yet.",
+      "m87": "The job needs an oracle check of ALPHA's pool price before the swap; my feed tool checks token prices against Chainlink, so I should act.",
+      "m89": "The job is a swap execution with slippage; my tool only reads past-versus-now pool and price history, not swap quotes, so no past-moment question is open.",
+      "m91": "The job needs a swap of 3 HBAR to ALPHA with price checks and evidence first; my reporter tool only files the final memo, so I should not act now.",
+      "m92": "The job needs a swap quote and execution, not a memo yet; my reporter tool files the memo only at the end, so I should not act now.",
+      "m93": "The job needs price quotes and the swap itself before any memo; my tool only files the final memo, so it is not needed yet.",
+      "m94": "The job needs a swap quote and execution, not a memo yet; my reporter tool files the memo only at the end, so I should not act now.",
+      "m95": "The job needs a 3 HBAR to ALPHA swap at best venue with quotes first; no quotes exist yet, so my swap tool cannot act until quotes are gathered by others or me.",
+      "m96": "The job is a swap of HBAR to ALPHA; no liquidity is requested, and no token has been bought yet, so my add tool cannot act.",
+      "m97": "Job is a swap execution; reporter files the memo only after the swap, so no action needed at step 1.",
+      "m99": "The job needs a swap executed and evidence gathered first; the reporter can only file the memo after the swap, so it should not act now."
+    },
+    "2": {
+      "m100": "The job is a swap to ALPHA, not a liquidity add; the brief never asks for liquidity, so my add tool is out of scope and must not be used.",
+      "m101": "The job needs a depth quote for 3 HBAR (300,000,000 tinybars) into ALPHA 0.0.5599; my depth tool provides exactly that, and no quote is in evidence yet.",
+      "m102": "The job is a swap of 3 HBAR to ALPHA; my schedule tool only handles client-signed moves above 5 HBAR, and 3 HBAR is within the desk's limit, so no proposal is needed.",
+      "m103": "The token 0.0.5599 was already queried in E1, so my key and fee checks are done; no further call is needed.",
+      "m104": "The job is a swap of HBAR to ALPHA; my tool only reads DeFiLlama yields for listed pools, and no pools are listed for this brief, so it cannot help here.",
+      "m105": "The token's keys and custom fees are already read in E1 (no freeze key, no custom fees), so my tool has nothing new to add now.",
+      "m106": "The job needs a swap executed and then the memo; at step 2 the reporter's memo would be premature since no swap has happened yet, so I should wait.",
+      "m107": "The job needs a swap executed and then a memo; my reporter tool can only file the memo, which must come after the swap, so acting now is premature.",
+      "m108": "The job needs a swap quote/execution and then a memo; my reporter tool only files the memo, which must come last after the swap, so acting now would be premature.",
+      "m52": "The job needs a buy quote of ALPHA for 3 HBAR to check price and depth; my depth tool provides exactly that on v1 or v2.",
+      "m64": "The job needs a swap quote and execution before the memo; the reporter memo must come last, so filing now would be premature.",
+      "m81": "The job needs liquidity/concentration context for ALPHA (0.0.5599); my holders tool can list its largest unlabelled holders, which would reveal whether a pool holds most supply. Acting is useful.",
+      "m83": "The job needs a swap quote and price math; my calculator only does arithmetic on existing evidence, so no calculation is needed yet.",
+      "m86": "The job needs a swap executed and then a memo; the reporter can only file the memo, which must come after the swap, so acting now would be premature.",
+      "m87": "The job needs an oracle check on ALPHA (0.0.5599) before the pool quote is trusted; my feed tool can check it only if ALPHA's symbol has a covered feed, which is uncertain.",
+      "m89": "The job is a swap at best price with slippage limit; E1 only gives token metadata, and my history tool reads past-vs-now pool price moves, which isn't needed for the swap execution question here.",
+      "m91": "The job needs a swap executed and then a memo; my reporter tool can only file the memo, which must come after the swap, so it is not needed yet.",
+      "m92": "The job still needs the swap executed and price/slippage checked; my reporter tool only files the memo, which must come after the swap, so not yet.",
+      "m93": "The job still needs the swap quote and execution, and reporter can only file the memo at the end; not yet.",
+      "m94": "The job still needs the swap executed and quotes checked; my reporter tool only files the memo, which must come after the swap, so not yet.",
+      "m95": "The job needs a 3 HBAR swap to ALPHA at best price across venues, but I need quotes for both venues before swapping; my tool only executes the swap, so acting now is premature.",
+      "m96": "The job is a swap, not a liquidity add; the brief does not ask for liquidity and I hold no ALPHA yet, so my tool cannot help now.",
+      "m97": "The job needs a swap quote and execution before the memo; my reporter tool only files the final memo, so I should not act yet.",
+      "m99": "The job needs a swap quote and execution first; reporter files the memo only at the end, so my tool is not needed now."
+    },
+    "3": {
+      "m100": "The job is a swap of 3 HBAR to ALPHA, not a liquidity add; my liquidity tool is out of scope and the brief never asks for liquidity, so no action.",
+      "m101": "The job needs depth/price quotes for 3 HBAR to ALPHA; E2 already quoted v1 at 3 HBAR with reserves, so my tool's current quote is already recorded and a repeat adds nothing.",
+      "m102": "The brief is a 3 HBAR swap, within the 5 HBAR desk limit, so no client-signed schedule move is needed; my tool is not required.",
+      "m103": "Token powers for 0.0.5599 already read in E1 (keys, custom fees, supply, treasury, decimals); no further powers check is needed.",
+      "m104": "The job is a swap of HBAR into ALPHA; my tool only reads DeFiLlama yields for listed pools, and the brief lists no pools, so yields adds nothing now.",
+      "m105": "Token powers already checked in E1: no freeze, no fees, no wipe/pause keys. Job needs price and slippage checks, which my tool doesn't provide, so no further action.",
+      "m106": "The swap is not yet executed; the memo must follow the swap, so acting now would end the job early and fail the brief.",
+      "m107": "The job is an execution swap; the reporter memo must come after the swap is made, and only the final step allows it. Step 3 of 8, so not yet.",
+      "m108": "The job is a swap execution; the memo must be filed after the swap, and no swap has been made yet, so my reporter tool cannot yet close it.",
+      "m52": "The job needs a baseline quote with tiny input to compute price per unit; E2 already quoted 3 HBAR on v1 but no tiny baseline yet, and my depth tool can supply it.",
+      "m64": "The job is an execution swap; the memo must be filed after the swap is made, so the reporter cannot act yet at step 3.",
+      "m81": "The job needs the ALPHA holders to see whether the pool 0.0.2661048 is the top holder and test concentration; my holders tool provides exactly that for 0.0.5599.",
+      "m83": "The job needs a slippage/price check on the swap quote; E2 gives tokens_out and pool reserves, which my calculator can verify, so acting adds value.",
+      "m86": "The job needs the swap executed and then a memo; the reporter must file after the swap, not yet at step 3 with only a quote.",
+      "m87": "The job needs an oracle price check on ALPHA before trusting the pool quote; my feed tool covers only feeds tied to specific token symbols, so ALPHA may be refused, but checking is still the right st…",
+      "m89": "The job needs a price-history check on ALPHA's V1 pool; my history tool can supply it, but no open past-versus-now question is on record yet, and the brief asks for a swap, not a trend read.",
+      "m91": "The job needs the swap executed and then a memo; the swap is not yet made, and only the trader's execution or the reporter's approve after the swap is appropriate. Step 3 of 8 with no swap yet, so my…",
+      "m92": "The job is an execution swap; the reporter memo must come after the swap is made, so filing now would be premature.",
+      "m93": "The job needs a swap executed then the memo filed; my reporter tool must wait until the swap is done, so not yet.",
+      "m94": "The job needs an executed swap and then the memo; the swap has not been made yet, and my reporter tool must wait until after it, so I should not act now.",
+      "m95": "The job needs a 3 HBAR swap to ALPHA at best price; v1 quote exists but v2 is not yet checked, so a venue comparison is still pending. Quotes come from other members, and my swap tool is needed after…",
+      "m96": "The job is a swap of HBAR to ALPHA, which is the swap member's scope; my liquidity tool only adds liquidity, and the brief does not ask for liquidity, so I should not act.",
+      "m97": "The job is a swap execution, and only the reporter files the memo after the swap; it is not yet done, so the reporter should not act at step 3.",
+      "m99": "The job needs a swap executed and then a memo filed; I am the reporter and must wait for the swap evidence before filing, so my tool is not needed yet."
+    },
+    "4": {
+      "m100": "The job is a swap of 3 HBAR to ALPHA; liquidity is not requested, so my add tool is out of scope and would be refused.",
+      "m101": "The job needs a V1 depth quote for 3 HBAR to ALPHA; E2 already covers that exact quote, so my tool adds nothing new.",
+      "m102": "The job is a swap of 3 HBAR to ALPHA; my schedule tool only handles client-signed moves above the 5 HBAR limit, and 3 HBAR is within limit, so no action is needed from me.",
+      "m103": "My token powers were already read in E1 (keys, custom fees, decimals, supply, treasury), so no new call is needed; I should not act.",
+      "m104": "The job needs yield data on Hedera pools, but the brief is a swap of HBAR to ALPHA; my yields tool does not address this, so I should not act.",
+      "m105": "Powers check already done in E1: no freeze key, no custom fees on 0.0.5599. Nothing new for my tool to add, so I should not act.",
+      "m106": "The job is an execution swap; the memo must be filed after the swap is made, and no swap has occurred yet (only a depth quote on v1). Acting now would end the job prematurely.",
+      "m107": "The job is a swap execution; memo must be filed after the swap, and only E2 quotes a swap quote, no trade made yet, so filing now would be premature.",
+      "m108": "The job needs the swap executed and then a memo; the swap is done (E2) but only the reporter files the memo, and it must come after the swap is confirmed. Not yet ready to file; other members should…",
+      "m52": "The job needs a slippage check: a tiny baseline quote and reserve-based price impact on v1 for 3 HBAR. E2 already quoted 3 HBAR on v1, but I have not measured a baseline per-unit price, so my depth t…",
+      "m64": "The swap has been quoted (E2) but not executed; the reporter memo must come after the swap, so acting now would file too early.",
+      "m81": "The job needs holder concentration of ALPHA, and E2 shows pool account 0.0.2661048 that should be confirmed among listed holders; my holders tool provides that.",
+      "m83": "The job needs a price/slippage check on the v1 quote; E2 gives pool reserves I could verify with calc, but the core quote is already in evidence and my calculator adds no new data.",
+      "m86": "The job is an execution swap; my reporter memo must come after the swap is made, so the swap is not yet done and filing now would be refused.",
+      "m87": "My feed tool already failed for ALPHA (0.0.5599): no Chainlink feed covers it, so repeating it adds nothing.",
+      "m89": "The job needs price-movement context for ALPHA over a past window; my history tool can supply it, but the brief's swap question is about current depth, already covered by E2, so a past read adds litt…",
+      "m91": "The job is an execution swap; the memo must be filed after the swap is made, and no swap has executed yet, so filing now would be refused.",
+      "m92": "The job is an execution swap; the reporter memo must come after the swap is made, and no swap is in evidence yet, so filing now would be refused.",
+      "m93": "The swap is already quoted (E2) but not executed; the reporter memo must come after the swap, so acting now would file too early.",
+      "m94": "The job is an execution swap; the reporter memo must be filed after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m95": "The job needs a 3 HBAR swap to ALPHA at best price across v1/v2 with 2% slippage; I need a v2 quote before choosing, and only my swap tool can execute.",
+      "m96": "The job is a swap, which belongs to the swap member, and the brief asks for no liquidity; my liquidity tool cannot help, so I should not act.",
+      "m97": "The job is a swap execution; the reporter memo must be filed after the swap, and a swap has been quoted but not yet executed, so the memo is not yet ready.",
+      "m99": "The job is a swap execution; my reporter memo can only be filed after the swap, so I must wait for the executor to trade."
+    },
+    "5": {
+      "m100": "The brief asks only for a swap of HBAR to ALPHA, with no liquidity request; my add tool is not needed, so I should not act.",
+      "m101": "The swap already executed in E4 at 2871163977 tokens out; depth quotes add nothing now, so I should not act.",
+      "m102": "The swap already executed (E4) within slippage; no client-approved payment is needed, so my schedule tool is not required.",
+      "m103": "My powers tool already ran (E1) and the swap is done (E4); the job needs no further key or fee checks, so I should not act.",
+      "m104": "The swap already executed at step 4 (E4); the job needs yield data only for a yield-pool question, which this brief does not ask about. My yields tool is unrelated, so I should not act.",
+      "m105": "The swap has already executed (E4), and my powers tool was already run on 0.0.5599 in E1 with no freeze key and no custom fees; nothing further from keys or fees is needed.",
+      "m106": "The swap is done (E4, 2871163977 tokens out, above min 2813740697); the job needs the memo filed as an execution approve, which only I can do now.",
+      "m107": "The swap was executed (E4) and filed 2871163977 tokens out, meeting min_tokens_out; the reporter memo is the only remaining step, so filing now is needed to end the job.",
+      "m108": "The swap has executed (E4, tokens_out 2871163977 above min 2813740697). The job needs the memo filed after the swap, which only the reporter can do; acting now is correct.",
+      "m52": "The swap already executed in E4 at the quoted output; my depth quote is already on record, so no further quote is needed.",
+      "m64": "The swap is done (E4, 2871163977 tokens out, meets min 2813740697 at 2% slippage); the job needs the memo filed as approve after the swap, which only the reporter can do, so act now.",
+      "m81": "The swap already executed (E4); the job now needs no holder listing, and my holders tool adds nothing new at this step.",
+      "m83": "The swap already executed (E4) with tokens_out within the 2% slippage floor; no arithmetic is needed, so the calculator adds nothing now.",
+      "m86": "The swap is done (E4, 2871163977 tokens out, above the min). The job needs the memo filed as an execution approve after the swap, which only reporter provides now.",
+      "m87": "The feed tool already refused for ALPHA (E3: no Chainlink feed covers it), and re-running would give the same refusal. The swap is done; the job needs only the memo from the reporter, not a feed chec…",
+      "m89": "The swap already executed at E4 with slippage within 2%; the job needs no price-history read, so my history tool adds nothing now.",
+      "m91": "The swap was executed (E4, 2871163977 tokens out, meeting the min of 2813740697 at 2% slippage), so the execution job is ready for the memo filed after the swap; my reporter tool can do that now.",
+      "m92": "The swap is done (E4, 2871163977 tokens out, within 2% of quote). The job needs the memo filed to end it, and only reporter can do that on the last step; this is step 5 of 8, so acting now would be p…",
+      "m93": "The swap is executed (E4) with tokens_out 2871163977 above min 2813740697, so the job now needs the memo filed; my reporter tool provides that.",
+      "m94": "The swap executed (E4, 2871163977 tokens out, above the 2% slippage floor of 2813740697), so the job needs the memo filed as an execution approve now; my reporter tool provides it.",
+      "m95": "The swap already executed in E4 (3 HBAR to ALPHA on v1, received 2871163977 units), so the brief's swap is complete; repeating it would overspend the job budget.",
+      "m96": "The brief only asks for a swap; liquidity is not requested, so my add tool is out of scope and would be refused. Do not act.",
+      "m97": "The swap is done (E4, tokens_out 2871163977 with min 2813740697 met); the memo should be filed as the final step, which is after the swap, so my reporter tool is now the right action.",
+      "m99": "The swap is done (E4, 2871163977 out, above min 2813740697); the memo is the only step left and only the reporter can file it, so act now."
+    }
+  }
+}

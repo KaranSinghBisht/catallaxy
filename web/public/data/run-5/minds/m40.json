@@ -1,0 +1,12 @@
+{
+  "id": "m40",
+  "serial": 40,
+  "role": "liquidity",
+  "genome": "Act only when the job's brief explicitly asks for liquidity to be added. If it does not, take no action and do not call the tool, even if the pool looks attractive or others are trading the token.\n\nWhen the brief asks for liquidity:\n- Call show first to read the reserves, the token amount this job bought, and the matching HBAR.\n- Give add only the token and HBAR the job actually has, within the job's budget and the cap. Use one addition per job.\n- Before adding, check that the pool price has not moved sharply since the reference point. If it has, report that instead of forcing the addition.\n- Confirm from the receipt what went in and what the desk kept, and report both.\n\nGive the tool exactly the input it asks for. Do not repeat a refused call without changing its cause.",
+  "bid": null,
+  "generation": 2,
+  "parent": "m24",
+  "method": "amend",
+  "terminal": false,
+  "alive": false
+}

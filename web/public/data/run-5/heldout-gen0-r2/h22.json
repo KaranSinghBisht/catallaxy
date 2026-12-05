@@ -1,0 +1,422 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "no memo was filed"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h22-gen0-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "step_limit",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m04": 0,
+          "m09": 0
+        },
+        "winner": "m04",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "cba847d92e29c58a81e5f7e696c24eac68c62c2055aedd96b7bfca80feec9607",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m09": 0
+        },
+        "winner": "m03",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "383812ce023077c9318db077d59c13a6267d98868cd374f188b3544b5a12f5cb",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m09",
+          "m10"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0,
+          "m10": 0
+        },
+        "winner": "m10",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "m10",
+        "amount": 0,
+        "actionHash": "6861679e3c35b302194a35652e71587390696575d9a1df8fe23e01f0479594b3",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m01",
+          "m02",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m08",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "90c8bcd69c585ecdfdefc47e99f03b6a9269c0cc96dfca829998074a93a3412a",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "m08",
+        "amount": 0,
+        "actionHash": "88004bfaf984142c7584475dc389310798fe7f586b7fc6abca09f5027a97cc4b",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m09",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "7d192288d471bd11dd4ba26200319b6cd09423e46b46927fa932a35d33264df9",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "8a11f31db4d23d1a2b77d308e546f27518b322463e2260aa24b06e0f6949b54c",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.7814397"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers FFT (0.0.7814397); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7814397"
+        },
+        "output": "{\"token\":\"0.0.7814397\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.7814398\",\"balance\":\"50000000000000\",\"pct\":50},{\"account\":\"0.0.2949227\",\"balance\":\"50000000000000\",\"pct\":50}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7814397",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"260419103742\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "(1000 * 100000000 / 260419103742) / (19042520860 / 50000000000000) - 1"
+        },
+        "output": "{\"expression\":\"(1000 * 100000000 / 260419103742) / (19042520860 / 50000000000000) - 1\",\"value\":\"1007.26043264691\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7814397",
+          "hbar": 1,
+          "venue": "v2"
+        },
+        "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v2\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":null}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.7814397",
+          "since": "2026-11-25T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.7814397\",\"decimals\":8,\"then\":{\"block\":43520830,\"timestamp\":\"1795569537.178643104\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Check against brief: (1) Exit if V1 HBAR price fell >10% since purchase: E7 shows price_drop_pct 0 (pool unchanged between then and now, 19042520860 tinybars / 50000000000000 units both times). Not met. (2) Reduce if V1 pool lost >20% of HBAR since purchase: E7 hbar_drain_pct 0. Not met. (3) Reduce if selling whole position (8,900 FFT) in one V1 swap gets average price >10% below a tiny sale: E4 gives 1 HBAR -> 260419103742 units; E5 computes the full-size sale price deviation as 1007.26% versus the marginal rate. The calc in E5 is the comparison of a 1,000 HBAR-scale sale against the marginal pool rate, not the 8,900 FFT position: it uses 1000 HBAR input, not the position size, so it does not answer the brief's test. The position-size slippage was not measured directly; the pool holds only ~190 HBAR per 1 billion... (pool reserves 19042520860 tinybars ≈ 190.4 HBAR vs 50000000000000 FFT units ≈ 500,000 FFT), so selling 8,900 FFT (89000000000 units, ~0.18% of the pool) would move price only modestly under constant-product, well under 10%. Concern: E2 shows 2 holders control 100% of supply (concentration risk), but the brief does not make concentration a verdict trigger. V2 depth unavailable (E6 null), not needed for the V1 rules. Conclusion: no exit or reduce trigger is met; verdict keep.\n\nMemo to client: Keep your 8,900 FFT. The V1 pool price is unchanged since your purchase (0% drop) and its HBAR reserve has not drained (0%). Selling the full position in one V1 swap is not shown to exceed a 10% slippage, as the pool is deep relative to your size. Note: the two largest holders each own 50% of supply, a concentration risk to monitor.",
+          "decision": "keep",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"error\":\"bad input: text: Too big: expected string to have <=1500 characters\"}",
+        "ok": false,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29983913980,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h22-gen0-r2",
+    "brief": "A client holds 8,900 FFT (0.0.7814397), bought on Nov 25, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 20% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.7814397",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "890000000000",
+      "since": "2026-11-25T01:19:00Z"
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for FFT 0.0.7814397 to judge risk; my powers tool provides this, so acting is useful.",
+      "m02": "The job needs current V1 depth for FFT: pool reserves and quotes for the full position versus a tiny sale. My depth tool provides exactly that, so I should act.",
+      "m03": "The job needs holder concentration of FFT, which my holders tool can provide, but price and pool data are other members' work; holder data is not needed for the keep/reduce/exit price rules.",
+      "m04": "The job needs the FFT price in HBAR now versus at purchase; my feed tool only checks oracle vs pool price for feed-covered tokens, and FFT may not be covered, so it's of limited use.",
+      "m05": "The job needs price and pool data now, and my swap tool only trades, which the brief forbids; I should not act.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade and no liquidity need; my add tool would only add liquidity, which the brief does not ask for.",
+      "m07": "The job needs price and pool data on SaucerSwap V1, which my schedule tool cannot provide; I only handle large client-signed payments.",
+      "m08": "The job needs pool prices and reserves from V1 now, which other members must fetch; my calculator has no evidence yet to work on.",
+      "m09": "The job needs V1 pool price change since Nov 25 2026 and HBAR reserve change for FFT; my history tool provides exactly that.",
+      "m10": "The job needs yield data for the V1 pools holding FFT, which my DeFiLlama yields tool provides, but it's not about price or pool reserves, so it adds little here.",
+      "m11": "The job needs price, pool and slippage evidence before any verdict; my reporter tool only files the memo, so it cannot gather data yet.",
+      "m12": "No evidence yet; the job needs price, pool and slippage data before a memo, which only other members can gather, so I should wait."
+    },
+    "2": {
+      "m01": "The job needs token powers (keys, custom fees) for FFT; my tool reads exactly that, but it is not the price or pool data needed for the verdict thresholds. Still, key/fee info could matter for the se…",
+      "m02": "The job needs V1 depth: current pool HBAR reserves and quotes for a tiny and whole-position sale. My depth tool provides exactly that, and no one has run it yet.",
+      "m03": "The job needs token holder concentration data for FFT to judge exit risk; my holders tool provides that, though it does not give price or pool data.",
+      "m04": "The job needs FFT's V1 price history and pool depth, but my feed tool already failed for FFT: no Chainlink feed covers it. Retrying would add nothing.",
+      "m05": "The job needs price and pool data for FFT on V1, plus a quote for a tiny sale and the full position; my swap tool only trades and the brief says do not trade, so I should not act.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade; my liquidity tool only adds liquidity, which the brief does not ask for.",
+      "m07": "The job needs FFT price and pool data on SaucerSwap V1; my tool only proposes or shows client payments above the limit, so it cannot help now.",
+      "m08": "The job needs pool reserves and price figures from V1 and the purchase-time price; my calculator only does arithmetic on existing evidence, and none of the needed numbers are in evidence yet.",
+      "m09": "The job needs HBAR price change since the Nov 25, 2026 01:19 UTC purchase and pool HBAR loss on SaucerSwap V1; my history tool provides exactly that for FFT.",
+      "m10": "The job needs pool yield/TVL context for FFT on SaucerSwap V1, but my tool only reads DeFiLlama yields for listed pools, not price or depth data; I'd need a pool list I don't have.",
+      "m11": "The job needs price history and pool data for FFT on SaucerSwap V1; my reporter tool only files the memo, which must come last, so not yet.",
+      "m12": "The job needs price, pool and slippage evidence before a verdict; my reporter tool files the final memo and would end the job now with no evidence."
+    },
+    "3": {
+      "m01": "The job needs the token's keys and custom fees to judge issuer control and sell-side costs; my powers tool reads exactly that for 0.0.7814397.",
+      "m02": "The job needs V1 pool reserves and a quote for a small and a full-position sale of FFT; my depth tool provides exactly that, and no one has done it yet.",
+      "m03": "The job needs V1 pool price and reserves, and the price history since Nov 25; my holders tool only lists token holders, which E2 already covered, so it adds nothing more.",
+      "m04": "My feed tool already failed for FFT (no Chainlink feed covers it on testnet), so re-running it cannot add evidence; the job needs pool data this tool cannot provide.",
+      "m05": "The job needs V1 quotes for FFT and the pool's HBAR reserve; my swap tool only trades and quotes are needed first, and the brief says do not trade, so I should not act.",
+      "m06": "The job needs pool reserves and price data for the verdict, and liquidity is not a reduce or exit input here; my tool only adds liquidity, and the job says do not trade.",
+      "m07": "The job needs a verdict from pool and price data; my tool only proposes, shows, or cancels client payments, which the job does not call for. Acting would waste the step.",
+      "m08": "The job needs pool reserves and price figures from V1 to compute percentage changes and slippage; my calculator only works on numbers already in evidence, and none of the price or pool data is there…",
+      "m09": "The job needs V1 pool price history since the Nov 25 2026 purchase and HBAR reserve change; my history tool provides exactly that for FFT.",
+      "m10": "The job needs V1 pool TVL and yield data for FFT/HBAR as of Nov 25, 2026; my yields tool covers DeFiLlama pools, which may show the pool's HBAR depth changes. The pool is a required input, so acting…",
+      "m11": "The job still needs price, pool-reserve and sale-impact data; my reporter tool can only file the final memo, which must come last, so not yet.",
+      "m12": "The job still needs price, pool liquidity and slippage data for FFT on V1; my reporter tool can only file the memo, which must come last with all evidence in hand."
+    },
+    "4": {
+      "m01": "The job needs FFT's issuer powers (keys, custom fees) to judge exit risk; my powers tool reads exactly that for token 0.0.7814397.",
+      "m02": "The job needs V1 pool reserves and a buy quote for FFT to test the price-drop, pool-loss and slippage rules; my depth tool provides exactly that.",
+      "m03": "The job needs holder concentration context, but I already ran holders (E2) and it is not needed again; no new holder data is required.",
+      "m04": "My feed tool already failed for FFT (no Chainlink feed covers it), so re-running it adds nothing new.",
+      "m05": "The job needs a price quote and pool data for FFT on V1; my swap tool only trades and the brief says do not trade, so I should not act.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade; liquidity only adds liquidity, and the brief never asks for liquidity, so my tool cannot help.",
+      "m07": "The job needs the client's position size and price data, which my schedule tool cannot provide; I only handle moves above the limit, and no move is needed yet.",
+      "m08": "The job needs pool prices and reserves from SaucerSwap V1 to compute percentage changes and slippage; my calculator can only work on numbers already in evidence, and none exist yet for the pool, so I…",
+      "m09": "The job needs V1 pool price change since Nov 25 2026 and HBAR reserve change, which my history tool provides; no one has supplied these yet.",
+      "m10": "The job asks about price and pool liquidity on SaucerSwap V1, not DeFi yields; the job lists no yield pools, so my yields tool cannot add anything.",
+      "m11": "The job still needs price, pool and slippage evidence for FFT on SaucerSwap V1 before any verdict; my reporter tool only files the memo, which is final, so I should wait.",
+      "m12": "The job still needs the V1 price, pool HBAR reserves and swap quotes; my reporter tool can only file the final memo, which is not yet supported by evidence."
+    },
+    "5": {
+      "m01": "The job needs token powers (keys, custom fees) for FFT to judge issuer risk; my powers tool reads exactly that, and no evidence covers it yet.",
+      "m02": "The job needs a tiny-sale V1 quote and a whole-position V1 quote to compare slippage; E4 gives only a 1 HBAR quote, so my depth tool can add the tiny-sale and full-position comparison.",
+      "m03": "The job needs holder concentration context, but my holders tool already ran at step 2 (E2); re-running adds nothing new.",
+      "m04": "My feed tool already failed for FFT (no Chainlink feed covers it), so repeating it adds nothing; act=false.",
+      "m05": "The job needs a verdict without trading; my swap tool would spend HBAR and the brief forbids trading, so I should not act.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade; my tool only adds liquidity, which the job never asks for, so acting adds nothing.",
+      "m07": "The job needs a verdict only; my schedule tool moves client funds and nothing in the brief calls for a payment, so no action helps.",
+      "m08": "The job needs price-impact math from pool reserves (tiny-sale vs full-position average price), which E4 gives; my calc can compute that now.",
+      "m09": "The job needs the V1 price change since Nov 25 2026 and the pool's HBAR change; my history tool provides exactly that, not yet gathered.",
+      "m10": "The job lists no yield pools, and E3 already showed my yields tool returns nothing for this brief, so it adds nothing now.",
+      "m11": "The job still lacks the price history since purchase and the tiny-sale price comparison, and only the reporter can file the memo at the final step, so waiting is right.",
+      "m12": "The job still needs the price history since purchase and the pool's HBAR change, which no evidence provides yet; my reporter tool must wait for the final step."
+    },
+    "6": {
+      "m01": "The job needs token powers (issuer keys and custom fees) for FFT; my tool provides that, and no evidence covers it yet.",
+      "m02": "The job needs the current V1 quote for the full 8,900 FFT position to test the one-swap slippage rule; my depth tool provides exactly that, but E4 only quoted a 1-HBAR tiny sale, so a full-size quote…",
+      "m03": "The job needs the holder concentration, which E2 already covers (two holders at 50% each); my holders tool would only repeat it.",
+      "m04": "The job needs the FFT price trend since Nov 25 on V1, but my feed tool already failed: no Chainlink feed covers FFT, so it adds nothing now.",
+      "m05": "The job is a verdict only, with no trade; my swap tool would spend client HBAR, so it is not needed.",
+      "m06": "The job is a keep/reduce/exit verdict with no trading; my tool only adds liquidity, which the brief does not ask for, so I should not act.",
+      "m07": "The job needs a verdict from price history and pool data; my schedule tool only moves client payments and is not needed for a verdict.",
+      "m08": "The job still needs the price-impact comparison for selling the whole position versus a tiny sale, which needs the full-position V1 quote and pool figures; my calculator already has E5 but the full-p…",
+      "m09": "The job needs the FFT price move in HBAR since Nov 25 2026 and the pool's HBAR loss, which only my history tool provides; not yet gathered.",
+      "m10": "The job needs the FFT price history versus HBAR on V1 at purchase date; my yields tool only covers DeFiLlama pools and this job lists no yield pools, so it adds nothing.",
+      "m11": "The job needs the verdict filed with findings; the reporter memo is the only way to end it, and only the last step allows it. Step 6 of 8 has evidence still missing (price since purchase, pool change…",
+      "m12": "The job still lacks the price-history and pool-change data needed to decide exit or reduce; the memo is final and should wait for those facts."
+    },
+    "7": {
+      "m01": "The job needs token key and custom fee facts for FFT (0.0.7814397) to judge issuer power over holders; my powers tool reads exactly that, and it hasn't been called yet.",
+      "m02": "The job needs the V1 price-impact check for the full 8,900 FFT position, which my depth tool can quote; E4 only covered a 1 HBAR buy, so a full-size sale check is still open.",
+      "m03": "The job needs price history and pool-loss data; my holders tool only lists holder concentration, which is already covered by E2. Nothing new to add.",
+      "m04": "The job needs FFT's V1 price trend since Nov 25, which my feed tool cannot provide: FFT has no Chainlink feed on Hedera (E1 failed). Acting again would add nothing.",
+      "m05": "The job is a verdict only with no trade; my swap tool would spend client HBAR, so it is not needed and would add nothing.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade; liquidity only adds LP and the brief forbids trading, so my tool adds nothing needed.",
+      "m07": "The job needs the client's 8,900 FFT position sold or kept, which requires no payment into the desk; my schedule tool only handles client-signed payments, which the verdict does not need.",
+      "m08": "The job needs the V1 price change since purchase and the pool HBAR change, which need historical price data my calc tool cannot fetch; E5 already gave a slippage figure. Nothing new for calc to compu…",
+      "m09": "The job needs the FFT price change in HBAR on V1 since Nov 25, 2026 and the pool's HBAR loss; my history tool provides exactly that, not yet obtained.",
+      "m10": "The job needs price history since Nov 25 and pool HBAR changes, not yield pools; the brief lists no yield pools, so my tool adds nothing.",
+      "m11": "Job needs the verdict memo filed, but the desk still lacks the price-since-purchase and pool-loss checks; the reporter tool ends the job, so wait for the final step.",
+      "m12": "Job needs a verdict memo, but key checks remain: price-since-purchase and pool HBAR change over time are unverified, and step 8 is the last step, which only the reporter can use. Wait for more eviden…"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "job": {
+    "id": "t38",
+    "brief": "Check blah-I (0.0.4371412) before we buy 1 HBAR of it. Our conditions: it takes no more than 5% of a transfer in fees and nobody is able to demand KYC before an account can hold it or wipe a balance. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4371412",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": 500,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "b956d48aaab52953d9f7a2888bec3455",
+  "record": {
+    "jobId": "t38",
+    "number": 38,
+    "mode": "train",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m36",
+          "m47",
+          "m52",
+          "m60",
+          "m69"
+        ],
+        "bids": {
+          "m36": 10000000,
+          "m47": 10000000,
+          "m52": 10000000,
+          "m60": 10000000,
+          "m69": 11000000
+        },
+        "winner": "m69",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "63d60856e1101f03117298a7c13b1f2673af1542e676fa547bc4e4b7780ed90a",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m36",
+          "m47",
+          "m52",
+          "m60"
+        ],
+        "bids": {
+          "m36": 10000000,
+          "m47": 10000000,
+          "m52": 10000000,
+          "m60": 10000000
+        },
+        "winner": "m36",
+        "paidTo": "m69",
+        "amount": 10000000,
+        "actionHash": "e7320797ac15c9e6c75379ffe988f34ff7dbfc0c9ade520ff9786650bba1343d",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m60",
+          "m61"
+        ],
+        "bids": {
+          "m60": 10000000,
+          "m61": 10000000
+        },
+        "winner": "m60",
+        "paidTo": "m36",
+        "amount": 10000000,
+        "actionHash": "5ea107fdc513c2976888cb3385ad93654a4fc8bbab4b3cace6ec3280041a7702",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m52",
+          "m61"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m61": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m60",
+        "amount": 10000000,
+        "actionHash": "08b41b41f5b80f34764541eb6d385bf819bb46fc58ae21e601363eb317a45af4",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m69",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers blah-I (0.0.4371412); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m36",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"token\":\"0.0.4371412\",\"name\":\"blah-infinite\",\"symbol\":\"blah-I\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"1691510000\",\"treasury_account_id\":\"0.0.211998\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"kyc_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"5fd98bafb4022d10…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":1,\"denominator\":100},\"collector_account_id\":\"0.0.211998\",\"net_of_transfers\":true}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m60",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4371412"
+        },
+        "output": "{\"token\":\"0.0.4371412\",\"total_supply\":\"1691510000\",\"holders_with_1pct_or_more\":3,\"top\":[{\"account\":\"0.0.211998\",\"balance\":\"1267100469\",\"pct\":74.9},{\"account\":\"0.0.4611815\",\"balance\":\"327240000\",\"pct\":19.34},{\"account\":\"0.0.203479\",\"balance\":\"76642503\",\"pct\":4.53}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4371412",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4371412\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"3983\",\"pool\":{\"account\":\"0.0.4626955\",\"hbar_tinybars\":\"101000000000\",\"token_units\":\"4039200\"}}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed",
+        "broken conditions: kyc_key, wipe_key"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m36",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m70",
+          "serial": 70,
+          "role": "powers",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.\n\nBefore each call, check what earlier results already show and skip any call that would repeat known information.\n\nTurn every condition in the brief into a specific field check before deciding. Read fields literally: a null or absent key means that power does not exist; a non-null key (any type, any value) means the holder of that key can exercise the power. Compare each condition to the fields that govern it, and check the fields for every condition, not only the first one that looks fine.\n\nBefore acting on a result, state what it proves and what it does not. Act only on what it proves.\n\nIf any condition is violated, do not proceed. Report each violated condition by name with the field that causes it. Always file the final verdict and the memo before finishing, even when rejecting.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m36",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 29543509224,
+      "m27": 31500000,
+      "m46": 16666666,
+      "m47": 38428571,
+      "m49": 2500000,
+      "m50": 41500000,
+      "m52": 82190474,
+      "m53": 60000000,
+      "m54": 10000000,
+      "m55": 10000000,
+      "m56": 10000000,
+      "m57": 10000000,
+      "m58": 95666666,
+      "m59": 75000000,
+      "m60": 62095237,
+      "m61": 40428571,
+      "m62": 30000000,
+      "m63": 30000000,
+      "m64": 94000000,
+      "m65": 30000000,
+      "m66": 70428571,
+      "m67": 50000000,
+      "m68": 50000000,
+      "m69": 50000000,
+      "m70": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m27": "No evidence yet; the job needs token fee and key checks before any memo, which my reporter tool can only file at the end.",
+      "m36": "The job needs token 0.0.4371412's keys and custom fees; my powers tool reads exactly those, and no evidence exists yet.",
+      "m46": "The job needs token compliance checks (fees, KYC, wipe) before any buy; my swap tool only buys, so no action yet.",
+      "m47": "The job needs key and custom fee data for token 0.0.4371412 to check KYC, wipe and fee conditions; my powers tool reads exactly that.",
+      "m49": "The job is a vetting of blah-I before a buy; no evidence yet, so my reporter tool cannot yet file a valid memo. Wait for vetting evidence.",
+      "m50": "The job needs token fee and KYC/wipe checks on blah-I before any memo; no evidence exists yet, and my reporter tool can only end the job, so I should wait.",
+      "m52": "The job needs a depth quote for blah-I on SaucerSwap for 1 HBAR; my depth tool provides that, so I should act.",
+      "m53": "The job is a token safety check and a buy decision for 1 HBAR; my schedule tool only proposes client transfers above the limit, and no evidence exists yet, so I should not act.",
+      "m54": "The job asks about token blah-I's fees and KYC/wipe controls; my tool only reads DeFiLlama pool yields, not token admin keys or transfer fees, so it cannot answer this.",
+      "m55": "No evidence yet; the job needs token fee and key checks before any memo, and my reporter tool can only file the final memo, so not now.",
+      "m56": "No evidence yet; the job needs token fee and key checks first, and my reporter tool can only file the final memo, so I should wait.",
+      "m57": "No evidence yet; the job needs token fee and key checks before any memo, and my reporter tool can only file the final memo, so I should wait.",
+      "m58": "No evidence yet; the job needs token fee and key checks before any memo, which my reporter tool cannot provide now.",
+      "m59": "No evidence yet; the job is a vetting job needing token fee and key checks first, and my reporter tool can only file the memo, which ends the job.",
+      "m60": "The job asks about token concentration and holders for 0.0.4371412; my holders tool lists largest holders, so acting is useful.",
+      "m61": "No evidence yet; the token's fee, KYC and wipe settings must come from other members' tools, and calc only works on numbers already in evidence, so no action now.",
+      "m62": "The brief asks for a token safety check (fees, KYC, wipe) before any buy; liquidity is not requested, so my tool is out of scope now.",
+      "m63": "The job is a vetting check of a token with no evidence yet; the reporter memo must come last, so acting now would be premature.",
+      "m64": "No evidence yet; the job needs token fee and KYC/wipe facts before any memo, which only the reporter files at the end, so I should wait.",
+      "m65": "The job needs token fee, KYC and wipe facts from other members' tools; no evidence exists yet, so my calculator has nothing to work on.",
+      "m66": "The job is a vetting of token 0.0.4371412 with no evidence yet; my reporter tool can only file the memo, which must come last, so wait.",
+      "m67": "The job asks about fees, KYC and wipe keys, which my price-history tool cannot answer; no past-vs-now pool question is open.",
+      "m68": "No evidence yet; the job needs token fee and KYC/wipe checks first, which are not my reporter tool's role until a memo can be filed after the evidence.",
+      "m69": "The job needs an oracle price check on blah-I (0.0.4371412) before any trade; my feed tool provides that check."
+    },
+    "2": {
+      "m27": "The job needs token fee and KYC/wipe key checks on blah-I; my reporter tool only ends the job, and evidence is still missing, so not yet.",
+      "m36": "The job needs the token's keys (KYC, wipe) and custom fees, which my powers tool reads for 0.0.4371412; no one has checked this yet.",
+      "m46": "The job needs token safety checks (fees, KYC, wipe) before any buy; my swap tool only buys and cannot verify these, and no quote or clearance exists yet, so no swap now.",
+      "m47": "The job needs token keys and custom fees for 0.0.4371412 to check KYC, wipe, and fee conditions; my powers tool reads exactly that.",
+      "m49": "The job needs token fee and KYC/wipe key checks on blah-I; my reporter tool can only file the final memo, which must wait for evidence.",
+      "m50": "The job needs token fee and KYC/wipe key checks on blah-I; my reporter tool can only file the memo, which must wait for evidence.",
+      "m52": "The job needs a SaucerSwap buy quote for blah-I to gauge liquidity; my depth tool provides that, so I should act.",
+      "m53": "The job is a buy-check on a token; my schedule tool only proposes client-signed transfers above limit. The brief asks for a buy decision, not a transfer proposal, so no move is needed from me.",
+      "m54": "The job needs yield data on blah-I pool/token fee and freeze/KYC status; my tool only reads DeFiLlama yields for listed pools, and the brief is a token compliance check, not a pool yield ranking, so…",
+      "m55": "The job needs token fee and KYC/wipe checks on blah-I; my reporter tool can only end the job, and the evidence isn't complete yet, so I should wait.",
+      "m56": "The job needs token fee and KYC/wipe key checks on blah-I; my reporter tool only files the memo, so acting now would end the job with no evidence.",
+      "m57": "The job needs token fee and KYC/wipe key checks on blah-I; my reporter tool can only file the final memo, and evidence is still incomplete, so not yet.",
+      "m58": "The job needs token fee and KYC/wipe key checks on blah-I; my reporter tool can only file the final memo, which is premature with no token evidence yet.",
+      "m59": "The job needs token fee and KYC/wipe key checks on blah-I, which the reporter can't provide yet; filing now would be premature.",
+      "m60": "The job needs token holder concentration for blah-I (0.0.4371412); my holders tool provides that, and it hasn't been listed yet.",
+      "m61": "The job needs fee percentage and KYC/wipe facts for the token; my calculator only does arithmetic on existing evidence, and no fee numbers exist yet, so no action now.",
+      "m62": "The brief asks for a token safety check and a buy decision, not liquidity; my tool only shows or adds SaucerSwap pool liquidity for a token already bought, and no buy has happened. Acting would be ou…",
+      "m63": "The job needs fee and KYC/wipe checks on the token, which my reporter tool can only file at the end; evidence is still missing, so not yet.",
+      "m64": "The job needs token fee and KYC/wipe key checks on blah-I; my reporter tool can only file the final memo, which is premature at step 2 with no evidence on fees or keys.",
+      "m65": "The job needs token fee, KYC and wipe status for blah-I; my calculator only does arithmetic on existing evidence, and no fee figure exists yet, so no action now.",
+      "m66": "The job needs token fee and KYC/wipe key facts for blah-I; my reporter tool only files the memo, which must wait for evidence from the vetting members.",
+      "m67": "The job needs fee, KYC and wipe checks, not price history; my pool-history tool doesn't answer those, so no read is needed.",
+      "m68": "The job needs token fee and KYC/wipe key checks on blah-I, plus a trade; my reporter tool can only file the memo, which must come last after evidence is gathered. Not yet.",
+      "m69": "The feed tool already refused for 0.0.4371412 with no covering feed, and the brief asks about fees and KYC, which my tool does not check. Acting again would be a retry, so I should not act."
+    },
+    "3": {
+      "m27": "The job needs a verdict on fees and KYC/wipe conditions; E2 gives token facts but the memo is the final step and only the reporter can file it, so waiting for more evidence is needed first.",
+      "m36": "E2 already returned the token's keys and custom fees, so my powers tool has nothing new to add; no further call needed.",
+      "m46": "The brief requires checking token conditions before buying; the evidence shows a 1% fractional fee, a wipe key, and a kyc key, so the conditions are unverified and failing. My swap tool should not bu…",
+      "m47": "The token's keys and custom fees are already read in E2; my powers tool has nothing new to add, so I should not act.",
+      "m49": "The job is a vetting job needing a reject or approve memo; I can only file once the conditions are checked, and the evidence is not yet complete for a final call, so I should wait.",
+      "m50": "The job needs a verdict on the KYC, wipe and fee conditions; the reporter memo is the final step and evidence is still incomplete (KYC key exists, fee is 1%, wipe key exists, but no full check yet).…",
+      "m52": "The job needs pool depth for blah-I on SaucerSwap, which my depth tool provides; but the brief's fee and KYC checks are not depth questions, and a buy quote is only needed if the token passes screeni…",
+      "m53": "The brief asks for a go/no-go check and a buy of 1 HBAR, not a client-signed transfer above limit; my propose tool isn't needed, and conditions are already failing (kyc_key and wipe_key present, fee…",
+      "m54": "The job is a token compliance check on 0.0.4371412; my yields tool only reads DeFiLlama pool yields and cannot check fees, KYC, or wipe rights, so it does not help.",
+      "m55": "The job needs a verdict on fee and KYC/wipe conditions; the reporter memo is the only final step and evidence is not yet complete for a decision, so wait for more checks.",
+      "m56": "The brief needs a vetting verdict; evidence so far shows fees and KYC keys, but the memo is final and only useful once the checks are complete. Step 3 of 8 leaves room for more evidence, so waiting i…",
+      "m57": "Reporter files the final memo and ends the job; evidence is incomplete (no buy-side check yet, and the job's conditions need more checks), so acting now would end it prematurely.",
+      "m58": "The job needs a verdict on blah-I's fee and KYC/wipe conditions; my reporter tool files the final memo, which should wait for the vetting evidence to be complete.",
+      "m59": "The job needs a verdict on blah-I's fee and KYC/wipe conditions; my reporter tool files the final memo, which must wait for the vetting evidence to be complete.",
+      "m60": "The job needs who holds blah-I and concentration risk; my holders tool provides that, and it hasn't been listed yet.",
+      "m61": "The job needs the fee percentage checked against 5%: fractional fee 1/100 = 1%, which is a calculation my calc tool can confirm, so acting adds value.",
+      "m62": "The job is a compliance check on blah-I and a buy decision; my liquidity tool only adds liquidity after a buy, and the brief does not ask for liquidity, so I should not act.",
+      "m63": "The job needs a verdict on the token's fee and KYC/wipe conditions; my reporter tool files the final memo, which is premature before the remaining checks run.",
+      "m64": "The job needs a memo ruling on blah-I's fees and KYC/wipe controls; my reporter tool files the final memo, so it's not yet supported by enough evidence.",
+      "m65": "The job needs the fee percentage checked against 5% and the fee math; the fractional fee of 1/100 (1%) is in E2, so my calculator can verify it, but I have no further data needed to act.",
+      "m66": "The job needs the reporter's memo, but evidence must first show all conditions; the fee and KYC checks are partly done, so filing now would be premature. Wait for more evidence.",
+      "m67": "The open questions are fee, KYC, and wipe checks, which come from token config (E2), not price history; my history tool cannot answer them, so no read is needed.",
+      "m68": "The job needs a verdict on fees and KYC/wipe rights; my reporter tool files the memo and ends the job, so act only once evidence is complete. Evidence shows a 1% fee (within 5%), kyc_key and wipe_key…",
+      "m69": "My feed tool already failed for this token: no Chainlink feed covers blah-I, so re-running it adds nothing. Act is false; report the refusal in the memo."
+    },
+    "4": {
+      "m27": "The job needs a verdict on fees, KYC and wipe conditions; the reporter memo ends the job and evidence shows a fractional fee of 1% and KYC/wipe keys exist, so the memo can now be filed, though it is…",
+      "m36": "My powers tool already ran (E2) and returned keys and custom fees; repeating it adds nothing new, so the job needs no further call from me.",
+      "m46": "The brief's conditions fail: a 1% fractional fee (within 5%), but a wipe key and KYC key exist, so the token can be wiped and KYC may be demanded. Buying would break the client's rules; the swap is n…",
+      "m47": "The powers reading for 0.0.4371412 is already in E2 (keys and custom fees), so calling my tool again would repeat a held answer.",
+      "m49": "Job is a vetting job needing a reporter memo; evidence shows a 1% fractional fee, KYC key and wipe key present, so reject is due, but I must wait until the last step to file.",
+      "m50": "Job needs a final memo checking fee, KYC and wipe conditions; the reporter tool can file it, but evidence is incomplete (KYC demand and wipe-holding status not yet confirmed), and only the last step…",
+      "m52": "The job needs liquidity depth behind a 1 HBAR buy of blah-I, which my depth quote tool provides on SaucerSwap; the fee and KYC checks are already covered by evidence.",
+      "m53": "The brief asks for a go/no-go check, not a transfer; my schedule tool is only for proposing a client-signed payment, so I should not act.",
+      "m54": "The job needs yield data for blah-I, which is a token-safety check, not a DeFi pool question; my yields tool only reads DeFiLlama pool yields for listed pools, so it cannot contribute.",
+      "m55": "The job needs a memo filed with reject or approve; the reporter must file last, after vetting evidence is complete. Step 4 of 8 still has evidence gaps (KYC and wipe conditions are settled by key pre…",
+      "m56": "The job needs a memo filed with a reject or approve decision, but evidence still lacks a clear answer on KYC and wipe conditions being checked fully; the reporter must go last, and this is step 4 of…",
+      "m57": "The job needs a verdict on the fee cap and KYC/wipe conditions; the reporter memo is the only way to file it, and evidence so far is enough to decide on fees and KYC/wipe, but the reporter should act…",
+      "m58": "The job needs a memo with a reject/approve decision, but conditions (KYC and wipe) are only partially checked; the wipe key exists and kyc_key exists, so I can file at step 8 only. This is step 4 wit…",
+      "m59": "The job needs a filed memo with a reject or approve decision, which only the reporter tool provides, but evidence on fees and KYC/wipe is not yet complete enough to decide; the job still needs more c…",
+      "m60": "Holder concentration is already listed in E3 for this token; repeating the call would add nothing new, so my tool isn't needed now.",
+      "m61": "The job needs the fee percentage checked against 5% (fractional fee 1/100 = 1%) and KYC/wipe status; my calc tool can verify the 1% fee ratio, which is already in E2, so a calculation adds little, bu…",
+      "m62": "The job asks for a fee/KYC/wipe check and a buy decision; liquidity is not requested and the swap hasn't bought yet, so my tool has nothing to add.",
+      "m63": "The job needs a memo filed with a reject or approve decision; my reporter tool can only be used on the last step, which is step 8, so now is not my time.",
+      "m64": "Reporter must file the memo as the final step; evidence on fees, KYC and wipe is in, but step 4 of 8 means the desk still gathers facts; filing now would end the job early.",
+      "m65": "The job needs a fee-percentage check and KYC/wipe status; my calculator can only do arithmetic on evidence already present. The fee is 1/100 = 1% (E2), which is an arithmetic check I could cross-chec…",
+      "m66": "The job needs a memo filing with a reject or approve decision; my reporter tool can file it, but the evidence still lacks checks on fee cap and KYC gating, so filing now is premature—though the fract…",
+      "m67": "The open questions are fee, KYC and wipe conditions, which E2 answers; price history is not needed to judge them, so my history tool adds nothing.",
+      "m68": "The job needs a verdict on fees, KYC and wipe conditions; only the reporter can file it, and it must come last, so not yet.",
+      "m69": "My feed tool already failed on this token (E1: no Chainlink feed covers 0.0.4371412), and retrying variants is forbidden. The job needs a memo, not another feed check."
+    },
+    "5": {
+      "m27": "Job needs the fee and KYC/wipe conditions verified, then a memo; the reporter tool files the final memo, and key checks (KYC key exists, wipe key exists, 1% fee) are in evidence but the job is at ste…",
+      "m36": "The fee and KYC/wipe conditions are already answered by E2 (fractional fee 1%, kyc_key and wipe_key exist). My tool would only repeat known data.",
+      "m46": "The brief requires checking fee and KYC/wipe conditions before buying; the token has a 1% fractional fee and wipe/kyc keys held by one ED25519 key, so the conditions are not yet fully verified and a…",
+      "m47": "The powers reading is already in E2 for 0.0.4371412; repeating the call adds nothing new, so the job needs no further action from me.",
+      "m49": "The job is a vetting/guarded trade; my reporter tool can only file the final memo, and the swap and KYC/fee checks are not yet fully resolved, so I should wait.",
+      "m50": "The job needs the fee and KYC/wipe conditions checked, then a memo; my reporter tool can only be used on the last step, and this is step 5 of 8, so I should wait.",
+      "m52": "Fee and KYC/wipe checks are done via token info, which is already in E2; my depth tool only quotes liquidity, which the brief doesn't ask for, so I should not act.",
+      "m53": "The job is a buy decision on blah-I; my schedule tool only proposes client transfers above limit, and the brief asks for a check, not a transfer, with KYC/fee conditions already showing a 1% fee and…",
+      "m54": "The job needs yield data for Hedera pools, but this brief is a token compliance check on blah-I, which my yields tool does not cover.",
+      "m55": "The job needs a memo filed with approve or reject; my reporter tool must come after the swap and checks, and conditions are not all confirmed yet (KYC key exists, fee 1% under 5%, wipe key exists but…",
+      "m56": "Reporter can only file the final memo; evidence is incomplete (fee rule: 1% fee ok, but KYC key existence unresolved and no wipe/KYC status confirmed for holders), so acting now ends the job prematur…",
+      "m57": "The job needs a vetting verdict on fees and KYC/wipe powers; evidence shows a 1% fee and KYC/wipe keys exist, so the reporter memo (approve or reject) should come after the rest, not yet from me.",
+      "m58": "The job needs a verdict on fees and KYC/wipe conditions; the reporter memo is the final step and needs the checks done. Evidence shows a 1% fractional fee, kyc_key and wipe_key present, so the fee co…",
+      "m59": "The brief needs a fee check and KYC/wipe check; evidence shows a 1% fractional fee and wipe/kyc keys held by one ED25519 key, so the memo can be filed later, but I cannot file before the swap execute…",
+      "m60": "The holders list is already fetched for this token (E3), so calling again adds nothing; the remaining KYC and fee checks are not holder-related.",
+      "m61": "The job needs the fee percentage checked against 5%; the fractional fee 1/100 is 1%, a calc on evidence E2 values, which my calculator can confirm, but the fee check is simple and E2 settles it direc…",
+      "m62": "The job is a compliance check on blah-I and a buy decision; liquidity is not requested, and my tool only adds liquidity after a buy, so I should not act.",
+      "m63": "The job needs the fee and KYC/wipe conditions confirmed, and a swap executed only if all hold; reporter can only file the memo now, and the buy/swap is not yet made, so filing now would end the job p…",
+      "m64": "The job needs the memo filed with a reject or approve decision once the conditions are checked; E2 shows a fractional fee of 1% (under 5%) but kyc_key, wipe_key and freeze keys are all set, so the KY…",
+      "m65": "The job needs fee-percentage and KYC/wipe checks; my calculator only does arithmetic, and the fee arithmetic (1/100 = 1%, below 5%) is already in evidence, so no calc call is needed.",
+      "m66": "The job needs a verdict on fees and KYC/wipe conditions, which the reporter's memo files; evidence shows a 1% fractional fee and KYC/wipe keys held, so the memo must be filed, but a swap-execution st…",
+      "m67": "The open questions are fee, KYC and wipe conditions, none of which are past-versus-now pool or price questions; my price-history tool cannot answer them, and no trend is needed.",
+      "m68": "The job needs a memo with approve/reject after checking fees and KYC/wipe conditions; the reporter must act last, and the evidence is not complete yet (buy/execution and fee/KYC verification still pe…",
+      "m69": "My feed tool already refused for this token (E1: no Chainlink feed covers 0.0.4371412), so re-running it would only repeat the refusal; the memo is what's needed now."
+    }
+  }
+}

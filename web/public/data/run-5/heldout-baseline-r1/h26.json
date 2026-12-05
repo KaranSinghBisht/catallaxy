@@ -1,0 +1,103 @@
+{
+  "verdict": {
+    "notes": [
+      "wrong decision: the right one was approve"
+    ],
+    "scoreBp": 0
+  },
+  "brief": "The client is about to sign a 40 HBAR move into GGHF (0.0.5409077). Check it first: keep it only if it takes no more than 0.5% of a transfer in fees, no account other than that pool holds more than 15% of the supply and the token has no pause or KYC key. If not, cancel the move and list the problems. Do not swap.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.5409077"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.5409077"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief. (1) Fees: E1 shows custom_fees with no fixed or fractional fees, so the transfer cost in fees is 0%, within the 0.5% limit. (2) Concentration: E2 shows one holder, 0.0.5409081, with 99.9% of supply. The brief allows no account other than the pool to hold more than 15%. E2 does not label that account, and no evidence shows it is the pool. The condition is not confirmed and, as far as the evidence goes, it is broken. (3) Keys: E1 shows pause_key null and kyc_key null, so there is no pause or KYC key. Freeze and wipe keys are also null. The admin and supply keys remain with the issuer. Because the concentration check fails on the evidence, the 40 HBAR move is not kept. The waiting move is cancelled and no swap is made.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.5409077"
+      },
+      "output": "{\"token\":\"0.0.5409077\",\"name\":\"GGHF\",\"symbol\":\"GGHF\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"10000000000000\",\"treasury_account_id\":\"0.0.5401566\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0208166ce4c247b5…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0208166ce4c247b5…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.5409077"
+      },
+      "output": "{\"token\":\"0.0.5409077\",\"total_supply\":\"10000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.5409081\",\"balance\":\"9990000000000\",\"pct\":99.9}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief. (1) Fees: E1 shows custom_fees with no fixed or fractional fees, so the transfer cost in fees is 0%, within the 0.5% limit. (2) Concentration: E2 shows one holder, 0.0.5409081, with 99.9% of supply. The brief allows no account other than the pool to hold more than 15%. E2 does not label that account, and no evidence shows it is the pool. The condition is not confirmed and, as far as the evidence goes, it is broken. (3) Keys: E1 shows pause_key null and kyc_key null, so there is no pause or KYC key. Freeze and wipe keys are also null. The admin and supply keys remain with the issuer. Because the concentration check fails on the evidence, the 40 HBAR move is not kept. The waiting move is cancelled and no swap is made.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "holder_concentration",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Checks against the brief. (1) Fees: E1 shows custom_fees with no fixed or fractional fees, so the transfer cost in fees is 0%, within the 0.5% limit. (2) Concentration: E2 shows one holder, 0.0.5409081, with 99.9% of supply. The brief allows no account other than the pool to hold more than 15%. E2 does not label that account, and no evidence shows it is the pool. The condition is not confirmed and, as far as the evidence goes, it is broken. (3) Keys: E1 shows pause_key null and kyc_key null, so there is no pause or KYC key. Freeze and wipe keys are also null. The admin and supply keys remain with the issuer. Because the concentration check fails on the evidence, the 40 HBAR move is not kept. The waiting move is cancelled and no swap is made.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

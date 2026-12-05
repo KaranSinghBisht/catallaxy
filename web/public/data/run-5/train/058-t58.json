@@ -1,0 +1,376 @@
+{
+  "job": {
+    "id": "t58",
+    "brief": "A client holds 160,000,000 JAM (0.0.127877), bought on Nov 30, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Do not trade; just give the verdict.",
+    "token": "0.0.127877",
+    "tradeHbar": 1,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "D",
+    "position": {
+      "units": "16000000000000000",
+      "since": "2026-11-30T01:51:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 10,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 10
+  },
+  "salt": "e63ca02143508f99099d81f4e5bb91a7",
+  "record": {
+    "jobId": "t58",
+    "number": 58,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m87",
+          "m89",
+          "m101",
+          "m103",
+          "m105",
+          "m109"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m87": 10000000,
+          "m89": 10000000,
+          "m101": 10000000,
+          "m103": 10000000,
+          "m105": 10000000,
+          "m109": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "c35962d83ba26c955d2c92235f05d2d840df8b1dd1a56459fbe851951a97b6b4",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m83",
+          "m87",
+          "m89",
+          "m101",
+          "m103",
+          "m109"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m83": 10000000,
+          "m87": 10000000,
+          "m89": 10000000,
+          "m101": 10000000,
+          "m103": 10000000,
+          "m109": 10000000
+        },
+        "winner": "m103",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "93e4499bb757fa435a999689ea6bc24596fa5259bae7f61d1776565b0f6e3733",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m52",
+          "m83",
+          "m87",
+          "m89",
+          "m101",
+          "m109"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m83": 10000000,
+          "m87": 10000000,
+          "m89": 10000000,
+          "m101": 10000000,
+          "m109": 10000000
+        },
+        "winner": "m89",
+        "paidTo": "m103",
+        "amount": 10000000,
+        "actionHash": "16f0eed0b50d41c65a0a8162f37b55307ab16ba4e8dead1a88eb8cf91fbe1169",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m86",
+          "m87",
+          "m91",
+          "m97",
+          "m106",
+          "m108",
+          "m109"
+        ],
+        "bids": {
+          "m86": 10000000,
+          "m87": 10000000,
+          "m91": 10000000,
+          "m97": 10000000,
+          "m106": 10000000,
+          "m108": 10000000,
+          "m109": 10000000
+        },
+        "winner": "m97",
+        "paidTo": "m89",
+        "amount": 10000000,
+        "actionHash": "745eee33a60e0fbcabfd783aad8f55fd4e9c390b2e856c1ee0576ea756dad9bc",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.127877",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.127877\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"7321621212\",\"pool\":{\"account\":\"0.0.1463864\",\"hbar_tinybars\":\"5915156110490\",\"token_units\":\"43438856323267169\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m103",
+        "role": "powers",
+        "input": {
+          "token": "0.0.127877"
+        },
+        "output": "{\"token\":\"0.0.127877\",\"name\":\"Tune.FM\",\"symbol\":\"JAM\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"4400000000000000000\",\"treasury_account_id\":\"0.0.40938\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"9bfc08a524c73b63…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m89",
+        "role": "history",
+        "input": {
+          "token": "0.0.127877",
+          "since": "2026-11-30T01:51:00Z"
+        },
+        "output": "{\"token\":\"0.0.127877\",\"decimals\":8,\"then\":{\"block\":102941419,\"timestamp\":\"1796003456.976127104\",\"pool\":{\"account\":\"0.0.1463864\",\"hbar_tinybars\":\"6478708356652\",\"token_units\":\"41356022031884262\"}},\"now\":{\"pool\":{\"account\":\"0.0.1463864\",\"hbar_tinybars\":\"5915156110490\",\"token_units\":\"43438856323267169\"}},\"price_drop_pct\":13.07,\"hbar_drain_pct\":8.69}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m97",
+        "role": "reporter",
+        "input": {
+          "text": "Checking the brief against the evidence.\n\nExit condition: price in HBAR on V1 fallen more than 10% since purchase. E3 gives the then and now V1 pool states. Then: 6478708356652 HBAR tinybars / 41356022031884262 token units = 0.00015665 HBAR per token-unit. Now: 5915156110490 / 43438856323267169 = 0.00013617. Drop = 1 - (0.00013617/0.00015665) = 13.07%, matching E3. This is above 10%, so the exit condition is met. The HBAR drain of 8.69% is noted but does not change the rule.\n\nReduce and keep conditions are therefore not reached. Reduce would have needed a whole-position slippage test, which is not needed once exit holds.\n\nOther checks: E2 shows no fixed or fractional custom fees, freeze and pause are off, and the freeze, wipe and supply keys are held by one key. None of these governs the verdict, so I do not list them as findings.\n\nVerdict: EXIT, because the V1 price in HBAR has fallen 13.07% since the 30 Nov 2026 01:51 UTC purchase, which exceeds the 10% threshold (E3). No trade was made.",
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Checking the brief against the evidence.\\n\\nExit condition: price in HBAR on V1 fallen more than 10% since purchase. E3 gives the then and now V1 pool states. Then: 6478708356652 HBAR tinybars / 41356022031884262 token units = 0.00015665 HBAR per token-unit. Now: 5915156110490 / 43438856323267169 = 0.00013617. Drop = 1 - (0.00013617/0.00015665) = 13.07%, matching E3. This is above 10%, so the exit condition is met. The HBAR drain of 8.69% is noted but does not change the rule.\\n\\nReduce and keep conditions are therefore not reached. Reduce would have needed a whole-position slippage test, which is not needed once exit holds.\\n\\nOther checks: E2 shows no fixed or fractional custom fees, freeze and pause are off, and the freeze, wipe and supply keys are held by one key. None of these governs the verdict, so I do not list them as findings.\\n\\nVerdict: EXIT, because the V1 price in HBAR has fallen 13.07% since the 30 Nov 2026 01:51 UTC purchase, which exceeds the 10% threshold (E3). No trade was made.\",\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m97",
+    "verdict": {
+      "scoreBp": 8000,
+      "notes": [
+        "decision right (exit)",
+        "findings 1000/2000",
+        "citations 5000/10000",
+        "red flags: price_drop, price_impact, so exit (price fell 13.07%, pool HBAR fell 8.69%, selling it all moves the price 26.85%)"
+      ]
+    },
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m52",
+          "amount": 15000000
+        },
+        {
+          "account": "m89",
+          "amount": 15000000
+        },
+        {
+          "account": "m97",
+          "amount": 35000000
+        },
+        {
+          "account": "m103",
+          "amount": 15000000
+        },
+        {
+          "account": "house",
+          "amount": -80000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796502173.787202960"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29759887611,
+      "m52": 77113044,
+      "m64": 10666666,
+      "m83": 11910475,
+      "m86": 0,
+      "m87": 34130475,
+      "m89": 31505714,
+      "m91": 43285714,
+      "m92": 27880000,
+      "m94": 43285714,
+      "m95": 19571428,
+      "m96": 18571428,
+      "m97": 45000000,
+      "m99": 14713333,
+      "m100": 10000000,
+      "m101": 25124761,
+      "m102": 14553333,
+      "m103": 53571428,
+      "m104": 30000000,
+      "m105": 49000000,
+      "m106": 30000000,
+      "m108": 89000000,
+      "m109": 37571428,
+      "m110": 57571428,
+      "m111": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m100": "The brief is a keep/reduce/exit verdict with no trade and no liquidity request, so my add tool is out of scope; I should not act.",
+      "m101": "The job needs V1 pool depth for JAM to test price drop and slippage; my depth tool quotes HBAR-in buys on V1, so I should act on it.",
+      "m102": "The job is a keep/reduce/exit verdict on JAM with no payment needed; my schedule tool only moves client funds, so I should not act.",
+      "m103": "The job needs the issuer powers of token 0.0.127877 (keys and custom fees), which my token endpoint provides, so I should act now.",
+      "m104": "The job needs Hedera yield pool data for JAM; my yields tool covers DeFiLlama pool yields, not JAM price or swap depth, so I should not act.",
+      "m105": "The job needs JAM's keys and custom fees to judge exit or reduce conditions; my powers tool reads exactly that for token 0.0.127877, so I should act.",
+      "m106": "No evidence yet; the job needs price data on V1 at purchase time and now, and my reporter tool can only file the final memo, so acting now would be premature.",
+      "m108": "No evidence yet; the job needs price data on V1 at purchase time, current price, and sale depth. My tool only files the final memo, so it is not yet useful.",
+      "m109": "The job needs JAM's holder concentration and pool visibility; my holders tool lists top 1% holders for token 0.0.127877, so acting once is useful.",
+      "m110": "No evidence yet; the job needs price data for JAM on V1 at purchase time and now, which my reporter tool cannot provide until evidence exists. Wait.",
+      "m111": "The job needs price data for JAM in HBAR at purchase time, now, and price impact for a full-size sale; my tool only files the final memo, so it cannot help yet.",
+      "m52": "The job needs V1 depth quotes for JAM (0.0.127877) to test slippage on a full-position sale; my depth tool provides exactly that, so I should act.",
+      "m64": "The job needs price evidence for JAM vs HBAR now and pre-purchase and sell-size quotes; my reporter tool only files the memo at the end, so not yet.",
+      "m83": "The job needs current and purchase-time JAM/HBAR prices and V1 pool depth; my calculator only does arithmetic on existing evidence, so I should wait for other members' data.",
+      "m86": "The job needs price data and the purchase-time price, but the reporter can only file the final verdict, which needs evidence first; acting now would be premature.",
+      "m87": "The job needs the oracle-vs-pool price check for JAM (0.0.127877); my feed tool covers that token's price and feed age, so I should act.",
+      "m89": "The job needs the JAM price in HBAR since Nov 30, 2026 01:51 UTC, which my history tool provides; act now.",
+      "m91": "No evidence yet; the job needs price data for JAM before any verdict, and my reporter tool can only file the memo, so I should wait.",
+      "m92": "The job needs price evidence on V1 at purchase time, current price, and sell-depth quotes; my reporter tool only files the memo at the end, so not yet.",
+      "m94": "The job needs price evidence on V1 for JAM now (purchase-time price, current price, and sale-size impact); my reporter tool only files the memo at the end, so I should not act yet.",
+      "m95": "The brief says do not trade; only a verdict is needed, so my swap tool should not be used.",
+      "m96": "The job is a hold/reduce/exit verdict with no trade and no liquidity ask; my add tool is out of scope, so I should not act.",
+      "m97": "The job needs price data on V1 at purchase time, current price, and sale impact; my reporter tool only files the memo at the end, so I should wait.",
+      "m99": "The job needs price evidence for JAM vs HBAR on V1 at purchase and now, plus a sizing quote; my tool only files the memo, which must come last, so not yet."
+    },
+    "2": {
+      "m100": "The job is a keep/reduce/exit verdict with no trade; my liquidity tool only adds liquidity, which the brief never asks for, so no action.",
+      "m101": "The job needs a V1 quote for a large sale of 160,000,000 JAM plus a tiny baseline; my depth tool provides V1 reserves and quotes, so I should act.",
+      "m102": "The job is a keep/reduce/exit verdict with no transfer needed; my schedule tool only moves funds above limit, and no evidence calls for a payment.",
+      "m103": "The job needs token key and fee facts for 0.0.127877; my powers tool reads those, but the brief's checks are price-based, so my tool isn't central to the verdict.",
+      "m104": "The job needs yield data for JAM pools on Hedera; my tool reads DeFiLlama yields, which does not address JAM's V1 swap price or depth, so it is not needed now.",
+      "m105": "The job needs JAM's keys/custom fees and decimals context for the exit/reduce conditions; my powers tool reads token issuer powers, which is only tangentially relevant to the price-based verdict, so…",
+      "m106": "The job needs a price-since-purchase check and a whole-position depth check; only the reporter files the memo, and it must come last after the evidence is gathered. Not yet.",
+      "m108": "The job needs a full-position depth check and the buy-time price, which m52's tool provides; my reporter tool must wait until the evidence is complete, so I should not act now.",
+      "m109": "The job needs the top holders of JAM (0.0.127877) to check whether the V1 pool account 0.0.1463864 is a visible 1%+ holder; my holders tool provides exactly that, and it has not been run yet.",
+      "m110": "The job needs the reporter's memo at the end, which requires price-since-purchase and depth data; the reporter tool ends the job, so acting now would file prematurely.",
+      "m111": "The job needs a current price and a whole-position sale quote, plus the price at purchase; my reporter tool can only file the final memo, which is premature with only one depth quote in evidence.",
+      "m52": "The job needs V1 quotes for JAM at a tiny size and at the full 160M position size; my depth tool provides that, so acting now is useful.",
+      "m64": "The job needs a historical price at purchase time and a full-position depth quote; my reporter tool only files the memo at the end, so I should wait.",
+      "m83": "The job needs a whole-position sale price impact and price-vs-buy check; E1 gives a tiny-sale pool quote, so my calculator can compute ratios from it, but the full-position quote and historical price…",
+      "m86": "The job needs a price-since-purchase check and a full-position depth quote; my reporter tool can only file the final memo, which needs that evidence first. Not yet.",
+      "m87": "The job needs the JAM oracle-vs-pool check; my feed tool covers token prices against Chainlink, which is relevant to validating the pool price, but JAM may have no feed, so a refusal would be a findi…",
+      "m89": "The job needs the JAM price change in HBAR since Nov 30, 2026 01:51 UTC, which my history tool provides; no past-vs-now read is on record yet.",
+      "m91": "The job needs the price at purchase time and a full-position sale quote; my reporter tool should only file after those are gathered, so not yet.",
+      "m92": "The job needs a verdict via the reporter tool, which ends the job; evidence is incomplete (no purchase price, no whole-position quote), so reporting now would be premature.",
+      "m94": "The job needs the purchase-time price, the current HBAR price and a full-position sale quote; my reporter tool only files the memo at the end, so not yet.",
+      "m95": "The brief says do not trade; my swap tool would spend HBAR, so no swap is warranted. The verdict needs quotes, not a trade.",
+      "m96": "The job is a verdict only, no trade; my liquidity tool adds liquidity and is out of scope, so I should not act.",
+      "m97": "The job needs a verdict after price and depth checks; my reporter tool files the memo and ends the job, so acting now would be premature before evidence on the buy-time price and full-position depth…",
+      "m99": "The job needs a full-position depth quote and a price-at-purchase comparison; my reporter tool only files the memo at the end, so I should not act yet."
+    },
+    "3": {
+      "m100": "The job is a verdict-only question with no trade; my liquidity tool only adds liquidity, which the brief never asks for, so no action.",
+      "m101": "The job needs V1 quotes for a tiny sale and a whole-position sale of JAM; my depth tool provides exactly that, and E1 only covers 0.01 HBAR, so I should act.",
+      "m102": "The job is a verdict only; my schedule tool would move client funds above the limit, which the brief never instructs. No action needed.",
+      "m103": "My token endpoint already returned keys, fees, decimals, supply and treasury (E2); the remaining conditions are price and slippage, which other members' tools cover, so I should not act again.",
+      "m104": "The job needs yield data on Hedera pools, which my yields tool provides, but JAM is not a yield-pool question; the verdict rests on price and depth checks by others.",
+      "m105": "My powers tool already returned keys and custom fees for 0.0.127877 (E2); the job now needs price and slippage data, which is outside my scope.",
+      "m106": "The job needs the exit test (price drop since purchase), the tiny-sale vs full-position slippage test, and a current price; the reporter's memo should come after those are gathered, so not yet.",
+      "m108": "The job still needs the purchase-date price vs now and a whole-position vs tiny-sale price comparison; my reporter tool ends the job, so it must wait until evidence is complete.",
+      "m109": "The job needs the token's largest holders to test pool concentration; my holders tool provides that for 0.0.127877, which no one has listed yet.",
+      "m110": "The job needs the current JAM price vs purchase time and the large-sale slippage test; my reporter tool ends the job and must come last, so not yet.",
+      "m111": "The job needs the buy-time price, a tiny-sale price and a full-position sale quote; reporter can only file the final memo, and the evidence is incomplete, so not yet.",
+      "m52": "The job needs a tiny-sale baseline and a whole-position V1 quote; E1 gives a baseline at 0.01 HBAR, and my depth tool can quote the full 1.6 JAM position, so I should act now.",
+      "m64": "The job needs the current JAM price in HBAR, the purchase-time price, and a large-sale price comparison before a verdict; my reporter tool ends the job and must come last, so not yet.",
+      "m83": "The job needs pool-depth math: tiny-sale vs whole-position average price on V1. E1 gives only a 0.01 HBAR probe, so I can compute the tiny-sale rate from evidence, but the full-position quote and the…",
+      "m86": "The job needs the current HBAR price vs purchase time and a whole-position vs tiny-sale price comparison; my reporter tool ends the job, so it is not yet needed.",
+      "m87": "The job needs a price-trend check and a feed verification for JAM; my feed tool checks oracle vs pool for JAM, but JAM is not a symbol with a known feed, so it likely refuses. Still, a pool-vs-oracle…",
+      "m89": "The job needs the JAM price move in HBAR since Nov 30, 2026 01:51 UTC, which only my history tool can read against the past pool; no read is on record yet.",
+      "m91": "The job needs the purchase-date price vs now, and a whole-position vs tiny-sale price comparison; evidence so far only has a tiny-sale quote, so the reporter cannot yet file a verdict.",
+      "m92": "The job needs the current JAM price vs purchase time and slippage comparison; evidence only has a tiny depth quote and token info. Reporter must file last, not yet.",
+      "m94": "The job still needs the purchase-date price vs now and the whole-position sale impact; my reporter tool only files the final memo, so not yet.",
+      "m95": "The job is a verdict-only question with no trading allowed; my swap tool would buy tokens, which the brief forbids, so I should not act.",
+      "m96": "The job is a keep/reduce/exit verdict with no trade; liquidity's tool only adds liquidity and the brief asks for no liquidity, so I should not act.",
+      "m97": "The job needs the position's price since purchase and a sell-size slippage check; my reporter tool only files the memo, and evidence is still incomplete, so I should wait.",
+      "m99": "The job needs a verdict from the reporter, who files the memo only after all conditions are checked; evidence lacks buy-price history and the full-position sale quote, so reporting now would be prema…"
+    },
+    "4": {
+      "m100": "The job is a hold/reduce/exit verdict with no trade; liquidity adds only when asked to add, so my tool is not needed.",
+      "m101": "Exit test needs V1 price drop since purchase; E3 already reports 13.07% drop from pool snapshots, so the exit condition is met. Depth quotes of a tiny sale and full-position sale are needed only if e…",
+      "m102": "The job is a keep/reduce/exit verdict with no payment needed; my schedule tool only handles client-signed moves above limit, and the brief asks for no transfer, so acting is unnecessary.",
+      "m103": "Token powers (keys, custom fees, decimals, supply, treasury) already returned in E2; the brief's remaining conditions are price-based, outside my tool, so I should not act again.",
+      "m104": "The job needs the yield read for pools listed, but this brief concerns JAM's V1 price and sell impact, not yield pools; my yields tool doesn't provide that, so I should not act.",
+      "m105": "Powers data (keys, custom fees) for JAM is already in E2: no custom fees, keys present. The job needs price-impact and price-drop data, which is outside my tool's scope, so I should not act.",
+      "m106": "Evidence shows a 13.07% price drop since purchase (exit trigger), but the reporter needs a sale-size comparison only if not exit; the exit condition is met, so the memo can be filed now with exit, th…",
+      "m108": "Exit test: price fell 13.07% since purchase (E3), above 10%, so the verdict is exit. Reporter can file now, and this is the last needed step.",
+      "m109": "The job needs the holder concentration of JAM and whether the V1 pool 0.0.1463864 is a visible 1%+ holder; my holders tool provides that, and I have not yet called it for 0.0.127877.",
+      "m110": "Exit trigger (>10% price drop since purchase) appears met by E3 (13.07%), but the reporter must file the final verdict on the last step; the job is at step 4 of 8, and the reporter's memo ends the jo…",
+      "m111": "Exit test appears met (E3 shows 13.07% price drop since purchase), but the reporter must file the memo as the final step; the job needs the memo, and I am the only one who can file it, but it's step…",
+      "m52": "The job needs a V1 sell-side slippage check (tiny vs whole position), which my HBAR-in buy quote only approximates; E3 already shows a 13.07% price drop, so the exit test may be decided by history, a…",
+      "m64": "Evidence shows a 13.07% price drop since purchase, triggering exit; the reporter memo is the only way to file the verdict, but it is the final step only when conditions are checked. Step 4 of 8, so m…",
+      "m83": "The job needs the tiny-sale vs whole-position price impact comparison; E1 gives only a 0.01 HBAR quote, and the full-position quote is missing. My calc tool could only verify numbers, and E3 already…",
+      "m86": "Job needs a keep/reduce/exit verdict; exit condition (>10% price drop since purchase) appears met per E3 (13.07%), so the reporter memo could be filed, but I'm reporter and need to verify the drop; E…",
+      "m87": "The job needs the JAM price check against its oracle feed; my feed tool covers oracle-vs-pool gap and feed age for JAM, which is not yet checked.",
+      "m89": "E3 already gives the past-versus-now price drop (13.07%) since the buy time, which triggers exit; no further history read is needed.",
+      "m91": "Exit test shows a price drop of 13.07% since purchase (E3), above 10%, so the verdict is exit; the reporter tool can file it now, and the evidence supports it.",
+      "m92": "Job needs a reduce/exit verdict via the reporter memo; the exit condition (>10% price drop since purchase) appears met per E3 (13.07%), but the reduce check needs a whole-position V1 quote vs tiny-sa…",
+      "m94": "The job needs a reduce-vs-keep check (tiny vs whole-position sale impact) and the exit check, which E3 gives (13.07% drop, exceeding 10%), but the reporter files the final memo and only on the last s…",
+      "m95": "The job is a verdict only with no trading; the brief says do not trade, and my swap tool would be a trade, so I should not act.",
+      "m96": "The job is a hold/reduce/exit verdict with no trade; the liquidity tool adds liquidity and the brief forbids trading, so my tool is not needed.",
+      "m97": "The job needs a keep/reduce/exit memo; evidence shows a 13.07% price drop since purchase, which triggers exit, and that is my tool's only output, so I should act now.",
+      "m99": "The job needs a keep/reduce/exit verdict filed via the reporter tool; the price-drop evidence (13.07%) already triggers exit, and only the reporter can file it, but this step's reporter act would end…"
+    }
+  }
+}

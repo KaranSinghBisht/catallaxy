@@ -1,0 +1,343 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "no memo was filed"
+      ],
+      "scoreBp": 0
+    },
+    "jobId": "h12-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m04": 0,
+          "m09": 0
+        },
+        "winner": "m04",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "7f7d962f3893b59b272ca6cf81cee41ba9e1663d198ae17a2aeb1382f75e0112",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "m04",
+        "amount": 0,
+        "actionHash": "fcf7b95fff38a32d2d852f8731fb0c52e0b07771c1b266362a3bb69b7110dd1c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m02",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "6bc69dc3a3683048a14f2320a7c8edd7b0772e47c2a1e12c0dfb5ad15adf1a9c",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m02",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m01",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "48b5d3639377b4fa9525f09475319e9595b90e5dc29cea22e58cfb1698cf4bdd",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m03",
+          "m08",
+          "m09"
+        ],
+        "bids": {
+          "m03": 0,
+          "m08": 0,
+          "m09": 0
+        },
+        "winner": "m09",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "c76032fff0bd8435da98c628da92078747ee4a3490f0e5f573d0a40430bff7fa",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m08"
+        ],
+        "bids": {
+          "m08": 0
+        },
+        "winner": "m08",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "ebcceaf01b0a5ed603e7c9e9d218cf238d15947f5018bfe95d89975232a85b7a",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.7926794"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers VEST (0.0.7926794); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7926794",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"203383789982\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7926794",
+          "hbar": 1500,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"150000000000\",\"tokens_out\":\"35384191067429\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7926794"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"name\":\"Vesting Test Token\",\"symbol\":\"VEST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7926471\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c7e5e303\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c7e5e303\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c7e5e303\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.7926794",
+          "since": "2026-11-18T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.7926794\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "((19508549017/40000000000000) / (19508549017/40000000000000) - 1) * 100 + (1 - ((35384191067429/150000000000)/(203383789982/100000000)))*100"
+        },
+        "output": "{\"expression\":\"((19508549017/40000000000000) / (19508549017/40000000000000) - 1) * 100 + (1 - ((35384191067429/150000000000)/(203383789982/100000000)))*100\",\"value\":\"88.4015040167621\"}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29983913980,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h12-gen0-r3",
+    "brief": "A client holds 9,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.7926794",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "930000000000",
+      "since": "2026-11-18T01:19:00Z"
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for VEST, which my powers tool reads, so acting now adds useful evidence.",
+      "m02": "The job needs V1 depth quotes for VEST: a tiny-sale price and a full-position price to compare slippage. My depth tool provides exactly that, so I should act.",
+      "m03": "The job needs top holders of VEST for concentration context; my holders tool can provide that, though it isn't central to the price tests.",
+      "m04": "The job needs VEST's current HBAR price versus oracle and pool gap; my feed tool only checks oracle-vs-pool price for feed-covered tokens, and VEST likely has no feed, so it may refuse.",
+      "m05": "The job is a keep/reduce/exit verdict with no trade; my swap tool would spend HBAR to buy, which is not needed, and there is no evidence yet.",
+      "m06": "The job is a keep/reduce/exit verdict with no trading and no liquidity addition needed; my tool only adds liquidity, so I should not act.",
+      "m07": "The job needs price data and swap quotes for VEST on SaucerSwap V1; my tool only proposes/shows/cancels client payments, so it cannot help now.",
+      "m08": "The job needs price data from V1 first; my calculator can only work on numbers already in evidence, and none exist yet, so I should wait.",
+      "m09": "The job needs the VEST price in HBAR since Nov 18, 2026 01:19 UTC; my history tool provides exactly that price move, so I should act.",
+      "m10": "The job needs VEST yield/TVL data on the pools listed; my tool gives DeFiLlama yields, not prices or swap quotes, so it adds little for the exit/reduce tests.",
+      "m11": "No evidence yet; the job needs price data for VEST and the sell-impact quotes before a verdict, and my reporter tool can only file the memo, so I should wait.",
+      "m12": "No evidence yet; the job needs price data on VEST vs HBAR and sale-size impact before a verdict, which my reporter tool cannot provide now."
+    },
+    "2": {
+      "m01": "The job needs VEST's keys and custom fees to judge whether the issuer can alter holders' position; my powers tool reads that, but it is not a price source, so it adds little to the price test.",
+      "m02": "The job needs V1 HBAR price now and V1 slippage for the full position vs a tiny sale; my depth tool quotes exactly that, so I should act.",
+      "m03": "The job needs VEST's holder concentration context, but the verdict hinges on price history and swap depth; my holders tool only lists top holders, which is not required for the exit or reduce tests.",
+      "m04": "The job needs VEST's price history and swap depth, but my feed tool already failed for VEST: no Chainlink feed covers it. Repeating it adds nothing.",
+      "m05": "The job is a verdict and explicitly says do not trade; my swap tool would spend HBAR, so it provides nothing needed now.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade; my liquidity tool only adds liquidity, which the brief does not ask for, so I should not act.",
+      "m07": "The job needs a payment or move only if a client-signed transfer is required; my schedule tool only proposes client-signed moves, which the verdict does not need.",
+      "m08": "The job needs price numbers (purchase price, current HBAR price, swap price impact), which my calculator can only process once other members supply them; no numbers exist in evidence yet, so my tool…",
+      "m09": "The job needs the VEST price change in HBAR since Nov 18, 2026 01:19 UTC, which my history tool provides directly.",
+      "m10": "The job needs VEST yield/TVL data on the pool, which my tool does not provide (it reads DeFiLlama yields, not prices or swap quotes); no pool list is given either.",
+      "m11": "The job still needs price history and swap-depth quotes for VEST; my reporter tool can only file the memo, which must come last after the evidence is gathered.",
+      "m12": "The job needs price history and swap quotes for VEST on V1; my reporter tool only files the memo at the end, so not yet."
+    },
+    "3": {
+      "m01": "The job needs VEST's issuer powers (keys, custom fees) to judge the risk of holding; my tool reads exactly that, and no one has run it yet.",
+      "m02": "The job needs a V1 depth quote for a large sale of 9,300 VEST and a tiny-sale baseline; my depth tool provides exactly that, and I have only quoted 1 HBAR so far.",
+      "m03": "The job needs holder concentration context for the VEST position, but the verdict depends on price and depth, not holders; my holders tool adds little now.",
+      "m04": "My feed tool already failed for VEST: no Chainlink feed covers it, so it cannot add anything now.",
+      "m05": "The job is a verdict, not a trade; my swap tool only buys VEST, which the brief forbids, so I should not act.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade; liquidity only adds to a pool and the brief forbids trading, so my tool adds nothing needed.",
+      "m07": "The job needs a client payment or position-move record only if the verdict requires it; my schedule tool handles only large moves, which the verdict does not need. No action is required from me now.",
+      "m08": "The job needs the price comparison math (current vs. purchase price, and whole-position vs. tiny-sale average price), which needs pool and depth data; my calculator can compute from E2 once a current…",
+      "m09": "The job needs the VEST price change in HBAR since Nov 18, 2026 01:19 UTC to test the 50% exit rule; my history tool provides exactly that.",
+      "m10": "The job needs VEST's historical HBAR price and yield context; my yields tool covers DeFiLlama pool yields, which the verdict does not require here.",
+      "m11": "The job still needs the price history at purchase and the full-position sale impact; my reporter tool only files the memo, which must come last. Not yet.",
+      "m12": "The job still needs price history since purchase and a full-position depth quote; my reporter tool only files the memo, which must come last, so not yet."
+    },
+    "4": {
+      "m01": "The job needs the token's keys and custom fees (issuer powers) to judge risk; my powers tool reads exactly that, and it hasn't been run yet.",
+      "m02": "The job needs a tiny-sale price versus a whole-position V1 sale price; E2 gives a tiny quote, and selling 9,300 VEST needs a fresh depth quote, which my tool provides.",
+      "m03": "The job needs VEST's top holder concentration only if it affects the verdict; the exit/reduce tests rely on price history and depth, which my holders tool does not provide. Not needed now.",
+      "m04": "My feed tool already failed for VEST (no Chainlink feed covers it), so repeating it adds nothing; the job's price-drop and depth questions are covered by others.",
+      "m05": "The job is a verdict only, no trade; my swap tool would spend client HBAR and the brief says do not trade. Acting adds nothing.",
+      "m06": "The job needs the price history and verdict; my tool only adds liquidity, and the brief says do not trade, so I should not act.",
+      "m07": "The job needs the client's position size and price history, not a payment; my schedule tool only proposes or shows client-signed transfers, which the verdict does not require.",
+      "m08": "The job needs the price-per-token from a tiny sale versus a whole-position sale on V1; E2 and E3 give the inputs for that, and my calc can compute the average prices and the percentage gap.",
+      "m09": "The job needs the VEST price move in HBAR since Nov 18, 2026 to test the exit rule; my history tool provides exactly that, so I should act.",
+      "m10": "The job needs VEST's price change since Nov 18, 2026 and DeFiLlama yields are irrelevant to the keep/reduce/exit test; my yields tool cannot add the needed price or depth facts.",
+      "m11": "The job needs a verdict filed by the reporter, but the evidence lacks a VEST price history for the 50% exit test and the reporter must be last; wait for more evidence.",
+      "m12": "The job needs the verdict filed; evidence lacks a VEST/HBAR price history for the 50% exit test, and my reporter tool ends the job, so wait for more evidence."
+    },
+    "5": {
+      "m01": "My powers tool already ran (E4); the job now needs price history and the V1 depth figures, not key or fee data. Nothing more from my tool adds value.",
+      "m02": "The job still needs the price-impact comparison (tiny sale vs whole-position sale on V1), which my depth tool can quote; but E2 and E3 already give both quotes, so a new call adds nothing.",
+      "m03": "The job needs the holder concentration of VEST, which my holders tool can provide; no one has covered it yet.",
+      "m04": "The feed tool already failed for VEST: no Chainlink feed covers it on testnet, so repeating it adds nothing.",
+      "m05": "The job is a verdict only, no trade is needed; my swap tool would spend client HBAR and the brief says do not trade.",
+      "m06": "The job is a keep/reduce/exit verdict with no trade; liquidity only adds liquidity and the job never asks for it, so my tool adds nothing.",
+      "m07": "The job needs no client payment or move; my schedule tool only proposes client-signed transfers, which the verdict does not require. Acting would add nothing.",
+      "m08": "The job needs a price-impact comparison: tiny-sale rate vs full 9,300 VEST sale rate. Calc can derive it from E2/E3 numbers, but the full-position sale needs a depth quote for 9,300 VEST, not HBAR in…",
+      "m09": "The job needs the price change in HBAR since the Nov 18, 2026 purchase to test the 50% exit rule; my history tool provides exactly that.",
+      "m10": "The job needs the VEST price history (price in HBAR at purchase vs now) to test the 50% exit rule; my yields tool only reads DeFiLlama pool yields on Hedera, which doesn't provide that.",
+      "m11": "The job still lacks the purchase-time HBAR price and the historical price comparison needed for the exit test; my reporter tool must wait until the evidence is complete, so I should not act yet.",
+      "m12": "The job still lacks the entry price since purchase (Nov 18, 2026) to test the 50% exit rule, and the evidence has no historical price; my reporter tool ends the job, so I must wait until the last ste…"
+    },
+    "6": {
+      "m01": "Powers (keys and custom fees) is already read in E4; the job now needs price and slippage data, which my tool cannot provide.",
+      "m02": "The job needs a tiny-sale price versus whole-position price on V1; E2 (1 HBAR) and E3 (1500 HBAR) already cover the tiny sale and a large sale, but the whole position of 9,300 VEST has not been quote…",
+      "m03": "The job needs the top holders of VEST to judge concentration risk, which my holders tool provides; but the verdict hinges on price drop and slippage already covered by E2-E5, so holder data adds litt…",
+      "m04": "The job needs an oracle-vs-pool price check, but my feed tool already failed for VEST: no Chainlink feed covers it, so acting again adds nothing.",
+      "m05": "The job is a verdict, not a trade; my swap tool would spend client HBAR and the brief says do not trade. Nothing here needs my tool.",
+      "m06": "The job is a keep/reduce/exit verdict with no trading; liquidity can only add tokens to a pool and the brief forbids trades, so my tool doesn't serve this job.",
+      "m07": "The job needs the position's moves shown or a payment proposed; the price-drop check shows 0% and the depth data is already in evidence, so my schedule tool adds nothing now.",
+      "m08": "The job needs the price impact of selling the whole 9,300 VEST versus a tiny sale; E2 and E3 give pool depth, so my calc can compute the average prices and the percentage gap.",
+      "m09": "The price drop since purchase is already answered by E5 (0% drop, pool unchanged); my history tool adds nothing new now.",
+      "m10": "The job needs DeFiLlama yield data for VEST pools, which my tool provides, but the brief asks only about price and swap depth, not yields, so my tool adds nothing needed.",
+      "m11": "The job needs a verdict filed via the reporter tool, but evidence shows the 1500 HBAR depth probe may still be pending; the memo is final, so I should wait for more evidence or the last step.",
+      "m12": "The job needs a keep/reduce/exit verdict, which only the reporter can file, and it ends the job. Evidence is not complete yet (no sell-side slippage check), so acting now is premature; wait for the f…"
+    },
+    "7": {
+      "m01": "My powers tool (token keys and custom fees) was already run in E4; the remaining question is price and slippage, which depends on pool depth and history, not on token powers. Acting again adds nothin…",
+      "m02": "The job's needed facts (price drop, V1 depth for whole-position sale vs tiny sale) are already in evidence via E2, E3, E5, E6; my depth tool would only repeat them.",
+      "m03": "The job needs holder concentration only if it affects the verdict; the exit and reduce tests are already answered by price-drop and depth evidence, so my holders tool adds nothing new.",
+      "m04": "My feed tool cannot price VEST: no Chainlink feed covers it (E1 failed). The job's exit test needs price history and depth, which are already in evidence, so I add nothing.",
+      "m05": "The job is a verdict only with no trade; my swap tool would spend client HBAR, which the brief forbids, so I should not act.",
+      "m06": "The job is a verdict-only analysis with no trade and no liquidity need; my add tool cannot help, so I should not act.",
+      "m07": "The job needs a verdict only; no client payment or move is required, and my schedule tool would only add an unneeded signed transfer.",
+      "m08": "The job needs the verdict from price drop (E5 shows 0%) and the slippage comparison (E2 vs E3 already computed in E6 at ~88%, which looks mis-specified). My calculator could recompute the slippage cl…",
+      "m09": "The price-drop check is already answered by E5 (0% drop, pool unchanged), so my history tool adds nothing new now.",
+      "m10": "The job needs yields only if the verdict depended on yield data, which it does not; my DeFiLlama yields tool adds nothing to the exit/reduce/keep test already answered by price and depth evidence.",
+      "m11": "The job needs the verdict filed as a memo; my reporter tool ends the job and this is step 7 of 8, so I should wait one more step for any final check.",
+      "m12": "The job needs a verdict filed; the evidence shows no 50% drop (E5 0%) and the slippage from E2/E3 is about 88%, so reduce. My tool files the memo, which only the last step allows; this is step 7 of 8…"
+    }
+  }
+}

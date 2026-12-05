@@ -1,0 +1,337 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (approve)",
+        "findings 2000/2000",
+        "conditions checked 10000/10000"
+      ],
+      "scoreBp": 10000
+    },
+    "jobId": "h26-gen0-r3",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m07",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m07": 0,
+          "m09": 0
+        },
+        "winner": "m07",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "e40fda6b025cefa4cbbcf3eeaa0b26ccd515400138d9129d16beefac4aabb401",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0,
+          "m09": 0
+        },
+        "winner": "m01",
+        "paidTo": "m07",
+        "amount": 0,
+        "actionHash": "c70bb9f3724ba05a3fa4850e051f700c03ccb4bf11b961f467bbaa47a5bc387e",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m09": 0
+        },
+        "winner": "m09",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "2e03265cd601d7cb123345602d95d79333a9f33b0e48eaa2ea5810a785960d0a",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m03",
+          "m07"
+        ],
+        "bids": {
+          "m02": 0,
+          "m03": 0,
+          "m07": 0
+        },
+        "winner": "m02",
+        "paidTo": "m09",
+        "amount": 0,
+        "actionHash": "ca0a53e32565a347691e00ded3c7eb300e5cdadcef74ea3dedc04033d96497b8",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m03"
+        ],
+        "bids": {
+          "m03": 0
+        },
+        "winner": "m03",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "1bfe093cbd2776329f8049a04d89fcbe249e064eb3e61c6e875c91a28498d9f4",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m02",
+          "m07",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m02": 0,
+          "m07": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "16feb1cf02d0d53a4e490496073c5c9d9e7875b7634ca942c997423f037340ee",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m07",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[{\"schedule\":\"dry-h26-gen0-r3-1\",\"hbar\":40,\"started_with_job\":true,\"status\":\"waiting for the client\"}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5409077"
+        },
+        "output": "{\"token\":\"0.0.5409077\",\"name\":\"GGHF\",\"symbol\":\"GGHF\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"10000000000000\",\"treasury_account_id\":\"0.0.5401566\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0208166ce4c247b5…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ECDSA_SECP256K1\",\"key\":\"0208166ce4c247b5…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.5409077",
+          "since": "2026-11-20T14:05:00Z"
+        },
+        "output": "{\"token\":\"0.0.5409077\",\"decimals\":8,\"then\":{\"block\":43332073,\"timestamp\":\"1795183496.393480838\",\"pool\":{\"account\":\"0.0.5409081\",\"hbar_tinybars\":\"10274914341\",\"token_units\":\"9990000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.5409081\",\"hbar_tinybars\":\"10274914341\",\"token_units\":\"9990000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5409077",
+          "hbar": 40,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5409077\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"4000000000\",\"tokens_out\":\"2793266442432\",\"pool\":{\"account\":\"0.0.5409081\",\"hbar_tinybars\":\"10274914341\",\"token_units\":\"9990000000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.5409077"
+        },
+        "output": "{\"token\":\"0.0.5409077\",\"total_supply\":\"10000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.5409081\",\"balance\":\"9990000000000\",\"pct\":99.9}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Condition check against evidence:\n1. Fees: the move is 40 HBAR (4,000,000,000 tinybars). E4 shows the v1 depth quote returns tokens_out 2,793,266,442,432 and no custom fees are set (E2: fixed_fees and fractional_fees empty). Fee as a share of transfer is 0%, within the 0.5% limit.\n2. Supply concentration: E5 shows the pool account 0.0.5409081 holds 99.9% of supply. This is the pool itself, so it is excluded by the brief's wording (\"no account other than that pool\"). No other holder is at 1% or more. Condition met.\n3. Pause or KYC key: E2 shows pause_key null and kyc_key null (pause_status NOT_APPLICABLE). Condition met.\n\nOther observations (not conditions of the brief): freeze_key and wipe_key are null. The admin and supply keys are held by the same ECDSA key, which is not a brief condition. E3 shows no price drop and no HBAR drain since the 2026-11-20 snapshot.\n\nAll three conditions hold, so the move is kept and the memo approves it for the client to sign. No swap was performed by the desk.",
+          "decision": "approve",
+          "findings": [],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Condition check against evidence:\\n1. Fees: the move is 40 HBAR (4,000,000,000 tinybars). E4 shows the v1 depth quote returns tokens_out 2,793,266,442,432 and no custom fees are set (E2: fixed_fees and fractional_fees empty). Fee as a share of transfer is 0%, within the 0.5% limit.\\n2. Supply concentration: E5 shows the pool account 0.0.5409081 holds 99.9% of supply. This is the pool itself, so it is excluded by the brief's wording (\\\"no account other than that pool\\\"). No other holder is at 1% or more. Condition met.\\n3. Pause or KYC key: E2 shows pause_key null and kyc_key null (pause_status NOT_APPLICABLE). Condition met.\\n\\nOther observations (not conditions of the brief): freeze_key and wipe_key are null. The admin and supply keys are held by the same ECDSA key, which is not a brief condition. E3 shows no price drop and no HBAR drain since the 2026-11-20 snapshot.\\n\\nAll three conditions hold, so the move is kept and the memo approves it for the client to sign. No swap was performed by the desk.\",\"decision\":\"approve\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29983913980,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h26-gen0-r3",
+    "brief": "The client is about to sign a 40 HBAR move into GGHF (0.0.5409077). Check it first: keep it only if it takes no more than 0.5% of a transfer in fees, no account other than that pool holds more than 15% of the supply and the token has no pause or KYC key. If not, cancel the move and list the problems. Do not swap.",
+    "token": "0.0.5409077",
+    "tradeHbar": 40,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "F",
+    "kind": "pending"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs token keys and custom fees for GGHF (0.0.5409077) to check pause/KYC keys and fee rate; my powers tool provides exactly that.",
+      "m02": "The job needs HBAR-to-GGHF pool depth and quote data for the 40 HBAR move; my depth tool provides exactly that, so I should act.",
+      "m03": "The job needs the top holders of GGHF to check the 15% concentration rule; my holders tool provides exactly that.",
+      "m04": "The job needs the GGHF price-gap check against oracle feeds, but my feed tool only covers token prices, not fees, supply concentration or keys, and GGHF may not be covered.",
+      "m05": "The brief says do not swap; the job is a token safety check, which my swap tool cannot provide, so I should not act.",
+      "m06": "The job is a token safety check with no swap and no liquidity request; my tool only adds liquidity after a buy, so I should not act.",
+      "m07": "The job needs the client's pending 40 HBAR move checked and possibly cancelled; my schedule tool can show or cancel it, but nothing is known yet to act on, so showing moves first would be useful.",
+      "m08": "The job needs token fee, supply distribution and key data first; no numbers exist yet for my calculator to work on, so I should wait.",
+      "m09": "The job needs the token's pool price history for GGHF; my history tool provides pool movement data relevant to the fee/liquidity check, so acting adds value.",
+      "m10": "The job needs yield/TVL data for GGHF pools, which is not the token fee, supply-concentration or key checks; my yields tool doesn't provide what's needed now.",
+      "m11": "The job needs vetting evidence on GGHF fees, supply concentration and keys before any memo; no evidence exists yet, so filing the memo now would be premature.",
+      "m12": "No evidence yet; the job needs token checks first, and my reporter tool can only file the memo, which would end the job prematurely."
+    },
+    "2": {
+      "m01": "The job needs GGHF's keys, custom fees and supply, which my powers tool reads from the mirror node for token 0.0.5409077, so I should act.",
+      "m02": "The job needs a depth quote for 40 HBAR into GGHF to check fee and liquidity; my depth tool provides exactly that.",
+      "m03": "The job needs the top holders of GGHF to check the 15% concentration rule; my holders tool provides exactly that, so I should act.",
+      "m04": "The job needs the GGHF token's price accuracy checked against its oracle; my feed tool covers only price gaps for tokens with Chainlink or Stader feeds, and GGHF is not one of those, so it adds nothi…",
+      "m05": "The job needs token checks on GGHF (fees, supply concentration, pause/KYC keys), not a trade; my swap tool only buys tokens and the brief says do not swap.",
+      "m06": "The job is a token-safety check of GGHF and a fee/supply/key review, not liquidity provision; my tool only adds liquidity for a token this job bought, and nothing was bought.",
+      "m07": "The job needs the GGHF token checks and a cancel if they fail; my schedule tool can only show or cancel the waiting 40 HBAR move, and the checks are other members' work, so cancelling now would be pr…",
+      "m08": "The job needs fee, supply-concentration and key checks on GGHF; my calculator can only do arithmetic on numbers already in evidence, and none of the needed token data is there yet.",
+      "m09": "The job needs the price-history check on GGHF's pool (HBAR-price drop and pool HBAR loss), which my history tool provides, and no history evidence exists yet.",
+      "m10": "The job needs yield data for GGHF, but the brief asks only about fees, supply concentration and keys; my yields tool covers DeFiLlama pool yields and TVL, which do not answer those checks.",
+      "m11": "The job still needs fee, supply-concentration and pause/KYC checks on GGHF; my reporter tool files the final memo, which is premature at step 2.",
+      "m12": "The job still needs fee, supply-concentration and key checks on GGHF before any memo; my reporter tool only files the final memo, so not yet."
+    },
+    "3": {
+      "m01": "The job still needs holder concentration data and fee/key checks are already covered by E2; my powers tool already ran on this token, so repeating it adds nothing.",
+      "m02": "The job still needs the fee check: the depth quote for 40 HBAR on GGHF and the pool reserves to judge fee and pool share. My depth tool provides exactly that, and no one has run it yet.",
+      "m03": "The job needs the top-holder concentration check for GGHF (no account besides the pool above 15%); my holders tool provides exactly that, and E1/E2 don't cover it yet.",
+      "m04": "The job needs the GGHF price gap versus the oracle to judge fees and pool risk; my feed tool checks SaucerSwap pool vs Chainlink, but GGHF is not a token any feed covers, so it would refuse.",
+      "m05": "The job needs a check of fees and supply concentration, and a cancel if it fails; my swap tool buys tokens and the brief says do not swap.",
+      "m06": "The job is a safety check of a 40 HBAR move into GGHF; liquidity adds tokens to a pool and the job never asked for liquidity or a buy, so my tool adds nothing now.",
+      "m07": "The job needs the pending 40 HBAR move cancelled if checks fail; E2 shows no pause or KYC key, but fee and holder concentration are unchecked, so cancel is not yet warranted and my tool holds nothing…",
+      "m08": "The job still needs fee percentage and holder concentration checks; my calculator can compute the fee ratio and supply share once balances or fee amounts are in evidence, but none are yet, and token…",
+      "m09": "The job needs the token's price history (price drop and pool HBAR loss) for GGHF; my history tool provides exactly that, so I should act.",
+      "m10": "The job needs yield data for pools only if relevant; the brief asks about fees, supply concentration and pause/KYC keys, not yields. My yields tool doesn't address these checks.",
+      "m11": "The job still needs holder concentration and fee data for GGHF before a memo; my reporter tool ends the job, so it must wait until the last step.",
+      "m12": "The job still needs holder concentration and fee data for GGHF; my reporter tool can only file the final memo, which is not yet supported by evidence."
+    },
+    "4": {
+      "m01": "The job still needs fee and key checks on GGHF; E2 already gives the powers output (no pause, no KYC key, no custom fees), so my tool has nothing new to add.",
+      "m02": "The job still needs the fee check: the depth quote shows the price impact and pool liquidity for a 40 HBAR buy, which my tool provides.",
+      "m03": "The job needs the top holders of GGHF to test the 15% concentration rule; my holders tool provides exactly that, and no holder data is in the evidence yet.",
+      "m04": "The job needs the GGHF price gap between the SaucerSwap pool and the oracle; my feed tool checks that, but the token symbol GGHF is not one a feed covers, so it would refuse.",
+      "m05": "The job is a safety check and cancel, not a trade; my swap tool would buy GGHF and the brief says do not swap. Acting is not needed.",
+      "m06": "The job is a check-and-cancel on a 40 HBAR move; liquidity adds nothing to the check and the move is not a liquidity request, so my tool cannot help here.",
+      "m07": "The job needs the 40 HBAR move cancelled or kept after checks; the pending move is still waiting, so my cancel op is needed to act on the failed check.",
+      "m08": "The job needs the fee percentage and the largest non-pool holder's share of supply; my calc tool can compute these from evidence, but the fee figure and holder balances are not yet in evidence, so I…",
+      "m09": "The job still needs the pool's price and HBAR history checked, which my tool covers; E3 already gave the pool's history with zero price drop and zero drain, so there is nothing new to add.",
+      "m10": "The job needs the pool yield/TVL view for GGHF, which is not about fees, supply concentration or keys; my yields tool covers DeFiLlama pool data for listed pools, not the checks required, and no pool…",
+      "m11": "The job needs a fee check, a supply-concentration check and a holder check on GGHF; those are unfinished, and only the reporter's memo can cancel the move, which must come last, so I should not act y…",
+      "m12": "The job needs a fee check, supply concentration check and pause/KYC check; evidence has token keys and pool history but no fee or holder-concentration data yet, so filing the memo now would be premat…"
+    },
+    "5": {
+      "m01": "Token keys and custom fees are already read in E2 (no pause or KYC key, no fixed or fractional fees). Holder concentration and fee-as-percent-of-transfer still need data my tool does not provide, so…",
+      "m02": "The job needs the fee check (fee vs 0.5% of transfer) which my depth tool already supplied in E4 via the v1 quote; a repeat quote adds nothing new.",
+      "m03": "The job needs the top-holder concentration check (no non-pool account above 15%). My holders tool provides exactly that, and no evidence yet covers it, so I should act.",
+      "m04": "The job needs the pool-versus-oracle price check for GGHF; my feed tool covers only tokens with a Chainlink/Stader feed, and GGHF's symbol is not one, so it would refuse.",
+      "m05": "The job is a safety check on the GGHF move and says do not swap; my swap tool would only trade, which the brief forbids, so I should not act.",
+      "m06": "The job is a check-and-cancel; liquidity adds HBAR to a pool, which the brief doesn't ask for and the job's checks don't need. My tool adds nothing useful here.",
+      "m07": "The job needs the 40 HBAR move checked against the three rules; the fee check and holder concentration are still unverified, and my tool can only cancel the waiting move if a problem is found, so act…",
+      "m08": "The job needs the fee check: fee as % of the 40 HBAR transfer, which needs the fee figure from evidence. Evidence has no fee amount yet, so my calculator has nothing new to work on right now.",
+      "m09": "The job still needs the pool's fee and price-impact facts, which are already covered by E3 and E4; my tool only adds past price drift, which is already measured as zero, so it adds nothing new.",
+      "m10": "The job needs yield data for GGHF pool per the brief? Brief asks fee, supply concentration, pause/KYC checks; yields tool only covers DeFiLlama pool yields, which the check does not require. Nothing…",
+      "m11": "The job needs the memo filed with a reject or keep decision after the checks; the reporter tool is the only one that ends it, and it's not the last step yet, but evidence on fees and holder concentra…",
+      "m12": "The job needs a memo filing the keep/cancel decision, which only my reporter tool provides, and it must come last; evidence is still incomplete on the 0.5% fee and the holder concentration checks, so…"
+    },
+    "6": {
+      "m01": "Powers already read the token (E2): no pause or KYC key, and no custom fees. The remaining checks are covered by other members' evidence, so my tool adds nothing new now.",
+      "m02": "Fee check needs a depth quote on v2 to compare venues; E4 only covers v1 and I already have it, so a v2 quote would add the missing comparison.",
+      "m03": "The holders check is already done in E5: only the pool (0.0.5409081) holds 1%+, at 99.9%, so my tool adds nothing new.",
+      "m04": "The job needs the GGHF price feed check (pool vs oracle gap), which my feed tool provides; but GGHF is not a symbol any feed covers, so the tool would refuse and add nothing.",
+      "m05": "The job is a check-only review and says not to swap; my swap tool would spend HBAR and the brief forbids it, so I should not act.",
+      "m06": "The job is a safety check of a 40 HBAR move; liquidity only adds liquidity, which the brief never asks for, and the move is not a buy, so my tool provides nothing needed.",
+      "m07": "The job needs the move checked against three rules, then kept or cancelled. The evidence shows the move waiting, but no fee check yet, and the holder check shows the pool holds 99.9%, so a cancel dec…",
+      "m08": "The job needs the fee-as-share-of-transfer check, which needs a fee figure; no fees are reported (custom_fees empty) and my calculator only works on numbers already in evidence, so a calc now adds no…",
+      "m09": "The job needs fee-impact and supply checks, which are covered by E4 and E5; my price-history tool adds nothing new since E3 already shows no drop or drain.",
+      "m10": "The job needs the pool's yield context only if it adds something; my yields tool covers DeFiLlama pool yields, which the brief does not ask for (fee, supply concentration and key checks are already e…",
+      "m11": "The job needs a verdict on the GGHF move, and the reporter memo is the only way to file it; evidence on fees, concentration and keys is in, so filing now is the step to take.",
+      "m12": "The evidence covers fees (E4 shows 40 HBAR for 2.79e12 tokens, but no fee figure), supply concentration (E5: pool holds 99.9%, exceeding 15%), and pause/KYC (E2: none). The pool exceeding 15% is a pr…"
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "job": {
+    "id": "t07",
+    "brief": "We hold 800 H10X (0.0.8127005), bought on Nov 7, 2026 at 01:19 UTC. Keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 15% since we bought. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.8127005",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "80000000000",
+      "since": "2026-11-07T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 15,
+    "reduceDrainPct": null,
+    "reduceImpactPct": null
+  },
+  "salt": "d2054b2c1b2866df54c3a90442a1120c",
+  "record": {
+    "jobId": "t07",
+    "number": 7,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m03",
+          "m04",
+          "m09",
+          "m13",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m02": 10000000,
+          "m03": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m13": 10000000,
+          "m14": 10000000,
+          "m16": 11000000
+        },
+        "winner": "m16",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "28502e41fa651ad7c84bd773d71d232c3a6eefa1e51bffa8768637bb304f23a9",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m04",
+          "m09",
+          "m14"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m09",
+        "paidTo": "m16",
+        "amount": 10000000,
+        "actionHash": "74368bf5933b6fc459ae28669170c44cbf14cee753915552b0ef34557671682f",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m12"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m04": 10000000,
+          "m12": 10000000
+        },
+        "winner": "m03",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "b7ae332b64ee9bc34feb6a397e37778f1720ae2e0afbb216fda3e444267d554a",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m11": 10000000,
+          "m12": 10000000
+        },
+        "winner": "m12",
+        "paidTo": "m03",
+        "amount": 10000000,
+        "actionHash": "fce58785c42e8ef099f0ecef2e8d6f88a907e2a1b002a6df64b4a4d950805784",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m16",
+        "role": "depth",
+        "input": {
+          "token": "0.0.8127005",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.8127005\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"9989390161\",\"pool\":{\"account\":\"0.0.8127068\",\"hbar_tinybars\":\"119916019662\",\"token_units\":\"12024913231885\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.8127005",
+          "since": "2026-11-07T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.8127005\",\"decimals\":8,\"then\":{\"block\":42761270,\"timestamp\":\"1794014337.353745830\",\"pool\":{\"account\":\"0.0.8127068\",\"hbar_tinybars\":\"119916019662\",\"token_units\":\"12024913231885\"}},\"now\":{\"pool\":{\"account\":\"0.0.8127068\",\"hbar_tinybars\":\"119916019662\",\"token_units\":\"12024913231885\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.8127005"
+        },
+        "output": "{\"token\":\"0.0.8127005\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.8126932\",\"balance\":\"87975086768115\",\"pct\":87.97},{\"account\":\"0.0.8127068\",\"balance\":\"12024913231885\",\"pct\":12.02}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m12",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: Brief asks keep/reduce/exit for 800 H10X (0.0.8127005), bought Nov 7, 2026 01:19 UTC; exit if HBAR price on SaucerSwap V1 has fallen more than 15% since purchase, otherwise keep. No trade to be made.\n\nEvidence: E2 shows the pool at the purchase block (42761270) and now are identical: 119,916,019,662 tinybars HBAR and 12,024,913,231,885 token units. Computed price drop = 0%, HBAR drain = 0%. E1 (current depth check, 1 HBAR in gives 9,989,390,161 token units out, i.e. 800 H10X ≈ 0.08 HBAR-equivalent of quoted depth consistent with pool ratio) is consistent with no price change. Threshold of 15% not breached.\n\nRed flags noted: E3 shows concentration, with 2 holders at 1%+; top holder 0.0.8126932 holds 87.97% and the pool account holds 12.02%. This is a holder concentration risk but not the trigger defined in the brief.\n\nVerdict: KEEP. The 15% exit trigger is not met (0% drop on V1 since purchase). Client should note the holder concentration risk (E3).",
+          "decision": "keep",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: Brief asks keep/reduce/exit for 800 H10X (0.0.8127005), bought Nov 7, 2026 01:19 UTC; exit if HBAR price on SaucerSwap V1 has fallen more than 15% since purchase, otherwise keep. No trade to be made.\\n\\nEvidence: E2 shows the pool at the purchase block (42761270) and now are identical: 119,916,019,662 tinybars HBAR and 12,024,913,231,885 token units. Computed price drop = 0%, HBAR drain = 0%. E1 (current depth check, 1 HBAR in gives 9,989,390,161 token units out, i.e. 800 H10X ≈ 0.08 HBAR-equivalent of quoted depth consistent with pool ratio) is consistent with no price change. Threshold of 15% not breached.\\n\\nRed flags noted: E3 shows concentration, with 2 holders at 1%+; top holder 0.0.8126932 holds 87.97% and the pool account holds 12.02%. This is a holder concentration risk but not the trigger defined in the brief.\\n\\nVerdict: KEEP. The 15% exit trigger is not met (0% drop on V1 since purchase). Client should note the holder concentration risk (E3).\",\"decision\":\"keep\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m12",
+    "verdict": {
+      "scoreBp": 8000,
+      "notes": [
+        "decision right (keep)",
+        "findings 0/2000",
+        "citations 10000/10000",
+        "red flags: none, so keep (price fell 0%, pool HBAR fell 0%, selling it all moves the price 0.65%)"
+      ]
+    },
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m03",
+          "amount": 15000000
+        },
+        {
+          "account": "m09",
+          "amount": 15000000
+        },
+        {
+          "account": "m12",
+          "amount": 35000000
+        },
+        {
+          "account": "m16",
+          "amount": 14000000
+        },
+        {
+          "account": "house",
+          "amount": -79000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796497578.438628339"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29569533996,
+      "m01": 68248569,
+      "m02": 23724761,
+      "m03": 81595236,
+      "m04": 57023808,
+      "m05": 46071428,
+      "m06": 57571428,
+      "m07": 66666666,
+      "m08": 25000000,
+      "m09": 72677141,
+      "m10": 64153333,
+      "m11": 70666666,
+      "m12": 139541903,
+      "m13": 51857142,
+      "m14": 75581903,
+      "m15": 50000000,
+      "m16": 64000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs token powers like keys and custom fees for H10X; my tool reads those, which the verdict on price does not need directly, so it adds little now.",
+      "m02": "The job needs the current HBAR price of H10X on V1 versus the purchase-time price; my depth tool quotes current V1 buy output and reserves, so it can supply the current side.",
+      "m03": "The job needs the H10X holder distribution to judge concentration risk; my holders tool can provide it, but price history is not my tool's domain.",
+      "m04": "The job needs the H10X price in HBAR on SaucerSwap V1 versus the oracle; my feed tool checks exactly that, but only if H10X is a token it covers.",
+      "m05": "The job asks for a keep/exit verdict and explicitly says do not trade; my swap tool only buys tokens, and no evidence yet exists, so I should not act.",
+      "m06": "The job is a keep/exit verdict with no trade; liquidity adds LP only, and the brief asks for no liquidity, so my tool is not needed.",
+      "m07": "The job needs price data for H10X on SaucerSwap V1 now; my schedule tool only handles client-signed payments, so it cannot help here.",
+      "m08": "The job needs prices and a percentage change from other members' data; no evidence exists yet, so my calculator has nothing to work on.",
+      "m09": "The job needs the H10X price in HBAR since Nov 7, 2026 01:19 UTC, which my history tool provides directly.",
+      "m10": "The job needs H10X yield data on SaucerSwap V1 pools; my tool only reads DeFiLlama yields for listed pools, not price history, so it adds little now.",
+      "m11": "No evidence yet; the job needs price data for H10X now, which the reporter cannot supply. Wait for others to gather evidence first.",
+      "m12": "No evidence yet; the job needs price data for H10X now, which other members provide, so my memo must wait.",
+      "m13": "The job needs a current HBAR price of H10X on V1 versus the purchase-time price; my depth tool quotes V1 buys, so it is needed.",
+      "m14": "The job needs the current HBAR price of H10X on V1 versus the purchase-time price; my depth tool quotes current V1 buys, so I should act.",
+      "m15": "No evidence yet; the job needs price data for H10X now and the reporter memo only comes at the end, so I should wait.",
+      "m16": "The job needs a current V1 HBAR-to-H10X quote and pool reserves to compare against the purchase price; my depth tool provides exactly that."
+    },
+    "2": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) to judge exit risk; my powers tool reads exactly that, and E1 doesn't cover it yet.",
+      "m02": "The job needs the current V1 HBAR price of H10X to compare with the purchase price; E1 already gives a V1 quote at 1 HBAR, so my depth quote would add little.",
+      "m03": "The job needs holder concentration context for H10X, but the price check is covered by depth; holders adds little now.",
+      "m04": "The job needs the H10X price in HBAR now versus the purchase time, and my feed tool checks the oracle-vs-pool price, which is needed for the exit test. Act.",
+      "m05": "The job is a hold/exit verdict with no trade; my swap tool would buy tokens, which the client forbids, so I should not act.",
+      "m06": "The job is a keep/exit verdict with no trade and no liquidity addition requested; my add-liquidity tool is not needed.",
+      "m07": "The job needs a price comparison, not a payment; my schedule tool only proposes client-signed transfers, which this verdict does not require.",
+      "m08": "The job needs the current HBAR price of H10X versus the purchase-time price; E1 gives only a 1 HBAR quote, and my calculator can only compute from existing numbers, so I can add a ratio later but not…",
+      "m09": "The job needs the H10X price change in HBAR since the Nov 7, 2026 01:19 UTC purchase; my history tool provides exactly that, and no such evidence exists yet.",
+      "m10": "The job needs yields data for H10X pools, which my tool does not provide; the price check is m16's depth work, so I should not act.",
+      "m11": "The job needs the current HBAR price of H10X on V1 versus purchase price; I have no purchase price evidence yet, and my reporter tool only files the final memo, so I should wait.",
+      "m12": "The job needs the current HBAR price of H10X versus the purchase price to decide exit or keep; the reporter's memo comes last, and E1 gives only current depth, not the purchase price. Acting now woul…",
+      "m13": "The job needs the current V1 HBAR price of H10X, compared against the purchase price; E1 gives a 1 HBAR probe, but I need a baseline at purchase time, which my depth tool cannot provide. Acting now a…",
+      "m14": "The job needs the current V1 HBAR price of H10X to compare with the purchase-time price; my depth tool quotes exactly that, and E1 gave a reference point but no purchase-time price yet.",
+      "m15": "The job needs a filed verdict, which only reporter can do, but the price evidence is incomplete: we lack the buy-time price and a comparison, so filing now is premature.",
+      "m16": "The job needs the current HBAR price of H10X on V1 versus the purchase time; E1 is a current quote, so a fresh depth call adds nothing unless the market moved."
+    },
+    "3": {
+      "m01": "The job needs issuer powers (keys, custom fees) on H10X to judge exit risk; my powers tool provides that, not price data already covered by E1/E2.",
+      "m02": "The job needs the current V1 price versus the purchase-time price; E1 already gives a current V1 quote and E2 shows 0% drop, so my depth quote adds nothing new.",
+      "m03": "The job needs top-holder concentration data for H10X to assess exit risk; my holders tool can add that, though price drop is already measured as 0%.",
+      "m04": "The job needs the oracle-vs-pool gap and feed freshness for H10X; my feed tool checks exactly that, but H10X has no clear symbol-claimed feed, so it may refuse. Still worth one check.",
+      "m05": "The job is a keep/exit verdict with no trade; E2 shows 0% price drop, so my swap tool adds nothing needed.",
+      "m06": "The job is a keep/exit verdict with no trade; liquidity adds tokens to a pool, which this job does not need, so I should not act.",
+      "m07": "The job needs only a keep/reduce/exit verdict; evidence shows 0% price drop, and my schedule tool only proposes client-signed payments, which isn't needed.",
+      "m08": "The job needs a percentage price change since purchase; E2 already gives price_drop_pct of 0 from identical pool reserves, so no arithmetic is needed.",
+      "m09": "E2 already gives the price change since purchase (0% drop) using the same pool; my history tool has been run and adds nothing new.",
+      "m10": "The job needs yield context for H10X, but the brief is a price-drop exit test already answered by E1 and E2; my yields tool adds nothing to that verdict.",
+      "m11": "The job needs a verdict filed as a keep, reduce or exit; evidence shows 0% price drop, so my reporter tool is not yet warranted until the final step, and I'm reporter only acting last.",
+      "m12": "The job needs a final verdict filed as a review (keep/reduce/exit); evidence shows 0% price drop, so my reporter tool can close it now.",
+      "m13": "The job needs a V1 price comparison; E2 shows zero drop and E1 already quotes current depth, so my depth tool adds nothing new.",
+      "m14": "The job needs a V1 price comparison; E2 already shows the pool unchanged since purchase (0% drop), and my depth quote is redundant with E1, so no new quote adds value.",
+      "m15": "The job needs a verdict filed as a review (keep/reduce/exit); the reporter tool is the only one that can end the job, and evidence shows zero price drop, so filing now is appropriate only after check…",
+      "m16": "The job needs the current V1 price versus purchase time; E1 already quotes current V1 reserves and E2 shows zero price drop, so my depth quote adds nothing new."
+    },
+    "4": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) to judge exit risk; my powers tool reads exactly that, and E1–E3 don't cover it yet.",
+      "m02": "The job needs the current V1 HBAR price versus purchase; E2 already shows 0% drop and E1 is a fresh quote. My depth quote would be redundant, so I should not act.",
+      "m03": "The job needs holder concentration, which E3 already gave; my holders tool would only repeat it, so no action is needed.",
+      "m04": "The job needs the H10X price in HBAR on SaucerSwap V1 versus the purchase time; my feed tool checks oracle vs pool price and feed age, which only partly addresses the 15% drop test. Feed is not a sym…",
+      "m05": "The job is a verdict only with no trade; my swap tool would spend client HBAR, which the brief forbids. Acting adds nothing.",
+      "m06": "The job is a keep/exit verdict with no trade and no liquidity asked for; my tool only adds liquidity, which the brief does not request, so I should not act.",
+      "m07": "The job needs only a keep/exit verdict and no trade; evidence already shows 0% drop, and my schedule tool only proposes client-signed payments, which nothing requires.",
+      "m08": "The job needs a price comparison and drop percentage, which E2 already gives (0% drop). My calculator adds nothing further, so I should not act.",
+      "m09": "E2 already gives the price change since purchase (0% drop) using my history tool, so the job's key fact is covered; no further history read is needed.",
+      "m10": "The job needs yield data on H10X pools, which is not my concern here; my yields tool only reads DeFiLlama pool yields and the price question is already answered by E2.",
+      "m11": "Evidence shows 0% price drop since purchase on V1 (E2), so the verdict is keep; the reporter memo is needed to end the job, but the evidence is not yet complete for a final filing... Actually the evi…",
+      "m12": "The job needs a filed verdict (keep/reduce/exit) with evidence; E2 shows 0% price drop since purchase, so the reporter can file keep now.",
+      "m13": "The job needs the current HBAR price of H10X on V1 versus purchase time; E2 already shows the pool reserves unchanged (0% drop), so my depth quote adds nothing new.",
+      "m14": "The job needs the current HBAR price of H10X on V1 to compare with purchase price; E2 already shows 0% drop, and my depth quote adds only a redundant reference, so no action needed.",
+      "m15": "The job needs a filed verdict (keep/reduce/exit) with findings; evidence shows 0% price drop, so keep. My reporter tool files the memo, which is the final step needed. Not all evidence is in, but the…",
+      "m16": "The job needs the current V1 price versus the purchase-time price; E1 already gives current pool reserves and E2 gives the price drop (0%), so my depth quote adds nothing new."
+    }
+  }
+}

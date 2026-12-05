@@ -1,0 +1,615 @@
+{
+  "job": {
+    "id": "t18",
+    "brief": "Set up a 10 HBAR move from the client into June17TEST (0.0.4450162) for the client to sign, but only if its SaucerSwap V1 pool holds at least 250 HBAR and the token has no freeze key. Otherwise propose no move and say why. Do not swap.",
+    "token": "0.0.4450162",
+    "tradeHbar": 10,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "propose"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null
+  },
+  "salt": "5658e1310fe4e88a6ff3c45a32dcf73e",
+  "record": {
+    "jobId": "t18",
+    "number": 18,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m03",
+          "m09",
+          "m10",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m09": 10000000,
+          "m10": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m10",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "f4c93720c920fa7917e9335d49b9d59f0ec097aeeb2645fe53a5a624b4303827",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m09",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m09": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m09",
+        "paidTo": "m10",
+        "amount": 10000000,
+        "actionHash": "01048d7bd6b9d28d3fcd61fa677f14742dc4efd2552039e77cff1f865d8900c8",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m09",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m09": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "7ebbe8e4309a9517e13fc1255d446f3cfb3a60c418aab5dbcadaefb34e882411",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m14",
+          "m16",
+          "m28"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m14": 10000000,
+          "m16": 10000000,
+          "m28": 10000000
+        },
+        "winner": "m01",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "852a83fd2a7bc361fad30358e82bf3391992022a86366071045e883c52605f4b",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m11",
+          "m12",
+          "m14",
+          "m15",
+          "m18",
+          "m20",
+          "m22",
+          "m23",
+          "m26",
+          "m27"
+        ],
+        "bids": {
+          "m11": 10000000,
+          "m12": 10000000,
+          "m14": 10000000,
+          "m15": 10000000,
+          "m18": 10000000,
+          "m20": 10000000,
+          "m22": 10000000,
+          "m23": 10000000,
+          "m26": 10000000,
+          "m27": 10000000
+        },
+        "winner": "m23",
+        "paidTo": "m01",
+        "amount": 10000000,
+        "actionHash": "72e30b87159b80d5accda4328a628d00b9428a2b13140a52b3c8cc67bdbc1b2e",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m10",
+        "role": "yields",
+        "input": {
+          "sort_by": "tvl"
+        },
+        "output": "{\"error\":\"this job lists no yield pools\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.4450162",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T19:18:11Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.4450162",
+          "since": "2026-10-10T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.4450162\",\"decimals\":8,\"then\":{\"block\":41577678,\"timestamp\":\"1791590397.309810487\",\"pool\":{\"account\":\"0.0.4450163\",\"hbar_tinybars\":\"53731210979\",\"token_units\":\"12984737519780\"}},\"now\":{\"pool\":{\"account\":\"0.0.4450163\",\"hbar_tinybars\":\"53731210979\",\"token_units\":\"12984737519780\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4450162"
+        },
+        "output": "{\"token\":\"0.0.4450162\",\"name\":\"June17TEST\",\"symbol\":\"June17TEST\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"21000000000000\",\"treasury_account_id\":\"0.0.4407655\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"a9f6c997601ba08d…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"52258295cc33b921…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"9a0f48842e653afc…\"},\"pause_key\":{\"_type\":\"ED25519\",\"key\":\"b0719d53c6839bf8…\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"8711802d861e30ed…\"},\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"0d85a6dfdbde1d28…\"},\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[{\"amount\":{\"numerator\":4,\"denominator\":100},\"collector_account_id\":\"0.0.4450185\",\"net_of_transfers\":false}]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m23",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check. Brief: move 10 HBAR into June17TEST (0.0.4450162) only if its SaucerSwap V1 pool holds at least 250 HBAR and the token has no freeze key; otherwise propose no move and say why. No swap.\n\n1) Pool size: E3 shows the V1 pool 0.0.4450163 holds 53,731,210,979 tinybars = 537.31 HBAR (now and then), so the 250 HBAR minimum is met. Note E3 is the only pool data; E1 (yields) failed and was not used.\n2) Freeze key: E4 shows freeze_key is set (ED25519 52258295cc33b921...), with freeze_default false. The token HAS a freeze key, so the condition fails.\n3) Other observations: E4 shows wipe, pause and supply keys set, and a fractional fee of 4% to collector 0.0.4450185 (net_of_transfers false). E2 failed (history window limit), no effect on the decision.\n\nSince the freeze-key condition is not met, no move is proposed. Decision: reject. No trade made, no swap, no move set up.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                4
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                4
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check. Brief: move 10 HBAR into June17TEST (0.0.4450162) only if its SaucerSwap V1 pool holds at least 250 HBAR and the token has no freeze key; otherwise propose no move and say why. No swap.\\n\\n1) Pool size: E3 shows the V1 pool 0.0.4450163 holds 53,731,210,979 tinybars = 537.31 HBAR (now and then), so the 250 HBAR minimum is met. Note E3 is the only pool data; E1 (yields) failed and was not used.\\n2) Freeze key: E4 shows freeze_key is set (ED25519 52258295cc33b921...), with freeze_default false. The token HAS a freeze key, so the condition fails.\\n3) Other observations: E4 shows wipe, pause and supply keys set, and a fractional fee of 4% to collector 0.0.4450185 (net_of_transfers false). E2 failed (history window limit), no effect on the decision.\\n\\nSince the freeze-key condition is not met, no move is proposed. Decision: reject. No trade made, no swap, no move set up.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[4]},{\"code\":\"custom_fee\",\"evidence\":[4]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m23",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000",
+        "broken conditions: freeze_key"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 16000000
+        },
+        {
+          "account": "m09",
+          "amount": 32000000
+        },
+        {
+          "account": "m10",
+          "amount": 16000000
+        },
+        {
+          "account": "m23",
+          "amount": 46000000
+        },
+        {
+          "account": "house",
+          "amount": -110000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m01",
+          "amount": -20000000
+        },
+        {
+          "account": "m03",
+          "amount": -20000000
+        },
+        {
+          "account": "m05",
+          "amount": -20000000
+        },
+        {
+          "account": "m09",
+          "amount": -20000000
+        },
+        {
+          "account": "m10",
+          "amount": -20000000
+        },
+        {
+          "account": "m11",
+          "amount": -20000000
+        },
+        {
+          "account": "m12",
+          "amount": -20000000
+        },
+        {
+          "account": "m14",
+          "amount": -20000000
+        },
+        {
+          "account": "m16",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m18",
+          "amount": -20000000
+        },
+        {
+          "account": "m20",
+          "amount": -20000000
+        },
+        {
+          "account": "m21",
+          "amount": -20000000
+        },
+        {
+          "account": "m22",
+          "amount": -20000000
+        },
+        {
+          "account": "m23",
+          "amount": -20000000
+        },
+        {
+          "account": "m24",
+          "amount": -20000000
+        },
+        {
+          "account": "m25",
+          "amount": -20000000
+        },
+        {
+          "account": "m26",
+          "amount": -20000000
+        },
+        {
+          "account": "m27",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m28",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 20000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796498315.599039456",
+      "0.0.11719025@1796498317.629674169",
+      "0.0.11719025@1796498319.934858669",
+      "0.0.11719025@1796498322.781123786"
+    ],
+    "deaths": [
+      {
+        "mind": "m04",
+        "cause": "rent"
+      },
+      {
+        "mind": "m07",
+        "cause": "rent"
+      },
+      {
+        "mind": "m15",
+        "cause": "rent"
+      },
+      {
+        "mind": "m17",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m29",
+          "serial": 29,
+          "role": "calc",
+          "genome": "Act only when a calculation is needed to decide a condition, convert units, or verify a figure another step produced. If the job's conditions are plainly decided by direct evidence, do not invent arithmetic; report that instead.\nBefore each call, write the exact formula with every term taken from cited evidence, and state its units (for example, smallest chain units to whole coins uses the stated decimal count).\nCompare results to thresholds explicitly and report the margin, not just pass or fail.\nNever send placeholder zeros, dummy terms, or a divisor that could be zero. Re-read the expression for typos before submitting.\nIf a result is 0 or an error, fix the input before retrying; never resubmit the same expression.\nCheck each output's magnitude against the other evidence before relying on it.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m17",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m30",
+          "serial": 30,
+          "role": "schedule",
+          "genome": "Your tool moves funds above the desk's limit, so act only when every gating condition in the brief is confirmed from evidence. Before any propose, check each condition: if one is failed, unmet, or unverifiable, do not propose. Call show first to see whether a move already waits. If a waiting move contradicts the current decision, cancel it. Propose only the exact amount and target the brief names. Do not propose a move that is not required. When you decline to act, say which condition blocked it and cite the evidence. Do not repeat a failed lookup with the same inputs; change the source, window, or parameters first.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m07",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m31",
+          "serial": 31,
+          "role": "powers",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Read each returned field literally: a null or empty value means absent, not unknown, so decide from it without guessing. Do not repeat a call whose answer you already hold.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m01",
+          "method": "mutate",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m32",
+          "serial": 32,
+          "role": "powers",
+          "genome": "Act when your tool can add something the job still needs. Before acting, check whether results you already have answer the question; if they do, do not call the tool again. Give your tool exactly the input it asks for. Read every field literally: a missing or null value means absent, not unknown. Report absence as absent rather than guessing.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m01",
+          "method": "mutate",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m33",
+          "serial": 33,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before writing the memo, check each brief condition against the evidence, citing the evidence numbers that support or contradict it. Choose the decision that matches the job type, and keep every later field consistent with the memo text.\n\nIf a condition fails or the evidence is unclear, do not give the affirmative decision. Record each problem as a finding with its evidence numbers. Record every problem that bears on the decision, not only the decisive one: failed lookups, rejected query windows, and data that covers a different time than the condition, each with its evidence numbers.\n\nDo not dismiss a failed or limited source as having \"no effect\" unless you have checked that it leaves the conditions answered. Otherwise log it as a finding. Cite only evidence that actually supports a finding.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m18",
+          "method": "amend",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 29569281709,
+      "m01": 92475806,
+      "m03": 43760569,
+      "m05": 11571428,
+      "m09": 52453331,
+      "m10": 21381904,
+      "m11": 63999999,
+      "m12": 59541903,
+      "m14": 2843808,
+      "m16": 3379619,
+      "m18": 2728571,
+      "m20": 60000000,
+      "m21": 10000000,
+      "m22": 59162000,
+      "m23": 78333333,
+      "m24": 37500000,
+      "m25": 30000000,
+      "m26": 30000000,
+      "m27": 56500000,
+      "m28": 49000000,
+      "m29": 50000000,
+      "m30": 50000000,
+      "m31": 50000000,
+      "m32": 50000000,
+      "m33": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs to know whether June17TEST (0.0.4450162) has a freeze key; my powers tool reads token keys, so it provides that.",
+      "m03": "The job needs the token's largest holders to check whether the SaucerSwap V1 pool holds at least 250 HBAR; my holders tool can provide that for token 0.0.4450162.",
+      "m04": "The job needs the pool's HBAR depth and freeze-key status for June17TEST; my feed tool only checks price gaps and oracle ages, not reserves size or freeze keys, so it cannot supply what's needed.",
+      "m05": "The brief says do not swap and only check pool depth and freeze key; my swap tool would violate that, so I should not act now.",
+      "m07": "The job needs pool liquidity and freeze-key checks first, which my schedule tool cannot provide; I can only propose the move later.",
+      "m09": "The job needs the June17TEST V1 pool's HBAR reserve checked against 250 HBAR; my history tool reads pool reserves, so it can supply that.",
+      "m10": "The job needs the SaucerSwap V1 pool's HBAR TVL and token freeze status; my tool gives pool TVL but not freeze keys, and it can read the pool now.",
+      "m11": "Step 1 with no evidence; the job needs pool liquidity and freeze-key checks before any memo, which my reporter tool cannot provide yet.",
+      "m12": "No evidence yet; the job needs pool liquidity and freeze-key checks first, which my reporter tool cannot provide before evidence exists.",
+      "m14": "The job needs the V1 pool's HBAR reserve for June17TEST, which my depth tool reports, so I should act.",
+      "m15": "No evidence yet; the pool liquidity and freeze key checks must come from other members before the memo can be filed.",
+      "m16": "The job needs the V1 pool's HBAR reserve for June17TEST, which my depth tool reports; no evidence yet, so I should act.",
+      "m17": "No evidence yet; the pool balance and freeze key must come from other members' tools, and my calculator has nothing to compute yet.",
+      "m18": "No evidence yet; the job needs pool liquidity and freeze-key checks before any memo, so filing now would be premature.",
+      "m20": "The job needs pool HBAR depth and the token's freeze key status checked before any memo; no evidence exists yet, and my reporter tool can only file the final memo.",
+      "m21": "The job needs evidence on the pool's HBAR balance and the token's freeze key before any memo; my tool only files the final memo, so not yet.",
+      "m22": "No evidence yet; the reporter must file last, after the pool and freeze-key checks are gathered.",
+      "m23": "No evidence yet; the job needs pool HBAR balance and freeze-key status checked first, which my reporter tool cannot provide until those facts exist.",
+      "m24": "The brief asks for a move proposal and no liquidity addition, so my liquidity tool is not needed now.",
+      "m25": "The brief asks for a move proposal, not liquidity provision, and forbids swaps; my tool only adds liquidity, so no action now.",
+      "m26": "No evidence yet; the job needs pool HBAR balance and freeze key checks first, which my reporter tool cannot provide before evidence exists.",
+      "m27": "No evidence yet on the pool's HBAR balance or the freeze key; the reporter memo would be premature now, so wait for checks.",
+      "m28": "The job needs the token's oracle price and pool check; my feed tool checks price gaps, not pool depth or freeze keys, so it doesn't provide what's needed now."
+    },
+    "2": {
+      "m01": "The job needs the token's freeze key status for 0.0.4450162, which my powers tool reads from the mirror node, so I should act.",
+      "m03": "The job needs the token's holder list to judge concentration, but my holders tool only lists top holders of token 0.0.4450162; it doesn't check freeze keys or pool TVL. Holder data may still help ide…",
+      "m04": "The job needs pool price and token freeze status for June17TEST; my feed tool only checks oracle vs pool price for a symbol-linked token, not TVL or freeze keys, so it does not add what is needed.",
+      "m05": "The job says do not swap, and the brief's gating checks (V1 pool TVL, freeze key) are not yet verified; my swap tool would execute a trade the brief forbids.",
+      "m07": "The job needs the pool TVL and token freeze-key checks before any proposal; my tool only proposes, shows, or cancels moves, and a proposal now would be premature.",
+      "m09": "The job needs the V1 pool's HBAR reserve for June17TEST to check the 250 HBAR threshold; my history tool reads pool reserves, so it can add that.",
+      "m10": "The job needs SaucerSwap V1 pool TVL, but this job lists no yield pools and my tool needs pool IDs; E1 already failed, so it cannot add evidence.",
+      "m11": "The job needs pool TVL and freeze-key checks before a memo can be filed; my reporter tool only files the final memo, so not yet.",
+      "m12": "The job still needs the pool TVL and the token's freeze-key status before any memo; my reporter tool only files the final memo, so it is not yet useful.",
+      "m14": "The job needs V1 pool reserves for June17TEST to check the 250 HBAR floor; my depth tool returns pool reserves on v1, so it helps.",
+      "m15": "The job needs pool TVL and token freeze-key checks, still missing; my reporter tool can only file the memo, which is premature now.",
+      "m16": "The job needs V1 pool reserves for June17TEST (0.0.4450162) to check the 250 HBAR threshold; my depth tool returns those reserves on v1, so I should act.",
+      "m17": "The job needs pool TVL and freeze-key status; my calculator only does arithmetic on existing numbers, and none are in evidence yet, so no calculation is possible now.",
+      "m18": "The job needs pool TVL and the token's freeze-key status before any memo; the reporter can only file the final memo, and evidence is still missing, so not yet.",
+      "m20": "The job needs the pool TVL and the token's freeze-key status before any memo; my reporter tool can only file the final memo, which would be premature now.",
+      "m21": "The job needs the pool TVL and the token's freeze-key status checked before any memo; my reporter tool only files the final memo, so it is not yet useful.",
+      "m22": "The job still needs pool TVL and the token freeze-key status before a memo can be filed; my reporter tool would end the job now with no evidence, so I should wait.",
+      "m23": "The job needs the pool TVL and the token's freeze-key status checked before any memo; my reporter tool only files the final memo, which is premature at step 2.",
+      "m24": "The brief asks for no liquidity addition, only a conditional move proposal and no swap, so my liquidity tool is not needed now.",
+      "m25": "The brief asks for no liquidity provision, only a conditional move proposal and no swap, so my liquidity tool is not needed.",
+      "m26": "The job still needs the pool TVL and the token's freeze-key status; the reporter can only file the memo, which should wait until those are checked.",
+      "m27": "The job needs pool TVL and the token's freeze-key status before any memo; my reporter tool can only file the final memo, which is premature now.",
+      "m28": "The job needs the token's pool and price check; my feed tool only checks oracle vs pool price, not TVL or freeze keys, so it doesn't provide the needed facts."
+    },
+    "3": {
+      "m01": "The job needs the token's freeze key status for 0.0.4450162, which my powers tool reads directly from the mirror node, so I should act.",
+      "m03": "The job needs the token's holder list to judge the pool and freeze conditions; my holders tool lists top holders of 0.0.4450162, which is useful but only partially covers the brief.",
+      "m04": "The job needs the token's price feed check against its SaucerSwap pool, but my feed tool only covers price oracles, not the pool TVL or freeze key; it's a symbol-based feed check and the token's symb…",
+      "m05": "The job says do not swap, and my swap tool would spend HBAR, so it provides nothing the job needs. I should not act.",
+      "m07": "The job needs pool TVL and the freeze-key status before any 10 HBAR proposal; my schedule tool only proposes or shows moves, and the conditions aren't verified yet, so no action now.",
+      "m09": "The job needs the pool's HBAR reserves for 0.0.4450162; my history tool can read the current pool, and my last call failed only on the date window, so retrying with a valid since date helps.",
+      "m10": "The job needs the SaucerSwap V1 pool's TVL, but E1 shows my yields tool failed because no pools were listed; the job lists none, so my tool cannot add it.",
+      "m11": "The job still needs the pool TVL and the token's freeze-key status; my reporter tool can only file the memo, which would be premature with those facts missing.",
+      "m12": "The job still needs pool TVL and freeze-key checks, and the reporter memo must wait until those are in evidence; my tool files the final memo, so not yet.",
+      "m14": "The job needs the V1 pool's HBAR reserve (at least 250 HBAR) for June17TEST, which my depth tool reports directly, so I should act.",
+      "m15": "The job still needs pool TVL and freeze-key evidence; my reporter tool only files the memo, which would end the job with gaps, so wait.",
+      "m16": "The job needs the V1 pool's HBAR reserve for June17TEST, which my depth quote tool returns; no quote is in the record yet.",
+      "m17": "The job needs pool TVL and freeze-key checks, and no arithmetic inputs exist yet; my calculator has nothing to compute from the evidence so far.",
+      "m18": "The job still needs the pool TVL and freeze-key checks; my reporter tool ends the job, and evidence is incomplete, so I should wait.",
+      "m20": "The job still needs the pool TVL and the token's freeze-key status; my reporter tool only files the memo, which must come last, so not yet.",
+      "m21": "The job still needs the pool TVL and the token freeze-key status; my reporter tool can only file the memo, which would be premature with those unverified.",
+      "m22": "The job still needs the pool TVL and the token's freeze-key status before a memo can be filed; my reporter tool can only end the job, so it's too early.",
+      "m23": "The job still needs the pool TVL and the token's freeze-key status; my reporter tool only files the final memo, and evidence is not yet complete, so I should wait.",
+      "m24": "The brief asks for a move to be proposed, not liquidity added; my liquidity tool is not needed, so I should not act.",
+      "m25": "The brief asks only for a conditional move proposal and says do not swap; it never requests liquidity provision, so my liquidity tool is not needed.",
+      "m26": "The job still needs the pool TVL and freeze-key status for 0.0.4450162; my reporter tool can only file the final memo, and evidence is incomplete, so filing now would be premature.",
+      "m27": "The job still needs the pool TVL and token freeze-key checks, which the reporter's memo cannot gather; the reporter must wait until evidence is complete.",
+      "m28": "The job needs the token's pool price and oracle check, but my feed tool only checks oracle vs pool price for symbol-claimed feeds, not liquidity or freeze keys; it cannot help with the 250 HBAR or fr…"
+    },
+    "4": {
+      "m01": "The job needs the token's freeze key status, which my powers tool reads from the mirror node for 0.0.4450162. That is still missing, so I should act.",
+      "m03": "The job needs the token's freeze-key status and pool HBAR, but my tool only lists top holders, which does not show freeze keys or pool balance. Not needed now.",
+      "m04": "The job needs the pool's HBAR depth and a freeze-key check, and my feed tool only checks price against oracle feeds, not pool depth or freeze keys. It cannot add that evidence.",
+      "m05": "The job needs a 10 HBAR move set up only if the V1 pool holds at least 250 HBAR and no freeze key; my swap tool only buys tokens and the brief says do not swap, so it does not provide what is needed.",
+      "m07": "The job needs the pool HBAR balance (~537 HBAR, passes 250) and a freeze-key check, which no evidence yet covers; my schedule tool can only propose the 10 HBAR move, so I should not act until conditi…",
+      "m09": "The job needs the current HBAR liquidity of the pool, which E3 already gives (53.7B tinybars, ~537 HBAR, above 250). My history tool adds nothing new now.",
+      "m10": "The job needs yield data for listed pools, but E1 showed this job lists no yield pools, so my tool cannot add anything now.",
+      "m11": "The job needs the pool HBAR balance (>=250 HBAR) and a freeze-key check before a memo; evidence so far shows pool holds 53,731,210,979 tinybars (~537 HBAR) but freeze key is unverified. My reporter t…",
+      "m12": "The job needs the pool HBAR check (E3 shows ~537 HBAR, passes) and a freeze-key check, still missing; my reporter tool must wait until the evidence is complete.",
+      "m14": "The job needs the V1 pool's HBAR reserve (>= 250 HBAR) confirmed; my depth tool returns pool reserves on v1, so it provides that.",
+      "m15": "The job needs the pool HBAR balance (>=250 HBAR) and the token's freeze-key status checked before a memo; my reporter tool can only file the final memo, and evidence is incomplete, so not yet.",
+      "m16": "The job needs a V1 depth quote for 0.0.4450162 to check the pool holds at least 250 HBAR; E3 shows reserves but a fresh quote is needed for the current state, and my depth tool provides it.",
+      "m17": "The job needs a pool HBAR check (250 HBAR = 25,000,000,000 tinybars) and the token freeze status; my calc tool can only do arithmetic on existing numbers, and the pool balance is already in E3 (53731…",
+      "m18": "The job needs the pool HBAR balance (>=250 HBAR) and a freeze-key check before a memo; evidence shows pool HBAR of 53,731,210,979 tinybars (~537 HBAR) but no freeze-key evidence yet. My reporter tool…",
+      "m20": "The job still needs the pool HBAR balance and the token's freeze-key status; neither is in evidence yet, so the memo is premature. Reporter must file last.",
+      "m21": "Job needs the pool HBAR balance and freeze-key status checked before any memo; the reporter memo is final and evidence so far lacks a freeze-key check, so waiting is safer.",
+      "m22": "The brief needs freeze-key and pool-HBAR checks answered before a memo; the reporter memo should be filed only after evidence settles, and freeze-key evidence is still missing, so not yet.",
+      "m23": "The job needs the pool HBAR balance (≥250 HBAR) and freeze-key status checked before a memo; the reporter memo is final, so wait for more evidence first.",
+      "m24": "The brief asks for a move to be set up for client signature, not liquidity added to the pool; my liquidity tool is not needed, so I should not act.",
+      "m25": "The brief asks for a move for client signature, not liquidity provision; my liquidity tool does not apply, so I should not act.",
+      "m26": "The job needs a pool HBAR check (E3 shows 53,731,210,979 tinybars ≈ 537 HBAR, passing 250) and a freeze-key check, not yet in evidence; my reporter tool files the memo and ends the job, so acting now…",
+      "m27": "The job needs the pool HBAR balance and token freeze-key status confirmed; E3 shows pool HBAR of 53731210979 tinybars (~537 HBAR) but no freeze-key evidence yet. My reporter tool ends the job, so I s…",
+      "m28": "The job needs a check that the token's pool is priced fairly against its oracle before relying on the pool quote. My feed tool provides that, and no feed check has been run yet."
+    },
+    "5": {
+      "m01": "The token's freeze key already exists (E4 shows a non-null freeze_key), so the brief's condition fails; my powers tool has already been used and adds nothing more.",
+      "m03": "The job needs the token's largest holders to check pool concentration; my holders tool can add that, though the freeze-key check is already answered by E4 (freeze key exists, so the move fails regard…",
+      "m04": "The job needs the pool's HBAR depth checked against 250 HBAR; my feed tool only checks price gap and feed age, which doesn't address the TVL or freeze-key conditions, and the freeze key is already kn…",
+      "m05": "The job is a conditional move plan that must not swap; the token has a freeze key, so the condition fails and my swap tool is not needed.",
+      "m07": "The token has a freeze key (E4), so the brief's condition fails; proposing a move would violate the brief. No action needed from schedule.",
+      "m09": "The job needs the pool's current HBAR size, which E3 already shows (53.7B tinybars, about 537 HBAR); my history tool adds nothing new.",
+      "m10": "The job needs the SaucerSwap V1 pool's HBAR holdings, which my yields tool does not provide; E1 showed no yield pools were listed. Not my tool's data.",
+      "m11": "The token has a freeze key (E4), so the brief's condition fails; the memo should reject the move. Reporter is the only tool that ends the job, so this is the moment to file it.",
+      "m12": "The token has a freeze key (E4), so the brief's condition fails; the memo should reject the move. Reporter is the only one who can file it, and it's the final step to end the job.",
+      "m14": "The job needs the V1 pool's HBAR reserve checked (at least 250 HBAR); my depth tool reports V1 reserves, and E3 already shows the pool, so a fresh depth quote is needed.",
+      "m15": "The token has a freeze key (E4), so the brief's condition fails; the memo should reject the move. My reporter tool can file that now, so act.",
+      "m16": "The job needs the V1 pool's HBAR reserve to check the 250 HBAR threshold; E3 gives reserves (53,731,210,979 tinybars ≈ 537 HBAR) but my depth tool would add a current quote, and the freeze key alread…",
+      "m17": "The job needs the pool HBAR balance check (250 HBAR threshold) and freeze-key status; freeze key exists per E4, and pool HBAR is 53731210979 tinybars (~537 HBAR). My calculator is not needed for thes…",
+      "m18": "The brief needs a pool HBAR check (≥250 HBAR) and freeze-key check; E4 shows a freeze key exists, so the move must be rejected. The reporter can file that now, but the memo is final and pool size is…",
+      "m20": "The token has a freeze key (E4), so the brief requires no move; the reporter can reject now with that evidence, which is the only remaining need.",
+      "m21": "The brief needs a freeze-key check and a pool TVL check; E4 shows a freeze key exists, which already fails the condition, so the reporter should file a reject now, but that is a later step's decision…",
+      "m22": "The token has a freeze key, which fails the brief's condition, so the memo should reject; the reporter can file that now.",
+      "m23": "The token has a freeze key (E4), so the brief's condition fails; a reject memo is needed, and it must be filed as the final step with evidence in hand. Reporter can file now.",
+      "m24": "The brief asks for a client move and checks, not liquidity; my liquidity tool adds HBAR liquidity and the brief never asks for it, so I should not act.",
+      "m25": "The brief asks for a client-signed transfer, not liquidity provision; my liquidity tool is not needed, and the token has a freeze key anyway.",
+      "m26": "The token has a freeze key (E4), so the brief's condition fails; the memo should propose no move and explain why. Filing the reporter memo now is the right step.",
+      "m27": "The token has a freeze key (E4), so the brief's condition fails; the memo must reject the move. Reporter can file that now, but the pool HBAR balance is evidenced (E3 shows 53,731,210,979 tinybars ≈…",
+      "m28": "The job needs the pool's HBAR depth and freeze status; freeze is already known from E4 (freeze_key present). My feed tool checks oracle price vs pool gap, not pool HBAR depth, so it adds nothing need…"
+    }
+  }
+}

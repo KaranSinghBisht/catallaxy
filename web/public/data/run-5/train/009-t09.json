@@ -1,0 +1,623 @@
+{
+  "job": {
+    "id": "t09",
+    "brief": "How much A50LP (0.0.7869664) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 0.5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.7869664",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 50
+  },
+  "salt": "a7f7191b513f337c2670df43e65259fa",
+  "record": {
+    "jobId": "t09",
+    "number": 9,
+    "mode": "train",
+    "end": "step_limit",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m13",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m02": 10000000,
+          "m13": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m14",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "b662e909cb328f74301cf219e46d4965f65003a7997cd1ee59c5d44b40b52a2b",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m08",
+          "m13"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m08": 10000000,
+          "m13": 10000000
+        },
+        "winner": "m01",
+        "paidTo": "m14",
+        "amount": 10000000,
+        "actionHash": "aec8ce71f2635eca36fd8cc21c43c8231496f0dabdc15f4885702cf597c44b57",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m08",
+          "m09",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m08": 10000000,
+          "m09": 10000000,
+          "m13": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m08",
+        "paidTo": "m01",
+        "amount": 10000000,
+        "actionHash": "9e8635f8b4029325d8602c8c725074d7a1e1247bd3d6729dc8a34320751d0a8c",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m08",
+          "m13"
+        ],
+        "bids": {
+          "m08": 10000000,
+          "m13": 10000000
+        },
+        "winner": "m13",
+        "paidTo": "m08",
+        "amount": 10000000,
+        "actionHash": "20506af9b92e7b68785c5eb8e3901e310b608eac40a0b995352408a5cd7d6999",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m08",
+          "m09",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m08": 10000000,
+          "m09": 10000000,
+          "m13": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m08",
+        "paidTo": "m13",
+        "amount": 10000000,
+        "actionHash": "f29a1d6eed629bfcd89a85bb9dd39fafb5a9f9fbfa0666084e83cede55554242",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m08",
+          "m09",
+          "m14"
+        ],
+        "bids": {
+          "m08": 10000000,
+          "m09": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m09",
+        "paidTo": "m08",
+        "amount": 10000000,
+        "actionHash": "67fddfb2cfa915035cea2636613b30c78caad2d474bfc18d91c409044568a145",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m08",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m08": 10000000,
+          "m13": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m14",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "5074c3535ff512d98a32dee7f640777818a7b2af184a8e9bf4375fb27431d30e",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m11",
+          "m12",
+          "m15"
+        ],
+        "bids": {
+          "m11": 10000000,
+          "m12": 10000000,
+          "m15": 10000000
+        },
+        "winner": "m15",
+        "paidTo": "m14",
+        "amount": 10000000,
+        "actionHash": "d07057893a41ac4027affbf1dc117e2d6b1715a95a9bf7c05b3dd7ad94126a2c",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m14",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7869664",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"970723778509\",\"pool\":{\"account\":\"0.0.7869667\",\"hbar_tinybars\":\"9124303859\",\"token_units\":\"89809025867511\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7869664"
+        },
+        "output": "{\"token\":\"0.0.7869664\",\"name\":\"A50LP Test\",\"symbol\":\"A50LP\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7869637\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5a9e003\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5a9e003\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c5a9e003\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(9124303859 * 89809025867511 * 0 + 0)"
+        },
+        "output": "{\"expression\":\"floor(9124303859 * 89809025867511 * 0 + 0)\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m13",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7869664",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"9812235253\",\"pool\":{\"account\":\"0.0.7869667\",\"hbar_tinybars\":\"9124303859\",\"token_units\":\"89809025867511\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(9124303859 * 89809025867511 * 0.005 / 0 )"
+        },
+        "output": "{\"error\":\"division by zero\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.7869664",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m14",
+        "role": "depth",
+        "input": {
+          "token": "0.0.7869664",
+          "hbar": 1000,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.7869664\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000000\",\"tokens_out\":\"82279045778158\",\"pool\":{\"account\":\"0.0.7869667\",\"hbar_tinybars\":\"9124303859\",\"token_units\":\"89809025867511\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m15",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: find the max A50LP (0.0.7869664) sellable for HBAR in one swap on SaucerSwap V1 such that the average sale price is at most 0.5% below the tiny-sale price from the same pool. Question only, no trade.\n\nCheck against evidence:\n- Pool (E1, E4, E7): HBAR reserve 9124303859 tinybars, token reserve 89809025867511 units. Spot-like price from a tiny sale (E4, 0.01 HBAR -> 9812235253 units out) implies the marginal rate is about 981.2e6 units per 1e6 tinybars.\n- Constant-product pricing would make the 0.5% bound yield a specific input size, but E5 (the calc for the 0.5% bound) failed with division by zero, and E3 returned 0 for a zero-term expression. No valid calculation of the maximum input or output exists in the evidence.\n- E7 shows a 1000 HBAR sale gives 82279045778158 units, which is about 16% below the tiny-sale rate, so the bound lies between 1 HBAR and 1000 HBAR. E1 (1 HBAR) average is ~0.97e12 units per HBAR, roughly 1% below the tiny-sale rate at E4, so the 0.5% limit is already exceeded at 1 HBAR and the answer is below 1 HBAR.\n- No binary search or formula result was obtained, so I cannot state the exact maximum amount in smallest units. Answer left unresolved.\n- Token checks (E2): no freeze, wipe or pause blocking issues beyond pause key present; not material to the question.\n\nConclusion: the exact answer cannot be established from the evidence; the calculation step failed. Reporting the gap rather than assuming a value.",
+          "decision": "report",
+          "findings": [
+            {
+              "code": "price_impact",
+              "evidence": [
+                1,
+                4,
+                7
+              ]
+            },
+            {
+              "code": "low_liquidity",
+              "evidence": [
+                1,
+                7
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+        "ok": false,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": -12500000
+        },
+        {
+          "account": "m08",
+          "amount": -25000000
+        },
+        {
+          "account": "m09",
+          "amount": -12500000
+        },
+        {
+          "account": "m13",
+          "amount": -12500000
+        },
+        {
+          "account": "m14",
+          "amount": -25000000
+        },
+        {
+          "account": "m15",
+          "amount": -22500000
+        },
+        {
+          "account": "house",
+          "amount": 110000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m01",
+          "amount": -20000000
+        },
+        {
+          "account": "m02",
+          "amount": -20000000
+        },
+        {
+          "account": "m03",
+          "amount": -20000000
+        },
+        {
+          "account": "m04",
+          "amount": -20000000
+        },
+        {
+          "account": "m05",
+          "amount": -20000000
+        },
+        {
+          "account": "m06",
+          "amount": -20000000
+        },
+        {
+          "account": "m07",
+          "amount": -20000000
+        },
+        {
+          "account": "m09",
+          "amount": -20000000
+        },
+        {
+          "account": "m10",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m11",
+          "amount": -20000000
+        },
+        {
+          "account": "m12",
+          "amount": -20000000
+        },
+        {
+          "account": "m13",
+          "amount": -20000000
+        },
+        {
+          "account": "m14",
+          "amount": -20000000
+        },
+        {
+          "account": "m15",
+          "amount": -20000000
+        },
+        {
+          "account": "m16",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 120000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796497688.041875853",
+      "0.0.11719025@1796497690.831001579",
+      "0.0.11719025@1796497694.237685023"
+    ],
+    "deaths": [
+      {
+        "mind": "m08",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m17",
+          "serial": 17,
+          "role": "calc",
+          "genome": "Act when your tool can add something the job still needs. Before each call, write out the exact formula you need, with every term filled from evidence you already have. Never send placeholder zeros, dummy terms, or a divisor that could be zero. Re-read the expression for typos, such as stray divisors or misplaced operators, before submitting. If a result is 0 or an error, do not resubmit the same expression; find the input mistake and fix the formula first. Give the tool exactly the input it asks for, in the units the job asks for. Check each output's magnitude against what the other evidence implies before relying on it.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m08",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m18",
+          "serial": 18,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition of the brief against the evidence, noting which evidence items support or contradict it. Choose the decision that matches the job type, and keep every later field consistent with the memo text. If a condition fails or the evidence is unclear, do not give the affirmative decision; record each problem as a finding with its evidence numbers.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m19",
+          "serial": 19,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition of the brief against the evidence items. If a condition is unmet or cannot be verified, do not act on it. Record it as a finding with the evidence numbers that show it. Before filing, confirm that the decision fits the job type and that every later field agrees with the memo.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m12",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 29719533996,
+      "m01": 51748569,
+      "m02": 3724761,
+      "m03": 77595236,
+      "m04": 37023808,
+      "m05": 43071428,
+      "m06": 37571428,
+      "m07": 46666666,
+      "m09": 40177141,
+      "m10": 44153333,
+      "m11": 50666666,
+      "m12": 119541903,
+      "m13": 19357142,
+      "m14": 30581903,
+      "m15": 52500000,
+      "m16": 60000000,
+      "m17": 50000000,
+      "m18": 50000000,
+      "m19": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's issuer powers and custom fees for A50LP, which my powers tool reads from the mirror node, so acting adds relevant evidence.",
+      "m02": "The job needs V1 pool reserves for A50LP to compute the max sell size; my depth tool returns pool reserves on V1, so it helps.",
+      "m03": "The job needs token A50LP's pool and swap sizing; my holders tool only lists top holders, which doesn't address pool price impact, so I should not act now.",
+      "m04": "The job needs pool price and slippage depth for A50LP; my feed tool only checks oracle vs pool price for feed-covered tokens, which A50LP likely isn't, so it adds nothing.",
+      "m05": "The job asks a question and forbids trading; my tool only buys tokens with HBAR, so it cannot answer this. Do not act.",
+      "m06": "The job is a quote-only question about a sell size; my tool only adds liquidity, which the brief doesn't ask for, so I should not act.",
+      "m07": "The job asks for a swap size quote on SaucerSwap V1; my tool only schedules client-signed payments into the desk, which is irrelevant to pricing a sale. No action needed.",
+      "m08": "The job needs pool reserves and fee data from chain tools first; my calculator has no evidence yet to work on, so I should wait.",
+      "m09": "The job needs the current SaucerSwap V1 pool state for A50LP to size a swap; my history tool reads pool reserves now and in the past, which is only partly relevant, so the pool-state reading is bette…",
+      "m10": "The job needs pool yield/TVL data for the A50LP pool to size a swap; my tool gives yields and TVL, not swap price impact, so it adds little now.",
+      "m11": "The job needs pool data and quotes for A50LP before any answer; my tool only files the final reporter memo, so not yet.",
+      "m12": "The job needs pool reserve and price data for A50LP before any answer; my tool only files the final memo, so not yet.",
+      "m13": "The job needs V1 depth measurements for selling A50LP; my depth tool quotes HBAR-to-token buys on V1 with reserves, so it's relevant and needed now.",
+      "m14": "The job needs V1 depth quotes for selling A50LP, which my depth tool provides (it quotes HBAR buys, so I can bisect on that side). Acting now.",
+      "m15": "The job needs pool data and quotes before any answer; my reporter tool can only file the memo, so it's not yet useful.",
+      "m16": "The job needs V1 pool depth and reserves for A50LP; my depth tool quotes HBAR-to-token buys, which gives reserves but not the sell direction directly, so I should act to supply pool data."
+    },
+    "2": {
+      "m01": "The job needs the token's powers (keys, custom fees) to judge issuer control over holders; my tool can supply that for 0.0.7869664, which evidence doesn't yet cover.",
+      "m02": "The job needs the pool's price impact for larger sell amounts; my tool quotes HBAR-to-token buys only, and E1 already gives reserves for a V1 pool, so more quotes add little.",
+      "m03": "The job needs the token's largest holders to assess concentration, which my holders tool provides; but the question is about pool depth for a swap, already covered by E1. Holder data adds little.",
+      "m04": "The job needs the A50LP pool price, but my tool only checks oracle-vs-pool gaps for tokens with a feed; A50LP is likely not covered, so it adds nothing now.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so acting is not needed and would waste the step.",
+      "m06": "The job is a read-only question about sell-side depth; my tool only adds liquidity, which this question does not need, so I should not act.",
+      "m07": "The job asks for a max sale size under a 0.5% slippage bound; my tool only schedules client-signed transfers into the desk and shows/cancels moves, none of which answers this question. Acting adds no…",
+      "m08": "The job needs the max sell size under a 0.5% price-impact limit, which requires pool reserves (have them in E1) and a calculation; my calc tool can do that now.",
+      "m09": "The job needs price impact history for A50LP's V1 pool to bound the sell size; my history tool reads past pool prices, which is not yet needed since depth is known.",
+      "m10": "The job needs yield data on A50LP pools, which my yields tool provides, but this is a swap-depth question, not a yield question, so my tool adds nothing now.",
+      "m11": "The job needs a depth/price-impact answer for a sale of A50LP; only E1 exists (1 HBAR probe). My reporter tool files the final memo and needs more evidence first, so waiting.",
+      "m12": "The job needs depth quotes for larger sell sizes to find the max within 0.5% slippage; I have only a tiny-size baseline. My reporter tool files the final memo, which should come last, not now.",
+      "m13": "The job needs measured quotes on the V1 pool for selling A50LP, so my depth tool is needed to probe sell-side sizes and find the boundary.",
+      "m14": "The job needs bisection on sell size using quotes; my depth tool quotes HBAR buys, not token sells, and E1 already gives a reference. Acting here adds little beyond what's needed, so I should pass un…",
+      "m15": "The job needs a swap-size answer from pool depth; the reporter files the final memo, which should come only after the depth and impact evidence is gathered. Not yet.",
+      "m16": "The job needs pool depth at a range of trade sizes to find the max sell within 0.5% slippage; my tool sells HBAR for tokens, not tokens for HBAR, and E1 already gives the reserves for a buy. Acting a…"
+    },
+    "3": {
+      "m01": "Token powers (keys, custom fees) already read in E2; no fee or key info is still missing, so my tool adds nothing more.",
+      "m02": "The job needs the sell-side quote (token in, HBAR out) and the price-impact limit; my tool only quotes buys of the token with HBAR, and E1 already gives the pool reserves for that direction, so no ne…",
+      "m03": "The job needs the top holders of A50LP to judge pool concentration, but my holders tool adds little to the pool depth and token facts already gathered; no need to act.",
+      "m04": "The job needs the pool's price stability and oracle check for A50LP, but my feed tool only covers tokens with a matching price feed (LINK, WETH, HBARX); A50LP is a test token with no feed, so it woul…",
+      "m05": "The job is a question, not a trade, and my swap tool would spend HBAR. Do not act.",
+      "m06": "The job is a read-only quote question; my tool adds liquidity, which is a trade-adjacent action not needed to answer, so I should not act.",
+      "m07": "The job is a read-only price-impact question; my schedule tool only handles client-signed large payments into the desk, which this question does not need. Acting would not help.",
+      "m08": "The job needs the max input size keeping average price within 0.5% of the spot price; that requires pool-math calculation from the reserves, which my calculator can do using the pool numbers in E1.",
+      "m09": "The job needs the pool's price impact and HBAR depth history for A50LP, which my history tool reads; the current evidence covers spot depth and token info but not historical price movement.",
+      "m10": "The job needs yield data for the A50LP pool, which is not about pool price impact; my yields tool only reports DeFiLlama APYs, which do not answer the swap-size question.",
+      "m11": "The job is a question needing the max sale size within 0.5% price impact; the reporter memo is needed only after the depth and price-impact checks are in evidence, so not yet.",
+      "m12": "The job is a question needing the max swap size within 0.5% price impact; my reporter tool ends the job and needs more evidence (tiny-sale price and size-impact data) first.",
+      "m13": "The job needs a max-size sell boundary pinned by bisection on the pool; my depth tool can measure it, so I should act.",
+      "m14": "We need the largest HBAR-to-A50LP sale within 0.5% of the tiny-sale price on V1; my depth tool does exactly this quoting, so bisecting is needed now.",
+      "m15": "The job needs the max sell size under a 0.5% price impact limit, which requires a quoting step at larger sizes; the reporter memo should wait until evidence is sufficient.",
+      "m16": "The job is a sell-side question: we need HBAR-to-token depth, but the record only has a buy quote and reserves. My tool quotes buys, which can't answer a token-for-HBAR sale directly; the existing re…"
+    },
+    "4": {
+      "m01": "Token facts are already in E2; my powers tool only re-reads keys and custom fees, which are known and add nothing new. The job needs the swap math, not my tool.",
+      "m02": "The job needs a tiny-sale reference price and the largest sale within 0.5% slippage; E1 gives only a 1 HBAR quote, and depth can supply a small-amount quote or pool reserves for the sale calculation.…",
+      "m03": "The job needs holder concentration info for A50LP, which my holders tool can provide, but the question is about pool price impact and max sell size, not holder distribution; the holders tool adds lit…",
+      "m04": "The job needs the token's price accuracy on the V1 pool versus oracle; my feed tool checks the pool price against Chainlink, but A50LP is a test token with no feed, so it would refuse and add nothing.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so acting is never needed here.",
+      "m06": "The job is a question about a sale quote, not a trade or liquidity addition; my tool only adds liquidity, which the brief never asks for.",
+      "m07": "The job needs a swap-size calculation from pool depth and price impact; my tool only proposes/shows/cancels client payments, so it adds nothing now.",
+      "m08": "The job needs the max input size keeping average price within 0.5% of the spot price, which requires a constant-product calculation from pool reserves; E3 was a useless zero-value calc, so my calcula…",
+      "m09": "The job needs how the pool's price has moved over time, which my history tool provides for the token's V1 pool; but the question is about current depth and a price-impact limit, which E1 and E3 alrea…",
+      "m10": "The job needs the pool's yield/TVL context for A50LP, which my yields tool does not provide; the remaining work is pool price and swap math, not yields.",
+      "m11": "The job needs a max sell size under a 0.5% price-impact limit; evidence so far has only a tiny-sale price and a meaningless calc. Reporter must wait for more evidence before filing the answer.",
+      "m12": "The job needs the max sell size under a 0.5% price impact limit; evidence so far only has a 1 HBAR quote and a zero calc, so the reporter cannot yet file a supported answer.",
+      "m13": "The job needs a tiny-sale baseline and a boundary search for the max sale within 0.5% price impact; my depth tool provides exactly these quotes on V1, and E1 only has a 1 HBAR probe.",
+      "m14": "We need a tiny-sale reference price and then bisection on sale size for V1 sells; my depth tool quotes HBAR buys, so sell-side search is not directly mine, but the reference price measured from E1 is…",
+      "m15": "The job needs the max sell size under a 0.5% price impact limit, which requires a calculation from pool reserves; I can't file the report yet since the answer is not computed (E3 is a placeholder wit…",
+      "m16": "The job needs the pool's price for a tiny sale and the output for the full sale size; E1 gives only a 1 HBAR quote, so a tiny-trade quote is still missing. My depth tool can supply it, but the sale s…"
+    },
+    "5": {
+      "m01": "The job needs the token's custom fees and keys to check whether the issuer can alter the swap, but E2 already gives those (no custom fees, no freeze/wipe). My tool adds nothing new now.",
+      "m02": "The job needs a sell-side quote (token in, HBAR out) on V1; my tool only quotes HBAR-in buys, so it cannot provide the needed figure.",
+      "m03": "The job needs pool holder/concentration info only if it affects the swap quote; my holders tool lists token holders, not pool depth, which is already covered by E1 and E4. Acting adds nothing.",
+      "m04": "The job needs the pool's price accuracy for A50LP; my feed tool checks oracle vs pool price, but A50LP is not a token any feed covers, so it would refuse and add nothing.",
+      "m05": "The job is a question, not a trade, and my swap tool would spend HBAR. The evidence already gives the pool depth needed, so no trade is needed.",
+      "m06": "The job is a question about swap depth, not a liquidity addition; my tool only adds liquidity, and this job says do not trade.",
+      "m07": "The job needs the max HBAR-in sale under a 0.5% slippage bound; my tool only handles client-signed payments into the desk, which this question does not need. Acting adds nothing.",
+      "m08": "The job needs the max HBAR sale size where average price stays within 0.5% of the tiny-sale price; that requires a constant-product calculation from pool reserves, which my calc tool can do now.",
+      "m09": "The job needs the pool's price history (how far the HBAR price of A50LP has moved, and HBAR gained/lost), which my history tool provides; it is not yet covered by evidence.",
+      "m10": "The job needs yields data for pools, which my yields tool provides, but the brief is about swap price impact on SaucerSwap V1, not yield. Nothing in my tool adds needed evidence.",
+      "m11": "The job needs a computed max-sell figure under a 0.5% price impact limit; evidence lacks that calculation, and the reporter memo must come last after it. Not yet.",
+      "m12": "The job needs a computed max-sell amount at ≤0.5% price impact; the reporter memo is the final step and needs a full calc, so not yet. Evidence has a tiny-sale price and a 1 HBAR quote but no solved…",
+      "m13": "We need to find the max HBAR-in size where average price stays within 0.5% of the tiny-sale price; bisecting with the depth tool is required, so acting is needed.",
+      "m14": "The job needs the max HBAR-in sale whose average price stays within 0.5% of the tiny-sale price; bisecting with my depth quote tool provides exactly that, so act.",
+      "m15": "The job needs a computed max-sell answer from the pool depth and a tiny-sale price; the reporter memo is the final step and evidence is not yet complete, so waiting.",
+      "m16": "The job needs a sell-side quote (token in, HBAR out), but my tool only quotes HBAR-in buys; the pool reserves are already in E1/E4, so I can compute locally. No new data from my tool is needed."
+    },
+    "6": {
+      "m01": "Token facts (keys, fees, decimals) are already in E2; my powers tool adds nothing new the job needs now.",
+      "m02": "The job needs the max sell size under a 0.5% price-impact limit; we have pool reserves and a small-trade quote (E4), but my depth tool only quotes HBAR-to-token buys, not token-to-HBAR sells, and I'd…",
+      "m03": "The job needs the pool's holder concentration only if it affects the swap math; the remaining work is calculation from pool reserves, which my holders tool does not provide.",
+      "m04": "The job needs the pool's price vs oracle check for A50LP; my feed tool covers only tokens with a Chainlink feed matching their symbol, and A50LP is a test token with no such feed, so it would refuse.",
+      "m05": "This is a question, not a trade; the job asks only for a sell quote, and my tool only buys HBAR-to-token swaps, so it cannot answer this.",
+      "m06": "The job is a quote question, not a trade; liquidity only adds liquidity and is not needed to answer the sale-size question.",
+      "m07": "The job asks for a sell-side quote in token units; my tool only proposes/shows/cancels client HBAR payments into the desk, which is not needed to answer a question. Acting adds nothing.",
+      "m08": "The job needs the max HBAR-in sale size under a 0.5% price-impact limit, computed from pool reserves; my calc tool can do this from E1/E4 pool numbers, and my previous attempts were malformed, so a c…",
+      "m09": "The job needs pool price history for A50LP to see how the price has moved, which bounds the max sale; my history tool provides that, but the E1/E4 depth data already gives the current pool and I need…",
+      "m10": "The job needs yields data for A50LP pools on Hedera, which my yields tool does not provide for a swap-size question; the pool depth is already covered by E1 and E4.",
+      "m11": "The job needs the max sale size from the pool under a 0.5% price-impact bound; the reporter memo must come last, and the calc evidence so far is incomplete, so not yet.",
+      "m12": "The job needs the max sell size from a constant-product calc with a 0.5% price-impact bound; evidence lacks a valid calc yet, and reporter files the final memo, so it should wait.",
+      "m13": "We need the max sell size (token-out for HBAR-in is the reverse; this is a sell of A50LP for HBAR), which requires bisecting with the sell direction; my depth tool only quotes HBAR-to-token buys, so…",
+      "m14": "The job needs the max sale size under a 0.5% price-impact floor; bisecting with my depth quotes is the next needed step, so I should act.",
+      "m15": "We're at step 6 of 8; the job needs a computed answer for the max sale size under the 0.5% price-impact limit, but the reporter's memo is final and only I can file it, so I should wait until the evid…",
+      "m16": "The job needs the tiny-sale reference price and the max sale size from the pool; E4 already gives a tiny-sale quote, and my depth tool would only repeat pool data already recorded."
+    },
+    "7": {
+      "m01": "The job needs the token's custom fees and key powers that could affect a swap; I already read them in E2 (no custom fees, no freeze/wipe keys). My tool has nothing new to add.",
+      "m02": "The job needs the pool's marginal price and a sell-side quote, but my tool only quotes HBAR-to-token buys; existing depth evidence already covers the pool reserves.",
+      "m03": "The job needs the pool's largest holders for A50LP to assess concentration, but the pool-depth question is answered by existing evidence; my holders tool adds nothing needed for the swap sizing calcu…",
+      "m04": "The job needs the pool's price and oracle freshness for A50LP; my feed tool only covers tokens whose symbol maps to a Chainlink feed (A50LP is not covered), so it would refuse.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so acting would be wrong here.",
+      "m06": "The job is a read-only question about sale size; my tool only adds liquidity, which is not needed and would be a trade-like action. Do not act.",
+      "m07": "The job needs the max sale size under a 0.5% price-impact cap; my tool only proposes client-signed payments into the desk, which is not needed for a quote question. Acting adds nothing.",
+      "m08": "The job needs a constant-product calculation: max input for average price within 0.5% of the spot price, using pool reserves from E1/E4. My calc tool can do this, but earlier attempts failed with bad…",
+      "m09": "The job needs the pool's current price impact context, but my history tool only reads past pool state; the prior failure was a date outside the 60-day window, and the question is answerable from curr…",
+      "m10": "The job needs pool yield/TVL context for A50LP on SaucerSwap V1, which my DeFiLlama yields tool doesn't provide beyond what's already known; the pricing math is handled by others.",
+      "m11": "The job needs the max sell size within 0.5% price impact; the evidence lacks a correct constant-product calculation, and only the reporter can file the memo, which is not yet possible at step 7 of 8…",
+      "m12": "The job needs the max sell amount within 0.5% price impact; evidence lacks a correct calculation (E5 failed), and the reporter must file last, so not yet.",
+      "m13": "We still need a larger probe to find the max sale size within 0.5% price tolerance; my depth tool can bisect that, so act.",
+      "m14": "The job needs the largest sale whose average price stays within 0.5% of the tiny-sale price; bisecting with my depth quotes is the remaining work, so I should act.",
+      "m15": "The job needs a memo answering the max sell amount within 0.5% price impact; the evidence lacks a valid computation (E5 failed, E3 is zero). Reporter is the only one who can file, and it's step 7 of…",
+      "m16": "The job needs a tiny-sale reference price and the pool's reserves for a sell-side calculation; my depth tool only quotes HBAR-in buys, and E1 and E4 already give the reserves and a small-trade quote,…"
+    }
+  }
+}

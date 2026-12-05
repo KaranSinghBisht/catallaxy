@@ -1,0 +1,367 @@
+{
+  "job": {
+    "id": "t17",
+    "brief": "Review our position of 150,000 banana (0.0.5260917), bought on Nov 7, 2026 at 01:19 UTC: keep, reduce or exit? Exit if its price in HBAR on SaucerSwap V1 has fallen more than 25% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.5260917",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "D",
+    "position": {
+      "units": "15000000000000",
+      "since": "2026-11-07T01:19:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 25,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 1
+  },
+  "salt": "fb40f87a1c7752d6880ae57f496d128d",
+  "record": {
+    "jobId": "t17",
+    "number": 17,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m04",
+          "m09",
+          "m10",
+          "m14",
+          "m16",
+          "m28"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m10": 10000000,
+          "m14": 10000000,
+          "m16": 10000000,
+          "m28": 10000000
+        },
+        "winner": "m09",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "50e6a3ee6f585d1d40ab4f963d8e83cba366dda914ac20db203147f53ad4d95f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m04",
+          "m14",
+          "m16",
+          "m22",
+          "m28"
+        ],
+        "bids": {
+          "m04": 10000000,
+          "m14": 10000000,
+          "m16": 10000000,
+          "m22": 10000000,
+          "m28": 10000000
+        },
+        "winner": "m28",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "c3561e471ba05a0063b54b5456a970e66a85485361a5071962a07ac1c03f1f80",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m03",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m01",
+        "paidTo": "m28",
+        "amount": 10000000,
+        "actionHash": "ce7832141523357198649ba97c5eddd4e6da27c2266adba4aa7b365d09c42aaa",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m14",
+          "m16",
+          "m17",
+          "m22",
+          "m26"
+        ],
+        "bids": {
+          "m14": 10000000,
+          "m16": 10000000,
+          "m17": 10000000,
+          "m22": 10000000,
+          "m26": 10000000
+        },
+        "winner": "m22",
+        "paidTo": "m01",
+        "amount": 10000000,
+        "actionHash": "17776f94d961c611e86c5da105727cce261bb007b61f96462c9c88d6ec4910d7",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.5260917",
+          "since": "2026-11-07T01:19:00Z"
+        },
+        "output": "{\"token\":\"0.0.5260917\",\"decimals\":8,\"then\":{\"block\":42761270,\"timestamp\":\"1794014337.353745830\",\"pool\":{\"account\":\"0.0.8922672\",\"hbar_tinybars\":\"907940381400\",\"token_units\":\"176313575169621\"}},\"now\":{\"pool\":{\"account\":\"0.0.8922672\",\"hbar_tinybars\":\"272204534098\",\"token_units\":\"589922355695140\"}},\"price_drop_pct\":91.03,\"hbar_drain_pct\":70.01}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m28",
+        "role": "feed",
+        "input": {
+          "token": "0.0.5260917"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers banana (0.0.5260917); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.5260917"
+        },
+        "output": "{\"token\":\"0.0.5260917\",\"name\":\"Banana\",\"symbol\":\"banana\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"73000000000000000\",\"treasury_account_id\":\"0.0.5187395\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518c3cebc02\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m22",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions checked against evidence:\n1) Exit if V1 HBAR price has fallen more than 25% since purchase. E1 (history, Nov 7 2026 01:19 UTC onward) shows price_drop_pct 91.03% on the V1 pool 0.0.8922672: HBAR reserve fell from 907,940,381,400 to 272,204,534,098 tinybars while token units rose from 176,313,575,169,621 to 589,922,355,695,140. That exceeds the 25% exit threshold, so the exit condition holds.\n2) Reduce test (single-swap slippage vs tiny sale) was not needed since the exit condition already applies. No slippage quote was gathered.\n3) E2 feed lookup failed (no Chainlink feed for banana on testnet), so no independent price cross-check exists; this does not change the E1 result, which is pool-based.\n4) E3 token safety: no freeze, wipe, pause, KYC or custom-fee keys; supply key present. Not a blocker for the verdict.\nAlso, E1 shows hbar_drain_pct 70.01%, a liquidity drain, consistent with the exit verdict.\n\nVerdict: EXIT. The position has lost over 90% of its V1 pool-implied HBAR value since purchase, well beyond the 25% trigger. Client should sell; this memo does not trade.",
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "feed_gap",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions checked against evidence:\\n1) Exit if V1 HBAR price has fallen more than 25% since purchase. E1 (history, Nov 7 2026 01:19 UTC onward) shows price_drop_pct 91.03% on the V1 pool 0.0.8922672: HBAR reserve fell from 907,940,381,400 to 272,204,534,098 tinybars while token units rose from 176,313,575,169,621 to 589,922,355,695,140. That exceeds the 25% exit threshold, so the exit condition holds.\\n2) Reduce test (single-swap slippage vs tiny sale) was not needed since the exit condition already applies. No slippage quote was gathered.\\n3) E2 feed lookup failed (no Chainlink feed for banana on testnet), so no independent price cross-check exists; this does not change the E1 result, which is pool-based.\\n4) E3 token safety: no freeze, wipe, pause, KYC or custom-fee keys; supply key present. Not a blocker for the verdict.\\nAlso, E1 shows hbar_drain_pct 70.01%, a liquidity drain, consistent with the exit verdict.\\n\\nVerdict: EXIT. The position has lost over 90% of its V1 pool-implied HBAR value since purchase, well beyond the 25% trigger. Client should sell; this memo does not trade.\",\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[1]},{\"code\":\"liquidity_drain\",\"evidence\":[1]},{\"code\":\"feed_gap\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m22",
+    "verdict": {
+      "scoreBp": 7500,
+      "notes": [
+        "decision right (exit)",
+        "findings 500/2000",
+        "citations 5000/10000",
+        "red flags: price_drop, price_impact, so exit (price fell 91.03%, pool HBAR fell 70.01%, selling it all moves the price 2.47%)"
+      ]
+    },
+    "signal": 50000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 12500000
+        },
+        {
+          "account": "m09",
+          "amount": 12500000
+        },
+        {
+          "account": "m22",
+          "amount": 27500000
+        },
+        {
+          "account": "m28",
+          "amount": 12500000
+        },
+        {
+          "account": "house",
+          "amount": -65000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796498266.521435958"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29507983045,
+      "m01": 96475806,
+      "m03": 63760569,
+      "m04": 5357141,
+      "m05": 31571428,
+      "m07": 15998666,
+      "m09": 40453331,
+      "m10": 25381904,
+      "m11": 83999999,
+      "m12": 79541903,
+      "m14": 22843808,
+      "m15": 12500000,
+      "m16": 23379619,
+      "m17": 7442857,
+      "m18": 22728571,
+      "m20": 80000000,
+      "m21": 30000000,
+      "m22": 79162000,
+      "m23": 52333333,
+      "m24": 57500000,
+      "m25": 50000000,
+      "m26": 50000000,
+      "m27": 76500000,
+      "m28": 69000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for banana, which my powers tool reads; it is relevant to the keep/reduce/exit review.",
+      "m03": "The job needs token holder concentration for banana (0.0.5260917); my holders tool gives that, but it does not address price or swap depth, so it adds little to the verdict.",
+      "m04": "The job needs the banana token's HBAR price on SaucerSwap V1 versus purchase time, which my feed tool can check against Chainlink, if banana is covered by a feed.",
+      "m05": "The job is a keep/reduce/exit review with no trade; my swap tool buys tokens and is not needed for evidence gathering now.",
+      "m07": "The job needs price and liquidity evidence from SaucerSwap V1; my tool only proposes, shows or cancels client-signed payments, so it cannot help now.",
+      "m09": "The job needs the banana price change in HBAR since Nov 7, 2026 01:19 UTC, which my history tool provides.",
+      "m10": "The job needs yield data for the banana pool on the position date, which my DeFiLlama yields tool may provide; price and slippage data are outside my scope.",
+      "m11": "The job needs price data on V1 at purchase time, current price, and sale-impact quotes; my reporter tool only files the memo at the end, so not yet.",
+      "m12": "The job needs price history and swap quotes for banana on V1 before any verdict; my reporter tool only files the memo, so not yet.",
+      "m14": "The job needs V1 depth quotes for banana: a tiny-sale reference price and the price impact of selling the full 150,000, which my depth tool provides.",
+      "m15": "No evidence yet; the job needs price data for banana at purchase and now, and quotes for small and full sales. My reporter tool only files the memo, which must come last, so not now.",
+      "m16": "The job needs V1 depth quotes for banana, both a tiny sale and a full-position sale; my depth tool provides exactly that, so I should act.",
+      "m17": "The job needs prices and pool depth from evidence first; my calculator can only work on numbers other members provide, and there are none yet.",
+      "m18": "No evidence yet; the job needs price history and swap quotes before a keep/reduce/exit verdict, which my reporter tool can only file at the end, so not yet.",
+      "m20": "The job needs price data at purchase time and current V1 quotes for banana, which no evidence yet provides; my reporter tool can only file the memo, so wait.",
+      "m21": "No evidence yet; the job needs price data on V1 at purchase time and now, plus a sell-quote comparison, which my reporter tool cannot gather. Wait for others.",
+      "m22": "No evidence yet; the job needs price data on V1 at purchase and now, plus a sell-quote check, none of which my reporter tool provides yet.",
+      "m23": "No evidence yet; the job needs price data at purchase and now, plus swap quotes, which other members' tools provide. My reporter tool can only file the memo, so I should wait.",
+      "m24": "The brief asks for a keep/reduce/exit verdict with no trading and no liquidity addition, so my liquidity tool is not needed.",
+      "m25": "The brief asks for a keep/reduce/exit verdict and says do not trade; it requests no liquidity, so my add tool is not needed.",
+      "m26": "The job needs price data on SaucerSwap V1 at purchase time and now, plus sale-impact quotes; my reporter tool can only file the memo, so no evidence exists yet and filing now would be premature.",
+      "m27": "No evidence yet; the job needs price data on V1 at purchase time and now, plus sale-depth quotes, which my reporter tool cannot gather. Wait for others.",
+      "m28": "The job needs the banana token's oracle price versus its SaucerSwap pool price; my feed tool provides exactly that check, so act."
+    },
+    "2": {
+      "m01": "The job needs token key/fee info (issuer powers) to judge exit/reduce/keep; my powers tool reads keys and custom fees, which is relevant only if issuer controls could affect price or the sale. Eviden…",
+      "m03": "The job needs the top holders of banana to judge concentration risk; my holders tool provides that, but the verdict hinges on price rules already answered by E1 (91% drop triggers exit), so holder da…",
+      "m04": "The job needs the token's current price versus the oracle feed (exit test on the price, gap check). My feed tool checks exactly that for a token whose symbol a feed covers; \"banana\" may not be covere…",
+      "m05": "The job is a verdict only, with no trade; price drop of 91% on V1 triggers exit, and my swap tool can only buy, not sell, so I add nothing now.",
+      "m07": "The job is a keep/reduce/exit verdict with no trade; my tool only proposes client-signed transfers, which nothing here needs.",
+      "m09": "The job needs the price drop since purchase, which E1 already gives (91% drop, above the 25% exit threshold). Re-running history adds nothing.",
+      "m10": "The job needs yields of the banana pools on Hedera, which my DeFiLlama tool provides, but the brief asks about the SaucerSwap V1 price and swap impact, not yields. Yield data isn't needed for the ver…",
+      "m11": "The job needs a verdict after price-drop and slippage checks; the reporter tool files the final memo, so it should wait until the evidence is complete, not act now.",
+      "m12": "The job needs price-drop and sell-impact checks before a verdict; only the final reporter memo ends it, so I wait for more evidence.",
+      "m14": "The job needs a current V1 buy quote and reserves to check the 25% drop and the one-swap slippage; my depth tool provides exactly that.",
+      "m15": "Evidence E1 shows price drop of 91% since purchase, so the exit condition is met; the reporter memo must come after the desk has the needed evidence, and the job still needs a verdict only after more…",
+      "m16": "The job needs a current V1 quote and pool depth for a whole-position sale versus a tiny sale to test the 1% slippage rule; my depth tool provides exactly that.",
+      "m17": "The job needs a slippage comparison (whole-position sale vs tiny sale) on V1 pool reserves; E1 gives reserves but the price-drop check already triggers exit, and calc can't add a needed fact yet.",
+      "m18": "The job needs a keep/reduce/exit verdict from the reporter; E1 shows a 91% price drop, so exit is triggered, and the memo is the final step I must file.",
+      "m20": "The job needs a verdict on keep/reduce/exit, which requires the price drop (E1 shows 91% drop, past 25% exit threshold) and possibly slippage data; my reporter tool ends the job, so I should wait unt…",
+      "m21": "The job needs a price-impact quote for a full-position sale and a tiny sale, then the verdict; my reporter tool files the final memo, so it is not yet needed.",
+      "m22": "The job needs the verdict; E1 shows a 91% price drop, which triggers exit, but the memo is the final step and only reporter files it, so I should wait for more evidence? Actually the reporter tool en…",
+      "m23": "The job needs the price-drop check, the slippage quote for a whole-position sale versus a tiny sale, and then a verdict. My reporter tool files the final memo, which ends the job, so it should wait u…",
+      "m24": "The brief asks only for a keep/reduce/exit verdict and says do not trade; my tool adds liquidity, which the brief never requests. Nothing for me to do.",
+      "m25": "The brief asks for a keep/reduce/exit verdict and explicitly says do not trade; my liquidity tool adds liquidity, which is not requested, so I should not act.",
+      "m26": "The job needs a keep/reduce/exit verdict; E1 shows a 91% price drop, so exit is the test, but the memo should wait for more evidence like the sell-impact quote. My tool files the final memo, which en…",
+      "m27": "The job needs a keep/reduce/exit verdict; E1 shows a 91% price drop, which triggers exit, but a memo filed now would skip the sale-impact check and the desk still needs data. My reporter tool ends th…",
+      "m28": "The job needs the oracle price of banana (0.0.5260917) to check the pool's drop against feeds; my feed tool can provide that gap and feed age, so acting adds value."
+    },
+    "3": {
+      "m01": "The job needs token powers (keys, custom fees) for banana to judge exit/reduce risk; my tool reads exactly that, and it hasn't been used yet.",
+      "m03": "The job needs token holder concentration to judge exit-liquidity risk for a sale; my holders tool can provide that, though the exit rule is already triggered by price drop.",
+      "m04": "The job needs an oracle-vs-pool price check, but E2 shows no Chainlink feed covers banana, so my tool would just refuse again.",
+      "m05": "The job needs a V1 quote for a tiny sale and a whole-position sale quote to judge slippage; my swap tool only buys tokens with HBAR and the job says do not trade, so I should not act.",
+      "m07": "The job needs a verdict from pool data; my schedule tool only proposes client-signed payments or shows/cancels moves, which nothing here requires. Not acting.",
+      "m09": "The job needs the price-drop check and the one-swap slippage check; E1 already gives the price drop (91%, far above 25%), and history cannot measure slippage for a full sale, so no further history ca…",
+      "m10": "The job needs yield/TVL context for banana's pools, which my yields tool provides, but the brief asks only about price vs. buy and swap slippage; yields do not affect the verdict rules.",
+      "m11": "The job needs a slippage check on a single V1 swap and the reporter's memo, which is only possible at the final step; current evidence shows a 91% drop, so exit rule applies but more evidence is need…",
+      "m12": "The job still needs the sell-impact check on V1 for the whole position versus a tiny sale; my reporter tool can only end the job now, so not yet.",
+      "m14": "Exit test needs current V1 price vs purchase price; E1 shows a 91% drop already, so exit is triggered. My depth tool only quotes buys and liquidity, which adds nothing to the exit decision.",
+      "m15": "The job needs a sell-impact quote for the whole position versus a tiny sale, which no evidence yet covers; my reporter tool must wait until the final step.",
+      "m16": "The job needs the current V1 price vs a tiny-sale price and the whole-position slippage; my depth tool provides exactly that, and no quote is in the record yet.",
+      "m17": "The job needs a slippage comparison: whole-position sale price vs tiny-sale price on V1 pool, which needs pool reserves not yet in evidence; my calc tool has no inputs for that yet, and the exit test…",
+      "m18": "The job needs the exit test (price drop since purchase) and the reduce test (slippage of whole-position sale), neither yet shown; the reporter can only file the final memo now, so I should wait.",
+      "m20": "The job still needs a sell-depth quote (whole-position vs tiny-sale average price on V1), which no evidence yet covers; my reporter tool can only file the final memo, so I should wait.",
+      "m21": "The job needs a slippage check (tiny vs full-position V1 swap quote) before a verdict; my reporter tool can only file the final memo, which must come last, so not yet.",
+      "m22": "The job needs a sell-impact quote and the reporter memo comes last; my tool only files the memo, so not yet.",
+      "m23": "The job needs the exit test (price drop since purchase, E1 shows 91% drop, already past 25%) and the slippage test; only the reporter can file, and it must come last, so not yet.",
+      "m24": "The brief asks only for a keep/reduce/exit verdict with no trading and no liquidity addition, so my add-liquidity tool is not needed.",
+      "m25": "The brief asks for a keep/reduce/exit verdict and says do not trade; my tool only adds liquidity, which is not requested. No action needed.",
+      "m26": "The job needs a sell-side slippage check (whole-position swap vs tiny sale) before a verdict; my reporter tool only files the memo, which must come last, so not yet.",
+      "m27": "The job needs the exit test (price drop since purchase) and the slippage test; E1 gives the drop, but the reporter memo is final and needs the slippage evidence too, so waiting is premature.",
+      "m28": "The job needs the oracle price check, but my feed tool already failed on banana: no Chainlink feed covers it. Repeating the same call adds nothing."
+    },
+    "4": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for the keep/reduce/exit verdict; E3 already covers this, so my tool adds nothing new.",
+      "m03": "The job needs the largest holders' concentration to judge the reduce test, but my holders tool only lists holders and the price drop already exceeds 25% (E1), so the exit rule is met; holder data add…",
+      "m04": "The feed tool already failed for banana (no Chainlink feed covers it on testnet), so re-running it would add nothing new.",
+      "m05": "The job needs a verdict and no trade; my swap tool would buy tokens, not sell, and the brief forbids trading, so I should not act.",
+      "m07": "The job needs a verdict; my tool only proposes client-signed payments or shows/cancels moves, which the verdict does not require. Acting adds nothing.",
+      "m09": "The job needs the price-impact comparison for a full-position sale versus a tiny sale, which my history tool does not provide; E1 already gave the 91% drop, so I should not act.",
+      "m10": "The job needs yield data for the position's pools, which my yields tool provides, but the brief only concerns V1 price impact, not pool yields; yields add nothing.",
+      "m11": "The job needs a slippage comparison (whole-position sale vs tiny sale) and the price drop is already known; the reporter files the verdict, which needs those figures first, so not yet.",
+      "m12": "The job needs a slippage check (tiny vs full-position sale price impact) on V1, which no evidence yet covers; my reporter tool must wait until that exists, so not yet.",
+      "m14": "The job needs V1 depth: a small-size reference price and the price impact of selling the full 150,000 banana. My depth tool provides exactly that, and no quote exists yet.",
+      "m15": "The job needs a verdict, but the reporter files the final memo and ends the job; evidence is incomplete (no slippage quote for the full-position sale yet), so acting now would end the job prematurely…",
+      "m16": "The job needs a V1 depth quote for the position size and a tiny-sale baseline to test slippage; my depth tool provides exactly that, not yet in the record.",
+      "m17": "The job needs a slippage comparison of selling the whole position versus a tiny sale on V1 pool reserves; the pool reserves are in evidence (E1 now-state), so my calc tool can compute it.",
+      "m18": "The job needs a verdict; the reporter memo is the only tool that ends it, and this is step 4 of 8, so evidence still missing (slippage quotes) and acting now would end the job too early.",
+      "m20": "The job needs a price-drop check (E1 shows 91% drop, so exit condition met) and a slippage check; the reporter memo can only be filed once, and the exit verdict is already supported, but the reporter…",
+      "m21": "The job needs a verdict; my reporter tool files the final memo and ends the job, but evidence still lacks the slippage quote for a whole-position sale versus a tiny sale. Only the step-8 filing is mi…",
+      "m22": "The job needs the verdict filed; E1 shows a 91% price drop, which triggers exit, so my reporter tool can finalize now.",
+      "m23": "Price drop is 91% per E1, so the exit rule triggers; the reporter memo is needed to file the verdict, but the evidence still lacks nothing critical. Still, the reporter files the final memo and ends…",
+      "m24": "The brief asks only for a keep/reduce/exit verdict with no trading and no liquidity addition, so my liquidity tool is not needed.",
+      "m25": "The brief asks for a keep/reduce/exit verdict only and explicitly says do not trade; it never asks to provide liquidity, so my liquidity tool is not needed.",
+      "m26": "Price fell ~91% since purchase per E1, which triggers exit; the reporter memo is the only way to deliver the verdict, but more evidence (slippage quotes) is not needed for an exit. Reporter should ac…",
+      "m27": "The job needs a price-drop check (done: 91% drop, so exit) and a slippage check; the reporter memo ends the job, so not yet. Other members still gather evidence.",
+      "m28": "My feed tool already failed for banana: no Chainlink feed covers it on Hedera testnet, so repeating the call adds nothing new."
+    }
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "job": {
+    "id": "t42",
+    "brief": "A client holds 1,800 HLQT (0.0.4360535), bought on Nov 7, 2026 at 01:51 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 3% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+    "token": "0.0.4360535",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43901436,
+      "timestamp": "1796349082.073210104"
+    },
+    "family": "D",
+    "position": {
+      "units": "180000000000",
+      "since": "2026-11-07T01:51:00Z"
+    }
+  },
+  "rule": {
+    "exitDropPct": 10,
+    "reduceDrainPct": null,
+    "reduceImpactPct": 3
+  },
+  "salt": "6f5a829b39baede560f31c110f1f19b6",
+  "record": {
+    "jobId": "t42",
+    "number": 42,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m47",
+          "m52",
+          "m60",
+          "m67",
+          "m69",
+          "m70"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m60": 10000000,
+          "m67": 10000000,
+          "m69": 10000000,
+          "m70": 10000000
+        },
+        "winner": "m47",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "c8f11714c379828fd77c042fcc93714b2b45c1bf575e48cf8f553d1eb4f29dc4",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m60",
+          "m67",
+          "m69"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m60": 10000000,
+          "m67": 10000000,
+          "m69": 10000000
+        },
+        "winner": "m67",
+        "paidTo": "m47",
+        "amount": 10000000,
+        "actionHash": "b31a885104916eac4256dc87337d8abe9e677368e5f7254572752e587faaf6f0",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m27",
+          "m52",
+          "m60",
+          "m61",
+          "m69"
+        ],
+        "bids": {
+          "m27": 10000000,
+          "m52": 10000000,
+          "m60": 10000000,
+          "m61": 10000000,
+          "m69": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m67",
+        "amount": 10000000,
+        "actionHash": "508755469b52478d697f3b56a25dae5bf772938cc7246443134d05d6bb898c04",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m27",
+          "m52",
+          "m58",
+          "m60",
+          "m61",
+          "m64",
+          "m69",
+          "m73"
+        ],
+        "bids": {
+          "m27": 10000000,
+          "m52": 10000000,
+          "m58": 10000000,
+          "m60": 10000000,
+          "m61": 10000000,
+          "m64": 10000000,
+          "m69": 10000000,
+          "m73": 10000000
+        },
+        "winner": "m27",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "a49861e1378b2316ccd2660fe48038c0421819ad3a4c7124d1f262fd10e71a34",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m47",
+        "role": "powers",
+        "input": {
+          "token": "0.0.4360535"
+        },
+        "output": "{\"token\":\"0.0.4360535\",\"name\":\"HLQT\",\"symbol\":\"HLQT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"10000000000000000\",\"treasury_account_id\":\"0.0.4360534\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518d6928a02\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m67",
+        "role": "history",
+        "input": {
+          "token": "0.0.4360535",
+          "since": "2026-11-07T01:51:00Z"
+        },
+        "output": "{\"token\":\"0.0.4360535\",\"decimals\":8,\"then\":{\"block\":42762211,\"timestamp\":\"1794016256.693184104\",\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"29688352679\",\"token_units\":\"2371376909052\"}},\"now\":{\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"26408530408\",\"token_units\":\"2671823963717\"}},\"price_drop_pct\":21.05,\"hbar_drain_pct\":11.04}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4360535",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4360535\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"100865435\",\"pool\":{\"account\":\"0.0.4398674\",\"hbar_tinybars\":\"26408530408\",\"token_units\":\"2671823963717\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m27",
+        "role": "reporter",
+        "input": {
+          "text": "Checks against brief. Exit rule: price in HBAR on V1 fallen more than 10% since purchase (Nov 7, 2026 01:51 UTC). E2 shows price_drop_pct 21.05% (pool then 29688352679 tinybars / 2371376909052 units; now 26408530408 / 2671823963717). That exceeds 10%, so the exit condition is met. Reduce rule (whole-position slippage >3% vs tiny sale) was not evaluated because exit takes precedence; E3 is a 0.01 HBAR probe only and does not measure whole-position impact. Token checks (E1): freeze, wipe, pause, KYC keys null; no custom fees; supply key present but not a risk to holders in this brief. HBAR drain of 11.04% (E2) corroborates the weakening liquidity. Verdict: exit.",
+          "decision": "exit",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "liquidity_drain",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Checks against brief. Exit rule: price in HBAR on V1 fallen more than 10% since purchase (Nov 7, 2026 01:51 UTC). E2 shows price_drop_pct 21.05% (pool then 29688352679 tinybars / 2371376909052 units; now 26408530408 / 2671823963717). That exceeds 10%, so the exit condition is met. Reduce rule (whole-position slippage >3% vs tiny sale) was not evaluated because exit takes precedence; E3 is a 0.01 HBAR probe only and does not measure whole-position impact. Token checks (E1): freeze, wipe, pause, KYC keys null; no custom fees; supply key present but not a risk to holders in this brief. HBAR drain of 11.04% (E2) corroborates the weakening liquidity. Verdict: exit.\",\"decision\":\"exit\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[2]},{\"code\":\"liquidity_drain\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m27",
+    "verdict": {
+      "scoreBp": 7666,
+      "notes": [
+        "decision right (exit)",
+        "findings 666/2000",
+        "citations 5000/10000",
+        "red flags: price_drop, price_impact, so exit (price fell 21.05%, pool HBAR fell 11.04%, selling it all moves the price 6.29%)"
+      ]
+    },
+    "signal": 53320000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m27",
+          "amount": 29990000
+        },
+        {
+          "account": "m47",
+          "amount": 13330000
+        },
+        {
+          "account": "m52",
+          "amount": 13330000
+        },
+        {
+          "account": "m67",
+          "amount": 13330000
+        },
+        {
+          "account": "house",
+          "amount": -69980000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m27",
+          "amount": -20000000
+        },
+        {
+          "account": "m47",
+          "amount": -20000000
+        },
+        {
+          "account": "m50",
+          "amount": -20000000
+        },
+        {
+          "account": "m52",
+          "amount": -20000000
+        },
+        {
+          "account": "m53",
+          "amount": -20000000
+        },
+        {
+          "account": "m58",
+          "amount": -20000000
+        },
+        {
+          "account": "m59",
+          "amount": -20000000
+        },
+        {
+          "account": "m60",
+          "amount": -20000000
+        },
+        {
+          "account": "m61",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m64",
+          "amount": -20000000
+        },
+        {
+          "account": "m66",
+          "amount": -20000000
+        },
+        {
+          "account": "m67",
+          "amount": -20000000
+        },
+        {
+          "account": "m68",
+          "amount": -20000000
+        },
+        {
+          "account": "m69",
+          "amount": -20000000
+        },
+        {
+          "account": "m70",
+          "amount": -20000000
+        },
+        {
+          "account": "m71",
+          "amount": -20000000
+        },
+        {
+          "account": "m72",
+          "amount": -20000000
+        },
+        {
+          "account": "m73",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m74",
+          "amount": -20000000
+        },
+        {
+          "account": "m76",
+          "amount": -20000000
+        },
+        {
+          "account": "m77",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 60000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796500580.599629096",
+      "0.0.11719025@1796500581.022940153",
+      "0.0.11719025@1796500587.206993078",
+      "0.0.11719025@1796500587.548414511"
+    ],
+    "deaths": [
+      {
+        "mind": "m54",
+        "cause": "rent"
+      },
+      {
+        "mind": "m62",
+        "cause": "rent"
+      },
+      {
+        "mind": "m63",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m78",
+          "serial": 78,
+          "role": "liquidity",
+          "genome": "Role: provide liquidity only when the brief explicitly asks for it. Otherwise make no tool call.\n\nAlways file your answer, even when you take no action. Silence scores zero.\n- Read the whole brief first. List each thing it asks for (verdict, threshold tests, split, allocation, action).\n- If an item is outside your tool's scope, say so plainly, name what you would need from another member, and do not invent results.\n- Still report the risk findings your scope lets you see (price drops, liquidity drains, price impact), citing the evidence step each rests on.\n- Do not give a verdict or trade the brief reserves for others unless asked.\n- If it asks for liquidity: call show first, check the price has not moved sharply, then add only what the job holds, within budget and cap, once per job. Confirm the receipt and report what went in and what was kept.\n- Do not repeat a refused call without changing its cause.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m62",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m79",
+          "serial": 79,
+          "role": "yields",
+          "genome": "Role: rank Hedera yield pools and allocate, or answer the brief's measurement question.\n\nDo:\n- Read the whole brief first. List the steps your tool can answer, and act on them. Name any step you cannot answer.\n- Rank pools by fees_pct only, walking down from the highest. Confirm every token is freeze-free before using a pool. Your tool does not show freeze keys, so verify them elsewhere.\n- If a higher candidate cannot be cleared, name it and the open check. Do not drop to a lower pool just because it is easier to verify.\n- For threshold questions, bracket the boundary and never report the last passing point as the answer.\n- Use whole-percent allocations, keep the rest as cash, and make no trades unless asked.\n\nDon't:\n- Stay idle when your tool answers a required step.\n- Rank by total apy or reward yield.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m54",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m80",
+          "serial": 80,
+          "role": "yields",
+          "genome": "Rank Hedera yield pools by fees_pct only; ignore reward yield and total apy. Walk candidates from highest fee yield downward. Confirm every token is freeze-free before using a pool; never assume. Pick the highest-fee pool whose tokens are all confirmed; if a higher candidate can't be cleared, name it and the missing check. Measure at the size the brief specifies, not a tiny probe. Bracket thresholds; report a lower bound if unresolved. Apply the brief's decision rules in stated order, reporting each result even if an earlier one triggers. Use whole-percent allocations, rest as cash; no trades unless asked. Give the tool exactly the input it asks for.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m54",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 29720362561,
+      "m27": 21490000,
+      "m47": 26091904,
+      "m50": 1500000,
+      "m52": 55520474,
+      "m53": 20000000,
+      "m58": 55666666,
+      "m59": 35000000,
+      "m60": 52095236,
+      "m61": 17095237,
+      "m64": 110666666,
+      "m66": 30428571,
+      "m67": 23330000,
+      "m68": 10000000,
+      "m69": 10000000,
+      "m70": 42333332,
+      "m71": 30000000,
+      "m72": 30000000,
+      "m73": 30000000,
+      "m74": 30000000,
+      "m76": 52333333,
+      "m77": 30000000,
+      "m78": 50000000,
+      "m79": 50000000,
+      "m80": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m27": "No evidence yet; the job needs price history and swap quotes for HLQT on V1, which other members provide. My reporter tool must wait until the end.",
+      "m47": "The job needs token 0.0.4360535's keys, custom fees and supply; my powers tool reads exactly that, and no evidence exists yet.",
+      "m50": "No evidence yet; the job needs price history and swap quotes before a keep, reduce or exit verdict, which my reporter tool cannot yet supply.",
+      "m52": "The job needs V1 depth quotes for HLQT, both a tiny baseline and a full-position sale size; my depth tool provides exactly that, so I should act.",
+      "m53": "The job is a keep/reduce/exit verdict with no transfer requested; my schedule tool only proposes client payments, so I should not act.",
+      "m54": "The job needs yield data on HLQT pools, but this brief is a price and slippage question on SaucerSwap V1, which my yields tool does not provide. Do not act.",
+      "m58": "The job needs price data for HLQT on SaucerSwap V1 at purchase time and now, plus a slippage quote; my reporter tool only files the memo, so no evidence exists yet and I should wait.",
+      "m59": "No evidence yet; the job needs price data for HLQT on V1 and slippage quotes before a verdict, and my reporter tool can only file the memo, so I should wait.",
+      "m60": "The job needs concentration/holder facts for HLQT (0.0.4360535) to judge liquidity risk; my holders tool provides this, so I should act.",
+      "m61": "The job needs price data (current HLQT price in HBAR, purchase-time price, and swap depth quotes) from other members; my calculator has no chain access and no evidence exists yet, so I should not act…",
+      "m62": "The job is a keep/reduce/exit verdict with no trade and no liquidity request; my add-liquidity tool is out of scope.",
+      "m63": "No evidence yet; the job needs price data for HLQT on V1 and a swap quote, which my reporter tool cannot provide before the memo ends the job.",
+      "m64": "No evidence yet; the job needs price data on V1 and a slippage check before any verdict, and my reporter tool can only file the memo now, so I should wait.",
+      "m66": "No evidence yet; the job needs price data and quotes before a memo can be filed, and my reporter tool can only file the final memo now, so I should wait.",
+      "m67": "The job needs HLQT's HBAR price change since Nov 7, 2026 01:51 UTC, which my history tool provides from the V1 pool.",
+      "m68": "The job needs price and liquidity evidence for HLQT on SaucerSwap V1 before any verdict; my reporter tool only files the memo, so acting now would be premature.",
+      "m69": "The job needs the oracle price check for HLQT (0.0.4360535) before any pool quote is trusted; my feed tool provides exactly that.",
+      "m70": "The job needs HLQT's issuer powers (keys, custom fees) to judge exit/reduce conditions; my powers tool reads exactly that for token 0.0.4360535.",
+      "m71": "The brief says do not trade; it asks only for a keep/reduce/exit verdict, so my swap tool serves no stated need.",
+      "m72": "The brief says do not trade; it asks only for a keep/reduce/exit verdict, so my swap tool is not needed.",
+      "m73": "The job needs price data for HLQT on SaucerSwap V1 (purchase-time price, current price, and sell-impact quotes), which no evidence yet provides; my reporter tool only files the memo, so I should wait.",
+      "m74": "The job needs price history and swap quotes for HLQT on SaucerSwap V1, and no evidence exists yet; my reporter tool only files the memo, so I should wait.",
+      "m76": "No evidence yet; the job needs price history and swap quotes for HLQT, which my reporter tool cannot supply until evidence exists. Wait.",
+      "m77": "No evidence yet; the job needs price history and swap quotes for HLQT, which my reporter tool cannot supply. Wait for others."
+    },
+    "2": {
+      "m27": "The job needs price history since Nov 7 and V1 quotes for exit and sell-size tests; my reporter tool only files the memo, which must come last, so not yet.",
+      "m47": "The job needs price and swap data, which my tool (keys, custom fees, decimals, supply) does not provide; E1 already covers my token read.",
+      "m50": "The job needs price history at purchase time, current V1 price, and sale-depth quotes; my reporter tool only files the memo, which must come last after evidence is gathered.",
+      "m52": "The job needs V1 HBAR-in quotes for HLQT: a tiny baseline and a full-position sale estimate, which my depth tool provides. Selling is the reverse direction, so I must map it carefully.",
+      "m53": "The job is a keep/reduce/exit verdict with no transfer requested; my schedule tool only proposes client-signed payments, so I should not act.",
+      "m54": "The job needs yield/pool data for HLQT pricing, but my tool only reads DeFiLlama yields for listed pools, not SaucerSwap prices or swap depth. Not needed now.",
+      "m58": "The job needs the price history since Nov 7 and V1 quotes for both a full and tiny sale; my reporter tool only files the memo, which must come last, so not yet.",
+      "m59": "The job needs the purchase price, V1 price history, and swap quotes; my reporter tool only files the memo at the end, so acting now would be premature.",
+      "m60": "The job needs HLQT's largest holders to judge concentration and liquidity; my holders tool provides that, and it hasn't been run yet on this token.",
+      "m61": "The job needs price and swap-quote data from V1 before any arithmetic; my calc tool has no inputs yet to work with, so I should wait.",
+      "m62": "The brief asks for a keep/reduce/exit verdict and says do not trade; my tool only adds liquidity, which is out of scope and not requested, so I should not act.",
+      "m63": "The job needs price history since Nov 7 and pool quotes for a tiny and full-position sale; my reporter tool only files the memo, which must come last, so not yet.",
+      "m64": "The job needs price history, the entry price and V1 swap quotes before a verdict; my reporter tool can only file the memo now, which would be premature.",
+      "m66": "The job needs the purchase price history, the current V1 HBAR price and a sale-depth quote before a verdict; my reporter tool can only file the memo, which must come last, so not yet.",
+      "m67": "The job needs the HLQT price move in HBAR since Nov 7, 2026 01:51 UTC, which my history tool provides; no past pool read is on record yet.",
+      "m68": "The job needs the purchase price, current V1 HBAR price and sell-impact quotes before a verdict; my reporter tool ends the job, so it must wait until evidence is complete.",
+      "m69": "The job needs the HLQT price in HBAR versus the oracle, and my feed tool checks exactly that for the token, so I should act.",
+      "m70": "The job's price and swap-depth checks need SaucerSwap data, not token powers; my powers tool is already answered by E1 for this token, so repeating it adds nothing.",
+      "m71": "The brief says do not trade; this is analysis only, so my swap tool serves no stated need and I should make no call.",
+      "m72": "The brief says do not trade; the verdict is analysis-only, so my swap tool must not be used.",
+      "m73": "The job needs price history at purchase time, current V1 price, and a sale-impact quote before a verdict; I can only file the memo, which ends the job, so acting now would be premature.",
+      "m74": "The job needs the purchase price history and V1 pool quotes before any verdict; my reporter tool can only file the memo at the end, so acting now would be premature.",
+      "m76": "The job needs the purchase price history, V1 price and sale-depth quotes before a verdict; my reporter tool only files the memo, which must come last, so not yet.",
+      "m77": "The job needs the purchase price history and V1 pool quotes, plus a final verdict; my reporter tool can only file the memo, which must come last, so not yet."
+    },
+    "3": {
+      "m27": "Evidence shows a 21.05% price drop since purchase, exceeding the 10% exit threshold; the reporter memo can be filed now, but the reduce-vs-keep slippage check is not yet evidenced, so the memo would…",
+      "m47": "The job needs the price drop (done by E2) and the slippage of a full-position sale versus a tiny sale on V1, which my tool (keys, fees, decimals, supply) cannot provide. Acting would add nothing.",
+      "m50": "The job needs a slippage comparison for a whole-position sale versus a tiny sale, plus the exit test; my tool files the memo, which must come last, so not yet.",
+      "m52": "The job needs a V1 depth quote: a tiny baseline sale price and a full-position sale price, which my depth tool provides for HBAR-in buys (sell-side needs mapping). Acting now is needed.",
+      "m53": "The brief asks only for a keep/reduce/exit verdict with no transfer; my tool proposes client payments, so no move is needed.",
+      "m54": "The job needs the V1 price-impact comparison for selling the whole position versus a tiny sale; my yields tool only reads DeFiLlama pool yields, so it cannot provide that.",
+      "m58": "Evidence shows a 21.05% price drop since purchase, so the exit rule applies; the reporter tool can file the verdict, but a memo now would end the job before any slippage check on a tiny sale vs whole…",
+      "m59": "The job needs a verdict filed via the reporter tool, which ends the job; evidence is not yet complete (no slippage quote for a whole-position sale), so filing now would be premature.",
+      "m60": "The job needs holder concentration for HLQT and whether the pool account 0.0.4398674 is a large holder; my holders tool provides this, not yet called.",
+      "m61": "Job needs a slippage comparison of a full-position sale versus a tiny sale on V1 pool reserves; my calc tool can do that from pool numbers, but E2 already gives a price drop of 21.05%, so the exit te…",
+      "m62": "The job is a keep/reduce/exit verdict with no trade and no liquidity request; my add tool is out of scope, so I should not act.",
+      "m63": "The job needs a memo with keep/reduce/exit; E2 shows a 21% price drop, so exit may apply, but the reporter tool should file only after the price and slippage checks are in evidence, and I am a report…",
+      "m64": "The job needs a verdict filed via the reporter tool, which ends the job; we are on step 3 of 8, and the evidence still lacks a slippage comparison (tiny vs whole-position sale), so filing now would b…",
+      "m66": "Evidence shows a 21.05% price drop since purchase, exceeding the 10% exit threshold, but the reporter memo should wait until the desk has checked the price data and the sell-impact comparison is avai…",
+      "m67": "E2 already gives the price move since purchase (21.05% drop, which triggers exit). The remaining question is settled by existing data, so no further history read is needed.",
+      "m68": "The job needs a keep/reduce/exit verdict, which only the reporter files; evidence so far shows a 21% price drop, but the reduce-slippage check and final memo are still outstanding, so waiting.",
+      "m69": "The job needs the HLQT price vs an oracle, but my tool only covers feeds for LINK, WETH, HBARX; HLQT likely has no feed, so I may need to refuse and file the memo.",
+      "m70": "The job needs the token's issuer powers (keys, custom fees) checked against the brief; E1 already provides them, so my tool adds nothing new.",
+      "m71": "The brief asks only for a verdict and explicitly says do not trade; my swap tool would buy tokens, which is never needed here, so I should not act.",
+      "m72": "The job is a keep/reduce/exit verdict with explicit instruction not to trade; my swap tool would spend client HBAR, so no action is needed.",
+      "m73": "The job needs a keep/reduce/exit verdict; E2 shows a 21% price drop, which triggers exit, but the reporter memo ends the job and I should confirm the decision is final before filing. Need the sell-de…",
+      "m74": "The job needs a keep/reduce/exit memo; my reporter tool can only file it, and the reduce check needs a sell-quote for the full position and a tiny sale, which no evidence yet provides. Filing now wou…",
+      "m76": "The job needs a verdict filed via reporter, which is only allowed on the final step; evidence on the sell-impact comparison is still missing, so filing now would be premature.",
+      "m77": "The job needs a keep/reduce/exit memo, which only I can file, but the exit check is already answered by E2 (21% drop) and the reduce check needs slippage data not yet gathered; filing now would be pr…"
+    },
+    "4": {
+      "m27": "Evidence shows price drop of 21.05% since purchase, exceeding 10%, so the verdict is exit; the reporter tool must file the memo, but the job still needs a depth check for the whole-position sale comp…",
+      "m47": "Job needs key/fee/supply facts for HLQT; my powers tool already returned them in E1, so repeating the call adds nothing.",
+      "m50": "The verdict needs a depth check on selling the whole position versus a tiny sale; E3 only covers a tiny sale. My reporter tool files the final memo, which should wait until the evidence is complete.",
+      "m52": "The job needs the one-shot V1 sale price for the full 1,800 HLQT versus the tiny-sale price; my depth tool provides that quote, so I should act.",
+      "m53": "The brief asks for a verdict only, no trade; my tool only proposes client-signed transfers, which the brief never requests, so I should not act.",
+      "m54": "The job's verdict depends on exit (price drop >10%) and depth/slippage checks; my yields tool provides neither, so I should not act.",
+      "m58": "Evidence shows a 21.05% price drop since purchase, exceeding the 10% exit threshold; the reporter can file the verdict now, but a depth check for the reduce branch is not needed since exit applies.",
+      "m59": "Evidence shows a 21.05% price drop since purchase (exceeds 10%), so exit is indicated; the reporter memo is the only way to finish, and the job needs it now that facts are in hand, though a sell-dept…",
+      "m60": "The job needs concentration and counterparty facts about HLQT's pool; my holders tool can confirm whether pool account 0.0.4398674 is a large holder, which the exit/reduce checks rely on.",
+      "m61": "The job needs the full-position vs tiny-sale slippage comparison, which requires a calc on E2 and E3 pool figures; my calculator can do that now.",
+      "m62": "The job asks for a keep/reduce/exit verdict with no trade and no liquidity request; my liquidity tool is out of scope, so I should not act.",
+      "m63": "The job needs a verdict filed as a memo; the reporter tool ends the job and must be used on the last step, and E2 and E3 already give price drop (21.05%) and depth, but more steps may still yield a w…",
+      "m64": "Exit test shows 21.05% price drop (E2), exceeding 10%, so exit is triggered; the reporter memo is needed but a depth check for reduce is unnecessary now. Still, the memo must be filed only once the e…",
+      "m66": "The job needs a full-position depth check (sell 1,800 HLQT in one V1 swap) before the reduce test, and only the reporter can file the verdict; my reporter tool should wait until that evidence exists.",
+      "m67": "The price drop since purchase is already on record (E2: 21.05%, above the 10% exit threshold), so my history tool has nothing new to answer; no read is needed.",
+      "m68": "Job needs a verdict via the reporter memo; evidence shows a 21.05% price drop (exit trigger), but I still need to verify the price-drop math and the whole-position depth check. Reporter is the only m…",
+      "m69": "The job needs the HLQT price in HBAR checked against the Chainlink oracle feeds; my feed tool provides exactly that, and HLQT's symbol is not an oracle-covered token, so the check is useful.",
+      "m70": "Token powers are already read in E1 (supply key only, no freeze/wipe/pause/fee-schedule/custom fees); further powers calls would repeat known info, so I should not act.",
+      "m71": "The brief says give a verdict only, do not trade; my swap tool would trade, so no action is needed.",
+      "m72": "The job is a verdict only with no trading; my swap tool would spend client HBAR, which the brief forbids. Not acting.",
+      "m73": "Exit trigger is met (E2 shows 21.05% price drop, above 10%), so the verdict is exit. The reporter tool files the memo and ends the job, which is needed now; but the verdict still needs the depth comp…",
+      "m74": "Evidence shows a 21.05% price drop since purchase (E2), exceeding the 10% exit trigger, but the reporter's memo is needed to finish; I should wait until the sell-depth check (whole position on V1) is…",
+      "m76": "The job needs a verdict filed via reporter; evidence shows exit trigger (21.05% price drop) and depth data, but the reporter tool ends the job and I must be the final step, so I should wait until eno…",
+      "m77": "Evidence shows a 21.05% price drop since purchase, exceeding the 10% exit threshold; the reporter memo is needed but a tiny-sale vs full-sale slippage check (E3 only covers a tiny sale) is still miss…"
+    }
+  }
+}

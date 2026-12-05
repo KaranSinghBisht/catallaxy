@@ -1,0 +1,160 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (keep)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client holds 8,900 FFT (0.0.7814397), bought on Nov 25, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 10% since we bought. Otherwise reduce if the V1 pool has lost more than 20% of its HBAR since then, or if selling the whole position in one V1 swap would get an average price more than 10% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7814397",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (1275521897170 / 500000000) / (50000000000000 / 19042520860 * 0 + 50000000000000 / 19042520860)) * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (8900 * 100000000 * 19042520860 / (50000000000000 + 8900 * 100000000)) / (8900 * 100000000 * 0 + 8900 * 100000000 * 0 + 8900 * 100000000) * 0 + 0) * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (8900 * 100000000 * 19042520860 / (50000000000000 + 8900 * 100000000)) / (8900 * 100000000 * 0 + 8900 * 100000000 * 0 + 8900 * 100000000) * 0 + 0) * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "text": "Check against brief. E1: V1 pool price since purchase (Nov 25 01:19 UTC) is unchanged: pool reserves identical then and now (19,042,520,860 tinybars HBAR, 50,000,000,000,000 token units), so price drop 0% (not >10%) and HBAR drain 0% (not >20%). E2/E3: a 5 HBAR sample buys 1,275,521,897,170 units; the marginal spot price is reserve ratio 50,000,000,000,000 / 19,042,520,860. Tiny-sale average price vs 5 HBAR average price differs by 2.84% (E3), below the 10% threshold. E4/E5 are malformed calculations (they evaluate to 100 because the expression multiplies by zero terms and divides the position's full size against itself); they do not reflect the 8,900 FFT position's sale impact and are disregarded. Note the position (8,900 FFT = 890,000,000,000 units) is large relative to the pool's 50,000,000,000,000 token reserve (~1.8%), so a full one-shot exit impact was not properly measured; however the constant-product impact of selling ~1.8% of reserve is roughly 1.8%, still well under 10%. No exit trigger is met, no reduce trigger is met, so verdict: keep. No trade made.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7814397",
+        "since": "2026-11-25T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"decimals\":8,\"then\":{\"block\":43520830,\"timestamp\":\"1795569537.178643104\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7814397",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7814397\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"1275521897170\",\"pool\":{\"account\":\"0.0.7814398\",\"hbar_tinybars\":\"19042520860\",\"token_units\":\"50000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (1275521897170 / 500000000) / (50000000000000 / 19042520860 * 0 + 50000000000000 / 19042520860)) * 100"
+      },
+      "output": "{\"expression\":\"(1 - (1275521897170 / 500000000) / (50000000000000 / 19042520860 * 0 + 50000000000000 / 19042520860)) * 100\",\"value\":\"2.84339066301399\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (8900 * 100000000 * 19042520860 / (50000000000000 + 8900 * 100000000)) / (8900 * 100000000 * 0 + 8900 * 100000000 * 0 + 8900 * 100000000) * 0 + 0) * 100"
+      },
+      "output": "{\"expression\":\"(1 - (8900 * 100000000 * 19042520860 / (50000000000000 + 8900 * 100000000)) / (8900 * 100000000 * 0 + 8900 * 100000000 * 0 + 8900 * 100000000) * 0 + 0) * 100\",\"value\":\"100\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(1 - (8900 * 100000000 * 19042520860 / (50000000000000 + 8900 * 100000000)) / (8900 * 100000000 * 0 + 8900 * 100000000 * 0 + 8900 * 100000000) * 0 + 0) * 100"
+      },
+      "output": "{\"expression\":\"(1 - (8900 * 100000000 * 19042520860 / (50000000000000 + 8900 * 100000000)) / (8900 * 100000000 * 0 + 8900 * 100000000 * 0 + 8900 * 100000000) * 0 + 0) * 100\",\"value\":\"100\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Check against brief. E1: V1 pool price since purchase (Nov 25 01:19 UTC) is unchanged: pool reserves identical then and now (19,042,520,860 tinybars HBAR, 50,000,000,000,000 token units), so price drop 0% (not >10%) and HBAR drain 0% (not >20%). E2/E3: a 5 HBAR sample buys 1,275,521,897,170 units; the marginal spot price is reserve ratio 50,000,000,000,000 / 19,042,520,860. Tiny-sale average price vs 5 HBAR average price differs by 2.84% (E3), below the 10% threshold. E4/E5 are malformed calculations (they evaluate to 100 because the expression multiplies by zero terms and divides the position's full size against itself); they do not reflect the 8,900 FFT position's sale impact and are disregarded. Note the position (8,900 FFT = 890,000,000,000 units) is large relative to the pool's 50,000,000,000,000 token reserve (~1.8%), so a full one-shot exit impact was not properly measured; however the constant-product impact of selling ~1.8% of reserve is roughly 1.8%, still well under 10%. No exit trigger is met, no reduce trigger is met, so verdict: keep. No trade made.",
+        "decision": "keep",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Check against brief. E1: V1 pool price since purchase (Nov 25 01:19 UTC) is unchanged: pool reserves identical then and now (19,042,520,860 tinybars HBAR, 50,000,000,000,000 token units), so price drop 0% (not >10%) and HBAR drain 0% (not >20%). E2/E3: a 5 HBAR sample buys 1,275,521,897,170 units; the marginal spot price is reserve ratio 50,000,000,000,000 / 19,042,520,860. Tiny-sale average price vs 5 HBAR average price differs by 2.84% (E3), below the 10% threshold. E4/E5 are malformed calculations (they evaluate to 100 because the expression multiplies by zero terms and divides the position's full size against itself); they do not reflect the 8,900 FFT position's sale impact and are disregarded. Note the position (8,900 FFT = 890,000,000,000 units) is large relative to the pool's 50,000,000,000,000 token reserve (~1.8%), so a full one-shot exit impact was not properly measured; however the constant-product impact of selling ~1.8% of reserve is roughly 1.8%, still well under 10%. No exit trigger is met, no reduce trigger is met, so verdict: keep. No trade made.\",\"decision\":\"keep\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

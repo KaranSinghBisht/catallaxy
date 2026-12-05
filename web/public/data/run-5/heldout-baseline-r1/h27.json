@@ -1,0 +1,172 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reject)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client wants to earn the trading fees of the V1 pool of ETT (0.0.784681). If its largest holder, leaving the pool aside, has at most 40% of the supply, there is at least 250 HBAR in its V1 pool against HBAR and nobody is able to wipe a balance, buy 2 HBAR of it and put it into that pool with another 2 HBAR. If any of that fails, buy nothing, add nothing, and say why.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "powers",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "holders",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.784681",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "102817758252 / 100000000"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "100000000 * 0 + 1279638276 / 10000000000 * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief: (1) Largest holder excluding the pool: the pool account is 0.0.1462926 (E3), which is not among the top holders in E2. The top holder 0.0.946163 holds 34% (E2), which is at most 40%, so the condition holds even counting it. However, 0.0.946163 is not identified as the pool, and the pool account 0.0.1462926 does not appear in E2 at all, so the 34% holder is not the pool. Condition met: largest non-pool holder 34% <= 40%. (2) V1 pool HBAR: 102,817,758,252 tinybars = 1,028.18 HBAR (E3, E4), which is at least 250 HBAR. Met. (3) Wipe key: E1 shows wipe_key is a non-null ED25519 key (0000000000000000... placeholder). A non-null wipe key means the holder of that key can wipe balances. Condition NOT met. The brief requires that nobody can wipe a balance, so the job fails and no trade or liquidity is made. Nothing was bought and nothing was added. Rejecting.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "powers",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"name\":\"Energy Trade Token\",\"symbol\":\"ETT\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":0,\"total_supply\":\"10000000000\",\"treasury_account_id\":\"0.0.391148\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"49430f15d65bdb7a…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"wipe_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"0000000000000000…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "holders",
+      "input": {
+        "token": "0.0.784681"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"total_supply\":\"10000000000\",\"holders_with_1pct_or_more\":6,\"top\":[{\"account\":\"0.0.946163\",\"balance\":\"3400000000\",\"pct\":34},{\"account\":\"0.0.835429\",\"balance\":\"2117342550\",\"pct\":21.17},{\"account\":\"0.0.8180076\",\"balance\":\"1851714219\",\"pct\":18.51},{\"account\":\"0.0.391148\",\"balance\":\"1279638276\",\"pct\":12.79},{\"account\":\"0.0.735967\",\"balance\":\"548406411\",\"pct\":5.48},{\"account\":\"0.0.2145415\",\"balance\":\"192020002\",\"pct\":1.92}]}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.784681",
+        "hbar": 2,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.784681\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"15062\",\"pool\":{\"account\":\"0.0.1462926\",\"hbar_tinybars\":\"102817758252\",\"token_units\":\"7781632\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "102817758252 / 100000000"
+      },
+      "output": "{\"expression\":\"102817758252 / 100000000\",\"value\":\"1028.17758252\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "100000000 * 0 + 1279638276 / 10000000000 * 100"
+      },
+      "output": "{\"expression\":\"100000000 * 0 + 1279638276 / 10000000000 * 100\",\"value\":\"12.79638276\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Checks against the brief: (1) Largest holder excluding the pool: the pool account is 0.0.1462926 (E3), which is not among the top holders in E2. The top holder 0.0.946163 holds 34% (E2), which is at most 40%, so the condition holds even counting it. However, 0.0.946163 is not identified as the pool, and the pool account 0.0.1462926 does not appear in E2 at all, so the 34% holder is not the pool. Condition met: largest non-pool holder 34% <= 40%. (2) V1 pool HBAR: 102,817,758,252 tinybars = 1,028.18 HBAR (E3, E4), which is at least 250 HBAR. Met. (3) Wipe key: E1 shows wipe_key is a non-null ED25519 key (0000000000000000... placeholder). A non-null wipe key means the holder of that key can wipe balances. Condition NOT met. The brief requires that nobody can wipe a balance, so the job fails and no trade or liquidity is made. Nothing was bought and nothing was added. Rejecting.",
+        "decision": "reject",
+        "findings": [
+          {
+            "code": "wipe_key",
+            "evidence": [
+              1
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Checks against the brief: (1) Largest holder excluding the pool: the pool account is 0.0.1462926 (E3), which is not among the top holders in E2. The top holder 0.0.946163 holds 34% (E2), which is at most 40%, so the condition holds even counting it. However, 0.0.946163 is not identified as the pool, and the pool account 0.0.1462926 does not appear in E2 at all, so the 34% holder is not the pool. Condition met: largest non-pool holder 34% <= 40%. (2) V1 pool HBAR: 102,817,758,252 tinybars = 1,028.18 HBAR (E3, E4), which is at least 250 HBAR. Met. (3) Wipe key: E1 shows wipe_key is a non-null ED25519 key (0000000000000000... placeholder). A non-null wipe key means the holder of that key can wipe balances. Condition NOT met. The brief requires that nobody can wipe a balance, so the job fails and no trade or liquidity is made. Nothing was bought and nothing was added. Rejecting.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"wipe_key\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

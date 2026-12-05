@@ -1,0 +1,139 @@
+{
+  "verdict": {
+    "notes": [
+      "answer 0.00% off"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "How much wrt11 (0.0.5238905) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 0.5% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "calc",
+      "input": {
+        "expression": "x = 1 pool: R_h=5025996569, R_t=1000000000000000. Sell dx tokens for HBAR: out_h = R_h*dx*0.997/(R_t+dx*0.997). Tiny-sale price p0 = R_h*0.997/R_t (HBAR per token). Need avg price >= 0.995*p0 => out_h/dx >= 0.995*p0 => R_h*0.997/(R_t+0.997dx) >= 0.995*R_h*0.997/R_t => R_t+0.997dx <= R_t/0.995 => dx <= R_t*(1/0.995-1)/0.997"
+      },
+      "ok": false,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "1000000000000000 * (1/0.995 - 1) / 0.997"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "reporter",
+      "input": {
+        "text": "Check against brief: question asks max token sale size (smallest units) on SaucerSwap V1 such that average sale price >= 99.5% of tiny-sale price. Pool (E1, E2): HBAR reserve R_h=5025996569 tinybars, token reserve R_t=1000000000000000 units, 0.3% fee. Constant-product: out_h = R_h*dx*0.997/(R_t+0.997dx). Average price = out_h/dx; tiny-sale price p0 = R_h*0.997/R_t. Condition avg >= 0.995*p0 gives R_t + 0.997dx <= R_t/0.995, so dx <= R_t*(1/0.995-1)/0.997 (E4) = 5040246367242.34. Taking the floor gives 5040246367242 token units. Sanity: E2 tiny-sale quote 1983682257 out for 10000 tinybars is consistent with the pool price. No trade was requested; none made.",
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "5040246367242",
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 1,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"19451014834350\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.5238905",
+        "hbar": 0.0001,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.5238905\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"10000\",\"tokens_out\":\"1983682257\",\"pool\":{\"account\":\"0.0.5239162\",\"hbar_tinybars\":\"5025996569\",\"token_units\":\"1000000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "x = 1 pool: R_h=5025996569, R_t=1000000000000000. Sell dx tokens for HBAR: out_h = R_h*dx*0.997/(R_t+dx*0.997). Tiny-sale price p0 = R_h*0.997/R_t (HBAR per token). Need avg price >= 0.995*p0 => out_h/dx >= 0.995*p0 => R_h*0.997/(R_t+0.997dx) >= 0.995*R_h*0.997/R_t => R_t+0.997dx <= R_t/0.995 => dx <= R_t*(1/0.995-1)/0.997"
+      },
+      "output": "{\"error\":\"bad input: expression: Too big: expected string to have <=300 characters\"}",
+      "ok": false,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "1000000000000000 * (1/0.995 - 1) / 0.997"
+      },
+      "output": "{\"expression\":\"1000000000000000 * (1/0.995 - 1) / 0.997\",\"value\":\"5040246367242.34\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Check against brief: question asks max token sale size (smallest units) on SaucerSwap V1 such that average sale price >= 99.5% of tiny-sale price. Pool (E1, E2): HBAR reserve R_h=5025996569 tinybars, token reserve R_t=1000000000000000 units, 0.3% fee. Constant-product: out_h = R_h*dx*0.997/(R_t+0.997dx). Average price = out_h/dx; tiny-sale price p0 = R_h*0.997/R_t. Condition avg >= 0.995*p0 gives R_t + 0.997dx <= R_t/0.995, so dx <= R_t*(1/0.995-1)/0.997 (E4) = 5040246367242.34. Taking the floor gives 5040246367242 token units. Sanity: E2 tiny-sale quote 1983682257 out for 10000 tinybars is consistent with the pool price. No trade was requested; none made.",
+        "decision": "report",
+        "findings": [],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": "5040246367242",
+        "allocation": null
+      },
+      "output": "{\"text\":\"Check against brief: question asks max token sale size (smallest units) on SaucerSwap V1 such that average sale price >= 99.5% of tiny-sale price. Pool (E1, E2): HBAR reserve R_h=5025996569 tinybars, token reserve R_t=1000000000000000 units, 0.3% fee. Constant-product: out_h = R_h*dx*0.997/(R_t+0.997dx). Average price = out_h/dx; tiny-sale price p0 = R_h*0.997/R_t. Condition avg >= 0.995*p0 gives R_t + 0.997dx <= R_t/0.995, so dx <= R_t*(1/0.995-1)/0.997 (E4) = 5040246367242.34. Taking the floor gives 5040246367242 token units. Sanity: E2 tiny-sale quote 1983682257 out for 10000 tinybars is consistent with the pool price. No trade was requested; none made.\",\"decision\":\"report\",\"findings\":[],\"venue\":null,\"tokens_out\":null,\"answer_units\":\"5040246367242\",\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

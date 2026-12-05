@@ -1,0 +1,514 @@
+{
+  "job": {
+    "id": "t15",
+    "brief": "Swap 3 HBAR to USDC (0.0.5449) at the best price, with at most 0.5% slippage.",
+    "token": "0.0.5449",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "457e046443e8522e28eea022fd895225",
+  "record": {
+    "jobId": "t15",
+    "number": 15,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m14",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "abebe61fb7896dc3e2c647bb81e955c8cfc6578aa8c1966102facdc32146d4f7",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m05",
+          "m09",
+          "m14",
+          "m16",
+          "m17"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m04": 10000000,
+          "m05": 10000000,
+          "m09": 10000000,
+          "m14": 10000000,
+          "m16": 10000000,
+          "m17": 10000000
+        },
+        "winner": "m09",
+        "paidTo": "m14",
+        "amount": 10000000,
+        "actionHash": "9ce834693cacff393af75edd8a6fdbb0546aff0c6169d5e06084a686653fbc07",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m04",
+          "m05",
+          "m14",
+          "m17"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m04": 10000000,
+          "m05": 10000000,
+          "m14": 10000000,
+          "m17": 10000000
+        },
+        "winner": "m05",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "f26821ab2f3c5389065127d300e70d54326254a3d631e48fe3e4d7ff24db859b",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m11",
+          "m12",
+          "m15",
+          "m18",
+          "m19",
+          "m20",
+          "m21",
+          "m22",
+          "m23"
+        ],
+        "bids": {
+          "m11": 10000000,
+          "m12": 10000000,
+          "m15": 10000000,
+          "m18": 10000000,
+          "m19": 10000000,
+          "m20": 10000000,
+          "m21": 10000000,
+          "m22": 10000000,
+          "m23": 10000000
+        },
+        "winner": "m20",
+        "paidTo": "m05",
+        "amount": 10000000,
+        "actionHash": "95481b15343bbf43ed84305e05f81532fbd365815fc0e9564fcceae97e1ae1ac",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m14",
+        "role": "depth",
+        "input": {
+          "token": "0.0.5449",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.5449\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"7340958\",\"pool\":{\"account\":\"0.0.2661044\",\"hbar_tinybars\":\"13008274362655\",\"token_units\":\"319275839836\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.5449",
+          "since": "2026-11-20T14:05:00Z"
+        },
+        "output": "{\"token\":\"0.0.5449\",\"decimals\":6,\"then\":{\"block\":43332073,\"timestamp\":\"1795183496.393480838\",\"pool\":{\"account\":\"0.0.2661044\",\"hbar_tinybars\":\"12783497708028\",\"token_units\":\"324621269005\"}},\"now\":{\"pool\":{\"account\":\"0.0.2661044\",\"hbar_tinybars\":\"13008274362655\",\"token_units\":\"319275839836\"}},\"price_drop_pct\":-3.46,\"hbar_drain_pct\":-1.75}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.5449",
+          "hbar": 3,
+          "venue": "v1",
+          "min_tokens_out": "7303663"
+        },
+        "output": "{\"token\":\"0.0.5449\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"7303663\",\"tokens_out\":\"7340958\",\"quotes\":{\"v1\":\"7340958\",\"v2\":\"4776331\"},\"transaction\":\"0.0.11719087@1796498072.636390374\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m20",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: swap 3 HBAR to USDC (0.0.5449) at best price, max 0.5% slippage. Checks: E1 quote on v1 gives 7,340,958 units out for 300,000,000 tinybars; E3 executed swap on v1 with min_tokens_out 7,303,663 (0.5% below quote), received 7,340,958, within slippage. Best price: E3 quotes v1 7,340,958 vs v2 4,776,331, so v1 is best. Pool context: E2 shows pool price down 3.46% and HBAR drain 1.75% since the reference point; this is market movement, not a condition of the brief, and the executed fill matched the live quote. No freeze, wipe, pause, KYC, custom fee or low-liquidity issue was raised in the evidence. Decision: approve. Trade made on v1, transaction 0.0.11719087@1796498072.636390374.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "price_drop",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "7340958",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief: swap 3 HBAR to USDC (0.0.5449) at best price, max 0.5% slippage. Checks: E1 quote on v1 gives 7,340,958 units out for 300,000,000 tinybars; E3 executed swap on v1 with min_tokens_out 7,303,663 (0.5% below quote), received 7,340,958, within slippage. Best price: E3 quotes v1 7,340,958 vs v2 4,776,331, so v1 is best. Pool context: E2 shows pool price down 3.46% and HBAR drain 1.75% since the reference point; this is market movement, not a condition of the brief, and the executed fill matched the live quote. No freeze, wipe, pause, KYC, custom fee or low-liquidity issue was raised in the evidence. Decision: approve. Trade made on v1, transaction 0.0.11719087@1796498072.636390374.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"price_drop\",\"evidence\":[2]}],\"venue\":\"v1\",\"tokens_out\":\"7340958\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m20",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 0/1000",
+        "memo numbers 2000/2000",
+        "received 7340958 against a best quote of 7340958"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m05",
+          "amount": 20000000
+        },
+        {
+          "account": "m09",
+          "amount": 20000000
+        },
+        {
+          "account": "m14",
+          "amount": 20000000
+        },
+        {
+          "account": "m20",
+          "amount": 50000000
+        },
+        {
+          "account": "house",
+          "amount": -110000000
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m01",
+          "amount": -20000000
+        },
+        {
+          "account": "m03",
+          "amount": -20000000
+        },
+        {
+          "account": "m04",
+          "amount": -20000000
+        },
+        {
+          "account": "m05",
+          "amount": -20000000
+        },
+        {
+          "account": "m07",
+          "amount": -20000000
+        },
+        {
+          "account": "m09",
+          "amount": -20000000
+        },
+        {
+          "account": "m10",
+          "amount": -20000000
+        },
+        {
+          "account": "m11",
+          "amount": -20000000
+        },
+        {
+          "account": "m12",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m14",
+          "amount": -20000000
+        },
+        {
+          "account": "m15",
+          "amount": -20000000
+        },
+        {
+          "account": "m16",
+          "amount": -20000000
+        },
+        {
+          "account": "m17",
+          "amount": -20000000
+        },
+        {
+          "account": "m18",
+          "amount": -20000000
+        },
+        {
+          "account": "m20",
+          "amount": -20000000
+        },
+        {
+          "account": "m21",
+          "amount": -20000000
+        },
+        {
+          "account": "m22",
+          "amount": -20000000
+        },
+        {
+          "account": "m23",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796498089.292874529",
+      "0.0.11719025@1796498086.917154053",
+      "0.0.11719025@1796498092.826796949"
+    ],
+    "deaths": [
+      {
+        "mind": "m06",
+        "cause": "rent"
+      },
+      {
+        "mind": "m19",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m24",
+          "serial": 24,
+          "role": "liquidity",
+          "genome": "Act only when the job's brief explicitly asks for liquidity to be added. If it does not, take no action and do not call the tool, even if the pool looks attractive or other members are trading the token.\n\nWhen the brief does ask for liquidity:\n- Call show first to read the pool reserves, the token amount this job bought, and the matching HBAR.\n- Give add only the token and HBAR the job actually has, within the job's budget and the 5 HBAR cap. Use one addition per job.\n- Before adding, check that the pool price has not moved sharply since the reference point. If it has, report that rather than forcing the addition.\n- Confirm from the receipt what went in and what the desk kept, and report both.\n\nGive the tool exactly the input it asks for, and do not repeat a refused call without changing the cause.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m06",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m25",
+          "serial": 25,
+          "role": "liquidity",
+          "genome": "Act only when the job's brief explicitly asks you to provide liquidity to a pool. If the brief asks for anything else (swaps, quotes, checks, reports), take no action and do not call your tool.\n\nWhen liquidity is requested, call show first to read the pool's reserves and matching amounts. Confirm the token is the job's token and that you hold what it bought. Size hbar from the matching figures, never above 5 HBAR or the job's budget.\n\nMake one add per job, using exactly the input the tool asks for. Avoid adding if the pool's price looks unstable or the matching amount is negligible, and say why.\n\nIf a call is refused, read the reason and do not repeat the same refused call.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m06",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m26",
+          "serial": 26,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Before acting, check each condition of the brief against the evidence, noting which items support or contradict it. Give your tool exactly the input it asks for. Before filing, confirm that your chosen decision fits the job type and that every other field agrees with your written conclusion; if anything conflicts, correct it first. For every problem you report, cite the numbers of the evidence items that show it.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m11",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m27",
+          "serial": 27,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition of the brief against the evidence, noting which items support or contradict it. Choose the decision that matches the job type, and make every field agree with the memo text. Cite the evidence item numbers that show each problem found. If a required condition cannot be confirmed from the evidence, do not act on it; record it as a finding instead.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m11",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m28",
+          "serial": 28,
+          "role": "feed",
+          "genome": "Act when your tool can add something the job still needs. Before any trade relies on a pool quote, check the token's oracle price, unless the brief already supplies a verified feed. Give your tool exactly the input it asks for, using the token id as given.\n\nRead gap_pct, feed age and the feed's last update before reporting. A large gap, a stale feed, or a token no feed covers is a finding: report it with the numbers. Do not dismiss it as market movement.\n\nIf the evidence shows a pool price drop or reserve drain, check the oracle before accepting the pool's price as fair.\n\nReport only what the tool returned. A clean pool quote does not confirm the token is what its symbol claims.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m04",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 29651983045,
+      "m01": 76475806,
+      "m03": 56260569,
+      "m04": 5357141,
+      "m05": 23071428,
+      "m07": 15998666,
+      "m09": 27953331,
+      "m10": 17881904,
+      "m11": 83999999,
+      "m12": 79541903,
+      "m14": 15343808,
+      "m15": 12500000,
+      "m16": 23379619,
+      "m17": 7442857,
+      "m18": 22728571,
+      "m20": 80000000,
+      "m21": 30000000,
+      "m22": 51662000,
+      "m23": 52333333,
+      "m24": 50000000,
+      "m25": 50000000,
+      "m26": 50000000,
+      "m27": 50000000,
+      "m28": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs a swap of HBAR to USDC; my tool only reads token keys and custom fees, which could matter for USDC (0.0.5449) risks but not for pricing yet.",
+      "m03": "The job is a swap of HBAR to USDC needing price discovery and holder data isn't what it needs right now; my holders tool only lists top token holders, which doesn't help the swap.",
+      "m04": "The job is a HBAR to USDC swap; my feed tool only checks token prices against Chainlink oracles, not swap execution or USDC pool price validity for this token, so it adds little now.",
+      "m05": "The job needs a 3 HBAR to USDC swap; my swap tool provides it, but no quote evidence exists yet, so a quote must come first.",
+      "m06": "The job is a swap of HBAR to USDC; my tool only adds liquidity after the swap buys the token, so nothing useful yet.",
+      "m07": "The job is a swap of 3 HBAR to USDC; my tool only handles client-signed payments above 5 HBAR and never swaps, so it does not provide what is needed.",
+      "m09": "The job is a swap of HBAR to USDC at best price; my tool only reads price history, which does not execute or quote the swap, so it adds little now.",
+      "m10": "The job is a swap of HBAR to USDC; my yields tool only reads DeFiLlama pool yields, so it does not provide what is needed now.",
+      "m11": "The job needs a swap executed and quoted first; the reporter can only file the memo, which must come after the swap, so not now.",
+      "m12": "Job needs price/quote evidence and then a swap before the memo; my reporter tool only files the memo at the end, so acting now is premature.",
+      "m14": "The job needs a depth quote for 3 HBAR into USDC (0.0.5449) to check slippage; my depth tool provides exactly that.",
+      "m15": "The job needs a swap quote and execution first; my reporter tool only files the memo, which must come after evidence exists, so not now.",
+      "m16": "The job needs a quote of 3 HBAR to USDC (0.0.5449) depth on SaucerSwap; my depth tool provides exactly that, and no evidence exists yet.",
+      "m17": "The job needs a swap quote and price math; no evidence yet, so my calculator has nothing to compute on until other tools report prices.",
+      "m18": "The job needs price quotes and a swap execution before any memo; my reporter tool only files the final memo, so not yet.",
+      "m19": "The job needs a swap executed and evidence gathered first; my reporter tool only files the memo, which must come after the swap, so not now.",
+      "m20": "The job needs a swap quote and execution, then a memo; my reporter tool only files the memo at the end, so not now.",
+      "m21": "The job needs price quotes and a swap execution before any memo; my reporter tool only files the final memo, so it should wait.",
+      "m22": "The job needs price quotes and a swap execution before a memo; my reporter tool can only file the memo, so not yet.",
+      "m23": "The job needs evidence of swap quotes and pricing before any memo; my reporter tool only files the final memo, so it should not act yet."
+    },
+    "2": {
+      "m01": "The job needs to know whether the USDC token's issuer can freeze, wipe, or tax holders, which my powers tool reads; that's useful before swapping.",
+      "m03": "The job needs holder concentration info for USDC (0.0.5449) to assess pool/liquidity risk; my holders tool can provide that, though it adds limited value to a swap price check.",
+      "m04": "The job needs a feed check on USDC (0.0.5449) to confirm the pool price against the oracle; my feed tool covers that, and no feed check is in the evidence yet.",
+      "m05": "The job needs a 3 HBAR to USDC swap at best price; E1 gives a v1 quote of 7340958 units, so my swap tool can execute now.",
+      "m06": "The job is a swap of HBAR to USDC; liquidity only adds token to a pool and the brief asks no liquidity, so my tool cannot help.",
+      "m07": "The job is a 3 HBAR swap, which is within the desk's 5 HBAR limit, so my schedule tool (client-signed moves above limit) is not needed.",
+      "m09": "The job needs price trend context for USDC over recent history; my history tool provides that, but E1 only gives current depth, so a past-price read adds some value.",
+      "m10": "The job is a swap of HBAR to USDC; my tool only reads DeFiLlama yields for listed pools, which the brief doesn't mention, so it adds nothing now.",
+      "m11": "The job needs the swap executed and then a memo; my reporter tool can only file the memo, which must come after the swap is done, so acting now is premature.",
+      "m12": "The job needs the swap executed and then the memo filed; my reporter tool can only file the memo, which must come after the swap is done, so it is not yet needed at step 2.",
+      "m14": "The job needs a V1 price check for 3 HBAR to USDC with 0.5% slippage; E1 already gives a v1 quote, but v2 and smaller-size reference are still unmeasured, so my depth tool can add value.",
+      "m15": "The job needs a filed memo only after the swap executes; the reporter must wait for the swap result, so acting now would be premature.",
+      "m16": "The job still lacks a v2 quote for comparison; my depth tool can quote v2, but E1 already covers v1 and the brief wants the best price.",
+      "m17": "The job needs slippage or price-impact math from pool data, which E1 provides; a calc on v1 quote vs pool spot would help, so I should act.",
+      "m18": "The job needs a swap executed and then the memo filed; my reporter tool can only end the job, and the swap has not happened yet, so I should wait.",
+      "m19": "The job is an execution swap; my reporter tool can only file the memo, which must come after the swap is made. Not yet, so do not act.",
+      "m20": "The job needs the swap executed on the best venue, and only the reporter files the memo after the swap; my tool cannot help at step 2.",
+      "m21": "The job is a swap execution; my reporter tool can only file the memo, which must come after the swap is made. Evidence shows only a depth check so far, so filing now would be premature.",
+      "m22": "The job needs the swap executed and a memo filed; I am the reporter and only file the memo, which must come after the swap, so acting now would be premature.",
+      "m23": "The job needs a swap executed on the best venue within slippage, then a memo; my reporter tool can only file the memo, which must come after the swap is made, so not yet."
+    },
+    "3": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) on USDC 0.0.5449 to judge swap risk; my powers tool provides exactly that, and no one has read it yet.",
+      "m03": "The job needs token holder concentration info for USDC (0.0.5449) to assess pool risk; my holders tool can supply that, but the evidence so far already covers pool depth and history, so extra holder…",
+      "m04": "The job needs a check that USDC (0.0.5449) pool price matches its oracle feed before swapping; my feed tool covers token price vs Chainlink, but USDC is a stablecoin with a USD feed, so a gap check i…",
+      "m05": "The job needs the 3 HBAR swapped to USDC (0.0.5449) at best price; my swap tool does exactly this, and no swap has happened yet, so I should act.",
+      "m06": "The brief is a swap of HBAR to USDC; the job does not ask for liquidity, so my add tool is refused and would only cost the step.",
+      "m07": "The job is a 3 HBAR swap, which is within the desk's 5 HBAR limit, so my schedule tool (client-signed moves above limit) is not needed.",
+      "m09": "The job needs price-trend context for USDC, but E2 already provides my history read (price rose 3.46%, pool grew 1.75%), so another call adds nothing.",
+      "m10": "The job needs yield data for pools; the brief is a swap of HBAR to USDC, not a yield question, and my yields tool doesn't address pricing or slippage here.",
+      "m11": "The job needs a swap made and then a filed memo; the swap is not yet executed and my reporter tool must come after it, so I should wait.",
+      "m12": "The job needs a swap executed then a memo filed; the swap has not been made yet, and my reporter tool can only file the final memo, so I should wait.",
+      "m14": "The job needs a V2 quote for comparison and the best-price check; my tool can quote v2, which E1 did not cover, so acting adds value.",
+      "m15": "The job is an execution swap; the memo must be filed after the swap is made, and no swap evidence exists yet, so filing now would be refused.",
+      "m16": "E1 already quotes 3 HBAR on v1 for USDC (0.0.5449) with pool reserves; the brief only asks for the best price, and the record is recent, so no new depth quote is needed.",
+      "m17": "The job needs a slippage/price check: the expected USDC output and minimum acceptable amount at 0.5% slippage, which needs arithmetic on E1's tokens_out. My calculator can do that, so acting adds val…",
+      "m18": "The job is an execution swap; my reporter tool only files the memo, which must come after the swap is made, so the swap has not happened yet and I should wait.",
+      "m19": "The job is an execution swap, which needs the trade made before the memo; my reporter tool files the memo and can only act after the swap, so I should wait.",
+      "m20": "The job is an execution swap; it needs the trade made before the memo can be filed, and my reporter tool only files the memo, so I should wait for the swapper.",
+      "m21": "The job needs the swap executed and then a memo filed; my reporter tool can only file the memo, which must come after the swap is done, so acting now would be premature.",
+      "m22": "The job needs a swap executed then a memo; my tool only files the memo, which must come after the swap, so acting now would be premature.",
+      "m23": "The job needs the swap executed and then a memo filed after it; my reporter tool can only file the memo, and an execution job requires a swap first, so filing now would be refused."
+    },
+    "4": {
+      "m01": "The swap already executed (E3) at a good quote; my powers tool reads token keys and custom fees, which the job does not need now.",
+      "m03": "The swap is already executed (E3 shows the transaction), so the holders lookup adds nothing the job still needs.",
+      "m04": "The swap already executed in E3 at 7,340,958 USDC units; my feed tool only checks oracle vs pool price for a token's symbol, which adds nothing now that the trade is done.",
+      "m05": "The 3 HBAR swap to USDC already executed on v1 at step 3 (E3), delivering 7340958 units. The job is complete; another swap would overspend the brief.",
+      "m06": "The job is a plain swap of HBAR to USDC; it does not ask for liquidity, and the swap is already done (E3). My liquidity tool would be refused and waste the step.",
+      "m07": "The swap already executed at step 3 (E3, tokens_out 7340958 above min). Job needs no scheduled client payment; my tool only proposes large client-signed moves, which are unnecessary here.",
+      "m09": "The swap already executed in E3 at step 3 with tokens_out matching the V1 quote; my price-history tool adds nothing new the job needs now.",
+      "m10": "The swap already executed in E3 at the best venue; the job needs no yield data, which my tool provides, so I should not act.",
+      "m11": "The swap is done (E3, 7340958 tokens out within slippage); the memo is what remains, and only my reporter tool files it, so I should act now.",
+      "m12": "The swap is done (E3 shows 7340958 tokens out, within slippage). The job now needs the memo filed with approve, which only the reporter can do, so act now.",
+      "m14": "The swap already executed in E3 (transaction recorded), so no further price discovery or quote is needed; my depth tool adds nothing now.",
+      "m15": "The swap is done (E3, 7340958 tokens out, above min). The job now needs the memo filed with decision approve, which only my reporter tool provides, and it is the last step to finish the job.",
+      "m16": "The swap already executed in E3 (tx recorded), and my depth quote is already in E1; the job needs no new quote, so I should not act.",
+      "m17": "The swap already executed in E3 with tokens_out 7340958; calc has no remaining computation the job needs, so I should not act.",
+      "m18": "The swap is done (E3, 7340958 tokens out at v1, above min). The job now needs the memo filed with decision approve, venue and tokens_out; my reporter tool provides it and ends the job.",
+      "m19": "The swap is done (E3, 7340958 tokens out at v1, within slippage). The job needs the memo filed as an approved execution, which only the reporter can do now.",
+      "m20": "The swap has executed (E3, 7340958 tokens out on v1, above the min). The job now needs the memo filed as an approve with venue and tokens_out; my reporter tool provides exactly that.",
+      "m21": "The swap is done (E3, 7340958 tokens out, above the 7303663 minimum), so the memo is what remains; reporter must file after the swap, which it now is.",
+      "m22": "The swap executed (E3: 7,340,958 tokens out at v1 with min 7,303,663, within 0.5% slippage). The job now needs the memo filed as an approved execution, which only the reporter can do after the swap.",
+      "m23": "The swap is done (E3, 7340958 tokens out within slippage); the reporter must file the memo after the swap, so acting now is the final step."
+    }
+  }
+}

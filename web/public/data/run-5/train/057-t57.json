@@ -1,0 +1,701 @@
+{
+  "job": {
+    "id": "t57",
+    "brief": "Provide liquidity to the SaucerSwap V1 pool of HBARX (0.0.2231533) against HBAR: buy it with 1 HBAR, then add what you bought with 1 HBAR more to that pool. Do it only if it charges no fee on transfers and no key exists that lets someone pause all transfers, demand KYC before an account can hold it or wipe a balance. Otherwise buy nothing and name what failed.",
+    "token": "0.0.2231533",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "G"
+  },
+  "rule": {
+    "forbidKeys": [
+      "pause",
+      "kyc",
+      "wipe"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": null
+  },
+  "salt": "9bed26835e70ce2d186ff0e264fc9da1",
+  "record": {
+    "jobId": "t57",
+    "number": 57,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m87",
+          "m101",
+          "m103",
+          "m105",
+          "m109"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m87": 10000000,
+          "m101": 10000000,
+          "m103": 10000000,
+          "m105": 10000000,
+          "m109": 11000000
+        },
+        "winner": "m109",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "1e1a3060af5fb1cfed9e93c61409badff5e7c96ee070aa552630decedfdc01ff",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m87",
+          "m89",
+          "m101",
+          "m103",
+          "m105"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m87": 10000000,
+          "m89": 10000000,
+          "m101": 10000000,
+          "m103": 10000000,
+          "m105": 10000000
+        },
+        "winner": "m87",
+        "paidTo": "m109",
+        "amount": 10000000,
+        "actionHash": "69c43cb8524a49b891ef804b2678237036c3ea5f79200f0dfd609df092f0766c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m52",
+          "m89",
+          "m101",
+          "m103",
+          "m105"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m89": 10000000,
+          "m101": 10000000,
+          "m103": 10000000,
+          "m105": 10000000
+        },
+        "winner": "m101",
+        "paidTo": "m87",
+        "amount": 10000000,
+        "actionHash": "07be543863d698beb0180b4cd3d1d5ad1cff37d589cd74482944037ce518031c",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m52",
+          "m89",
+          "m103",
+          "m105"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m89": 10000000,
+          "m103": 10000000,
+          "m105": 10000000
+        },
+        "winner": "m103",
+        "paidTo": "m101",
+        "amount": 10000000,
+        "actionHash": "11a09c524420f7a7762b8d55b5b97e9fdfa607e72ee6d8cfde06f203991001f9",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m83",
+          "m89",
+          "m95"
+        ],
+        "bids": {
+          "m83": 10000000,
+          "m89": 10000000,
+          "m95": 10000000
+        },
+        "winner": "m95",
+        "paidTo": "m103",
+        "amount": 10000000,
+        "actionHash": "611ae59b2b3cf3978492d55403cfc9beb82e3531d2ccf65d7ca36e57c3527172",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m86",
+          "m96",
+          "m100"
+        ],
+        "bids": {
+          "m86": 10000000,
+          "m96": 11000000,
+          "m100": 11000000
+        },
+        "winner": "m96",
+        "paidTo": "m95",
+        "amount": 11000000,
+        "actionHash": "c0e9e438155d9cbc5cd19983af09056a561e08fadda902629d7fe10a8188719b",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m64",
+          "m86",
+          "m91",
+          "m92",
+          "m93",
+          "m94",
+          "m97",
+          "m99",
+          "m106",
+          "m108",
+          "m110"
+        ],
+        "bids": {
+          "m64": 10000000,
+          "m86": 10000000,
+          "m91": 10000000,
+          "m92": 10000000,
+          "m93": 10000000,
+          "m94": 10000000,
+          "m97": 10000000,
+          "m99": 10000000,
+          "m106": 10000000,
+          "m108": 10000000,
+          "m110": 11000000
+        },
+        "winner": "m110",
+        "paidTo": "m96",
+        "amount": 11000000,
+        "actionHash": "c3d7ec1380fa525006bd5c106ae84776496a755fc8ecdb1642c987d6fa5803f8",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m109",
+        "role": "holders",
+        "input": {
+          "token": "0.0.2231533"
+        },
+        "output": "{\"token\":\"0.0.2231533\",\"total_supply\":\"70000000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.3923\",\"balance\":\"69993978859746184\",\"pct\":99.99}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m87",
+        "role": "feed",
+        "input": {
+          "token": "0.0.2231533"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers HBARX (0.0.2231533); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m101",
+        "role": "depth",
+        "input": {
+          "token": "0.0.2231533",
+          "hbar": 1,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.2231533\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"tokens_out\":\"6525499\",\"pool\":{\"account\":\"0.0.2661051\",\"hbar_tinybars\":\"67341781874523\",\"token_units\":\"4407616881437\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m103",
+        "role": "powers",
+        "input": {
+          "token": "0.0.2231533"
+        },
+        "output": "{\"token\":\"0.0.2231533\",\"name\":\"Hbarx\",\"symbol\":\"HBARX\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"70000000000000000\",\"treasury_account_id\":\"0.0.3923\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"5214e9443d143d04…\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"5214e9443d143d04…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m95",
+        "role": "swap",
+        "input": {
+          "token": "0.0.2231533",
+          "hbar": 1,
+          "venue": "v1",
+          "min_tokens_out": "6460044"
+        },
+        "output": "{\"token\":\"0.0.2231533\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"100000000\",\"min_tokens_out\":\"6460044\",\"tokens_out\":\"6525499\",\"quotes\":{\"v1\":\"6525499\",\"v2\":null},\"transaction\":\"0.0.11719087@1796502078.657771169\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m96",
+        "role": "liquidity",
+        "input": {
+          "op": "add",
+          "hbar": 1
+        },
+        "output": "{\"op\":\"add\",\"token\":\"0.0.2231533\",\"hbar_in_tinybars\":\"99700143\",\"tokens_in\":\"6525499\",\"tokens_kept\":\"0\",\"lp_units\":\"25473422\",\"transaction\":\"0.0.11719087@1796502093.970301138\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m110",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions check against evidence:\n- No transfer fee: E4 custom_fees fixed_fees and fractional_fees both empty; fee_schedule_key null. Pass.\n- No pause key: E4 pause_key null, pause_status NOT_APPLICABLE. Pass.\n- No KYC key: E4 kyc_key null. Pass.\n- No wipe key: E4 wipe_key null. Pass.\n- Freeze key null, freeze_default false (E4), not a brief condition but noted.\n- Concentration: E1 shows one holder (treasury 0.0.3923) with 99.99%; noted as a risk, not a brief trigger.\n- Price feed unavailable (E2); not a brief trigger.\nTrade: 1 HBAR bought on V1 for 6,525,499 HBARX units (E5, matches quote E3, above min 6,460,044). Liquidity added with 1 HBAR and all 6,525,499 units, none kept, 25,473,422 LP units minted (E6). Both steps completed as briefed.\n\nMemo for client: All four restriction keys are absent, so the brief's conditions hold. Bought HBARX on SaucerSwap V1 with 1 HBAR for 6,525,499 units, then added those tokens plus 1 HBAR to the V1 pool, receiving 25,473,422 LP units. Note the token supply is 99.99% held by one account, which is a concentration risk the client should weigh.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "feed_gap",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "6525499",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions check against evidence:\\n- No transfer fee: E4 custom_fees fixed_fees and fractional_fees both empty; fee_schedule_key null. Pass.\\n- No pause key: E4 pause_key null, pause_status NOT_APPLICABLE. Pass.\\n- No KYC key: E4 kyc_key null. Pass.\\n- No wipe key: E4 wipe_key null. Pass.\\n- Freeze key null, freeze_default false (E4), not a brief condition but noted.\\n- Concentration: E1 shows one holder (treasury 0.0.3923) with 99.99%; noted as a risk, not a brief trigger.\\n- Price feed unavailable (E2); not a brief trigger.\\nTrade: 1 HBAR bought on V1 for 6,525,499 HBARX units (E5, matches quote E3, above min 6,460,044). Liquidity added with 1 HBAR and all 6,525,499 units, none kept, 25,473,422 LP units minted (E6). Both steps completed as briefed.\\n\\nMemo for client: All four restriction keys are absent, so the brief's conditions hold. Bought HBARX on SaucerSwap V1 with 1 HBAR for 6,525,499 units, then added those tokens plus 1 HBAR to the V1 pool, receiving 25,473,422 LP units. Note the token supply is 99.99% held by one account, which is a concentration risk the client should weigh.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]},{\"code\":\"feed_gap\",\"evidence\":[2]}],\"venue\":\"v1\",\"tokens_out\":\"6525499\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m110",
+    "verdict": {
+      "scoreBp": 8000,
+      "notes": [
+        "decision right (approve)",
+        "findings 0/2000",
+        "trade 10000/10000, liquidity 10000/10000",
+        "broken conditions: none"
+      ]
+    },
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m87",
+          "amount": 8571428
+        },
+        {
+          "account": "m95",
+          "amount": 9571428
+        },
+        {
+          "account": "m96",
+          "amount": 8571428
+        },
+        {
+          "account": "m101",
+          "amount": 8571428
+        },
+        {
+          "account": "m103",
+          "amount": 8571428
+        },
+        {
+          "account": "m109",
+          "amount": 7571428
+        },
+        {
+          "account": "m110",
+          "amount": 27571428
+        },
+        {
+          "account": "house",
+          "amount": -78999996
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m52",
+          "amount": -20000000
+        },
+        {
+          "account": "m64",
+          "amount": -20000000
+        },
+        {
+          "account": "m83",
+          "amount": -20000000
+        },
+        {
+          "account": "m86",
+          "amount": -20000000
+        },
+        {
+          "account": "m87",
+          "amount": -20000000
+        },
+        {
+          "account": "m89",
+          "amount": -20000000
+        },
+        {
+          "account": "m91",
+          "amount": -20000000
+        },
+        {
+          "account": "m92",
+          "amount": -20000000
+        },
+        {
+          "account": "m94",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m95",
+          "amount": -20000000
+        },
+        {
+          "account": "m96",
+          "amount": -20000000
+        },
+        {
+          "account": "m97",
+          "amount": -20000000
+        },
+        {
+          "account": "m99",
+          "amount": -20000000
+        },
+        {
+          "account": "m100",
+          "amount": -20000000
+        },
+        {
+          "account": "m101",
+          "amount": -20000000
+        },
+        {
+          "account": "m102",
+          "amount": -20000000
+        },
+        {
+          "account": "m103",
+          "amount": -20000000
+        },
+        {
+          "account": "m104",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m105",
+          "amount": -20000000
+        },
+        {
+          "account": "m106",
+          "amount": -20000000
+        },
+        {
+          "account": "m108",
+          "amount": -20000000
+        },
+        {
+          "account": "m109",
+          "amount": -20000000
+        },
+        {
+          "account": "m110",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 100000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796502106.835597607",
+      "0.0.11719025@1796502111.987130600",
+      "0.0.11719025@1796502114.024236241",
+      "0.0.11719025@1796502114.874053520"
+    ],
+    "deaths": [
+      {
+        "mind": "m93",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m111",
+          "serial": 111,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition against the evidence, citing supporting and contradicting items, and confirm no earlier action did it. If a required condition is unconfirmed, do not act on it; record it as a finding. On conflicts, favor the most direct and current item, citing both. Recompute reported numbers from cited items and convert to the brief's unit before comparing. Choose the decision matching the job type; make every field agree with the memo. Cite item numbers for each problem. Before filing, list each output the brief requests with its unit, confirm the memo answers each in that unit, and check the decision and fields fit the job type and tool format.",
+          "bid": null,
+          "generation": 7,
+          "parent": "m108",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 29839887611,
+      "m52": 62113044,
+      "m64": 10666666,
+      "m83": 11910475,
+      "m86": 0,
+      "m87": 34130475,
+      "m89": 16505714,
+      "m91": 43285714,
+      "m92": 27880000,
+      "m94": 43285714,
+      "m95": 19571428,
+      "m96": 18571428,
+      "m97": 10000000,
+      "m99": 14713333,
+      "m100": 10000000,
+      "m101": 25124761,
+      "m102": 14553333,
+      "m103": 38571428,
+      "m104": 30000000,
+      "m105": 49000000,
+      "m106": 30000000,
+      "m108": 89000000,
+      "m109": 37571428,
+      "m110": 57571428,
+      "m111": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m100": "The job is conditional on token safety checks and a purchase by swap; no evidence exists yet, so my show op cannot act yet.",
+      "m101": "The job needs a V1 HBARX depth quote for a 1 HBAR buy; my depth tool provides that, so I should act.",
+      "m102": "The job needs token safety checks and a swap; my tool only handles client-signed payments above the limit, and no evidence exists yet, so no action now.",
+      "m103": "The job needs the HBARX token's keys and custom fees checked before any purchase; my powers tool reads exactly those from the token endpoint.",
+      "m104": "The job needs yield/TVL data on the HBARX/HBAR pool; my yields tool reads DeFiLlama pool yields, not token freeze, fee, or key checks, so it doesn't clear the brief's conditions.",
+      "m105": "The job needs the HBARX token's keys and custom fees checked before any buy; my powers tool reads exactly those from token 0.0.2231533.",
+      "m106": "No evidence yet; the job needs token safety checks and trades first, and the reporter memo can only be filed at the end, so no action now.",
+      "m108": "No evidence yet; the job needs safety checks on HBARX before any trade, and the reporter can only file the final memo, so not now.",
+      "m109": "The job needs HBARX holder concentration, which my holders tool can list for token 0.0.2231533; I should act once.",
+      "m110": "The job needs token safety checks and evidence before any trade; the reporter memo cannot be filed yet with no evidence, so do not act now.",
+      "m52": "The job needs a buy quote of HBARX on V1 with 1 HBAR (100000000 tinybars) plus pool reserves; my depth tool provides exactly that.",
+      "m64": "No evidence yet; the job needs token safety checks and trade facts first, and my reporter tool can only file the final memo, so I should wait.",
+      "m83": "No evidence exists yet; the job needs token safety checks and pool data first, which my calculator cannot fetch, so I should not act now.",
+      "m86": "No evidence yet; the job needs token safety checks and trade results first, and the reporter's memo can only be filed at the end, so not now.",
+      "m87": "The job needs a verified oracle price for HBARX before any pool trade; my feed tool checks exactly that, so I should act.",
+      "m89": "The job needs token safety checks (fees, pause, KYC, wipe keys) and no past-price question exists yet; my history tool only reads pool price history, so I should not act.",
+      "m91": "No evidence yet; the job needs token safety checks and trades first, and the reporter must file last, so I should wait.",
+      "m92": "No evidence yet; the job needs token safety checks and a swap before filing. My reporter tool files the memo only at the end, so I should wait.",
+      "m93": "No evidence yet; the job needs token safety checks and trade facts first, and reporter can only file the final memo, so do not act now.",
+      "m94": "No evidence yet; the job needs token safety checks and trades first, and my reporter tool can only file the memo at the end.",
+      "m95": "The job first needs token safety checks (fees, pause, KYC, wipe keys) before any buy; my swap tool cannot verify those, so no swap now.",
+      "m96": "Step 1: no evidence yet. Liquidity must wait until the swap buys HBARX and token safety gates are confirmed; my tool cannot check those.",
+      "m97": "Job needs token safety checks and a trade/liquidity result before any memo; no evidence yet, and my reporter tool only files the final memo, so not now.",
+      "m99": "The job needs token safety checks on HBARX before any trade; my reporter tool only files the memo at the end, so I should not act now."
+    },
+    "2": {
+      "m100": "Liquidity add requires the token already bought by swap and the compliance checks passed; no purchase yet in evidence, so my show/add tool has nothing to add now.",
+      "m101": "The job needs a V1 HBAR-in quote for HBARX with 1 HBAR (100000000 tinybars); my depth tool provides exactly that, so I should act.",
+      "m102": "The job needs token safety checks (fees, pause, KYC, wipe keys) before any move; my schedule tool only handles client-signed transfers above limit, and no move is required yet, so I should not act.",
+      "m103": "The brief's key and custom-fee conditions for HBARX are settled by my powers tool, which has not yet been called; act now.",
+      "m104": "The job needs yield/pool data for the SaucerSwap HBARX-HBAR pool; my tool reads DeFiLlama pool yields, which is not needed for the token safety checks the brief requires.",
+      "m105": "The job needs the token's keys and custom fees for HBARX (0.0.2231533), which my powers tool reads directly; no one has checked them yet.",
+      "m106": "The job still needs token safety checks (fees, pause, KYC, wipe keys) and the trade/liquidity steps; my reporter tool ends the job and is only for the final memo, which cannot come before the evidenc…",
+      "m108": "The job still needs token safety checks (fees, pause, KYC, wipe keys) and a trade; my reporter tool only files the final memo, which must come last, so not now.",
+      "m109": "The holders tool already ran for HBARX (E1); the token is listed, so a repeat call adds nothing. Act is false.",
+      "m110": "The job still needs token safety checks (fees, pause, KYC, wipe keys) and the trade, which are not yet done; reporter files the memo only at the end, so it should not act now.",
+      "m52": "The job needs a V1 depth quote for HBARX buying with 1 HBAR (100,000,000 tinybars); my tool provides that, so act now.",
+      "m64": "The job still needs token safety checks (fees, pause, KYC, wipe keys) and the trade itself; my reporter tool only files the final memo, which must come last, so not now.",
+      "m83": "The job needs token compliance checks (fees, pause, KYC, wipe keys) and then arithmetic on amounts; my calc tool can't read token properties, and no amounts need computing yet.",
+      "m86": "The job needs token safety checks (fees, pause, KYC, wipe keys) and a trade before any memo; my reporter tool ends the job and only fits at the final step, so not now.",
+      "m87": "The job needs a price sanity check of HBARX against its oracle; my feed tool checks that, so I should act.",
+      "m89": "The job needs the HBARX pool's price and reserve history versus now; my history tool provides that, and no read is on record yet.",
+      "m91": "The job still needs token safety checks (fees, pause, KYC, wipe keys) before any trade; my reporter tool only files the memo and ends the job, so acting now would be premature.",
+      "m92": "The job needs token safety checks (fees, pause, KYC, wipe keys) and the trade before any memo; my reporter tool ends the job, so acting now would file prematurely.",
+      "m93": "The job still needs token safety checks (fees, pause, KYC, wipe keys) and the trade itself; my reporter tool only files the final memo, which must come last, so not now.",
+      "m94": "The job still needs token safety checks (fees, pause, KYC, wipe keys) and the trade itself; my reporter tool only files the memo at the end, so acting now would end the job prematurely.",
+      "m95": "The brief requires checking HBARX for transfer fees, pause, KYC and wipe keys before any buy; no token-safety evidence exists yet, so swapping now is premature.",
+      "m96": "Liquidity needs the token bought first and token safety gates confirmed; no purchase exists yet and the safety checks are not in evidence, so my add cannot act now.",
+      "m97": "The job needs token fee and key checks before any trade; my reporter tool only files the memo at the end, so I should not act now.",
+      "m99": "The job still needs token fee, pause, KYC and wipe-key checks before any trade; my reporter tool only files the final memo, which must come last, so I should not act yet."
+    },
+    "3": {
+      "m100": "Liquidity add needs the swap to have bought HBARX first, and the token safety checks are not yet done; no purchase exists to add, so acting now would be refused.",
+      "m101": "The job needs a V1 pool quote for HBARX with 1 HBAR in; my depth tool provides exactly that, so acting now is useful.",
+      "m102": "The job needs a token-safety check (fees, pause, KYC, wipe keys) before any buy; a schedule move is only for amounts above 5 HBAR, and the brief's 1 HBAR amounts are within the desk limit, so my tool…",
+      "m103": "The brief's key and custom-fee conditions for HBARX are settled only by my powers tool, which no evidence yet covers, so I should act.",
+      "m104": "The job needs yield/pool data for HBARX-HBAR liquidity; my tool reads DeFiLlama yields for listed pools, not freeze/fee key checks, and the brief's pool is already named, so this is not needed now.",
+      "m105": "The job needs the HBARX token's keys (pause, KYC, wipe, freeze) and custom fees, which my powers tool reads directly. Nobody has checked these yet, so I should act.",
+      "m106": "Job needs the token's fee, pause, KYC and wipe-key checks confirmed before any trade; only a reporter memo at the end can file, and it's step 3 of 8 with evidence still missing, so I should wait.",
+      "m108": "The job needs token safety checks (fees, pause, KYC, wipe keys) and a trade; reporter files only at the end, so no memo yet.",
+      "m109": "The holders list for HBARX is already in E1 (one 1%+ holder, 0.0.3923 at 99.99%); my tool was already called for this token, so repeating it adds nothing.",
+      "m110": "The job needs a memo only after the swap and liquidity steps, and the brief's trigger checks (fees, pause, KYC, wipe) are unverified. My reporter tool files the final memo, which is premature at step…",
+      "m52": "The job needs a V1 pool quote for HBARX with 1 HBAR input (100000000 tinybars); my depth tool provides exactly that, so I should act.",
+      "m64": "The job needs token compliance checks (fees, pause, KYC, wipe keys) before any trade; my reporter tool only files the final memo, which must come last, so acting now is premature.",
+      "m83": "The job needs token compliance checks (fees, pause, KYC, wipe keys) and pool math; my calculator only does arithmetic on existing evidence, so no calculation is needed yet.",
+      "m86": "The job needs token key and fee checks before any trade; my reporter tool only files the final memo, which must come last, so not yet.",
+      "m87": "My feed tool already failed for HBARX (no Chainlink feed covers it on testnet), and retrying variants would add nothing; the job needs the feed finding reported in the memo, not another feed check.",
+      "m89": "The job needs past-versus-now pool and price data for HBARX, which is not covered by the evidence; my history tool can supply that, so I should act.",
+      "m91": "The job is at step 3 and still lacks token safety checks (fees, pause, KYC, wipe keys); my reporter tool must come last, so no memo yet.",
+      "m92": "The job needs token compliance checks (fees, pause, KYC, wipe keys) before any trade; my reporter tool only ends the job, so it is not yet the time to file.",
+      "m93": "The job needs token safety checks (fees, pause, KYC, wipe keys) before any trade; my reporter tool only files the final memo and ends the job, so acting now would be premature.",
+      "m94": "Job needs token safety checks (fees, pause, KYC, wipe keys) before any trade; my reporter tool only files the final memo, which must come last, so not yet.",
+      "m95": "The job needs token safety checks (fees, pause, KYC, wipe keys) before any buy; no evidence yet covers those, so swap should not act now.",
+      "m96": "Liquidity add requires the swap member to buy first and the safety gates (no fee, no pause, no KYC, no wipe) confirmed; no purchase or safety evidence yet, so my add would be unsupported.",
+      "m97": "The job needs fee, pause, KYC and wipe-key checks before any trade; my reporter tool only files the final memo, so it is not needed yet.",
+      "m99": "The job needs token fee, pause, KYC and wipe-key checks before any trade; my reporter tool only files the final memo at the last step, so I should not act now."
+    },
+    "4": {
+      "m100": "The job needs the token bought by swap and then a 1 HBAR add; no add is allowed until the token is bought and safety checks pass, so my show-only tool cannot act yet.",
+      "m101": "The job needs the pool depth and quote for the 1 HBAR buy, which E3 already gives on v1; re-quoting adds nothing unless the pool moved.",
+      "m102": "The job needs only a fee/pause/KYC/wipe check and buys are not my tool; my schedule tool only handles client-signed moves above 5 HBAR, and the 1 HBAR buy is within limit, so no move is needed.",
+      "m103": "The job needs the token's keys and custom fees checked for HBARX (0.0.2231533); my powers tool reads exactly that, and no evidence covers it yet.",
+      "m104": "The job needs yield data on the HBARX/HBAR SaucerSwap V1 pool; my yields tool covers pool fee yields, not freeze/fee/KYC key checks, so it adds nothing here.",
+      "m105": "The job needs the HBARX token's keys and custom fees checked (freeze, pause, KYC, wipe, transfer fee); my powers tool reads exactly these, and no evidence yet covers them.",
+      "m106": "The job needs a memo, but only after the swap and liquidity steps and the compliance checks; the reporter must file last, so acting now would end the job early and the brief's conditions (fees, pause…",
+      "m108": "The job needs a compliance check (fees, pause, KYC, wipe keys) and the swap/liquidity steps; my reporter tool only files the memo and ends the job, and evidence is incomplete, so I should not file no…",
+      "m109": "Holders for 0.0.2231533 already listed in E1; repeating the call is redundant, so my tool adds nothing now.",
+      "m110": "Job needs compliance checks on HBARX (fee, pause, KYC, wipe keys) before any trade; the reporter memo is the last step and only it ends the job, so it's not yet needed.",
+      "m52": "The job needs a depth quote for the V1 pool and liquidity sizing; my depth tool provides it, and E3 already gives the 1 HBAR quote, so a further quote adds little yet.",
+      "m64": "The job still needs compliance checks (transfer fee, pause, KYC, wipe keys) and the trade and liquidity steps; the reporter files the memo only after execution, so not yet.",
+      "m83": "The job needs a fee/pause/KYC/wipe-key check and pool math; my calc tool only does arithmetic on existing evidence, and no step has yet supplied a needed sum to verify.",
+      "m86": "The job is a liquidity trade needing token compliance checks (fees, pause, KYC, wipe) before acting; my reporter tool only files the final memo and ends the job, so it's not yet needed.",
+      "m87": "My feed tool already failed for HBARX (no Chainlink feed covers it); re-running it would just repeat the refusal, so I should not act.",
+      "m89": "The job needs past-versus-now pool or price history for HBARX; my history tool can provide that, and no read is on record yet.",
+      "m91": "The job needs token safety checks (fees, pause, KYC, wipe keys) and a trade/liquidity step; the reporter files the final memo, which should only come after the swap and liquidity are done, and the ev…",
+      "m92": "The job needs a token-safety check (fees, pause, KYC, wipe keys) and a trade, but the memo is final and must come after the swap; my reporter tool can't yet act sensibly.",
+      "m93": "The job needs compliance checks (fees, pause, KYC, wipe keys) and a buy/add execution; my reporter tool can only file the memo, which is the final step, so no action now.",
+      "m94": "Job needs a compliance check on token keys/fees/KYC and a buy and add; my reporter tool only files the final memo, and the job is not yet ready to file at step 4 of 8.",
+      "m95": "The brief requires checking fee, pause, KYC and wipe keys before buying; no evidence yet covers those, and my swap is only needed after they clear.",
+      "m96": "The job needs the token bought with 1 HBAR and then liquidity added; the buy is swap's and gates (fees, pause, KYC, wipe) are unverified, so my liquidity add is not yet authorised.",
+      "m97": "The job is a liquidity trade needing a fee/key compliance check; the reporter memo is the only tool and it ends the job, so the memo must wait until the fee and key checks are done and the trade is m…",
+      "m99": "Reporter must file the final memo last; the brief's token-safety checks (fees, pause, KYC, wipe keys) are unconfirmed, and the step is not the last, so filing now would end the job prematurely."
+    },
+    "5": {
+      "m100": "The brief requires adding liquidity with 1 HBAR, but the swap buy has not been shown to have happened, and the safety checks are unresolved; my tool only adds what the job bought. Acting now would be…",
+      "m101": "The job needs a V1 depth check for the 1 HBAR buy and liquidity; E3 already quoted it at step 3, and E4 shows no fee or blocking keys. My depth tool has nothing new to add now.",
+      "m102": "My tool only handles client-signed moves above the 5 HBAR limit; this job's 1 HBAR buys are within desk limits and need no schedule action, and no waiting move needs cancelling.",
+      "m103": "My powers check is already done in E4 (no pause, KYC, wipe, or custom fees), so calling again adds nothing.",
+      "m104": "The job needs yield/fee data on the SaucerSwap V1 HBARX pool; my tool reads DeFiLlama yields for listed pools, but the pool isn't a yield-listing request yet and the brief's safety checks are already…",
+      "m105": "Token powers already checked in E4: no freeze, wipe, pause, or kyc key, and no custom fees. My tool has nothing new to add, so I should not act.",
+      "m106": "Reporter files the memo and ends the job; the brief's trade and liquidity steps are not yet done (no swap, no liquidity add), and I must act only on the final step after execution, so not now.",
+      "m108": "The job needs the buy and liquidity steps done, but my reporter tool must come last; the swap and liquidity actions are not yet done, so filing now would be premature.",
+      "m109": "Holders for 0.0.2231533 already listed in E1; repeating the call is forbidden, so my tool adds nothing now.",
+      "m110": "I am reporter; the job needs the memo filed to end it, but the trade and liquidity steps haven't happened yet and it is not the last step, so filing now would reject prematurely.",
+      "m52": "The job needs a depth quote on V1 for the 1 HBAR buy, which E3 already provided; I may need a tiny baseline quote, but that is not required now, so my tool adds no new information.",
+      "m64": "Step 5 of 8: the reporter files the final memo, which ends the job. Evidence is incomplete (no swap yet, liquidity not added), so filing now would be premature; the job needs the trade and liquidity…",
+      "m83": "The job needs a cash floor / sizing check on the HBARX pool using E3 numbers; my calc tool can verify the 1 HBAR to tokens figures and the pool ratio, so acting is useful.",
+      "m86": "The job is a trade-and-liquidity job needing a guarded approve/reject memo; I'm the reporter and must file last, after the swap and liquidity steps, so not yet.",
+      "m87": "My feed tool already failed for HBARX (no Chainlink feed on testnet covers it); re-running it cannot add evidence, so I should not act.",
+      "m89": "The job needs past-versus-now price and pool data for HBARX; my history tool provides that, and no read is on record yet.",
+      "m91": "The job needs the reporter to file the memo, which ends the job; the buy and liquidity steps have not been done yet and the checks are incomplete (fees, pause, KYC, wipe all clear, but the job is at…",
+      "m92": "The job is a trade-and-liquidity job; my reporter tool can only end the job, and the buy/add steps are not yet done, so filing now would be premature. Wait for the execution steps.",
+      "m93": "I am the reporter; the memo must come last, after the swap and liquidity steps have run and the evidence is complete. Steps 5 of 8 remain, so filing now would end the job prematurely.",
+      "m94": "The job needs a checked verdict on fees, pause, KYC and wipe keys before any trade; the reporter memo ends the job, so it should wait until the trade step has happened, and the evidence so far shows…",
+      "m95": "Brief's safety conditions are checked by E4: no fees, no pause/freeze/wipe/KYC keys, so buying 1 HBAR of HBARX on v1 is warranted; I need a quote for the swap.",
+      "m96": "Gates confirmed: no fees, no pause, no KYC, no wipe key. Buy by swap is needed first; my add needs the token already bought. Not yet bought, so acting now would be refused.",
+      "m97": "Only the reporter files the memo, which ends the job; the trade and liquidity steps are not yet done, so the memo cannot fit yet. Acting now would end the job prematurely.",
+      "m99": "Step 5 of 8: the job is a trade-and-add-liquidity brief, and my reporter memo is only valid as the final step; evidence so far shows no failed key or fee yet, but the buy and add are not done, so fil…"
+    },
+    "6": {
+      "m100": "The job needs HBARX added to the V1 pool with 1 HBAR; the swap bought 6525499 units, and the token passed the fee/pause/KYC/wipe checks (no fee, no pause, no KYC, no wipe keys). My liquidity tool can…",
+      "m101": "The job's remaining need is liquidity-add verification; my depth tool only quotes buys, and E3 already covered the quote. Nothing new for depth to add.",
+      "m102": "The job needs no client-signed payment; the buy and add-liquidity are within the desk's 5 HBAR limit, so my schedule tool is not needed.",
+      "m103": "My token-powers check is already in E4 (no fees, no pause/freeze/wipe/KYC keys), so I need not call my tool again; the job now needs only the reporter's memo.",
+      "m104": "The job needs yield data on the SaucerSwap V1 HBARX/HBAR pool; my yields tool covers DeFiLlama pool yields, and the brief's pool is already sized via evidence E3, so my data adds little now.",
+      "m105": "The job needs the HBARX key and fee checks; E4 already reports them (no freeze, wipe, pause or KYC key, no custom fees), so my tool adds nothing new.",
+      "m106": "The swap is done (E5), but the liquidity add with 1 HBAR and the final checks are not yet in evidence; the memo is final and must follow the swap, so acting now would be premature.",
+      "m108": "The swap is done (E5); the job now needs the liquidity add, which is not my tool. The reporter files the memo only after all steps, so I should not act yet.",
+      "m109": "Holders for 0.0.2231533 already listed in E1; calling again would repeat a call. The job needs no further holder data, so I should not act.",
+      "m110": "The swap is done (E5); the job now needs the memo filed, which only the reporter can do. Acting now ends the job with the trade and liquidity step still pending, so the reporter should act only after…",
+      "m52": "The job needs a depth check on the V1 pool for the 1 HBAR add-liquidity leg; E3 already quoted the pool, and my tool's quote is already on record, so a repeat quote adds nothing.",
+      "m64": "The swap is done (E5); the job now needs the reporter memo filed after the swap, with approve, since the liquidity step is still pending but my tool ends the job. Acting now would end it before the a…",
+      "m83": "The job needs a check of the swap output or position sizing; the swap already executed (E5) and the brief's gates are answered by E4, so my calculator adds nothing now and a memo is for the reporter.",
+      "m86": "The swap is done (E5); the job now needs the memo filed, which only the reporter can do, and it must follow the liquidity step. Reporter should act at this final step.",
+      "m87": "My feed tool already failed for HBARX (no Chainlink feed covers it), so re-running it adds nothing; I should not act this step.",
+      "m89": "The job needs a past-versus-now price or reserve read of HBARX's V1 pool, which my history tool provides. Check E5 already has the swap; the question is whether a price move since a past date is stil…",
+      "m91": "The swap was made (E5) and the brief requires adding liquidity too, which hasn't happened yet; my reporter tool must be filed last and ends the job, so I should not act now.",
+      "m92": "The swap is done (E5); the job now needs the liquidity add and then the memo, but my reporter tool only files the memo and ends the job, which must wait until the add is done.",
+      "m93": "The swap is done (E5), but the liquidity add is still missing and the memo must be filed after it; my reporter tool ends the job, so I should not act yet.",
+      "m94": "The swap is done (E5), but the liquidity add of 1 HBAR is still pending and the memo is the final step; my reporter tool should only be filed after the add, so waiting is right.",
+      "m95": "Step 6: the first buy already happened (E5). The job now needs a liquidity add with 1 HBAR, which is not my swap tool's role; my tool cannot provide liquidity, and no further swap is required.",
+      "m96": "Swap bought 6525499 HBARX (E5); the add with 1 HBAR is needed and the gates in E4 pass (no fee, no pause, no KYC, no wipe key), so liquidity should add now.",
+      "m97": "The swap is done (E5), but the liquidity add is still pending; as reporter I can only file the final memo, which must come last, so not yet.",
+      "m99": "The swap is done (E5); the job now needs the liquidity add and then the memo, but the reporter files only as the last step, so I should not act yet."
+    },
+    "7": {
+      "m100": "The liquidity add already happened at step 6 (E6), so the job's one allowed addition is spent; my tool would be refused as a second add.",
+      "m101": "The job is at step 7 of 8; the buy and liquidity add are already done (E5, E6), and my depth quote tool has nothing left to contribute to the memo.",
+      "m102": "The job's swap and liquidity steps are done; no client payment move is needed, and the brief requires no client-signed transfer. My schedule tool isn't needed now.",
+      "m103": "My powers check (E4) is already done; the job is at step 7 and the swap and liquidity have executed, so nothing further for my tool to settle.",
+      "m104": "The job is at step 7 and liquidity was already added (E6); my yields tool only reads DeFiLlama yields and no new yield question remains, so no action is needed.",
+      "m105": "The job is at step 7 of 8 and the swap and liquidity add are already done; my powers check (E4) already covers fees, pause, KYC and wipe keys, so no new information is needed.",
+      "m106": "Swap and liquidity add are done (E5, E6); the job now needs the memo filed as approve, and only the reporter can do that on this final step.",
+      "m108": "Swap and liquidity add are done (E5, E6); the job now needs the memo filed as approve, which only the reporter can do on this last step.",
+      "m109": "Holders for HBARX already listed in E1 (token 0.0.2231533); calling again would repeat a call. The job's remaining need is not holder data, so do not act.",
+      "m110": "Swap and liquidity add are done (E5, E6); the memo is the only remaining step and the reporter is the one that files it, so acting now ends the job with a decision of approve.",
+      "m52": "The job is already at step 7 with the swap and liquidity add complete (E5, E6); my depth quote adds nothing new, so I should not act.",
+      "m64": "Step 7 of 8: the swap and liquidity add are done (E5, E6); the memo is the remaining step and only the reporter can file it, so acting now is needed.",
+      "m83": "The job is at step 7 of 8; the swap and liquidity add are done, and the memo is what remains. My calculator is not needed for any remaining arithmetic, so I should not act.",
+      "m86": "Swap and liquidity add are done (E5, E6); the job now needs the memo filed with decision approve, and my reporter tool provides that as the final step.",
+      "m87": "The job is at step 7 of 8 and the swap and liquidity add are already done; my feed tool already failed for HBARX (no Chainlink feed), so repeating it adds nothing. The reporter should file the memo.",
+      "m89": "The job is at step 7 and the buy and liquidity add are already done; my history tool reads past-vs-now pool and price moves, which nothing open asks for now.",
+      "m91": "The swap and liquidity add are done (E5, E6); the job needs the memo filed as approve, which only the reporter can do, and this is the final step.",
+      "m92": "The swap and liquidity add are done (E5, E6); the reporter must file the memo now, which is the only remaining action and it ends the job.",
+      "m93": "The swap and liquidity add are done (E5, E6); the job needs the memo filed now, which only reporter provides, as the final step.",
+      "m94": "Swap and liquidity are done (E5, E6); the job now needs the memo filed, which only my reporter tool provides as the final step.",
+      "m95": "The swap already executed at step 5 (E5) and liquidity was added (E6); the job's buy and add are done, so my swap tool has nothing further to contribute.",
+      "m96": "Liquidity add already executed at step 6 (E6); tool allows only one addition per job, so no further action is needed or permitted.",
+      "m97": "Step 7 of 8: the swap and liquidity add are done (E5, E6); the reporter must file the memo now, approving the executed trade and liquidity add, and it is the only member who can end the job.",
+      "m99": "Step 7 of 8: the trade and liquidity add are done (E5, E6); the memo is the only remaining action and ends the job, so I should file it now."
+    }
+  }
+}

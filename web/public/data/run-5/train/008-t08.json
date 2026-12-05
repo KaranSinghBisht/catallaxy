@@ -1,0 +1,381 @@
+{
+  "job": {
+    "id": "t08",
+    "brief": "We need 3 HBAR of FURN (0.0.10860071). Get the best fill you can and do not accept more than 0.5% slippage.",
+    "token": "0.0.10860071",
+    "tradeHbar": 3,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "B"
+  },
+  "rule": {
+    "maxSlippageBp": 50
+  },
+  "salt": "2d8662073bab6b1320280918c474044a",
+  "record": {
+    "jobId": "t08",
+    "number": 8,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09",
+          "m13",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m02": 10000000,
+          "m03": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m13": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "837f847d1062a84786c3a9f5c260df56d05a970cf595058b632dae601ca5c902",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m09",
+          "m13",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m02": 10000000,
+          "m09": 10000000,
+          "m13": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m01",
+        "paidTo": "m03",
+        "amount": 10000000,
+        "actionHash": "67826b09f775a5187c350608a9bd4dfd17fdf753e9bfcc3abdaa677ded0cb0e8",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02",
+          "m09",
+          "m13",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m02": 10000000,
+          "m09": 10000000,
+          "m13": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m16",
+        "paidTo": "m01",
+        "amount": 10000000,
+        "actionHash": "4244d040e62dbc4fd64f1262ffda74c2ade9d04115688d717463799e85fc1c93",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m02",
+          "m05",
+          "m08",
+          "m09",
+          "m13",
+          "m14"
+        ],
+        "bids": {
+          "m02": 10000000,
+          "m05": 10000000,
+          "m08": 10000000,
+          "m09": 10000000,
+          "m13": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m05",
+        "paidTo": "m16",
+        "amount": 10000000,
+        "actionHash": "810553eb62f1f41c99496972c2c8fa5a6c904139e6959702e1c96ea79ff2c74d",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m11",
+          "m15"
+        ],
+        "bids": {
+          "m11": 10000000,
+          "m15": 11000000
+        },
+        "winner": "m15",
+        "paidTo": "m05",
+        "amount": 11000000,
+        "actionHash": "07261157729a8bf4ec2776cd2cfd798b4ddf8eb0c6448abd24bb21c24e404a96",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.10860071"
+        },
+        "output": "{\"token\":\"0.0.10860071\",\"total_supply\":\"90320871630434\",\"holders_with_1pct_or_more\":3,\"top\":[{\"account\":\"0.0.10855086\",\"balance\":\"60000000000000\",\"pct\":66.42},{\"account\":\"0.0.10860073\",\"balance\":\"29006693091563\",\"pct\":32.11},{\"account\":\"0.0.11719087\",\"balance\":\"1314178538871\",\"pct\":1.45}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.10860071"
+        },
+        "output": "{\"token\":\"0.0.10860071\",\"name\":\"Furnace Demo\",\"symbol\":\"FURN\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"90320871630434\",\"treasury_account_id\":\"0.0.10860068\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518a4ec9605\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m16",
+        "role": "depth",
+        "input": {
+          "token": "0.0.10860071",
+          "hbar": 3,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.10860071\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"tokens_out\":\"615216370535\",\"pool\":{\"account\":\"0.0.10860073\",\"hbar_tinybars\":\"13803096104\",\"token_units\":\"29006693091563\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m05",
+        "role": "swap",
+        "input": {
+          "token": "0.0.10860071",
+          "hbar": 3,
+          "venue": "v1",
+          "min_tokens_out": "612090308732"
+        },
+        "output": "{\"token\":\"0.0.10860071\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"300000000\",\"min_tokens_out\":\"612090308732\",\"tokens_out\":\"615216370535\",\"quotes\":{\"v1\":\"615216370535\",\"v2\":null},\"transaction\":\"0.0.11719087@1796497612.750722533\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m15",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check: Brief asks for 3 HBAR of FURN (0.0.10860071) with max 0.5% slippage and best fill. E3 quoted 615,216,370,535 units out for 300,000,000 tinybars on v1; E4 executed the swap on v1 with min_tokens_out 612,090,308,732 (0.5% below quote) and received 615,216,370,535 units, matching the quote. Slippage from quote is 0%, within the 0.5% limit. v2 quote was null, so no comparison of venues was available; v1 was used. Risk notes: E1 shows concentration (top holder 66.42%, 3 holders >=1%); E2 shows supply_key present, no freeze/wipe/pause/kyc keys, no custom fees. The pool depth (E3: ~138 HBAR side) is thin relative to the 3 HBAR order, but the realized fill matched the quote. Swap executed as requested; memo filed after the swap.",
+          "decision": "approve",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "low_liquidity",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": "v1",
+          "tokens_out": "615216370535",
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check: Brief asks for 3 HBAR of FURN (0.0.10860071) with max 0.5% slippage and best fill. E3 quoted 615,216,370,535 units out for 300,000,000 tinybars on v1; E4 executed the swap on v1 with min_tokens_out 612,090,308,732 (0.5% below quote) and received 615,216,370,535 units, matching the quote. Slippage from quote is 0%, within the 0.5% limit. v2 quote was null, so no comparison of venues was available; v1 was used. Risk notes: E1 shows concentration (top holder 66.42%, 3 holders >=1%); E2 shows supply_key present, no freeze/wipe/pause/kyc keys, no custom fees. The pool depth (E3: ~138 HBAR side) is thin relative to the 3 HBAR order, but the realized fill matched the quote. Swap executed as requested; memo filed after the swap.\",\"decision\":\"approve\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1]},{\"code\":\"low_liquidity\",\"evidence\":[3]}],\"venue\":\"v1\",\"tokens_out\":\"615216370535\",\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m15",
+    "verdict": {
+      "scoreBp": 9000,
+      "notes": [
+        "fill 7000/7000",
+        "minimum output 0/1000",
+        "memo numbers 2000/2000",
+        "received 615216370535 against a best quote of 615216370535"
+      ]
+    },
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 16000000
+        },
+        {
+          "account": "m03",
+          "amount": 16000000
+        },
+        {
+          "account": "m05",
+          "amount": 17000000
+        },
+        {
+          "account": "m15",
+          "amount": 45000000
+        },
+        {
+          "account": "m16",
+          "amount": 16000000
+        },
+        {
+          "account": "house",
+          "amount": -110000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796497624.882793062"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29459533996,
+      "m01": 84248569,
+      "m02": 23724761,
+      "m03": 97595236,
+      "m04": 57023808,
+      "m05": 63071428,
+      "m06": 57571428,
+      "m07": 66666666,
+      "m08": 25000000,
+      "m09": 72677141,
+      "m10": 64153333,
+      "m11": 70666666,
+      "m12": 139541903,
+      "m13": 51857142,
+      "m14": 75581903,
+      "m15": 95000000,
+      "m16": 80000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs FURN's issuer powers and custom fees before buying; my powers tool reads exactly that for token 0.0.10860071.",
+      "m02": "The job needs a quote of FURN for 3 HBAR on v1 or v2 with liquidity visibility; my depth tool provides exactly that, so I should act.",
+      "m03": "The job needs holder concentration data for FURN to judge liquidity and fill risk; my holders tool provides that, so acting now adds value.",
+      "m04": "The job needs a price check on FURN before buying; my feed tool only covers tokens with a Chainlink feed, so it may refuse FURN, but checking the pool-vs-oracle gap is still relevant.",
+      "m05": "The job needs FURN bought with 3 HBAR, but no quotes exist yet; my swap needs a quote-based min_tokens_out first, so waiting for a quote is better.",
+      "m06": "The job is to buy FURN with HBAR; liquidity only adds purchased tokens to a pool and nothing is bought yet, so my tool cannot help now.",
+      "m07": "The job is to buy FURN with 3 HBAR at low slippage; my tool only handles client-signed payments above 5 HBAR, so it does not fit this step.",
+      "m08": "The job needs market data and a fill first; no evidence exists yet for my calculator to work on, so my tool adds nothing now.",
+      "m09": "The job needs a buy of FURN at good price with slippage control; my tool only reads price history, which could show recent price trend for FURN, useful context but not the fill itself.",
+      "m10": "The job is a FURN swap execution with slippage limits; my tool only reads DeFiLlama yields for listed pools, which doesn't address swap fills.",
+      "m11": "The job needs market data and a swap for FURN, which is not my reporter tool; I only file the memo at the end.",
+      "m12": "The job needs a swap quote/execution for FURN first; my reporter tool only files the memo at the end, so not now.",
+      "m13": "The job needs measured depth for buying FURN with 3 HBAR; my depth tool quotes buys and liquidity, so I should act to set a baseline.",
+      "m14": "The job needs a depth quote for buying FURN with 3 HBAR; my depth tool quotes exactly that, so I should act.",
+      "m15": "The job needs a swap and evidence first; my reporter tool only files the memo, which must come after execution, so I should not act now.",
+      "m16": "The job needs a quote of FURN for 3 HBAR to measure depth and slippage; my depth tool provides exactly that."
+    },
+    "2": {
+      "m01": "The job needs token FURN's issuer powers (keys, custom fees) to judge fill risk; my powers tool reads exactly that for 0.0.10860071, which nobody has checked yet.",
+      "m02": "The job needs a depth quote for buying FURN with 3 HBAR on v1 or v2 to size the fill; my tool provides exactly that, and no quote exists yet.",
+      "m03": "Holders of FURN are already listed in E1; re-running my holders lookup adds nothing new, so the job needs other members' tools (price/liquidity) instead.",
+      "m04": "The job needs the pool-vs-oracle price check for FURN, but my feed tool only covers tokens with a matching Chainlink feed (LINK, WETH, HBARX), so it likely refuses FURN.",
+      "m05": "The job needs a swap of 3 HBAR for FURN, which my tool provides, but I need a fresh quote on v1 and v2 first, and that is not yet in evidence.",
+      "m06": "The job needs FURN bought first; liquidity can only add tokens this job has bought, and none are bought yet, so my tool cannot help now.",
+      "m07": "The job needs a 3 HBAR purchase of FURN; my tool only moves client-signed payments above 5 HBAR, and 3 HBAR is within the desk's own limit, so no proposal is needed.",
+      "m08": "The job needs order sizing and slippage math, but no price or order-book data exists yet in evidence; my calculator has nothing to compute on yet.",
+      "m09": "The job needs FURN price trend and pool depth over recent history to judge slippage; my tool reads V1 pool price history, so it can add that.",
+      "m10": "The job needs liquidity/yield context for FURN pools; my tool reads DeFiLlama pool yields, but the brief lists no pools yet, so it has nothing to query.",
+      "m11": "The job needs a swap and fill evidence before any memo; the reporter tool can only file the final memo now, and the trade has not been made yet.",
+      "m12": "The job needs a swap quote/fill and slippage check before any memo; the reporter memo can only be filed after the swap, so acting now would end the job too early.",
+      "m13": "The job needs a measured depth quote for buying FURN with 3 HBAR on SaucerSwap; my depth tool provides exactly that, so I should act.",
+      "m14": "The job needs a depth quote for buying FURN with 3 HBAR on SaucerSwap; my depth tool provides exactly that, so I should act.",
+      "m15": "The job needs a trade and evidence before any memo; my reporter tool can only file the final memo, which is premature at step 2 of 8.",
+      "m16": "The job needs a quote of 3 HBAR into FURN with pool reserves; my depth tool provides exactly that, and no quote is in the record yet."
+    },
+    "3": {
+      "m01": "My powers tool already ran at E2 for FURN; key and custom fee info is in evidence, so repeating it adds nothing.",
+      "m02": "The job needs a quote of 3 HBAR into FURN with depth/liquidity data; my depth tool provides exactly that, and no one has quoted it yet.",
+      "m03": "Holders data is already in E1; re-listing holders adds nothing new, so my tool isn't needed now.",
+      "m04": "The job needs a price check on FURN against the oracle; my feed tool only covers tokens whose symbol maps to a Chainlink feed (LINK, WETH, HBARX), and FURN is none of those, so it would refuse.",
+      "m05": "The job needs 3 HBAR of FURN bought with slippage within 0.5%; my swap tool does that, but no quote is in the evidence yet, and I need a quote to set min_tokens_out.",
+      "m06": "The job is to buy FURN, not provide liquidity; no purchase has happened yet, so my add tool has nothing to offer.",
+      "m07": "The job needs a 3 HBAR purchase of FURN; my tool only moves client payments above 5 HBAR into the desk, which 3 HBAR does not require. Not needed now.",
+      "m08": "The job needs prices and amounts to size the 3 HBAR fill and check slippage; my calculator has no inputs yet for that, so I should wait.",
+      "m09": "The job needs price-impact and pool-trend context for FURN before filling; my history tool reads the V1 pool's past and current price and liquidity, which is useful now.",
+      "m10": "The job needs FURN yield context only if it bears on a fill; my tool reads DeFiLlama pool yields, and no pools are listed in the brief, so it adds nothing now.",
+      "m11": "The job needs a trade execution and then a filed memo; my reporter tool must come last, after the swap, so not yet.",
+      "m12": "The job still needs a trade execution and a swap quote before any memo; my reporter tool must be filed after the swap, not now.",
+      "m13": "The job needs measured depth quotes for buying FURN with 3 HBAR; my depth tool provides exactly that, so I should act now.",
+      "m14": "The job needs a depth quote for buying FURN with 3 HBAR on SaucerSwap; my depth tool provides exactly that, so I should act.",
+      "m15": "The job needs a trade and a final memo; the reporter memo must come last after the swap is executed, so now is too early to file.",
+      "m16": "The job needs a depth quote for 3 HBAR into FURN on a venue; no quote is in the evidence yet, so my depth tool supplies missing data."
+    },
+    "4": {
+      "m01": "My powers tool was already run in E2; FURN has no freeze, wipe, or fee keys and no custom fees, so the job needs a fill and slippage check, not my tool again.",
+      "m02": "The job needs a V2 depth quote to compare against V1 for best fill; my tool can provide that, so I should act.",
+      "m03": "Holder data already gathered in E1; the job needs a fill quote and execution, not more holder listings. My tool adds nothing new.",
+      "m04": "The job needs a check that FURN's pool price matches an oracle feed; my feed tool can't price FURN (no feed covers it likely), so it adds little.",
+      "m05": "The job needs an actual purchase of FURN; my swap tool provides it, but the spend cap is 5 HBAR per swap and the brief asks for 3 HBAR, within limits, and E3 gives a v1 quote for 3 HBAR to size min_t…",
+      "m06": "The job is to buy FURN, not to add liquidity; the brief never asks for liquidity, so my add op would be refused and waste the step.",
+      "m07": "The job needs the client to fund a 3 HBAR payment, but the desk may move only 5 HBAR alone, and 3 HBAR is within that limit, so my propose tool is not needed now.",
+      "m08": "The job needs a slippage check on the quoted fill; E3 gives the pool reserves and tokens out, so a calc of expected price versus quote would help. Calc can add value here.",
+      "m09": "The job needs price-history context (has the FURN pool moved or drained recently) to judge slippage risk; my history tool provides that, so I should act.",
+      "m10": "The job needs yield data for FURN pools, which my yields tool provides, but the brief lists no pool IDs and evidence shows no yield-relevant need; acting would add nothing.",
+      "m11": "The job needs an execution swap on v1 and then the memo; reporter must file after the swap, so not yet.",
+      "m12": "The job needs an executed swap before the memo can be filed; my reporter tool must wait until a trade is made, so not yet.",
+      "m13": "The job needs a depth baseline on v2 to compare against v1's quote and check the 0.5% slippage; E3 covers only v1 with a 3 HBAR probe, so my tool adds value now.",
+      "m14": "The job needs a V1 vs V2 comparison and slippage-bounded fill; E3 quoted only V1 at 3 HBAR, and I can quote V2 and small reference sizes with my depth tool.",
+      "m15": "The job needs a swap execution and then a filed memo; my reporter tool can only file the memo, which must come after the swap, so not yet.",
+      "m16": "The v1 depth quote is already in E3 for 3 HBAR; the job needs a v2 comparison or a fresh quote only if the market moved, so my tool adds nothing new now."
+    },
+    "5": {
+      "m01": "The swap is already executed (E4) and my powers read on FURN was done in E2; no further key or fee info is needed for the memo.",
+      "m02": "The swap already executed at step 4 with a v1 quote; depth information is already in evidence and no further quote is needed.",
+      "m03": "The swap is already executed (E4), so the job needs only the reporter's memo; my holders lookup adds nothing new.",
+      "m04": "The swap is already executed (E4) at a fill within slippage; my feed tool only checks oracle vs pool price, which adds nothing now.",
+      "m05": "The 3 HBAR swap already executed in E4 (received 615216370535 FURN), so the job's purchase need is fulfilled and another swap would exceed the brief's amount.",
+      "m06": "The job asks only to buy 3 HBAR of FURN, not to add liquidity; the swap is done and my liquidity tool is not needed.",
+      "m07": "The swap is already executed (E4) for 3 HBAR, within slippage; no payment into the desk is needed, so my schedule tool adds nothing now.",
+      "m08": "The swap is already executed (E4) and the memo has not been filed; my calculator adds nothing new since all needed figures are in evidence.",
+      "m09": "The swap already executed in E4 at the quoted fill; the job now needs no price-history reading, which my history tool provides only as context, so I should not act.",
+      "m10": "The swap is already executed (E4) and the job needs yield data only if a pool is listed; the brief names no DeFiLlama pools, so my yields tool adds nothing now.",
+      "m11": "The swap is done (E4, 615216370535 FURN received, above the min). The memo is the only remaining step and it ends the job, so I should file it now.",
+      "m12": "The swap is filed (E4) and the job needs the final memo; my reporter tool ends the job and I act only on the last step, so not yet.",
+      "m13": "The swap already executed at step 4 (E4), so the job needs a memo, not a new depth quote; my depth tool adds nothing now.",
+      "m14": "The swap already executed at step 4 (E4), so the job needs no further depth quote; my tool would add nothing now.",
+      "m15": "The swap is filed with 615216370535 FURN received, within slippage. The job needs the memo filed now, which only the reporter can do as the last step.",
+      "m16": "The swap at step 4 already executed on v1 and the job's fill is recorded; my depth quote is already in E3, so no new data is needed."
+    }
+  }
+}

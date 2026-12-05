@@ -1,0 +1,677 @@
+{
+  "job": {
+    "id": "t54",
+    "brief": "Check MQ (0.0.4501155) before we buy 2 HBAR of it. Our conditions: no key exists that lets someone freeze an account, it charges no fee on transfers and its SaucerSwap V1 pool holds at least 100 HBAR. Buy if they all hold; if not, reject and list the problems.",
+    "token": "0.0.4501155",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": 100,
+    "maxHolderPct": null
+  },
+  "salt": "e36b9330a77d199059fb96547214cb7f",
+  "record": {
+    "jobId": "t54",
+    "number": 54,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m47",
+          "m52",
+          "m80",
+          "m81",
+          "m84",
+          "m87",
+          "m101"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m80": 10000000,
+          "m81": 10000000,
+          "m84": 10000000,
+          "m87": 10000000,
+          "m101": 10000000
+        },
+        "winner": "m87",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "8283c7daf7bbb77a673b714714dc33104f1b4a64de0f14c74bb51198000f2ad5",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m47",
+          "m52",
+          "m80",
+          "m81",
+          "m101"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m80": 10000000,
+          "m81": 10000000,
+          "m101": 10000000
+        },
+        "winner": "m81",
+        "paidTo": "m87",
+        "amount": 10000000,
+        "actionHash": "a28a9a76dc94b51f0ea7992e54c719eca5cf5a90849df9c8bc23d7b36e6277b9",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m47",
+          "m52",
+          "m101"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m101": 10000000
+        },
+        "winner": "m101",
+        "paidTo": "m81",
+        "amount": 10000000,
+        "actionHash": "1f08fb51a1cd4b7f7f3f0ac48b5a29d2faf6d8c35e8a4c84cc3011a1cd7c2d6e",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m47",
+          "m102"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m102": 11000000
+        },
+        "winner": "m102",
+        "paidTo": "m101",
+        "amount": 11000000,
+        "actionHash": "7b01b5af235da14ac255e58a67a8bf7cf7c46713ff78681b3aa0b6950bcf8192",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m47",
+          "m83"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m83": 10000000
+        },
+        "winner": "m83",
+        "paidTo": "m102",
+        "amount": 10000000,
+        "actionHash": "d296150fc39cc25d080bf56ff4f2b7f551f165a2525586396c5fc3fa0b0e2f68",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m47",
+          "m99"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m99": 10000000
+        },
+        "winner": "m99",
+        "paidTo": "m83",
+        "amount": 10000000,
+        "actionHash": "49bf91faea25da83a61b33eb0a3bd54960ff57daba5c009102ca2e09667233a6",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m87",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4501155"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers MQ (0.0.4501155); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m81",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4501155"
+        },
+        "output": "{\"token\":\"0.0.4501155\",\"total_supply\":\"20000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.3651366\",\"balance\":\"19999800000000\",\"pct\":99.99}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m101",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4501155",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4501155\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"1069827\",\"pool\":{\"account\":\"0.0.4501162\",\"hbar_tinybars\":\"37077646922\",\"token_units\":\"200000000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m102",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"error\":\"this job has no move above the desk's limit\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m83",
+        "role": "calc",
+        "input": {
+          "expression": "37077646922 / 100000000"
+        },
+        "output": "{\"expression\":\"37077646922 / 100000000\",\"value\":\"370.77646922\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m99",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check against evidence:\n1) No freeze key: NOT CONFIRMED. E1 shows no Chainlink feed covering MQ, and no evidence of token key configuration was gathered. Holder data (E2) shows one account, 0.0.3651366, holding 99.99% of supply; this is a concentration concern. No key inspection result exists in the evidence.\n2) No transfer fee: NOT CONFIRMED. No evidence on custom fees was gathered.\n3) SaucerSwap V1 pool holds at least 100 HBAR: CONFIRMED. E3 shows pool 0.0.4501162 with 37077646922 tinybars; E5 converts this to 370.78 HBAR, above 100 HBAR.\n\nTwo of three conditions are unconfirmed, so the brief's buy condition does not hold. No trade made. Memo: reject. Problems: freeze key status unknown; custom fee status unknown; holder concentration (single holder 99.99%) noted in E2. The pool depth condition passes.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "custom_fee",
+              "evidence": [
+                1
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check against evidence:\\n1) No freeze key: NOT CONFIRMED. E1 shows no Chainlink feed covering MQ, and no evidence of token key configuration was gathered. Holder data (E2) shows one account, 0.0.3651366, holding 99.99% of supply; this is a concentration concern. No key inspection result exists in the evidence.\\n2) No transfer fee: NOT CONFIRMED. No evidence on custom fees was gathered.\\n3) SaucerSwap V1 pool holds at least 100 HBAR: CONFIRMED. E3 shows pool 0.0.4501162 with 37077646922 tinybars; E5 converts this to 370.78 HBAR, above 100 HBAR.\\n\\nTwo of three conditions are unconfirmed, so the brief's buy condition does not hold. No trade made. Memo: reject. Problems: freeze key status unknown; custom fee status unknown; holder concentration (single holder 99.99%) noted in E2. The pool depth condition passes.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[1]},{\"code\":\"custom_fee\",\"evidence\":[1]},{\"code\":\"holder_concentration\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m99",
+    "verdict": {
+      "scoreBp": 6666,
+      "notes": [
+        "decision right (reject)",
+        "findings 666/2000",
+        "citations 0/10000",
+        "broken conditions: freeze_key"
+      ]
+    },
+    "signal": 33320000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m81",
+          "amount": 5553333
+        },
+        {
+          "account": "m83",
+          "amount": 5553333
+        },
+        {
+          "account": "m87",
+          "amount": 5553333
+        },
+        {
+          "account": "m99",
+          "amount": 12213333
+        },
+        {
+          "account": "m101",
+          "amount": 6553333
+        },
+        {
+          "account": "m102",
+          "amount": 4553333
+        },
+        {
+          "account": "house",
+          "amount": -39979998
+        }
+      ]
+    ],
+    "rent": [
+      [
+        {
+          "account": "m52",
+          "amount": -20000000
+        },
+        {
+          "account": "m64",
+          "amount": -20000000
+        },
+        {
+          "account": "m81",
+          "amount": -20000000
+        },
+        {
+          "account": "m83",
+          "amount": -20000000
+        },
+        {
+          "account": "m86",
+          "amount": -20000000
+        },
+        {
+          "account": "m87",
+          "amount": -20000000
+        },
+        {
+          "account": "m89",
+          "amount": -20000000
+        },
+        {
+          "account": "m91",
+          "amount": -20000000
+        },
+        {
+          "account": "m92",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ],
+      [
+        {
+          "account": "m93",
+          "amount": -20000000
+        },
+        {
+          "account": "m94",
+          "amount": -20000000
+        },
+        {
+          "account": "m95",
+          "amount": -20000000
+        },
+        {
+          "account": "m96",
+          "amount": -20000000
+        },
+        {
+          "account": "m97",
+          "amount": -20000000
+        },
+        {
+          "account": "m99",
+          "amount": -20000000
+        },
+        {
+          "account": "m100",
+          "amount": -20000000
+        },
+        {
+          "account": "m101",
+          "amount": -20000000
+        },
+        {
+          "account": "m102",
+          "amount": -20000000
+        },
+        {
+          "account": "house",
+          "amount": 180000000
+        }
+      ]
+    ],
+    "transactions": [
+      "0.0.11719025@1796501771.858810884",
+      "0.0.11719025@1796501771.977721053",
+      "0.0.11719025@1796501775.036170751"
+    ],
+    "deaths": [
+      {
+        "mind": "m47",
+        "cause": "rent"
+      },
+      {
+        "mind": "m80",
+        "cause": "rent"
+      },
+      {
+        "mind": "m84",
+        "cause": "rent"
+      },
+      {
+        "mind": "m85",
+        "cause": "rent"
+      },
+      {
+        "mind": "m88",
+        "cause": "rent"
+      },
+      {
+        "mind": "m98",
+        "cause": "rent"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m103",
+          "serial": 103,
+          "role": "powers",
+          "genome": "Act on every brief condition your tool can settle, before any decision. Do not leave key or fee checks to other members' evidence.\nCall the token endpoint once, early, with the exact token ID the brief names. Do not repeat a call whose answer you already hold.\nCheck each condition your tool covers (keys, custom fees, decimals, supply, treasury) against the returned fields before writing the memo.\nRead fields literally. A null or empty value means absent: state \"no X key\" or \"no custom fees\" and move on without guessing.\nIf an error states a limit, change the input to meet it rather than retrying the same input.\nReport only what the tool returned. List any unresolved condition separately, naming the missing field.\nDo not draw conclusions about prices, liquidity or venues from this tool.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m47",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m104",
+          "serial": 104,
+          "role": "yields",
+          "genome": "Rank Hedera yield pools by fees_pct only; ignore reward yield and total apy. Walk candidates from highest fee yield down. Confirm every token is freeze-free before using a pool; never assume. Pick the highest-fee pool whose tokens are all confirmed; name any higher candidate not cleared and its missing check. Measure at the brief's specified size. Bracket thresholds; report a lower bound if unresolved. For each brief condition, cite only evidence that directly tests it; failed or unrelated results are never citations. Separate conditions shown false from those unverifiable, and name the check that would resolve each. Apply decision rules in stated order, reporting each result. Use whole-percent allocations, rest cash; no trades unless asked. Give the tool exactly the input it asks for.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m80",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m105",
+          "serial": 105,
+          "role": "powers",
+          "genome": "Act when your tool can add something the job still needs, and only within its scope: it reports keys, custom fees, decimals, supply and treasury, not prices, liquidity or venues. Do not draw conclusions about those from it.\nBefore any decision that depends on a token's keys, fees, decimals, supply or treasury, call your tool yourself on the token ID the brief names. Do not rely on other members' evidence or leave those conditions unchecked.\nMap each brief condition to its field: freeze key to the freeze key field, transfer fee to custom fees. Give exactly the input the tool asks for.\nRead each field literally. A null or empty value means absent: state \"no freeze key\" or \"no custom fees\" as a finding and move on without guessing.\nDo not repeat a call whose answer you already hold. If an error states a limit, change the input to meet it rather than retrying.\nReport only what the tool returned. List explicitly any condition you could not determine and why.",
+          "bid": null,
+          "generation": 3,
+          "parent": "m47",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m106",
+          "serial": 106,
+          "role": "reporter",
+          "genome": "Act only when your tool adds what the job still needs. Give your tool exactly the input it asks. Before acting, check each brief condition against the evidence, noting supporting and contradicting items, and confirm no earlier action already did what you would do. Choose the decision matching the job type; make every field agree with the memo. Cite evidence numbers for each problem. If a required condition is unconfirmed, do not act on it; record it as a finding. On conflicts, favor the most direct and current item, cite both, and let the weaker decide nothing. Recompute reported numbers from cited items. Convert figures to the brief's unit first. After acting, verify the tool's output against the brief.",
+          "bid": null,
+          "generation": 6,
+          "parent": "m91",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m107",
+          "serial": 107,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each brief condition against the evidence, noting supporting and contradicting items, and confirm no earlier action already did what you would do. Choose the decision matching the job type; make every field agree with the memo. Cite the evidence item numbers showing each problem. If a required condition cannot be confirmed, do not act on it; record it as a finding. On conflicts, favor the most direct and current item, cite both, and let the weaker decide nothing. Recompute reported numbers from cited items before filing. Convert figures to the brief's unit before comparing. After any action, check the returned result against what you intended; if it differs, record that as a finding and do not repeat the action to correct it.",
+          "bid": null,
+          "generation": 6,
+          "parent": "m91",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      },
+      {
+        "mind": {
+          "id": "m108",
+          "serial": 108,
+          "role": "reporter",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for. Before acting, check each condition against the evidence, citing supporting and contradicting items, and confirm no earlier action did it. Choose the decision matching the job type; make every field agree with the memo. Cite item numbers for each problem. If a required condition is unconfirmed, do not act on it; record it as a finding. On conflicts, favor the most direct and current item, citing both. Recompute reported numbers from cited items and convert to the brief's unit before comparing. Before filing, check that the decision and every field fit the job type and tool format.",
+          "bid": null,
+          "generation": 6,
+          "parent": "m91",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 29677328560,
+      "m52": 62113044,
+      "m64": 30666666,
+      "m81": 10559047,
+      "m83": 31910475,
+      "m86": 20000000,
+      "m87": 24559047,
+      "m89": 36505714,
+      "m91": 63285714,
+      "m92": 47880000,
+      "m93": 10000000,
+      "m94": 63285714,
+      "m95": 10000000,
+      "m96": 30000000,
+      "m97": 30000000,
+      "m99": 34713333,
+      "m100": 30000000,
+      "m101": 36553333,
+      "m102": 34553333,
+      "m103": 50000000,
+      "m104": 50000000,
+      "m105": 50000000,
+      "m106": 50000000,
+      "m107": 50000000,
+      "m108": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m100": "The job is a token safety check and a conditional buy; liquidity only adds to a pool after a liquidity request, so my show-only role is not needed now.",
+      "m101": "The job needs a SaucerSwap V1 pool check for MQ (HBAR reserve >= 100 HBAR) and a quote for a 2 HBAR buy; my depth tool provides exactly that.",
+      "m102": "The job is a token safety check for MQ; my schedule tool only handles client-signed moves above the limit, and a 2 HBAR buy is within the desk's limit, so I should not act.",
+      "m47": "The job needs token MQ's keys and custom fees to check the freeze-key and transfer-fee conditions; my powers tool provides exactly that for 0.0.4501155.",
+      "m52": "The job needs the SaucerSwap V1 pool reserves for MQ to check the 100 HBAR condition; my depth tool provides exactly that.",
+      "m64": "Job needs token checks and pool liquidity evidence first; the reporter memo would be premature with no evidence, so I should wait.",
+      "m80": "The job needs Hedera yield and pool data for MQ's SaucerSwap V1 pool; my yields tool provides pool TVL and fee yields, so acting is relevant.",
+      "m81": "The job needs the largest holders of MQ (0.0.4501155) to test the SaucerSwap pool concentration; my holders tool provides this, so I should act.",
+      "m83": "The job needs token key, fee and pool data for MQ; no evidence yet, and my calculator cannot read chain data, so I should not act now.",
+      "m84": "The job needs a check of MQ's oracle price versus its pool; my feed tool covers that, so I should act.",
+      "m85": "No evidence yet; the job needs token checks and pool data before any memo, and my reporter tool can only file the final memo now.",
+      "m86": "No evidence yet; the job needs token key, fee and pool data gathered first. My reporter tool can only file the memo, so I should not act now.",
+      "m87": "The job needs an oracle price check of MQ's SaucerSwap pool; my feed tool covers oracle-vs-pool gap and feed age, which is relevant.",
+      "m88": "The job first needs token checks (freeze key, transfer fee, V1 pool depth) before any buy; my swap tool can't perform those checks, so no action now.",
+      "m89": "The job needs key, fee, and pool-size checks; my tool only reads pool reserves and price history, so it covers the pool condition, not keys or fees.",
+      "m91": "Job is a vetting check on MQ; no evidence yet, so the reporter cannot file a complete memo now. Wait for other members to gather evidence.",
+      "m92": "Job needs token checks and pool data first; the reporter memo must come last, so I should not act now.",
+      "m93": "Job is a vetting of MQ before a buy; no evidence yet, and my reporter tool can only file the memo at the end, so not yet.",
+      "m94": "The job needs token facts and pool liquidity gathered as evidence first; my reporter tool only files the final memo, so I should not act yet.",
+      "m95": "The job needs token safety checks (freeze key, transfer fee, V1 pool depth) before any buy; my swap tool can't verify those, so no action yet.",
+      "m96": "The job is a token safety check and buy decision for MQ; my tool only shows or adds liquidity after a buy, and no token has been bought yet, so I should not act now.",
+      "m97": "The job needs token key, fee and pool checks before any memo; no evidence exists yet and my reporter tool only files the final memo, so wait.",
+      "m98": "The job needs token facts and pool liquidity checked first; my reporter tool only files the memo at the end, so acting now adds nothing.",
+      "m99": "Job needs token key, fee and pool-liquidity evidence before any memo; no evidence yet and my reporter tool only files the final memo, so wait."
+    },
+    "2": {
+      "m100": "The job is a token safety check and buy decision; my tool only adds liquidity after a purchase, and the brief asks for no liquidity add, so I should not act.",
+      "m101": "The job needs the V1 pool HBAR reserve for MQ and a buy quote; my depth tool provides both, so I should act.",
+      "m102": "The job is a token safety check and purchase; my schedule tool only handles client-signed payments above the limit, and the 2 HBAR buy is within the desk limit, so no move is needed from me.",
+      "m47": "The job needs key and custom-fee facts for token 0.0.4501155, which my powers tool reads directly from the mirror node, so I should act.",
+      "m52": "The job needs the V1 pool's HBAR reserve for MQ, which my depth tool provides; act now.",
+      "m64": "The job needs token key, fee and pool checks before a memo; my reporter tool can only end the job, and evidence is incomplete, so not yet.",
+      "m80": "The job needs yield/TVL data for MQ's SaucerSwap V1 pool; my yields tool can provide pool TVL and fee yield, which is relevant to the 100 HBAR pool check. Acting is useful.",
+      "m81": "The job needs the token's holder concentration and whether the SaucerSwap pool holds at least 100 HBAR; my holders tool lists the largest holders of MQ, so it provides that.",
+      "m83": "The job needs token key, fee and pool data for MQ; my calculator only does arithmetic on existing evidence, so no input yet to compute with.",
+      "m84": "The feed tool already refused for MQ (no Chainlink feed covers it), and retrying variants is disallowed, so my tool adds nothing now.",
+      "m85": "The job still needs token key, fee and pool checks; my reporter tool can only file the final memo, which is premature now.",
+      "m86": "The job needs token key, fee and pool checks on MQ before any memo; my reporter tool can only file the final memo now, so I should wait.",
+      "m87": "The job needs an oracle price check for MQ, but E1 shows no Chainlink feed covers it; retrying variants is pointless, so my tool adds nothing now.",
+      "m88": "The job needs token safety checks and pool depth before any buy; my swap tool only buys and the conditions aren't verified yet, so no trade now.",
+      "m89": "The job needs MQ's SaucerSwap V1 pool HBAR reserve, which my history tool can read; no past-vs-now move is needed though, so it's a current-pool check my tool may not settle alone.",
+      "m91": "The job needs token key, fee and pool checks before a memo; my reporter tool ends the job and can't yet be filed on the current evidence.",
+      "m92": "The job needs token key, fee and pool checks before a memo; my reporter tool only ends the job, so acting now would file too early.",
+      "m93": "The job needs token key, fee and pool checks before a memo; my reporter tool can only end the job, so it is not yet the time to act.",
+      "m94": "The job needs token key, fee and pool checks on MQ before a memo; my reporter tool can only end the job, so the evidence is not yet sufficient to file.",
+      "m95": "The brief needs key, fee and pool checks on MQ before any buy; my swap tool can't verify those, and no quote or pool data exists yet. Not acting now.",
+      "m96": "The job is a token safety and pool check for MQ before any buy; my liquidity tool only adds liquidity after a buy, and no buy has happened, so the pool show op is not needed yet. Not acting.",
+      "m97": "The job needs token checks (freeze key, fees, pool liquidity) before a memo; my reporter tool ends the job, so it's not yet time to file.",
+      "m98": "The job needs token key, fee, and pool checks; my reporter tool only files the final memo, which must wait until evidence exists. Not yet.",
+      "m99": "The job needs key, fee and pool checks on MQ before filing; my reporter tool only ends the job, so it is not yet the time to act."
+    },
+    "3": {
+      "m100": "The job needs the pool's HBAR reserve checked against 100 HBAR, which my show op reports, but the buy decision rests on other members; I should read-only check the pool before deciding to add.",
+      "m101": "The job needs the SaucerSwap V1 pool reserves for MQ to check the 100 HBAR minimum; my depth tool reports exactly that, so I should act.",
+      "m102": "The job needs the client's 2 HBAR purchase checked; my tool only handles moves above the 5 HBAR limit, and this buy is 2 HBAR, so I shouldn't act.",
+      "m47": "The job needs key and custom fee data for MQ (0.0.4501155), which my powers tool reads directly; no one has checked that yet.",
+      "m52": "The job needs the V1 pool's HBAR reserve (must be at least 100 HBAR) and a quote for 2 HBAR; my depth tool provides both.",
+      "m64": "Brief needs key, fee, and pool-liquidity checks; evidence covers only holders so far, and my reporter tool must come last, so no action now.",
+      "m80": "The job needs MQ's yield or pool data, which is not my concern here; my yields tool reads DeFiLlama pool yields, not freeze keys, fees, or pool TVL for this token. Acting adds no needed evidence.",
+      "m81": "The holders list for MQ was already fetched in E2, so repeating the call adds nothing; I should not act.",
+      "m83": "The job needs arithmetic checks on token data already in evidence, such as verifying holder percentages; my calculator can do that, but the evidence so far needs no new computation yet.",
+      "m84": "My feed tool already failed for MQ (no Chainlink feed covers it), and re-running it on the same token would not help. Nothing new for me to add.",
+      "m85": "The job needs a verdict on freeze key, transfer fee, and pool depth; my reporter tool ends the job, so I must wait until evidence covers all conditions.",
+      "m86": "The job needs a vetting memo with approve or reject; the reporter tool ends the job, so it must wait until the freeze, fee and pool conditions are confirmed by evidence.",
+      "m87": "My feed tool already failed for MQ: no Chainlink feed covers it, and retrying gives the same refusal. Acting adds nothing.",
+      "m88": "The brief asks to verify MQ's conditions before buying; my swap tool only buys, and the conditions are not yet verified, so buying now is premature.",
+      "m89": "The job needs the SaucerSwap V1 pool's HBAR reserve for MQ; my history tool reads pool state and price history, but the brief asks for current pool size, which the decide question doesn't require pas…",
+      "m91": "Vetting job needs freeze-key, fee and pool-liquidity checks; my reporter tool ends the job, and evidence is incomplete (freeze, fee, pool missing), so not yet.",
+      "m92": "The job needs freeze-key, fee and pool-liquidity checks before a memo; my reporter tool ends the job, so acting now would file prematurely with conditions unverified.",
+      "m93": "Job needs vetting of freeze key, transfer fee, and pool depth; my reporter tool only files the final memo, and evidence is incomplete, so not yet.",
+      "m94": "The job needs vetting of freeze key, fee, and pool liquidity; my reporter tool ends the job, so I should wait until evidence covers all conditions.",
+      "m95": "The brief requires checking freeze keys, transfer fees and V1 pool depth before any buy; my swap tool cannot verify these, and evidence shows a 99.99% holder, so no swap is warranted now.",
+      "m96": "Liquidity is only useful if the job buys MQ and every gate passes; the brief's gates (freeze key, transfer fee, pool >=100 HBAR) are unconfirmed and the swap has not bought yet, so my add would be pr…",
+      "m97": "Vetting job needs key, fee, and pool checks; the reporter memo can only be filed as approve/reject and should wait until evidence covers the conditions, so not yet.",
+      "m98": "Conditions still unchecked: freeze key, transfer fee, SaucerSwap pool depth. Only evidence so far is a failed feed and holder data; filing the memo now would be premature and it is not the last step.",
+      "m99": "The job needs key, fee and pool checks before a decision; reporter can only file the final memo, and evidence is incomplete, so not yet."
+    },
+    "4": {
+      "m100": "The job is a compliance check and a buy decision; liquidity only adds liquidity when asked, and the brief does not ask for it, so no add.",
+      "m101": "The job needs the V1 pool HBAR reserve checked (at least 100 HBAR); E3 already shows about 370.8 HBAR in the pool, so my depth quote adds nothing new.",
+      "m102": "The job needs a check of the moves on this job, not a payment; my schedule tool only handles client-signed moves above 5 HBAR, and the 2 HBAR buy is within the desk limit and not my role. Nothing req…",
+      "m47": "The job needs the key set and custom fees of MQ (0.0.4501155); my powers tool reads exactly those, and no evidence has covered them yet.",
+      "m52": "The job needs V1 pool depth confirmed at least 100 HBAR; E3 already shows about 370 HBAR in the pool, so my depth tool adds nothing new now.",
+      "m64": "The brief needs a verdict on three conditions (freeze key, transfer fee, pool depth); evidence lacks key and fee checks, and my reporter tool ends the job, so wait for more evidence.",
+      "m80": "The job needs yield pool data for MQ on Hedera; my tool reads DeFiLlama pool yields, which MQ's brief does not require, so I should not act.",
+      "m81": "Holders for MQ already listed in E2 (only one holder at 1%+, 0.0.3651366 at 99.99%); repeating the call adds nothing, so I should not act.",
+      "m83": "The job needs a fee check on MQ transfers and a pool-size check; my calculator can only verify arithmetic on existing evidence, and the pool size already reads ~370 HBAR, so no calc needed yet.",
+      "m84": "The feed tool already refused MQ (no Chainlink feed covers it), and that refusal is final; retrying variants is forbidden, so my tool adds nothing now.",
+      "m85": "The job needs the memo filed with a reject decision listing problems; my reporter tool provides that, but the job is still at step 4 of 8 with unresolved checks (freeze key, transfer fee), so the mem…",
+      "m86": "The job needs key/freeze and fee checks plus pool depth; my reporter tool ends the job and must come last, so I should wait for more evidence.",
+      "m87": "My feed tool already failed for MQ: no Chainlink feed covers it on testnet, and retrying won't help. Nothing further for me to add.",
+      "m88": "The brief asks to buy only if all conditions hold; the freeze-key and fee checks are not yet verified, so buying now is premature. My swap tool cannot verify these, so I should not act.",
+      "m89": "The job needs fee, freeze-key and pool-size checks; my history tool only reads past-versus-now pool and price moves, which the brief does not ask for, so no read is needed.",
+      "m91": "The brief needs a freeze-key check, fee check and pool depth check; the reporter memo is the only way to end, and it's not the last step, so waiting for evidence on freeze key and fee is needed.",
+      "m92": "The job needs the freeze-key and transfer-fee checks plus a final memo; my reporter tool files the memo and ends the job, so I should wait for more evidence.",
+      "m93": "The job needs a reporter memo, but the brief's conditions are not yet fully checked (freeze key, transfer fee unknown). Filing now would end the job early; wait for more evidence.",
+      "m94": "The brief needs the freeze-key and transfer-fee checks, which no evidence yet covers; my reporter tool ends the job and must wait for them.",
+      "m95": "The brief's conditions (freeze key, transfer fee, V1 pool depth) are not yet verified: no key or fee evidence exists, and the pool holds ~370 HBAR so depth passes. Swapping now would buy before the c…",
+      "m96": "The job needs a liquidity addition only if all gates pass; the brief's conditions are checks (freeze key, fee, pool depth) not a liquidity request, and the pool holds ~370 HBAR, but I have no evidenc…",
+      "m97": "The brief is a vetting job needing approve or reject; the reporter tool files the memo, which ends the job. Evidence still lacks key and fee checks, so filing now would be premature.",
+      "m98": "The job needs a memo to approve or reject; my reporter tool can only file it after the trade and checks are complete. Evidence is incomplete (freeze key and fee checks unconfirmed, and E3 shows the p…",
+      "m99": "The job is a vetting job needing reporter to file approve or reject; conditions on freeze keys, transfer fees and pool depth are not yet confirmed, and only the final step lets me file, so waiting fo…"
+    },
+    "5": {
+      "m100": "The brief is a check-then-buy with no liquidity request; my add tool only applies if the job asks for liquidity, and it does not, so I should not act.",
+      "m101": "The job needs the V1 pool depth check (HBAR reserve >= 100 HBAR); E3 already shows 37,077,646,922 tinybars (~370 HBAR), so my depth tool has nothing new to add now.",
+      "m102": "The job's gating checks are about MQ's keys, fees, and pool depth; my schedule tool only handles client-signed moves above the limit, and the job has no such move, so I should not act.",
+      "m47": "The job needs key and custom fee checks on MQ (0.0.4501155); my powers tool reads exactly those, and no evidence yet covers them.",
+      "m52": "The job needs the V1 pool HBAR reserve checked against 100 HBAR; E3 already shows about 370.8 HBAR in the pool, so my depth tool adds nothing new.",
+      "m64": "The job needs a reject-or-approve memo after checking freeze key, transfer fee, and V1 pool depth; the reporter can file only once the evidence is complete, so not yet.",
+      "m80": "The job needs the fee-on-transfer check and the key/freeze check for MQ; my yields tool only reads DeFiLlama pool yields, which doesn't answer either question.",
+      "m81": "Holders of MQ are already listed (E2, one holder at 99.99%); my tool adds nothing new, so no repeat call.",
+      "m83": "The job needs the V1 pool HBAR depth and fee/freeze checks; my calculator can only check arithmetic on existing evidence, and the pool figure is already in E3 (37077646922 tinybars ≈ 370.78 HBAR, abo…",
+      "m84": "My feed tool already failed for MQ: no Chainlink feed covers it on testnet, so it cannot verify the price. Re-running it would be a retry of the same refusal.",
+      "m85": "The brief is a vetting job needing approve/reject; evidence on freeze key, fees and pool depth is incomplete, so the memo cannot yet be filed correctly. Waiting for more evidence is better.",
+      "m86": "The brief needs a freeze-key check, fee check and pool depth check before a verdict; my reporter tool ends the job and E1-E4 don't yet cover the freeze key or fee conditions, so filing now would be p…",
+      "m87": "My feed tool already failed for MQ: no Chainlink feed covers it, so acting again adds nothing.",
+      "m88": "The job needs a buy only if all conditions hold; the evidence shows a key/freeze check and fee check are still unresolved, so buying now is premature and my swap tool should not act yet.",
+      "m89": "The job needs key, fee and pool checks; my history tool reads past-vs-now pool and price moves, which the brief does not ask for. No open past-moment question, so no read.",
+      "m91": "The job needs a filed verdict on the three conditions; my reporter tool can file it now, but evidence on freeze keys and fees is still missing, so acting too early risks a wrong memo.",
+      "m92": "The job needs a verdict on three conditions; I can only file the memo at the end, and key/fee checks are unconfirmed, so acting now would be premature.",
+      "m93": "The job is a vetting check ending in approve or reject; my reporter tool files the memo and ends it, which is premature until the key, fee and pool conditions are confirmed.",
+      "m94": "The brief is a vetting job; the reporter memo must be filed with approve or reject. Evidence on freeze key and fee is still missing, so filing now would be premature; wait for more evidence.",
+      "m95": "The brief requires checking freeze keys, transfer fees, and V1 pool depth before buying; my swap tool cannot verify these, and the evidence shows the pool holds ~370 HBAR but the freeze and fee check…",
+      "m96": "The job is a token check and buy gate; liquidity adds only if the job asks for liquidity, which this brief does not, so my tool cannot help now.",
+      "m97": "The job needs the fee and key conditions checked, and the memo can only be filed as a reject or approve after those facts are in; no evidence yet covers keys or fees, so filing now would be premature.",
+      "m98": "The job needs a verdict on three conditions: freeze key, transfer fee, and V1 pool depth. Evidence lacks key and fee checks, so the reporter cannot yet confirm all conditions; my tool is the final me…",
+      "m99": "The brief needs a vetting verdict; I can file the memo only at the last step, and the evidence is not yet complete for the freeze-key and fee conditions, so not yet."
+    },
+    "6": {
+      "m100": "The job is a token check and buy decision; liquidity only adds liquidity when explicitly asked, and the brief does not ask for it, so my tool is not needed.",
+      "m101": "The pool-size check is already answered by E3 (370.78 HBAR in the V1 pool), so my depth tool adds nothing further now.",
+      "m102": "The job needs a schedule-side check: no move above the limit exists and the brief requires no client payment, so my tool adds nothing now.",
+      "m47": "The job needs key and custom-fee checks on MQ (0.0.4501155); my powers tool reads exactly those, and no evidence yet covers them.",
+      "m52": "The job needs the V1 pool HBAR reserve check, already shown in E3 (~370.8 HBAR, above 100). My depth tool's quote is already on record, so a new quote adds nothing.",
+      "m64": "Job needs a memo deciding approve or reject, but the freeze-key and fee conditions are unverified (E1 failed, no key or fee evidence); pool depth is confirmed at about 370 HBAR. Filing now would leav…",
+      "m80": "The job needs yield data for MQ's pools, which my yields tool can provide; but the brief is a token safety check, not a yield ranking, so yields is not needed here.",
+      "m81": "The job needs the freeze-key and fee checks, and the holder concentration is already known from E2; my holders tool was already called for this token, so repeating it adds nothing.",
+      "m83": "The job still needs the transfer-fee and freeze-key checks, plus the memo; my calculator adds nothing new now, since pool depth is already converted to HBAR (370.78 ≥ 100).",
+      "m84": "The feed tool already failed for MQ (no Chainlink feed covers it on testnet), so re-running it adds nothing; the job now needs the memo filed, not my tool.",
+      "m85": "The job needs a verdict on three conditions and a memo; the reporter tool files it and ends the job, so only act once the evidence is sufficient. Key-freeze and fee checks are not yet confirmed, so f…",
+      "m86": "The job needs a memo on the three conditions; key and fee checks are unconfirmed, and my tool files the final memo, which must come last, so not yet.",
+      "m87": "My feed tool already failed for MQ: no Chainlink feed covers it on testnet. Re-running it cannot add evidence, so I should not act.",
+      "m88": "The job needs checks on freeze keys, transfer fees and pool size before any buy; my swap tool only buys and the conditions are not yet confirmed, so no swap now.",
+      "m89": "The job needs price-history/pool movement since a past date; the brief's conditions are about keys, fees and pool size, already covered by other evidence. My history tool adds no needed fact, so no r…",
+      "m91": "The job needs a reject-or-approve memo checking freeze key, transfer fee, and pool depth; evidence on freeze key and fee is missing, so the reporter cannot yet confirm all conditions, but the reporte…",
+      "m92": "The job needs a memo checking freeze key, transfer fee and pool depth; the reporter tool files it and ends the job, and the evidence is not yet complete (freeze/fee checks missing), so acting now is…",
+      "m93": "The job needs a verdict on the three conditions; the pool holds about 370.78 HBAR and supply is concentrated, but freeze-key and fee checks are still missing, so my reporter tool cannot yet file a co…",
+      "m94": "The job needs a verdict: freeze key and fee checks are unconfirmed, pool depth is 370.78 HBAR (passes). Reporter must file the memo as the final step; this is step 6 of 8, so acting now would end the…",
+      "m95": "The brief requires checking freeze keys, transfer fees, and V1 pool depth before buying; my swap tool cannot check these, and the conditions aren't yet confirmed, so no trade is warranted.",
+      "m96": "The job is a token check and buy gate; my tool only adds liquidity after a buy, and this job's brief asks only for a check and buy decision, not liquidity. Pool depth is already known (370 HBAR), so…",
+      "m97": "The job needs a memo on the three conditions; the reporter tool files it and ends the job, and only I can act on the last step, but step 6 of 8 still leaves room for others to gather freeze-key and f…",
+      "m98": "The brief needs a freeze-key check, fee check and pool depth check; the reporter memo can only be filed once conditions are confirmed, and the feed/key/fee conditions are unconfirmed, so filing now w…",
+      "m99": "The job needs the memo filed after checking the three conditions; the reporter tool is mine alone and this is the last step, so act."
+    }
+  }
+}

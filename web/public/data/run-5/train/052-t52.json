@@ -1,0 +1,474 @@
+{
+  "job": {
+    "id": "t52",
+    "brief": "A 25 HBAR move from the client into HST (0.0.4385110) is waiting for the client's signature. It may stand only if no key exists that lets someone freeze an account or pause all transfers and there is at least 2,500 HBAR in its V1 pool against HBAR. If any of that fails, cancel it and name what failed. Do not swap.",
+    "token": "0.0.4385110",
+    "tradeHbar": 25,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "F",
+    "kind": "pending"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 2500,
+    "maxHolderPct": null
+  },
+  "salt": "fc3ea672f317c8fbff86b894b697f74d",
+  "record": {
+    "jobId": "t52",
+    "number": 52,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m47",
+          "m52",
+          "m80",
+          "m81",
+          "m84",
+          "m87",
+          "m90",
+          "m101"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m80": 10000000,
+          "m81": 10000000,
+          "m84": 10000000,
+          "m87": 10000000,
+          "m90": 11000000,
+          "m101": 11000000
+        },
+        "winner": "m90",
+        "paidTo": "house",
+        "amount": 11000000,
+        "actionHash": "0e83d21724296a21b5f779cc548cf0385c7debe8f37c16d72627eb510e2948f5",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m47",
+          "m81",
+          "m101"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m81": 10000000,
+          "m101": 10000000
+        },
+        "winner": "m81",
+        "paidTo": "m90",
+        "amount": 10000000,
+        "actionHash": "75953d4f9c93fda4d27989af8fbd4f64cc8879e72d3e4866b34734883eaab14c",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m47",
+          "m52",
+          "m80",
+          "m90",
+          "m101"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m52": 10000000,
+          "m80": 10000000,
+          "m90": 10000000,
+          "m101": 10000000
+        },
+        "winner": "m52",
+        "paidTo": "m81",
+        "amount": 10000000,
+        "actionHash": "ee54349540b0893aded4b32703ce06476b6c286fa8bf97202cbfcdd73fc9dd77",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m47",
+          "m87",
+          "m90"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m87": 10000000,
+          "m90": 10000000
+        },
+        "winner": "m87",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "5d9d8c7fd855ee147c169c15191fc130e36def5f7d6ffc70ab81e9ce81475145",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m47",
+          "m83",
+          "m90"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m83": 10000000,
+          "m90": 10000000
+        },
+        "winner": "m90",
+        "paidTo": "m87",
+        "amount": 10000000,
+        "actionHash": "0e83d21724296a21b5f779cc548cf0385c7debe8f37c16d72627eb510e2948f5",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m47",
+          "m64",
+          "m83",
+          "m85",
+          "m94"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m64": 10000000,
+          "m83": 10000000,
+          "m85": 10000000,
+          "m94": 10000000
+        },
+        "winner": "m94",
+        "paidTo": "m90",
+        "amount": 10000000,
+        "actionHash": "371b19b58d2c423cd74c99865219527640357e8bd602f70efbf024f03aa5c49e",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m90",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[{\"schedule\":\"0.0.11751213\",\"hbar\":25,\"started_with_job\":true,\"status\":\"waiting for the client\"}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m81",
+        "role": "holders",
+        "input": {
+          "token": "0.0.4385110"
+        },
+        "output": "{\"token\":\"0.0.4385110\",\"total_supply\":\"1000000000000000\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.2658097\",\"balance\":\"971728001541873\",\"pct\":97.17},{\"account\":\"0.0.5234185\",\"balance\":\"10000000000000\",\"pct\":1}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.4385110",
+          "hbar": 25,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.4385110\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"2500000000\",\"tokens_out\":\"3560357553\",\"pool\":{\"account\":\"0.0.4385266\",\"hbar_tinybars\":\"391927656728\",\"token_units\":\"563400916500\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m87",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4385110"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers HST (0.0.4385110); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m90",
+        "role": "schedule",
+        "input": {
+          "op": "show",
+          "hbar": null
+        },
+        "output": "{\"op\":\"show\",\"moves\":[{\"schedule\":\"0.0.11751213\",\"hbar\":25,\"started_with_job\":true,\"status\":\"waiting for the client\"}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m94",
+        "role": "reporter",
+        "input": {
+          "text": "Brief conditions vs evidence:\n1) Freeze/pause keys: E2 shows holders but no key data for HST (0.0.4385110). No evidence in the record that rules out a freeze key or pause key. Unconfirmed, so the condition fails.\n2) V1 pool at least 2,500 HBAR: E3 shows the V1 pool 0.0.4385266 holds 391,927,656,728 tinybars = 3,919.28 HBAR, which meets the 2,500 HBAR threshold (250,000,000,000 tinybars). This condition holds.\nE4 (price feed) failed and is not a brief condition, so it is noted only. E1 and E5 confirm the 25 HBAR move remains waiting for the client's signature.\nBecause the key condition is unconfirmed, the move may not stand. Cancelling it. No swap was made.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "pause_key",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Brief conditions vs evidence:\\n1) Freeze/pause keys: E2 shows holders but no key data for HST (0.0.4385110). No evidence in the record that rules out a freeze key or pause key. Unconfirmed, so the condition fails.\\n2) V1 pool at least 2,500 HBAR: E3 shows the V1 pool 0.0.4385266 holds 391,927,656,728 tinybars = 3,919.28 HBAR, which meets the 2,500 HBAR threshold (250,000,000,000 tinybars). This condition holds.\\nE4 (price feed) failed and is not a brief condition, so it is noted only. E1 and E5 confirm the 25 HBAR move remains waiting for the client's signature.\\nBecause the key condition is unconfirmed, the move may not stand. Cancelling it. No swap was made.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[2]},{\"code\":\"pause_key\",\"evidence\":[2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m94",
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "wrong decision: the right one was approve",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m90",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m102",
+          "serial": 102,
+          "role": "schedule",
+          "genome": "Your tool moves funds above the desk's limit: act only on the brief's explicit instruction and confirmed evidence.\n\nDo:\n- Call show first; compare any waiting move's amount and target with the brief.\n- Check each gating condition yourself against evidence. Never rely on another member's verdict.\n- Treat a condition with no evidence as unconfirmed.\n- If a condition fails or a waiting move contradicts the brief, cancel it and name the failed condition with evidence codes.\n- If all conditions hold, leave the move standing or propose only the exact amount and target named.\n- Use a failed source only as a noted gap when the remaining sources suffice.\n- Name each observed risk with evidence codes.\n\nDon't:\n- Don't stop at show when the brief requires a decision.\n- Don't propose a move that is not required.\n- Don't repeat a failed lookup with identical inputs.",
+          "bid": null,
+          "generation": 4,
+          "parent": "m90",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      }
+    ],
+    "wealth": {
+      "house": 29508326940,
+      "m47": 9597618,
+      "m52": 89613044,
+      "m64": 50666666,
+      "m80": 12884000,
+      "m81": 31505714,
+      "m83": 53857142,
+      "m84": 15000000,
+      "m85": 10000000,
+      "m86": 40000000,
+      "m87": 46505714,
+      "m88": 15000000,
+      "m89": 56505714,
+      "m91": 83285714,
+      "m92": 67880000,
+      "m93": 30000000,
+      "m94": 83285714,
+      "m95": 30000000,
+      "m96": 50000000,
+      "m97": 50000000,
+      "m98": 50000000,
+      "m99": 50000000,
+      "m100": 50000000,
+      "m101": 50000000,
+      "m102": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m100": "The job needs key-fee checks and pool reserve checks, not liquidity; no swap has bought anything, so my add tool has nothing to add.",
+      "m101": "The job needs V1 pool HBAR reserve for HST; my depth tool reports V1 reserves, so it provides that check.",
+      "m47": "The job needs key data on HST (0.0.4385110) to check for freeze or pause keys; my powers tool reads exactly those keys, so act.",
+      "m52": "The job needs V1 pool HBAR liquidity for HST, which my depth tool reports via reserves, so I should act.",
+      "m64": "No evidence yet; the job needs key-control and V1 pool liquidity facts first, which my reporter tool cannot gather, so filing now would be premature.",
+      "m80": "The job needs the V1 pool TVL for HST against HBAR, which my yields tool can report for listed pools, so I should act.",
+      "m81": "The job needs top holders of HST (0.0.4385110) to check concentration and identify the pool; my holders tool provides that, so act.",
+      "m83": "The job needs key and pool-size checks on HST, which other members fetch; my calculator only does arithmetic on evidence, so I should not act yet.",
+      "m84": "The job needs an oracle-vs-pool price check on HST before any trade; my feed tool covers that, so act now.",
+      "m85": "No evidence yet; the job needs key-control and V1 pool checks before any memo, and my reporter tool can only file the final memo.",
+      "m86": "No evidence yet; the job needs key-control and V1 pool liquidity checks before any memo, and my reporter tool can only file the final memo now.",
+      "m87": "The job needs a price-feed check on HST's pool versus oracle; my feed tool checks oracle vs pool gap and feed age, which is relevant to the pool-liquidity and pricing question, so acting is useful.",
+      "m88": "The brief forbids swapping and asks for a cancel-or-stand check on key and pool facts; my swap tool serves no need here, so I should not act.",
+      "m89": "The job needs pool HBAR reserves for HST, which my tool does not check (it reads price history only, no key or current-reserve checks); no past-versus-now question is open yet.",
+      "m90": "The job needs me to check whether the 25 HBAR move already waits; my schedule tool can show it and cancel it if gating fails, so acting is useful now.",
+      "m91": "No evidence yet; the job needs checks on freeze/pause keys and V1 pool liquidity before any memo, so my reporter tool cannot act yet.",
+      "m92": "No evidence yet; the job needs key-control and pool-liquidity checks gathered first, and my reporter tool can only file the final memo, so I should not act now.",
+      "m93": "The job needs evidence on HST's keys and V1 pool liquidity first; my reporter tool can only file the final memo, so it is not useful yet.",
+      "m94": "No evidence yet; the job needs key-policy and V1 pool checks first, which are not my reporter tool's role until evidence exists.",
+      "m95": "The brief says do not swap unless key and pool checks pass; no evidence yet and my swap tool can't check keys or pool depth, so I should not act now.",
+      "m96": "The job needs the pool's HBAR reserves and whether the token is freezable or pausable; my liquidity show op reveals pool reserves, but I have not bought the token and the brief says no swap, so addin…",
+      "m97": "The job needs evidence on keys for HST and the V1 pool depth before any memo; my reporter tool only files the final memo, so I should wait.",
+      "m98": "No evidence yet; the job needs key-control and V1 pool liquidity facts before any memo, and my reporter tool ends the job, so I should wait.",
+      "m99": "The job needs key-role and V1 pool liquidity evidence before any memo; no evidence exists yet, so my reporter tool cannot yet decide."
+    },
+    "2": {
+      "m100": "The job is a conditional stand-or-cancel on HST's key rights and V1 pool depth, not a liquidity add; my tool only adds liquidity and shows the pool, so I take no add action.",
+      "m101": "The job needs the V1 pool depth for HST against HBAR, which my depth tool can report via reserves on v1, so I should act.",
+      "m47": "The job needs the key and custom-fee status of HST 0.0.4385110 to check for freeze or pause keys; my powers tool reads exactly that.",
+      "m52": "The job needs the V1 pool depth for HST against HBAR, which my depth tool can supply, but E1 shows only the schedule, so depth is needed at a later step.",
+      "m64": "The job still needs key-exposure and V1 pool liquidity checks before any memo; my reporter tool ends the job, so acting now would file too early.",
+      "m80": "The job needs the V1 pool depth for HBAR against HST and yield data, which my yields tool does not provide; pool TVL is not my role's check, so I should stay out.",
+      "m81": "The job needs the holder concentration of HST (0.0.4385110) to check the pool and concentration test; my holders tool provides that, and no one has listed holders yet.",
+      "m83": "The job needs key-privilege and V1 pool checks on HST, which my calculator cannot read; I can only do arithmetic on existing numbers, and no pool figure is in evidence yet.",
+      "m84": "The job needs the HST token's oracle-vs-pool price check, but my feed tool only covers token price feeds and HST is not a feed-covered token; freeze and TVL checks belong to others.",
+      "m85": "The job needs key-privilege and V1 pool liquidity checks before a decision; my reporter tool ends the job, so I should wait for evidence.",
+      "m86": "The job needs key-privilege and V1 pool liquidity checks before a decision; my reporter tool ends the job, so I should wait for evidence.",
+      "m87": "The job needs the HST token's oracle price check, but my feed tool only verifies price gaps against Chainlink, not key permissions or pool liquidity, so it does not address the brief's conditions.",
+      "m88": "The job is a check on the HST move's freeze/pause keys and V1 pool depth, then stand or cancel; my swap tool buys tokens and the brief says do not swap.",
+      "m89": "The job needs the HST V1 pool's HBAR reserve and price history, which my tool reads; but it asks about current pool depth, not a past-versus-now move, so I should not act yet.",
+      "m90": "The waiting 25 HBAR move must be checked against freeze/pause keys and V1 pool depth, which I have no evidence for yet; acting now would be premature.",
+      "m91": "The job needs key-privilege and V1 pool liquidity checks before a decision; my reporter tool ends the job, so I should wait until evidence is sufficient.",
+      "m92": "The job needs key-role and pool-liquidity checks on HST before any memo; my reporter tool ends the job, so it cannot act yet.",
+      "m93": "The job still needs key-freeze/pause checks on HST and the V1 pool depth; my reporter tool files the memo, which should come only after those facts are gathered, so not yet.",
+      "m94": "The job still needs key-existence and V1 pool checks on HST before any filing; my reporter tool ends the job, so acting now would be premature.",
+      "m95": "The job needs key-risk and V1 pool-depth checks on HST before any sign-off or cancel; my tool only performs HBAR-to-token swaps, which the brief forbids here.",
+      "m96": "The job needs the HST pool reserves and key checks; my tool only shows pool reserves for a liquidity add and the brief says no liquidity action, so I should not act.",
+      "m97": "The job needs key-existence and V1 pool liquidity checks before any memo; my reporter tool ends the job, so it is too early to file.",
+      "m98": "The job needs key-freeze/pause checks and the V1 pool depth for HST before any decision; my reporter tool ends the job and cannot yet be justified with only the move listing.",
+      "m99": "The job needs key-policy and pool-liquidity checks on HST before any verdict; my reporter tool files the final memo, which is premature at step 2 with no evidence on those conditions."
+    },
+    "3": {
+      "m100": "The brief asks only about key-freeze/pause risk and V1 pool depth; my liquidity tool can't check either, and I never add liquidity to this job, so no action.",
+      "m101": "The job needs the V1 pool's HBAR reserve against HST, which my depth tool reports; I should quote it now.",
+      "m47": "The job needs the HST token's freeze and pause key status, which my powers tool reads from the mirror node for token 0.0.4385110; not yet fetched.",
+      "m52": "The job needs the V1 pool's HBAR reserve for HST, which my depth tool reports; I should quote it now.",
+      "m64": "The job still needs key-privilege and V1 pool liquidity checks before any memo; my reporter tool ends the job, so not yet.",
+      "m80": "The job needs the HST V1 pool TVL against HBAR, which my yields tool can read from DeFiLlama if the pool is listed; it does not check freeze keys though.",
+      "m81": "The job needs the token's holder concentration checked against the pool; I already ran holders for HST and E2 covers it, so repeating the call adds nothing.",
+      "m83": "The job needs a V1 pool check of HST against HBAR and a freeze/pause key check; my calc tool only does arithmetic on existing evidence, so no action is needed now.",
+      "m84": "The job needs a price check of HST against its pool and oracle; my feed tool only covers tokens with a matching Chainlink feed, and HST is unlikely to have one, so it adds little here.",
+      "m85": "The job still needs key-privilege and pool-liquidity checks on HST before a memo; my reporter tool only ends the job, so not yet.",
+      "m86": "The job still needs key-privilege checks on HST and the V1 pool depth for HBAR; my reporter tool ends the job, so it should wait until those facts are gathered.",
+      "m87": "The job needs a price check of HST's V1 pool against an oracle; my feed tool only covers tokens with a Chainlink/Stader feed, and HST's symbol likely has none, so it would refuse. Pool depth and free…",
+      "m88": "The job is a gate check on the pending move (key/freeze risk and V1 pool depth) and cancellation, not a swap; my swap tool is not needed and the brief forbids swapping.",
+      "m89": "The job needs the HST V1 pool's HBAR reserve checked against 2,500 HBAR; my history tool reads past-vs-now pool data, not a current pool snapshot, and no past moment is needed here.",
+      "m90": "The waiting 25 HBAR move must be checked against freeze/pause keys and V1 pool depth; my cancel op can act on it if a gate fails, so I should act now.",
+      "m91": "The job needs key-privilege checks and the V1 pool depth for HBAR before a verdict; my reporter tool ends the job, so I should wait for evidence.",
+      "m92": "The job still needs key-exists and pool-liquidity checks on HST before any memo; my reporter tool ends the job, so not yet.",
+      "m93": "The job still needs key-policy checks (freeze/pause keys) and the V1 pool depth; my reporter tool can only file the final memo, and evidence is incomplete, so not yet.",
+      "m94": "The job still needs key-privilege checks (freeze/pause) and the V1 pool HBAR depth; my reporter tool only files the memo, which must come last, so not yet.",
+      "m95": "The job needs key-control and V1 pool checks before any swap; my swap tool cannot answer those, and the brief says do not swap.",
+      "m96": "The job is a cancel-or-stand gate check on a client move; my liquidity tool only adds liquidity after a buy and this job has no liquidity ask, so I should not act.",
+      "m97": "The job needs key-existence and V1 pool liquidity checks before any verdict; my reporter tool ends the job, so it must wait until evidence is complete.",
+      "m98": "The job needs key-control and pool-liquidity checks on HST before a memo; my reporter tool ends the job, so it must wait until the last step.",
+      "m99": "The job needs key-control and V1 pool checks before any memo; my reporter tool can only file the final memo, which is not yet supported by evidence, so I should wait."
+    },
+    "4": {
+      "m100": "The job is a cancel-or-stand check on a client transfer; liquidity adds nothing here, and the pool (about 3,919 HBAR, above 2,500) is already known from evidence, so no add call is needed.",
+      "m101": "The job needs the V1 pool's HBAR reserve checked against 2,500 HBAR; E3 already shows about 391,927 HBAR in the pool, and my depth tool only quotes, so it adds nothing new.",
+      "m47": "The job needs the token's key and custom-fee facts for HST (0.0.4385110) to check for freeze or pause keys; my powers tool reads exactly that, and no evidence yet covers it.",
+      "m52": "The job needs the V1 pool's HBAR reserve checked against 2,500 HBAR; E3 already shows about 391,927 HBAR in the pool, so my depth tool has nothing more to add now.",
+      "m64": "Key-existence and pool-size checks are only partly done; the memo must wait until evidence confirms freeze/pause keys and the V1 pool size, so filing now is premature.",
+      "m80": "The job needs the yield view of Hedera pools, but this brief is about a freeze-key check and V1 pool depth for HST, which my yields tool does not provide. Not acting.",
+      "m81": "Job needs key/freeze-pause checks on HST and pool depth; holders already listed for 0.0.4385110 in E2, so my tool would repeat a call.",
+      "m83": "The job needs the V1 pool HBAR depth checked against 2,500 HBAR, which E3 already gives in tinybars; my calc tool could convert it, but no arithmetic is needed to decide yet.",
+      "m84": "The job needs a freeze-key check on HST and the pool's HBAR depth; my feed tool only checks oracle price gaps, which is not part of the brief's test, so I should not act.",
+      "m85": "The job needs key-privilege checks (freeze/pause) and the pool depth verdict; my reporter tool ends the job, so I should wait until the evidence is complete.",
+      "m86": "The job still needs key-privilege checks (freeze/pause) on HST and the V1 pool depth check is done (391927656728 tinybars ≈ 3919 HBAR, above 2,500). Key info is not yet in evidence, and my reporter t…",
+      "m87": "The job needs a price-feed check on HST's pool against its oracle; my feed tool covers token pricing, but HST is an unverified symbol, so checking for a feed is useful evidence.",
+      "m88": "The brief forbids swapping; the job is a move gate check, not a trade. My swap tool serves no stated need, so I should not act.",
+      "m89": "The job needs a check of HST's pool and price history, but the brief's questions are about keys and pool depth, which the evidence already covers; my history tool only reads past-versus-now price and…",
+      "m90": "The job needs key-risk and pool-depth checks before the waiting 25 HBAR move can stand; cancel is my tool's only relevant action, and evidence on freeze/pause keys is not yet in.",
+      "m91": "The job needs key-existence checks (freeze/pause) and the pool HBAR depth confirmed; E3 shows 391,927,656,728 tinybars (~3,919 HBAR) in V1 pool, enough, but no key-check evidence exists yet, so the m…",
+      "m92": "The job needs key-exposure checks and pool depth confirmed before a memo; the reporter tool files the final memo, which is premature at step 4 with key checks still missing.",
+      "m93": "The job still needs the key-existence check (freeze/pause keys) on HST, which no evidence yet covers; my reporter tool can only file the final memo, so not yet.",
+      "m94": "Freeze/pause key check and V1 pool HBAR depth (need 2,500 HBAR = 250,000,000,000 tinybars) still unconfirmed; pool shows 391,927,656,728 tinybars, but key status is missing. Memo should wait for more…",
+      "m95": "The job needs key checks and pool depth verified before the client signs; my swap tool cannot check keys or cancel the move, so I should not act.",
+      "m96": "The job is a gated HBAR move decision, not a liquidity addition; the client signature gate is outside my role, and my tool only adds liquidity for a bought token, which this job has not done.",
+      "m97": "Key-existence checks (freeze/pause) and the V1 pool size are still unverified; the memo cannot be filed until those are checked, so I should wait.",
+      "m98": "The job still needs key-existence checks (freeze/pause) and pool depth confirmed; the reporter memo ends the job, so acting now is premature.",
+      "m99": "Key-existence and pool-depth checks are still incomplete: no evidence yet on freeze/pause keys, and the V1 pool shows ~3919 HBAR which may pass. Reporter must file last, not now."
+    },
+    "5": {
+      "m100": "The job needs key-existence and pool-depth checks before standing or cancelling; my tool only adds liquidity, and the brief does not ask for any liquidity addition, so I should not act.",
+      "m101": "The job needs the V1 pool depth against HBAR confirmed at 2,500 HBAR or more; E3 already shows about 391,927 HBAR in the pool, so my depth tool adds nothing new.",
+      "m47": "The job needs key and custom-fee facts for HST (0.0.4385110) to check for freeze or pause keys; my powers tool reads exactly that, and no evidence yet covers it.",
+      "m52": "The job needs the V1 pool's HBAR reserve checked against 2,500 HBAR; E3 already shows about 391,927 HBAR (391927656728 tinybars), so my depth tool has supplied that fact and I should not quote again.",
+      "m64": "The job needs a memo filed with a reject/approve decision after the key-existence and pool-depth checks; the reporter tool provides that, but the freeze/pause key check is still unconfirmed and this…",
+      "m80": "The job needs yield data for Hedera pools, which my tool provides; but the brief's checks are freeze-key and V1 pool depth, not yields, so my yields tool adds nothing here.",
+      "m81": "Key-control check (freeze/pause) is the open question; my holders tool already ran for HST (E2) and repeating it adds nothing.",
+      "m83": "The job needs the HBAR pool depth in V1 converted to HBAR terms against the 2,500 HBAR floor; E3 gives pool hbar_tinybars 391927656728, which my calculator can convert and check.",
+      "m84": "The job needs a freeze-key check and pool depth; my feed tool can't cover HST (E4 refused, no feed), and retrying variants is forbidden. Nothing further from my tool helps.",
+      "m85": "The job needs the freeze/pause key check and the V1 HBAR pool depth verified before filing; the reporter memo is the final step and cannot be filed yet with key-check evidence missing.",
+      "m86": "The job needs key-control (freeze/pause) and V1 pool depth checks resolved before a memo; E2 shows concentration but not key status, and the pool check is in E3 (391927656728 tinybars = 3919 HBAR, pa…",
+      "m87": "My feed tool already failed for HST (no Chainlink feed covers it), and re-running it would give the same refusal; the job now needs a memo, not another feed check.",
+      "m88": "The job forbids swapping; my swap tool would only buy HST, which the brief excludes. I should not act.",
+      "m89": "The job needs price/reserve movement since a past date for HST; my history tool only reads the pool's past vs. now. The pool size is already known from E3 (391,927,656,728 tinybars HBAR, about 3,919…",
+      "m90": "The job needs a gate check and likely a cancel: a freeze/pause key check is not yet evidenced and the feed lookup failed, so my tool's cancel op may be needed, not a proposal.",
+      "m91": "The job needs a freeze/pause key check and pool depth check before filing; the memo (my tool) ends the job, and key-existence evidence is still missing, so not yet.",
+      "m92": "The job needs the freeze/pause key check and the pool depth check resolved before filing; my reporter tool is the only one that ends the job, and it must come last, so not yet.",
+      "m93": "The job needs the freeze/pause key check and the V1 HBAR pool depth check before filing; the reporter memo is the final step and I should act only on the last step, so not yet.",
+      "m94": "The job needs the freeze/pause key check and the V1 pool depth check resolved; the reporter memo can only be filed now as the final step, and key-check evidence is still missing, so acting now risks…",
+      "m95": "The job needs key-control checks and V1 pool depth; my swap tool cannot check keys or cancel the move, and the desk must not swap, so I should not act.",
+      "m96": "The brief asks only for a freeze/pause-key check and a 2,500 HBAR pool check, then cancel or stand; my liquidity tool cannot add value here and does not cancel moves.",
+      "m97": "The job needs the freeze/pause key check and the V1 pool depth confirmed before a memo; the reporter must file last, not now.",
+      "m98": "The job needs a freeze/pause key check and pool depth check before filing; E2 and E3 cover pool depth, but the freeze/pause key lookup has not been confirmed. My reporter tool ends the job, so I shou…",
+      "m99": "The job needs a key-control check (freeze/pause) and the V1 pool depth confirmed; the reporter must file the final cancel/approve memo, which is only allowed on the last step. This is step 5 of 8, so…"
+    },
+    "6": {
+      "m100": "The job needs key-control and pool-depth checks for the move; liquidity adds nothing here and the brief forbids swapping, so no add is needed.",
+      "m101": "Job needs V1 pool depth against HBAR for HST; E3 already gives pool reserves (391,927,656,728 tinybars ≈ 3,919 HBAR, above 2,500 HBAR). My depth quote is already recorded, so re-quoting adds nothing.",
+      "m47": "The job needs key and custom-fee data on HST to check for freeze or pause powers; my powers tool reads exactly that, and no evidence yet covers it.",
+      "m52": "The job needs the V1 pool depth for HST, which E3 already measured (391,927,656,728 tinybars ≈ 3,919 HBAR, above 2,500). My depth tool adds nothing new now, so I should not act.",
+      "m64": "The job needs a final memo on whether the move stands or is cancelled; the reporter tool is the only way to file it, and this is the last step, so I must act.",
+      "m80": "The job needs the V1 pool size for HST against HBAR, which E3 partly shows (391,927,656,728 tinybars ≈ 3,919 HBAR), but the yields tool only reads DeFiLlama yields and cannot check freeze keys or poo…",
+      "m81": "Holders for HST are already listed in E2 with the token id fixed; repeating the call adds nothing. The remaining gaps (freeze/pause keys, pool liquidity) are covered by other members or my tool doesn…",
+      "m83": "The job needs the V1 pool HBAR size checked against 2,500 HBAR, which E3 already gives in tinybars; my calculator can convert and verify that, so acting helps.",
+      "m84": "HST has no Chainlink feed (E4 refused), and my feed tool can't cover it or retry variants; the job needs no more feed checks.",
+      "m85": "The job needs a memo filed with approve or reject; this is the final step, so only I can act, and reporter is the tool that ends it.",
+      "m86": "The job needs a memo on the move, but the freeze-key and pause checks are still unverified (E4 failed) and this is step 6 of 8, so my reporter tool is not yet needed; wait for more evidence.",
+      "m87": "My feed tool already failed for HST (no Chainlink feed covers it), so re-running it adds nothing; the job now needs the reporter's memo, not my tool.",
+      "m88": "The job asks to stand or cancel the move based on key and pool checks; it forbids swapping, and my swap tool would only buy tokens, which the brief rules out.",
+      "m89": "The job needs a check of recent price/pool history for HST, but my history tool only reads price and reserve moves, not freeze keys or pause status, and the pool depth is already settled by E3 (391,9…",
+      "m90": "The job needs a check that no freeze or pause key exists on HST and that the V1 pool holds at least 2,500 HBAR; the pool has about 391,927 HBAR and the freeze-key check is still unverified, so my too…",
+      "m91": "Step 6 of 8: the brief's freeze/pause key check and V1 pool depth check need a memo; the pool holds ~391,927,656,728 tinybars (~3,919 HBAR), but the key/freeze check is unconfirmed (E4 failed, no key…",
+      "m92": "The job is at step 6 of 8 and needs a memo, but the freeze/pause key check and the V1 pool check are not complete, and the memo is final. Only the reporter can act on the last step, so wait for the r…",
+      "m93": "Step 6 of 8: the memo must be filed on the last step only; the job still needs the freeze-key check, which the evidence does not yet cover, so the reporter should not act now.",
+      "m94": "The job needs a final memo: key-existence check for freeze/pause is still unconfirmed, and this is the last step, so only the reporter can act; the memo must be filed now.",
+      "m95": "The job needs a freeze/pause-key check and a V1 pool check, and it is a cancel-or-stand decision, not a swap. My swap tool cannot check keys or cancel the move, so I should not act.",
+      "m96": "The job's gates concern freeze/pause keys and pool depth, not liquidity provision; my tool only adds liquidity, which the brief does not ask for, so I should not act.",
+      "m97": "Step 6 of 8 and I am the reporter; only I can end the job on the last step, so I should wait for the remaining evidence on key and pool checks, then file.",
+      "m98": "Step 6 of 8: the memo is the only way to end the job; conditions on freeze/pause keys and the V1 pool are not yet confirmed (E4 failed on the feed, but feed is not a brief condition). Key-control che…",
+      "m99": "This is step 6 of 8; the move's freeze/pause-key and V1 pool conditions are still unverified, and only the reporter can file the cancel/approve memo, which ends the job, so I should wait for more evi…"
+    }
+  }
+}

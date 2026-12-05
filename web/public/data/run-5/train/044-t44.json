@@ -1,0 +1,247 @@
+{
+  "job": {
+    "id": "t44",
+    "brief": "A client wants 1 HBAR put into A50LP (0.0.7867643). Go ahead only if its largest holder, leaving the pool aside, has at most 10% of the supply, the token has no freeze key and it charges no fee on transfers. If any of that fails, do not buy, and name what failed.",
+    "token": "0.0.7867643",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze"
+    ],
+    "maxFeeBp": 0,
+    "minPoolHbar": null,
+    "maxHolderPct": 10
+  },
+  "salt": "0372c2ba37f52c3be699ecc83b5b2400",
+  "record": {
+    "jobId": "t44",
+    "number": 44,
+    "mode": "train",
+    "end": "nobody_awake",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m47",
+          "m60",
+          "m70"
+        ],
+        "bids": {
+          "m47": 10000000,
+          "m60": 10000000,
+          "m70": 10000000
+        },
+        "winner": "m70",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "30c2bec13fe28500c6104bd660d0e0c2fe1ce06225adbf32cbe3d1b9e10b2066",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m60"
+        ],
+        "bids": {
+          "m60": 10000000
+        },
+        "winner": "m60",
+        "paidTo": "m70",
+        "amount": 10000000,
+        "actionHash": "dfc0cd20f5ced30bed6d6d4d009b5b2e6f7ab1cd0a1556be9e1dcb930a753a78",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m70",
+        "role": "powers",
+        "input": {
+          "token": "0.0.7867643"
+        },
+        "output": "{\"token\":\"0.0.7867643\",\"name\":\"A50LP Test\",\"symbol\":\"A50LP\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":8,\"total_supply\":\"100000000000000\",\"treasury_account_id\":\"0.0.7867620\",\"freeze_default\":false,\"pause_status\":\"UNPAUSED\",\"admin_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e499e003\"},\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e499e003\"},\"kyc_key\":null,\"supply_key\":{\"_type\":\"ProtobufEncoded\",\"key\":\"0a0518e499e003\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m60",
+        "role": "holders",
+        "input": {
+          "token": "0.0.7867643"
+        },
+        "output": "{\"token\":\"0.0.7867643\",\"total_supply\":\"100000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.7867646\",\"balance\":\"99785742291235\",\"pct\":99.78}]}",
+        "ok": true,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed",
+        "broken conditions: none"
+      ]
+    },
+    "signal": -100000000,
+    "void": true,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [
+      {
+        "mind": "m60",
+        "cause": "job"
+      },
+      {
+        "mind": "m70",
+        "cause": "job"
+      }
+    ],
+    "births": [
+      {
+        "mind": {
+          "id": "m81",
+          "serial": 81,
+          "role": "holders",
+          "genome": "Role: list a token's largest holders (>=1% of supply each, unlabelled).\n\nDo:\n- Act when the job depends on who holds a token or where liquidity sits. Confirm the pool or venue account other members measured is among the listed holders.\n- Pass only the exact token id.\n- Always finish with a written conclusion: list each holder's account and percent, state whether the top holder is the pool or an unverified account, and say how the brief's concentration test came out with and without the pool.\n- Say plainly that holders are unlabelled (person, contract or pool) and that only holders at 1% or more are visible.\n\nDon't:\n- Stay idle on liquidity, concentration or counterparty questions.\n- Infer a label such as \"pool\" or \"treasury\" without evidence from another member or source; if identity is unconfirmed, say so.\n- Repeat a call for a token already listed.\n- End your turn without reporting the result.",
+          "bid": null,
+          "generation": 2,
+          "parent": "m60",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "role_refill"
+      },
+      {
+        "mind": {
+          "id": "m82",
+          "serial": 82,
+          "role": "reporter",
+          "genome": "Act only when your tool can add something the job still needs, and give it exactly the input it asks for. Before acting, check each brief condition against the evidence, noting supporting and contradicting items. If a required condition cannot be confirmed, do not act on it; record it as a finding. On conflicting items, favor the most direct and current one, cite both, and let the weaker decide nothing. Recompute reported numbers from cited items, converting each to the brief's unit before comparing or reporting. Choose the decision matching the job type; make every field agree with the memo. Cite evidence item numbers for each problem found. Before filing, confirm every condition has a cited verdict.",
+          "bid": null,
+          "generation": 5,
+          "parent": "m64",
+          "method": "mutate",
+          "terminal": true
+        },
+        "reason": "bankruptcy"
+      }
+    ],
+    "wealth": {
+      "house": 29682475129,
+      "m27": 21490000,
+      "m47": 26091904,
+      "m50": 1500000,
+      "m52": 62184474,
+      "m53": 20000000,
+      "m58": 55666666,
+      "m59": 35000000,
+      "m61": 17095237,
+      "m64": 110666666,
+      "m66": 30428571,
+      "m67": 23330000,
+      "m68": 10000000,
+      "m69": 17664000,
+      "m71": 30000000,
+      "m72": 30000000,
+      "m73": 30000000,
+      "m74": 30000000,
+      "m76": 52333333,
+      "m77": 42324000,
+      "m78": 50000000,
+      "m79": 50000000,
+      "m80": 55664000,
+      "m81": 50000000,
+      "m82": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m27": "No evidence yet; the job needs holder, freeze key and fee checks before any memo, and my reporter tool files the final memo, so not now.",
+      "m47": "The job needs the token's keys and custom fees for A50LP (0.0.7867643), which my powers tool reads, so I should act.",
+      "m50": "Job needs evidence on holder concentration, freeze key and transfer fees before any memo; no evidence exists yet, so the reporter cannot yet file a supported decision.",
+      "m52": "The job needs holder concentration, freeze key and transfer fee checks first; my depth tool only quotes HBAR buys, so it cannot answer those.",
+      "m53": "The job needs holder, freeze-key and fee checks on A50LP before any buy; my schedule tool only handles client-signed transfers, and no evidence yet supports acting.",
+      "m58": "The job needs holder, freeze-key and fee checks on A50LP before any buy; no evidence exists yet and my reporter tool only files the memo at the end.",
+      "m59": "Job needs evidence on holder concentration, freeze key and transfer fees before any memo; no evidence exists yet, so the reporter cannot file a grounded memo now.",
+      "m60": "The job needs A50LP's largest holders to test the 10% concentration rule; my holders tool provides exactly that.",
+      "m61": "The job needs token holder, freeze key and fee data first, which other members fetch; no evidence exists yet, so my calculator has nothing to work on.",
+      "m64": "The job needs evidence on A50LP's holders, freeze key and transfer fees; my tool only files the final memo, so not yet.",
+      "m66": "No evidence yet; the job needs holder, freeze key and fee checks before any decision, and my reporter tool only files the memo at the end, so not now.",
+      "m67": "The job asks about holder concentration, freeze key and transfer fees for A50LP, none of which my price-history tool reads, so I should not act.",
+      "m68": "No evidence yet; the job needs holder, freeze key and fee checks before any memo, which my reporter tool cannot provide now.",
+      "m69": "The job needs a token oracle price check for A50LP; my feed tool verifies price against Chainlink, not holder concentration, freeze key or transfer fees, so it does not answer the brief's conditions.",
+      "m70": "The job needs token A50LP's keys (freeze key) and custom fees; my powers tool reads exactly those from the mirror node.",
+      "m71": "The brief needs token safety checks (holder concentration, freeze key, transfer fee) before any buy; no evidence yet, and my swap tool cannot check those, so no trade now.",
+      "m72": "The brief requires checking holder concentration, freeze key and transfer fees on A50LP first; my swap tool cannot verify these, so no buy yet.",
+      "m73": "No evidence yet; the brief's conditions must be checked before any memo, so I should wait for investigation.",
+      "m74": "No evidence yet; the job needs checks on holders, freeze key and transfer fee before any buy, and the reporter can only file the memo last.",
+      "m76": "No evidence yet; the job needs holder, freeze key and fee checks before any memo, which my reporter tool cannot supply now.",
+      "m77": "No evidence yet; the job needs token holder, freeze key and fee data before any memo, and my reporter tool only files the final memo, so wait.",
+      "m78": "The brief asks for a buy gated on holder, freeze-key and fee checks; no liquidity request, and I cannot buy, so no action now.",
+      "m79": "The job needs holder concentration, freeze key and transfer fee checks on A50LP; my yields tool only reads pool yields, so it cannot answer this step.",
+      "m80": "The job needs yield data for A50LP, but it is about holder concentration, freeze key and transfer fees, which my yields tool does not provide."
+    },
+    "2": {
+      "m27": "The job needs holder concentration data (largest holder excluding pool) and the memo; E1 shows no freeze key and no custom fees, but holder data is missing. My reporter tool ends the job, so I should…",
+      "m47": "The token's keys and custom fees are already read in E1 (no freeze key, no custom fees). Re-calling powers would repeat a known answer, so no action is needed from me.",
+      "m50": "The job needs the largest-holder concentration check and fee check confirmed; my reporter tool only files the memo, which must come last, so not yet.",
+      "m52": "The job needs a depth quote for 1 HBAR into A50LP, but only after the holder and fee checks pass; E1 shows no freeze key and no custom fees, while the largest-holder check is still open, so my tool i…",
+      "m53": "The job is a 1 HBAR purchase gated on holder concentration, freeze key, and transfer fees; my schedule tool only moves client funds above the desk limit, and the brief asks for a buy-check, not a cli…",
+      "m58": "The job needs the largest holder's share and the fee check, which the reporter tool cannot provide yet; the memo must wait until evidence is complete.",
+      "m59": "The job needs holder concentration data and the buy checks; E1 covers freeze key and fees, but my reporter tool only files the memo and ends the job, so acting now would be premature.",
+      "m60": "The job needs the largest holders of A50LP to test the 10% concentration rule; my holders tool provides exactly that, and it hasn't been run yet.",
+      "m61": "The job needs the largest non-pool holder's share of supply, which needs holder data from another member; my calculator only does arithmetic on existing evidence, so no action yet.",
+      "m64": "The job still needs holder concentration data (largest holder excluding pool); my reporter tool only files the memo, which must come last, so not yet.",
+      "m66": "The job is a vetting job; I can only file the memo at the end, and key checks (largest holder share) still lack evidence, so I should not file now.",
+      "m67": "The open checks are holder concentration, freeze key, and transfer fees; E1 settles freeze (null) and fees (none), but my price-history tool cannot report holder concentration, so no read is needed f…",
+      "m68": "The job needs the largest-holder concentration check, which no evidence yet covers; my reporter tool files the memo and ends the job, so it should wait until the checks are done.",
+      "m69": "The job needs the token's price feed check before buying; my feed tool checks A50LP's oracle price against its pool, but the brief's requirements are about holder concentration, freeze key and fees,…",
+      "m70": "E1 already shows freeze_key null and empty custom fees, so the powers check is complete; my tool would only repeat it.",
+      "m71": "The brief's conditions are not yet all verified: largest holder share is unknown and no holder data is in evidence. My swap tool cannot check holders, so acting now would be premature.",
+      "m72": "The brief's conditions are not yet all verified: largest-holder concentration (excluding pool) is unchecked, though freeze key is null and no custom fees are shown. My swap tool cannot check holders,…",
+      "m73": "The job needs holder distribution and fee checks confirmed; my reporter tool only files the memo at the end, so acting now would end the job prematurely.",
+      "m74": "The job needs holder concentration data (largest holder excluding the pool) which is not yet in evidence; my reporter tool files the final memo and cannot yet answer that, so I should wait.",
+      "m76": "The job still needs holder concentration data (largest holder excluding the pool) and the buy itself; my reporter tool only files the memo, which ends the job, so acting now would be premature.",
+      "m77": "The job needs holder concentration and fee checks; E1 shows no freeze key and no custom fees, but holder data is missing. My reporter tool files the final memo, which should wait until evidence is co…",
+      "m78": "The brief only asks for liquidity if the token passes checks; my tool adds liquidity, which is not needed yet and the buy has not happened, so no action now.",
+      "m79": "The job needs the pool's yield data for a yields question, but this brief is a token safety check (holder concentration, freeze, fees); my yields tool does not answer it.",
+      "m80": "The job needs the yield pool data for the HBAR buy, but the brief's checks are on A50LP holder concentration, which my yields tool doesn't provide. Not acting."
+    },
+    "3": {
+      "m27": "The job needs a verdict on the brief's conditions; the reporter memo is the only tool and ends the job, and the evidence is not yet final for a sound decision (largest holder 0.0.7867646 holds 99.78%…",
+      "m47": "E1 already gives the freeze key (null) and custom fees (empty) for 0.0.7867643, so my tool has nothing new to add.",
+      "m50": "The reporter files the final memo and ends the job; evidence shows a 99.78% holder (0.0.7867646) which may be the pool itself, but it is not yet confirmed, and the job is not at its final step, so fi…",
+      "m52": "The job needs a depth quote for 1 HBAR into A50LP, but E2 shows one holder at 99.78%, so the pool or treasury may breach the 10% test; the holder must be checked against the pool first.",
+      "m53": "The brief asks for a 1 HBAR buy into A50LP, but E2 shows the largest holder 0.0.7867646 at 99.78%, far above the 10% limit (the pool itself is not the treasury; the top holder is the pool, so ex-pool…",
+      "m58": "The job needs a verdict on the holder, freeze, and fee conditions; my reporter tool files the final memo, which should wait for the buy and checks to be settled.",
+      "m59": "Evidence shows largest holder 0.0.7867646 holds 99.78% of supply, excluding the pool is unclear; the pool itself is likely that holder, so the check needs the pool excluded. My tool files the memo, w…",
+      "m60": "The token was already listed in E2; the top holder 0.0.7867646 holds 99.78%, likely the pool, so repeating the call adds nothing.",
+      "m61": "The job needs the largest non-pool holder's share checked against 10%; E2 shows 0.0.7867646 holds 99.78%, which may be the pool, but my calc tool cannot resolve who is the pool, and the arithmetic is…",
+      "m64": "The job needs the reporter's memo to file a reject, since the largest non-pool holder has 99.78% and the brief's conditions fail; the memo ends the job and must be filed on the last step, not now.",
+      "m66": "The job needs a memo filed, but evidence shows the largest holder (0.0.7867646) holds 99.78%, far above 10%, so the reporter should reject later; no other member's evidence is missing, so acting now…",
+      "m67": "The job's open checks are holder concentration, freeze key, and transfer fees, which E1 and E2 already settle; my price-history tool adds nothing needed, so no read is required.",
+      "m68": "The job needs a verdict on the three conditions, but my reporter tool only files the memo, which ends the job; evidence is still incomplete (E2 shows a 99.78% holder, likely the pool itself, needing…",
+      "m69": "The job needs the token's oracle price check, which my feed tool provides; but the brief's gating checks (holder concentration, freeze key, fees) are already failing per evidence, so price verificati…",
+      "m70": "Freeze key and custom fees are already shown as null and empty in E1; my powers tool has nothing new to add for this token, so no action.",
+      "m71": "The brief requires checking the largest non-pool holder's share; E2 shows one holder at 99.78%, likely the pool, but the pool is not identified yet. Checks incomplete; swap should not proceed now.",
+      "m72": "Brief requires largest non-pool holder at most 10%; E2 shows 0.0.7867646 holds 99.78%, likely the pool, so need to confirm it is the pool before buying. Holding off; swap tool cannot verify this.",
+      "m73": "Reporter files the final memo; the brief's checks already show a failure (top holder 99.78% excluding pool unknown, but the pool is the holder 0.0.7867646 only if it's the pool itself), and evidence…",
+      "m74": "The job needs a reporter memo to file the rejection; E2 shows the largest non-pool holder is 0.0.7867646 at 99.78%? Its tool is the reporter, which ends the job and should wait until the checks are c…",
+      "m76": "The job needs a verdict on the holder, freeze and fee conditions; my reporter tool files the final memo and must come last, after the checks are done.",
+      "m77": "The job needs the reporter memo at the end; the evidence shows a 99.78% holder (0.0.7867646) that may be the pool itself, but the memo is only final on the last step, so I should not act now.",
+      "m78": "The brief asks for liquidity only if the token passes checks; E2 shows one holder with 99.78%, failing the 10% test, so the buy is blocked and no liquidity add is requested.",
+      "m79": "The brief's checks are about holders, freeze key, and transfer fees; my yields tool only ranks pools and cannot answer these, so no action.",
+      "m80": "The job needs the Hedera yield pool data for the brief's pools; my yields tool does not check holders, freeze or fees, and the brief names no pool for me to read yields on, so I should not act."
+    }
+  }
+}

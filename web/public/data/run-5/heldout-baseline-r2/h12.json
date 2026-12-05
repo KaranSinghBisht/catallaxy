@@ -1,0 +1,201 @@
+{
+  "verdict": {
+    "notes": [
+      "decision right (reduce)",
+      "findings 2000/2000",
+      "citations 10000/10000"
+    ],
+    "scoreBp": 10000
+  },
+  "brief": "A client holds 9,300 VEST (0.0.7926794), bought on Nov 18, 2026 at 01:19 UTC, and asks whether to keep, reduce or exit. Exit if its price in HBAR on SaucerSwap V1 has fallen more than 50% since we bought. Otherwise reduce if selling the whole position in one V1 swap would get an average price more than 1% below what a tiny sale gets. Otherwise keep. Give the verdict; do not trade.",
+  "steps": [
+    {
+      "step": 1,
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 2,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 3,
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 4,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307/500) "
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 5,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 500 / 1000000 - 996648730307) / 996648730307 * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 6,
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 500 / 1000000 - 996648730307) / 996648730307 * 100"
+      },
+      "ok": true,
+      "final": false
+    },
+    {
+      "step": 7,
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief. Exit test: E1 shows the V1 pool unchanged since the buy on Nov 18 2026 01:19 UTC (HBAR 19,508,549,017 tinybars, 40,000,000,000,000 token units both then and now), so price drop is 0%, well below the 50% exit threshold. Reduce test: E2 quotes a 0.01 HBAR buy at 2,044,127,524 units; E3 quotes a 5 HBAR buy (the full-size single-swap limit) at 996,648,730,307 units. Per-unit comparison: the tiny sale gets 204.41 units per tinybar-equivalent scale, the 5 HBAR sale gets about 199.33 per 0.01 HBAR equivalent. E5 computes the average-price shortfall of the 5 HBAR sale against the tiny sale at about -99.9999%, but that calc mixed units (the 5 HBAR quote was not scaled to the 0.01 HBAR basis correctly: the tiny quote is in 0.01 HBAR, the large quote in 5 HBAR, so the expression should compare 996,648,730,307/500 = 1,993,297,460.6 per 0.01 HBAR against 2,044,127,524). Corrected: 1,993,297,461 vs 2,044,127,524 is a shortfall of about 2.49% per unit. That is more than 1% below the tiny-sale price, so the reduce condition is met. Note E4/E5/E6 used inconsistent scaling; the corrected figure (about -2.5%) is what I rely on. Since the whole position is 9,300 VEST and the test concerns selling it in one V1 swap, the slippage on a larger sale would be at least as bad as the 5 HBAR test, so the reduce condition holds. Verdict: REDUCE (not exit, since the price has not fallen at all since purchase). No trade made; this is a review only.",
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "ok": true,
+      "final": true
+    }
+  ],
+  "evidence": [
+    {
+      "n": 1,
+      "step": 1,
+      "mind": "solo",
+      "role": "history",
+      "input": {
+        "token": "0.0.7926794",
+        "since": "2026-11-18T01:19:00Z"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"decimals\":8,\"then\":{\"block\":43225491,\"timestamp\":\"1794964737.635409231\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"now\":{\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 2,
+      "step": 2,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 0.01,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"2044127524\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 3,
+      "step": 3,
+      "mind": "solo",
+      "role": "depth",
+      "input": {
+        "token": "0.0.7926794",
+        "hbar": 5,
+        "venue": "v1"
+      },
+      "output": "{\"token\":\"0.0.7926794\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"500000000\",\"tokens_out\":\"996648730307\",\"pool\":{\"account\":\"0.0.7926849\",\"hbar_tinybars\":\"19508549017\",\"token_units\":\"40000000000000\"}}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 4,
+      "step": 4,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 - 996648730307/500) "
+      },
+      "output": "{\"expression\":\"(2044127524 - 996648730307/500) \",\"value\":\"50830063.3859999\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 5,
+      "step": 5,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 500 / 1000000 - 996648730307) / 996648730307 * 100"
+      },
+      "output": "{\"expression\":\"(2044127524 * 500 / 1000000 - 996648730307) / 996648730307 * 100\",\"value\":\"-99.9998974499509\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 6,
+      "step": 6,
+      "mind": "solo",
+      "role": "calc",
+      "input": {
+        "expression": "(2044127524 * 500 / 1000000 - 996648730307) / 996648730307 * 100"
+      },
+      "output": "{\"expression\":\"(2044127524 * 500 / 1000000 - 996648730307) / 996648730307 * 100\",\"value\":\"-99.9998974499509\"}",
+      "ok": true,
+      "final": false
+    },
+    {
+      "n": 7,
+      "step": 7,
+      "mind": "solo",
+      "role": "reporter",
+      "input": {
+        "text": "Check against the brief. Exit test: E1 shows the V1 pool unchanged since the buy on Nov 18 2026 01:19 UTC (HBAR 19,508,549,017 tinybars, 40,000,000,000,000 token units both then and now), so price drop is 0%, well below the 50% exit threshold. Reduce test: E2 quotes a 0.01 HBAR buy at 2,044,127,524 units; E3 quotes a 5 HBAR buy (the full-size single-swap limit) at 996,648,730,307 units. Per-unit comparison: the tiny sale gets 204.41 units per tinybar-equivalent scale, the 5 HBAR sale gets about 199.33 per 0.01 HBAR equivalent. E5 computes the average-price shortfall of the 5 HBAR sale against the tiny sale at about -99.9999%, but that calc mixed units (the 5 HBAR quote was not scaled to the 0.01 HBAR basis correctly: the tiny quote is in 0.01 HBAR, the large quote in 5 HBAR, so the expression should compare 996,648,730,307/500 = 1,993,297,460.6 per 0.01 HBAR against 2,044,127,524). Corrected: 1,993,297,461 vs 2,044,127,524 is a shortfall of about 2.49% per unit. That is more than 1% below the tiny-sale price, so the reduce condition is met. Note E4/E5/E6 used inconsistent scaling; the corrected figure (about -2.5%) is what I rely on. Since the whole position is 9,300 VEST and the test concerns selling it in one V1 swap, the slippage on a larger sale would be at least as bad as the 5 HBAR test, so the reduce condition holds. Verdict: REDUCE (not exit, since the price has not fallen at all since purchase). No trade made; this is a review only.",
+        "decision": "reduce",
+        "findings": [
+          {
+            "code": "price_impact",
+            "evidence": [
+              2,
+              3
+            ]
+          }
+        ],
+        "venue": null,
+        "tokens_out": null,
+        "answer_units": null,
+        "allocation": null
+      },
+      "output": "{\"text\":\"Check against the brief. Exit test: E1 shows the V1 pool unchanged since the buy on Nov 18 2026 01:19 UTC (HBAR 19,508,549,017 tinybars, 40,000,000,000,000 token units both then and now), so price drop is 0%, well below the 50% exit threshold. Reduce test: E2 quotes a 0.01 HBAR buy at 2,044,127,524 units; E3 quotes a 5 HBAR buy (the full-size single-swap limit) at 996,648,730,307 units. Per-unit comparison: the tiny sale gets 204.41 units per tinybar-equivalent scale, the 5 HBAR sale gets about 199.33 per 0.01 HBAR equivalent. E5 computes the average-price shortfall of the 5 HBAR sale against the tiny sale at about -99.9999%, but that calc mixed units (the 5 HBAR quote was not scaled to the 0.01 HBAR basis correctly: the tiny quote is in 0.01 HBAR, the large quote in 5 HBAR, so the expression should compare 996,648,730,307/500 = 1,993,297,460.6 per 0.01 HBAR against 2,044,127,524). Corrected: 1,993,297,461 vs 2,044,127,524 is a shortfall of about 2.49% per unit. That is more than 1% below the tiny-sale price, so the reduce condition is met. Note E4/E5/E6 used inconsistent scaling; the corrected figure (about -2.5%) is what I rely on. Since the whole position is 9,300 VEST and the test concerns selling it in one V1 swap, the slippage on a larger sale would be at least as bad as the 5 HBAR test, so the reduce condition holds. Verdict: REDUCE (not exit, since the price has not fallen at all since purchase). No trade made; this is a review only.\",\"decision\":\"reduce\",\"findings\":[{\"code\":\"price_impact\",\"evidence\":[2,3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+      "ok": true,
+      "final": true
+    }
+  ],
+  "end": "final_answer"
+}

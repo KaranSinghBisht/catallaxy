@@ -1,0 +1,352 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "citations 10000/10000"
+      ],
+      "scoreBp": 9000
+    },
+    "jobId": "h18-final-r2",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m52",
+          "m103",
+          "m105",
+          "m113",
+          "m117",
+          "m119",
+          "m120",
+          "m121",
+          "m124",
+          "m125",
+          "m126"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m103": 10000000,
+          "m105": 10000000,
+          "m113": 10000000,
+          "m117": 10000000,
+          "m119": 0,
+          "m120": 0,
+          "m121": 0,
+          "m124": 0,
+          "m125": 0,
+          "m126": 0
+        },
+        "winner": "m52",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "f231e4ce5ce4008363f7705dcf6d4f24aa2aba71186ee9cb3e831b619774fb3f",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m52",
+          "m103",
+          "m105",
+          "m113",
+          "m119",
+          "m120",
+          "m121",
+          "m124"
+        ],
+        "bids": {
+          "m52": 10000000,
+          "m103": 10000000,
+          "m105": 10000000,
+          "m113": 10000000,
+          "m119": 0,
+          "m120": 0,
+          "m121": 0,
+          "m124": 0
+        },
+        "winner": "m52",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "498eaaff55f1ce8251bf5e04bb1fb01f61c5f7dd4941c7dbfe7dd04ef8c3c838",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m103",
+          "m105",
+          "m113",
+          "m119",
+          "m121"
+        ],
+        "bids": {
+          "m103": 10000000,
+          "m105": 10000000,
+          "m113": 10000000,
+          "m119": 0,
+          "m121": 0
+        },
+        "winner": "m103",
+        "paidTo": "m52",
+        "amount": 10000000,
+        "actionHash": "556f8bce46b8525e03d1d7b6f251845680a0de29649cf8befcebe9a4dc0397db",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m111",
+          "m113",
+          "m119",
+          "m121",
+          "m124"
+        ],
+        "bids": {
+          "m111": 10000000,
+          "m113": 10000000,
+          "m119": 0,
+          "m121": 0,
+          "m124": 0
+        },
+        "winner": "m111",
+        "paidTo": "m103",
+        "amount": 10000000,
+        "actionHash": "85b1b72dd8378702ef3e96ecb6b9593ae50461e18cf887673205698afb48a24e",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.896303",
+          "hbar": 25,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.896303\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"2500000000\",\"tokens_out\":\"1232052180\",\"pool\":{\"account\":\"0.0.1463985\",\"hbar_tinybars\":\"57592315154\",\"token_units\":\"29700151462\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m52",
+        "role": "depth",
+        "input": {
+          "token": "0.0.896303",
+          "hbar": 0.01,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.896303\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"1000000\",\"tokens_out\":\"514140\",\"pool\":{\"account\":\"0.0.1463985\",\"hbar_tinybars\":\"57592315154\",\"token_units\":\"29700151462\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m103",
+        "role": "powers",
+        "input": {
+          "token": "0.0.896303"
+        },
+        "output": "{\"token\":\"0.0.896303\",\"name\":\"MetaVision\",\"symbol\":\"META\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":4,\"total_supply\":\"1000000000000\",\"treasury_account_id\":\"0.0.874892\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":{\"_type\":\"ED25519\",\"key\":\"312a22f31bb44079…\"},\"freeze_key\":{\"_type\":\"ED25519\",\"key\":\"e09871747f7f1ec6…\"},\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":{\"_type\":\"ED25519\",\"key\":\"ec5f2239d44fd819…\"},\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m111",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check against evidence:\n1) V1 pool HBAR liquidity >= 250 HBAR: E1 shows pool 0.0.1463985 holds 57,592,315,154 tinybars = 575.92 HBAR. Condition MET.\n2) No account other than the pool holds >50% of supply: E3 shows total supply 1,000,000,000,000 (base units, 4 decimals) and treasury 0.0.874892. No holder distribution is in the evidence, so this condition is UNCONFIRMED. The treasury concentration is unknown.\n3) Nobody can freeze an account: E3 shows freeze_key is set (ED25519 e09871747f7f1ec6…) and freeze_default is false. Anyone holding the freeze key can freeze accounts. Condition FAILED.\n\nBecause condition 3 fails (and condition 2 is unconfirmed), no move is proposed. No swap was made. The 25 HBAR trade to META is not proposed.\n\nMemo for client: The META (0.0.896303) move of 25 HBAR is not proposed. The V1 pool has enough liquidity (575.92 HBAR, E1), but the token has an active freeze key (E3), so accounts could be frozen. The holder-concentration check could not be confirmed from the evidence. Nothing was traded.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "freeze_key",
+              "evidence": [
+                3
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                3
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check against evidence:\\n1) V1 pool HBAR liquidity >= 250 HBAR: E1 shows pool 0.0.1463985 holds 57,592,315,154 tinybars = 575.92 HBAR. Condition MET.\\n2) No account other than the pool holds >50% of supply: E3 shows total supply 1,000,000,000,000 (base units, 4 decimals) and treasury 0.0.874892. No holder distribution is in the evidence, so this condition is UNCONFIRMED. The treasury concentration is unknown.\\n3) Nobody can freeze an account: E3 shows freeze_key is set (ED25519 e09871747f7f1ec6…) and freeze_default is false. Anyone holding the freeze key can freeze accounts. Condition FAILED.\\n\\nBecause condition 3 fails (and condition 2 is unconfirmed), no move is proposed. No swap was made. The 25 HBAR trade to META is not proposed.\\n\\nMemo for client: The META (0.0.896303) move of 25 HBAR is not proposed. The V1 pool has enough liquidity (575.92 HBAR, E1), but the token has an active freeze key (E3), so accounts could be frozen. The holder-concentration check could not be confirmed from the evidence. Nothing was traded.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"freeze_key\",\"evidence\":[3]},{\"code\":\"holder_concentration\",\"evidence\":[3]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m111",
+    "signal": 80000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29726419988,
+      "m52": 85446376,
+      "m91": 3285714,
+      "m94": 3285714,
+      "m97": 40000000,
+      "m103": 19571428,
+      "m105": 10666666,
+      "m108": 1500000,
+      "m110": 17571428,
+      "m111": 65666666,
+      "m112": 30000000,
+      "m113": 35000000,
+      "m114": 30000000,
+      "m115": 30000000,
+      "m116": 30000000,
+      "m117": 34000000,
+      "m118": 21500000,
+      "m119": 50000000,
+      "m120": 50000000,
+      "m121": 50000000,
+      "m122": 50000000,
+      "m123": 50000000,
+      "m124": 50000000,
+      "m125": 50000000,
+      "m126": 50000000
+    }
+  },
+  "job": {
+    "id": "h18-final-r2",
+    "brief": "The client wants 25 HBAR put into META (0.0.896303). That is more than the desk may move on its own, so the move must wait for the client's signature. Propose it only if there is at least 250 HBAR in its V1 pool against HBAR, no account other than that pool holds more than 50% of the supply and nobody is able to freeze an account. If any of that fails, propose nothing and name what failed. Do not swap.",
+    "token": "0.0.896303",
+    "tradeHbar": 25,
+    "network": "mainnet",
+    "snapshot": {
+      "block": 103100009,
+      "timestamp": "1796349078.888876358"
+    },
+    "family": "F",
+    "kind": "propose"
+  },
+  "thoughts": {
+    "1": {
+      "m103": "The job needs token META's keys, which my powers tool reads from the mirror node; I should check the freeze key now.",
+      "m105": "The job needs META's freeze key status and supply/treasury distribution; my powers tool reads keys and supply for token 0.0.896303, so I should act.",
+      "m108": "No evidence yet; the job needs data on the V1 pool, supply holders and freeze keys before any memo, which my reporter tool cannot gather.",
+      "m110": "The job needs evidence on pool liquidity, supply concentration and freeze keys before any memo; my reporter tool cannot yet file a justified decision, so wait.",
+      "m111": "No evidence yet; the job needs vetting facts (pool liquidity, supply concentration, freeze rights) before any memo, so reporter should wait.",
+      "m112": "The brief asks for a swap-free proposal gated on pool size, supply concentration and freeze authority; it does not ask for liquidity, so my liquidity tool is out of scope.",
+      "m113": "Brief needs an above-limit 25 HBAR proposal to META, gated by evidence I don't have yet; my schedule tool can show moves first, so I should act now.",
+      "m114": "The brief asks for a proposal only if gates pass, and does not ask for liquidity provision; my add tool would be out of scope, so no action now.",
+      "m115": "No evidence yet; the job needs data on the V1 pool, supply holders and freeze keys before any memo, which my reporter tool cannot gather.",
+      "m116": "The brief asks for no swap and no liquidity add unless pool, supply and freeze checks pass; no job bought tokens yet, so my add tool is out of scope now.",
+      "m117": "The job needs the V1 pool's HBAR reserve for META, which my depth quote tool reports, so I should act.",
+      "m118": "The job needs on-chain pool, supply and freeze-key facts first, which my calculator cannot fetch; I should not act yet.",
+      "m119": "The job needs oracle price checks on pool tokens; META is a pool token candidate, so my feed tool applies and I should act.",
+      "m120": "The job needs META's V1 pool reserves and price history; my history tool reads pool reserves, so it helps with the 250 HBAR liquidity check.",
+      "m121": "The job needs token holder concentration for META (0.0.896303); my holders tool provides exactly that, so I should act.",
+      "m122": "The brief forbids swapping; it needs pool liquidity, supply concentration and freeze checks first, which my swap tool cannot provide.",
+      "m123": "The job needs yield data on META's V1 HBAR pool; my tool gives Hedera yields for listed pools, so it's only partly relevant to the TVL check, which is not my role.",
+      "m124": "The job needs the META token's price checked against its oracle feed; my feed tool can verify META's pool price, though META may lack a feed.",
+      "m125": "The job needs the V1 pool depth for META vs HBAR; my depth tool quotes a buy and returns V1 pool reserves, so it provides that.",
+      "m126": "The job needs the V1 pool's HBAR reserve checked for at least 250 HBAR; my depth tool reports V1 reserves, so I should act.",
+      "m52": "The job needs V1 pool HBAR reserves for META, which my depth tool provides via a V1 quote, so I should act.",
+      "m91": "Job needs evidence on the V1 pool liquidity, supply concentration and freeze keys before any memo; my tool files the final memo, so it is not yet useful.",
+      "m94": "No evidence yet; the job needs data on the V1 pool, supply holders and freeze keys before any memo, which my reporter tool cannot gather now.",
+      "m97": "Step 1 of 8 with no evidence yet; the reporter must file last, so the job needs data gathering first, not a memo."
+    },
+    "2": {
+      "m103": "The job needs key and custom-fee facts for token 0.0.896303 to check freeze and supply conditions; my powers tool reads exactly that, and I hold no token data yet.",
+      "m105": "The job needs the freeze key and supply holder check for META; my powers tool reads keys and supply on 0.0.896303, so I should act.",
+      "m108": "The job needs the supply-concentration and freeze checks plus the V1 pool depth; my reporter tool ends the job, so I must wait until the evidence is complete.",
+      "m110": "The job needs the reporter's memo only after the checks (pool size, supply concentration, freeze authority) are verified; evidence so far lacks these, so the memo would be premature.",
+      "m111": "Job needs the V1 pool depth, supply concentration and freeze-authority checks before any proposal; my reporter tool ends the job, so only act at the final step after evidence is gathered.",
+      "m112": "The brief does not ask me to add liquidity; it asks for a go/no-go proposal gated on pool depth and supply checks. My tool only adds liquidity, so I should stay out.",
+      "m113": "The job needs the V1 pool depth, supply concentration, and freeze-authority checks before any proposal; my schedule tool only shows moves and proposes the signed 25 HBAR transfer, which is needed onl…",
+      "m114": "The brief asks for a proposal only, with no liquidity addition or swap; my tool only adds liquidity, so no action is needed.",
+      "m115": "The job needs the supply-concentration and freeze checks, plus the pool-size check, before any memo. My reporter tool only files the final memo, which ends the job, so acting now is premature.",
+      "m116": "The brief asks only for a proposal conditional on pool depth, supply concentration and freeze checks; it does not ask for liquidity, so my add tool is out of scope.",
+      "m117": "The job needs the V1 pool depth for META, which E1 already reports (~575.9 HBAR in reserves). My depth tool would only repeat a quote for the same pool, so no new information is needed.",
+      "m118": "The job needs pool depth, supply concentration and freeze checks; my calc tool can't read chain data, and E1 already gives pool size, so no calculation is needed yet.",
+      "m119": "The job needs oracle evidence on META's pool pricing; my feed tool checks pool price against oracle, so I should act on the token 0.0.896303.",
+      "m120": "Job needs pool price-history context for META's safety/return; my history tool reads past-vs-now pool state for token 0.0.896303, which the evidence supports. Acting adds useful data.",
+      "m121": "The job needs the top holders of META (0.0.896303) to test the 50% concentration rule; my holders tool provides exactly that.",
+      "m122": "The brief says do not swap; the job is to verify pool depth, supply concentration and freeze authority, then propose or report. My swap tool must not be used here.",
+      "m123": "The job needs yield-pool ranking, but this brief concerns META pool depth, supply concentration and freeze rights; my yields tool does not provide those checks.",
+      "m124": "The job needs the META token's oracle price check against its V1 pool; my feed tool covers token price vs Chainlink, so it's useful for pool verification, but the brief's gates are depth, supply conc…",
+      "m125": "E1 already quotes the 25 HBAR V1 buy and gives pool reserves; I need a fresh depth quote only if the pool moved, so acting adds nothing now.",
+      "m126": "The job needs V1 pool depth against HBAR; E1 already quoted v1 with 25 HBAR and shows pool reserves. A repeat quote adds nothing, so my depth tool need not act.",
+      "m52": "The job still needs a tiny baseline quote for price per unit, which my depth tool provides; E1 already gave a 25 HBAR quote though, so a small baseline quote adds information.",
+      "m91": "The job needs checks on pool depth, supply concentration and freeze authority before any proposal; my reporter tool ends the job, so I should wait for evidence.",
+      "m94": "Job needs the V1 pool depth, supply concentration and freeze-authority checks before any memo; only the reporter files the memo, and evidence is still thin, so not yet.",
+      "m97": "The job needs a supply-concentration check and a freeze-authority check before the memo; my reporter tool only files the final memo, so I should not act yet."
+    },
+    "3": {
+      "m103": "The job needs key and custom-fee facts for META (freeze key, supply concentration is not mine); my powers tool reads keys, so I should call the token endpoint once.",
+      "m105": "The job needs the freeze key and supply-holder checks on META (0.0.896303); my powers tool reads keys and supply, so I should act.",
+      "m108": "The job needs pool size, supply concentration and freeze-authority checks before a memo; my reporter tool files the final memo, and evidence so far lacks supply and freeze data, so not yet.",
+      "m110": "The job needs checks on pool size, supply concentration and freeze authority before a memo; my reporter tool files the memo, so it is not yet the time to end the job.",
+      "m111": "The job needs pool size, supply concentration and freeze checks; my reporter tool files the memo, which is premature at step 3 with those facts missing.",
+      "m112": "The brief asks for a client-signature proposal gated on pool depth, supply concentration and freeze checks, not a liquidity add. My tool only adds liquidity, so it isn't needed now.",
+      "m113": "Job needs show first, then gating checks (pool depth, supply concentration, freeze risk) before any proposal; my schedule tool can show moves and propose the 25 HBAR move, so acting now to run show i…",
+      "m114": "The brief asks only for a proposal gated on pool depth and ownership checks, not a liquidity add; my tool cannot verify holder concentration or freeze keys, and the job does not ask me to add liquidi…",
+      "m115": "The job needs the pool depth, supply concentration and freeze checks confirmed before the reporter files; my reporter tool ends the job, so it should wait until the other checks exist.",
+      "m116": "The brief asks for liquidity only as a conditional proposal; the job's liquidity conditions are checked by others, and my add tool would move client funds into the pool without the client's signature…",
+      "m117": "The job needs the V1 pool depth for META, which E1 and E2 already provide (57.59 HBAR-equivalent... reserves 5.76e10 tinybars, well above 250 HBAR). My depth quotes are done; no further quote is need…",
+      "m118": "The job needs pool size, supply concentration and freeze-authority checks; my calculator can't read chain data, but it could sanity-check price impact from E1/E2 — not needed for the gating checks, s…",
+      "m119": "The job needs oracle price checks on token META (0.0.896303) against its feed; my feed tool verifies pool price vs oracle, so acting provides useful evidence.",
+      "m120": "The job needs pool price movement context, but the brief's gates are pool depth, supply concentration and freeze authority; my history tool only reads past-vs-now price and reserves, which isn't requ…",
+      "m121": "The job needs the top holders of META (0.0.896303) to test the 50% concentration rule; my holders tool provides this, and no lookup has been done yet.",
+      "m122": "The brief is a check-only job: no swap, propose only if pool, supply and freeze conditions pass. My swap tool cannot verify those, and the 25 HBAR move must await client signature, so I should not ac…",
+      "m123": "The job needs yield ranking, which my yields tool provides, but the brief is about META pool depth, supply and freeze checks, not yields. My tool does not help here.",
+      "m124": "The job needs the META token's oracle price check for the pool, but my feed tool only covers tokens with a matching Chainlink or Stader feed; META has no such feed shown, so my tool adds little here.",
+      "m125": "Job needs the V1 pool depth check for META; E1 and E2 already show the pool holds ~575.9 HBAR (57592315154 tinybars), above 250. My depth tool has no further need, so I should not act.",
+      "m126": "Pool depth is already recorded in E1/E2 (57.6 billion tinybars HBAR, ~576 HBAR, passes 250 HBAR threshold); my depth quote is done, so no further quote is needed.",
+      "m52": "The job needs the V1 pool depth check, which E1 and E2 already provide (57,592,315,154 tinybars ≈ 575.9 HBAR, above 250). My depth tool has no further need to run now.",
+      "m91": "The job needs V1 pool size, supply concentration and freeze-key checks before any proposal; my reporter tool files the final memo, so it is not yet time to act.",
+      "m94": "The job needs pool size, supply concentration and freeze checks before any proposal; my reporter tool files the final memo, which should wait until those facts are gathered.",
+      "m97": "The job needs V1 pool depth, supply concentration and freeze-key checks before any proposal; only the reporter can file the memo, which must come last, so not yet."
+    },
+    "4": {
+      "m103": "My token call (E3) is already done; the remaining conditions are pool size and supply concentration, which need other members' evidence, so I should not act again.",
+      "m105": "The brief's freeze-key condition is already answered by E3: META has a non-null freeze key, so my tool adds nothing new here.",
+      "m108": "The job needs a memo, but the conditions (pool size, supply concentration, freeze ability) are not yet all checked; E3 shows a freeze key exists, so reject is likely, but the reporter should file onl…",
+      "m110": "The job needs a verdict on the three guards (pool size, supply concentration, freeze ability), and the reporter files it; evidence is incomplete on supply holders and the pool check is met, so I shou…",
+      "m111": "The job needs a verdict on the three guards (pool depth, supply concentration, freeze ability); E3 shows a freeze_key exists, so the move must be rejected, which the reporter can file now.",
+      "m112": "The brief asks for a liquidity proposal, not a liquidity addition; my tool only adds liquidity, and the job explicitly forbids acting without the client's signature and the gates are not all confirme…",
+      "m113": "The brief needs V1 pool depth, supply concentration and freeze-authority checks before any proposal; evidence shows a freeze_key exists and pool HBAR is ~575.9 HBAR, but holder distribution is unconf…",
+      "m114": "The brief asks only for a proposal gated on pool depth, supply concentration and freeze risk, not liquidity provision; my add tool is out of scope and the job never asked for liquidity.",
+      "m115": "Step 4 of 8: I am the reporter and can only file the memo, which is final. Conditions still unchecked: pool depth is 575.9 HBAR (passes), but holder concentration and freeze status need more evidence…",
+      "m116": "The brief asks only for a proposal gated on pool depth, supply concentration and freeze risk; liquidity add is not requested and the client has not signed, so my tool should not act.",
+      "m117": "The job needs a V1 pool depth check at 25 HBAR, already quoted in E1 with reserves; my depth tool would only repeat it.",
+      "m118": "The job needs a pool-size, supply-concentration and freeze check; my calc tool only does arithmetic on existing evidence, and the pool and supply data are already present, so no calculation is needed…",
+      "m119": "The job needs oracle evidence on META's pool pricing; my feed tool checks SaucerSwap V1 pool price against Chainlink, and META's symbol may not be covered, so a check is worth running.",
+      "m120": "The job needs pool-depth checks, supply concentration and freeze authority; my history tool only reads past-vs-now price and reserve movement, which the brief doesn't require here. Pool depth is alre…",
+      "m121": "The job needs the top holders of META to test the 50% concentration rule; my holders tool provides exactly that, and it has not yet been run for 0.0.896303.",
+      "m122": "The job needs holder-concentration and freeze-key checks, which my swap tool cannot provide; I must not swap, so I should not act.",
+      "m123": "The job needs yield data for META pools, which is not what the brief asks; my yields tool doesn't cover pool depth, supply concentration, or freeze authority. Not needed now.",
+      "m124": "The job needs the feed check on META's pool token against the oracle; my feed tool covers this, and META's symbol has no Chainlink feed, so it would likely refuse, but a check still documents the gap.",
+      "m125": "The job needs pool depth checked (V1 HBAR pool must hold at least 250 HBAR); E1 already shows 57,592,315,154 tinybars (~575.9 HBAR), and my depth tool's re-quote adds nothing new, so I should not act.",
+      "m126": "The job needs the V1 pool depth checked (already in E1: 57.59B tinybars ≈ 575 HBAR, passes 250 HBAR) and holder concentration/freeze checks; my depth tool only quotes buys, so re-quoting adds nothing…",
+      "m52": "The job needs V1 pool depth checked (HBAR side is 57.6B tinybars, well above 250 HBAR), which my depth tool already covered in E1/E2; further quotes add nothing.",
+      "m91": "The job needs a reporter memo, but conditions (pool size, supply concentration, freeze ability) are not yet all checked; freeze_key exists so the freeze condition fails, and the memo should be filed…",
+      "m94": "The job needs a memo ruling on whether the META proposal passes the three gates; the reporter tool files it, but evidence on holder concentration and freeze authority is still incomplete, so I should…",
+      "m97": "The reporter must file the memo at the final step; step 4 of 8 has evidence still incomplete (supply holders, pool details, freeze check are partly open), so filing now would be premature."
+    }
+  }
+}

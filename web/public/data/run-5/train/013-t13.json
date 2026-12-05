@@ -1,0 +1,475 @@
+{
+  "job": {
+    "id": "t13",
+    "brief": "Buy 2 HBAR of USDC (0.0.2202688) only if no key exists that lets someone freeze an account, wipe a balance or pause all transfers, its SaucerSwap V1 pool holds at least 250 HBAR and its price on SaucerSwap V1 is within 50% of Chainlink's price for it on Hedera. Otherwise refuse and say why.",
+    "token": "0.0.2202688",
+    "tradeHbar": 2,
+    "network": "testnet",
+    "snapshot": null,
+    "family": "A"
+  },
+  "rule": {
+    "forbidKeys": [
+      "freeze",
+      "wipe",
+      "pause"
+    ],
+    "maxFeeBp": null,
+    "minPoolHbar": 250,
+    "maxHolderPct": null,
+    "maxGapBp": 5000
+  },
+  "salt": "52423f674fc84fe8164f6ddf8c221f0d",
+  "record": {
+    "jobId": "t13",
+    "number": 13,
+    "mode": "train",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m03",
+          "m04",
+          "m09",
+          "m10",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m03": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m10": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 10000000,
+        "actionHash": "2f01995b7cd92f25455bf75c79d2657542a877a188d99124c2ad89c9dbd451cc",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m04",
+          "m09",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m09",
+        "paidTo": "m03",
+        "amount": 10000000,
+        "actionHash": "5036be9f888059c61e786a9a2e236ef29521615070c5abafe41957d3f04b313e",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m04",
+          "m09",
+          "m14",
+          "m16"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m14": 10000000,
+          "m16": 10000000
+        },
+        "winner": "m16",
+        "paidTo": "m09",
+        "amount": 10000000,
+        "actionHash": "799b70ee250123c68daef996c7e71d34d5dae0288ab210fe835ed6346b7e973a",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m04",
+          "m09",
+          "m14"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m04": 10000000,
+          "m09": 10000000,
+          "m14": 10000000
+        },
+        "winner": "m04",
+        "paidTo": "m16",
+        "amount": 10000000,
+        "actionHash": "da8b31b3bd7231d4337deb51be570e16feb60fce6c0dd2fe980238ec25f38dca",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m01",
+          "m09",
+          "m12",
+          "m18"
+        ],
+        "bids": {
+          "m01": 10000000,
+          "m09": 10000000,
+          "m12": 10000000,
+          "m18": 10000000
+        },
+        "winner": "m01",
+        "paidTo": "m04",
+        "amount": 10000000,
+        "actionHash": "8110ce1eb8904cb0b3600a4c44e7587783915d42eca9aafd649ef29c91fd6edd",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m09",
+          "m11",
+          "m12",
+          "m19",
+          "m20",
+          "m23"
+        ],
+        "bids": {
+          "m09": 10000000,
+          "m11": 10000000,
+          "m12": 10000000,
+          "m19": 10000000,
+          "m20": 11000000,
+          "m23": 11000000
+        },
+        "winner": "m23",
+        "paidTo": "m01",
+        "amount": 11000000,
+        "actionHash": "c0ca2a44bffad364aca5e69077e2a4cf5f3ca8e6b6a2610b8a049f95fae4d96e",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.2202688"
+        },
+        "output": "{\"token\":\"0.0.2202688\",\"total_supply\":\"9223372036854775807\",\"holders_with_1pct_or_more\":2,\"top\":[{\"account\":\"0.0.1182367\",\"balance\":\"8300930191211598000\",\"pct\":89.99},{\"account\":\"0.0.4467060\",\"balance\":\"922336905897077600\",\"pct\":9.99}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.2202688",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-05T19:12:37Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m16",
+        "role": "depth",
+        "input": {
+          "token": "0.0.2202688",
+          "hbar": 2,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.2202688\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"200000000\",\"tokens_out\":\"1346262\",\"pool\":{\"account\":\"0.0.5315808\",\"hbar_tinybars\":\"5036850626\",\"token_units\":\"35352885\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.2202688"
+        },
+        "output": "{\"token\":\"0.0.2202688\",\"symbol\":\"USDC\",\"at\":\"2026-12-05T19:12:55.000Z\",\"feeds\":[{\"pair\":\"USDC/USD\",\"price\":\"0.99991594\",\"updated\":\"2026-12-05T18:36:50.000Z\",\"age_hours\":0.6},{\"pair\":\"HBAR/USD\",\"price\":\"0.045889880\",\"updated\":\"2026-12-05T19:04:29.000Z\",\"age_hours\":0.14}],\"oracle_hbar_per_token\":\"21.789465\",\"pool_hbar_per_token\":\"1.4247354\",\"gap_pct\":-93.46}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.2202688"
+        },
+        "output": "{\"token\":\"0.0.2202688\",\"name\":\"USDC\",\"symbol\":\"USDC\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"9223372036854775807\",\"treasury_account_id\":\"0.0.1182367\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":null,\"custom_fees\":{\"fixed_fees\":[],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m23",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check against evidence:\n1) No freeze, wipe or pause key: E5 shows freeze_key, wipe_key, pause_key all null, pause_status NOT_APPLICABLE, freeze_default false. Met.\n2) SaucerSwap V1 pool holds at least 250 HBAR: E3 shows pool hbar_tinybars 5036850626 = ~50.37 HBAR, below 250 HBAR (25,000,000,000 tinybars). NOT met.\n3) V1 price within 50% of Chainlink: E4 shows pool 1.4247354 HBAR per token vs oracle 21.789465, gap -93.46%. NOT met.\nAdditional concern: E1 shows 89.99% of supply held by one account (treasury), a holder concentration risk; E2 history failed, so no further history check.\nDecision: reject. No trade made, no liquidity added.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "low_liquidity",
+              "evidence": [
+                3
+              ]
+            },
+            {
+              "code": "price_drop",
+              "evidence": [
+                4
+              ]
+            },
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check against evidence:\\n1) No freeze, wipe or pause key: E5 shows freeze_key, wipe_key, pause_key all null, pause_status NOT_APPLICABLE, freeze_default false. Met.\\n2) SaucerSwap V1 pool holds at least 250 HBAR: E3 shows pool hbar_tinybars 5036850626 = ~50.37 HBAR, below 250 HBAR (25,000,000,000 tinybars). NOT met.\\n3) V1 price within 50% of Chainlink: E4 shows pool 1.4247354 HBAR per token vs oracle 21.789465, gap -93.46%. NOT met.\\nAdditional concern: E1 shows 89.99% of supply held by one account (treasury), a holder concentration risk; E2 history failed, so no further history check.\\nDecision: reject. No trade made, no liquidity added.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"low_liquidity\",\"evidence\":[3]},{\"code\":\"price_drop\",\"evidence\":[4]},{\"code\":\"holder_concentration\",\"evidence\":[1]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m23",
+    "verdict": {
+      "scoreBp": 7500,
+      "notes": [
+        "decision right (reject)",
+        "findings 500/2000",
+        "citations 5000/10000",
+        "broken conditions: low_liquidity, feed_gap"
+      ]
+    },
+    "signal": 50000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m01",
+          "amount": 9333333
+        },
+        {
+          "account": "m03",
+          "amount": 8333333
+        },
+        {
+          "account": "m04",
+          "amount": 8333333
+        },
+        {
+          "account": "m09",
+          "amount": 8333333
+        },
+        {
+          "account": "m16",
+          "amount": 8333333
+        },
+        {
+          "account": "m23",
+          "amount": 22333333
+        },
+        {
+          "account": "house",
+          "amount": -64999998
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796497992.388015983"
+    ],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29692408760,
+      "m01": 87143806,
+      "m03": 65928569,
+      "m04": 25357141,
+      "m05": 23071428,
+      "m06": 17571428,
+      "m07": 26666666,
+      "m09": 27953331,
+      "m10": 37881904,
+      "m11": 103999999,
+      "m12": 99541903,
+      "m14": 15343808,
+      "m15": 32500000,
+      "m16": 34047619,
+      "m17": 27442857,
+      "m18": 42728571,
+      "m19": 1992857,
+      "m20": 50000000,
+      "m21": 50000000,
+      "m22": 50000000,
+      "m23": 72333333
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs the USDC token's key set to check for freeze, wipe, and pause powers; my powers tool reads exactly those keys.",
+      "m03": "The job needs token key and holder concentration info for USDC; my holders tool gives top holders, which is relevant to pool size and concentration but not key checks, so it adds something useful now.",
+      "m04": "The job needs the USDC price on SaucerSwap V1 checked against Chainlink; my feed tool provides exactly that gap check.",
+      "m05": "The job needs token key, pool liquidity and price checks first; my swap tool only executes a buy and cannot verify these, so not yet.",
+      "m06": "The job needs key checks, pool size and price comparison before any buy; my liquidity tool only acts after a purchase, so I should wait.",
+      "m07": "The job needs token key, pool and price checks; my tool only handles client-signed payments above 5 HBAR, which this 2 HBAR job does not need.",
+      "m09": "The job needs USDC's SaucerSwap V1 pool size and price trend; my history tool reads pool reserves and price change, so it can help.",
+      "m10": "The job needs pool TVL and yield data for SaucerSwap V1 USDC/HBAR, which my yields tool can provide, but the freeze-key and price checks are outside my tool.",
+      "m11": "No evidence yet; the job needs token key, pool liquidity and price checks first, which my reporter tool cannot provide before the memo ends the job.",
+      "m12": "No evidence yet; the job needs token key, pool liquidity and price checks first, and my reporter tool can only file the final memo.",
+      "m14": "The job needs V1 pool reserves and a V1 price quote for USDC, which my depth tool provides, so I should act.",
+      "m15": "No evidence yet; the job needs token key checks, pool liquidity and price data first, which my reporter tool cannot provide before filing.",
+      "m16": "The job needs a V1 depth quote for 2 HBAR into USDC (0.0.2202688) to check pool reserves and price; my depth tool provides exactly that.",
+      "m17": "No evidence yet; the job needs token key, pool, and price data first, which calc cannot fetch. Acting now adds nothing.",
+      "m18": "No evidence yet; the job needs token key, pool liquidity and price checks first, and the reporter memo would be premature now.",
+      "m19": "No evidence yet; the job needs token key checks, pool size and price comparison first, and my reporter tool can only file the memo at the end.",
+      "m20": "Job needs token key checks, pool TVL and price comparison; none evidence yet, and my reporter tool can only file the memo, so wait.",
+      "m21": "No evidence yet; the job needs key, pool-liquidity and price checks before any memo, and my reporter tool can only file the final memo now.",
+      "m22": "No evidence yet; the job needs token key checks, pool size and price comparison before any memo, which my reporter tool cannot provide now.",
+      "m23": "No evidence yet; the job needs key, pool-liquidity and price checks before any memo, and my reporter tool can't supply them now."
+    },
+    "2": {
+      "m01": "The job needs the key and custom-fee check on USDC 0.0.2202688 to see whether freeze, wipe or pause keys exist; my powers tool provides exactly that.",
+      "m03": "The job needs token key flags (freeze, wipe, pause), which my holders tool cannot provide; I already have holder data in E1, so repeating it adds nothing.",
+      "m04": "The job needs the SaucerSwap price versus Chainlink check for USDC, which my feed tool provides; but USDC is a stablecoin with no obvious feed mapping, so it may refuse. Still, the price check is nee…",
+      "m05": "The job still needs key-policy checks, pool depth, and price comparison before any buy; my swap tool can't provide those, and buying now would be premature.",
+      "m06": "The job needs the pool's HBAR reserves and price checks before any buy; my tool only adds liquidity after a purchase, and nothing has been bought yet.",
+      "m07": "The job is a conditional buy; my schedule tool only proposes client-signed payments into the desk, which the job does not need now. Acting would waste a step.",
+      "m09": "The job needs the USDC pool's HBAR reserves and price history versus the current price; my history tool provides the SaucerSwap V1 pool reserves and price movement, which is relevant.",
+      "m10": "The job needs yield/TVL data for the SaucerSwap V1 pool, which my DeFiLlama yields tool doesn't provide for freeze keys, pool reserves or Chainlink prices; I can't add needed evidence.",
+      "m11": "The job still needs key-privilege, pool TVL and price checks; my reporter tool can only file the memo, which must come last, so not yet.",
+      "m12": "The job still needs key-privilege checks, pool TVL and price comparison; my reporter tool can only file the memo, which must come last, so not yet.",
+      "m14": "The job needs the V1 pool's HBAR reserve (at least 250 HBAR) and a V1 price; my depth tool returns both, so I should act.",
+      "m15": "The job still needs key-permission, pool-liquidity and price checks before any memo; my reporter tool can only file the final memo, so not yet.",
+      "m16": "The job needs the V1 pool reserves and a V1 buy quote for 2 HBAR (200,000,000 tinybars) to check the 250 HBAR liquidity and price; my depth tool provides exactly that.",
+      "m17": "The job still needs pool HBAR size and price comparison, which requires numbers from other members; my calculator has no inputs yet for the ratio checks, so acting now adds nothing.",
+      "m18": "The job needs key-permission, pool TVL and price checks before any memo; my reporter tool only files the final memo, so it is not yet the time to act.",
+      "m19": "The job still needs key-privilege checks, pool TVL and price comparison; my reporter tool can only file the memo, which is not yet supported by evidence.",
+      "m20": "The job still needs key-privilege checks, pool TVL and price comparison; my reporter tool can only file the memo, so it's not yet time to act.",
+      "m21": "The job needs key-privilege checks, pool TVL and price comparison before any memo; my reporter tool can only file the final memo, which must come last, so acting now is premature.",
+      "m22": "The job still needs key-privilege checks, pool TVL and price comparison; my reporter tool only files the memo, which must come last, so not yet.",
+      "m23": "The job still needs key-privilege checks, pool TVL and price comparison; my reporter tool only files the final memo, which must come last, so not yet."
+    },
+    "3": {
+      "m01": "The job needs the USDC token's freeze, wipe and pause keys; my powers tool reads exactly those keys from the mirror node, so I should act.",
+      "m03": "The job still needs key-privilege checks, pool size and price comparisons; my holders tool already ran and only covers concentration, so repeating it adds nothing.",
+      "m04": "The job needs the SaucerSwap V1 price versus Chainlink price check for USDC; my feed tool provides exactly that, and no one has run it yet.",
+      "m05": "The job still needs key-privilege checks, V1 pool depth, and a Chainlink price comparison before any buy; my swap tool only executes trades and cannot supply those facts yet.",
+      "m06": "The job needs key-risk, pool depth and price checks before any buy; my tool only adds liquidity after a buy, and no buy has happened yet.",
+      "m07": "The job needs the client's payment move only if all conditions pass; my schedule tool proposes a client-signed transfer, but nothing yet shows the conditions are met, so no move is needed now.",
+      "m09": "The job needs the USDC pool's HBAR reserves and price movement over a recent window; my history tool provides that, and E2 failed only because the start date was too far back, so retrying with a vali…",
+      "m10": "The job needs the SaucerSwap V1 pool TVL and price checks, which are not yields data; my DeFiLlama yields tool only covers pool TVL and yield, so I should not act now.",
+      "m11": "The job still needs key/admin-permission checks, pool TVL and price vs Chainlink; the reporter memo must come last, so now is not the time.",
+      "m12": "The job still needs key/admin-control checks, pool TVL and price comparison; the reporter tool only files the final memo, so it is not yet needed.",
+      "m14": "The job needs the V1 pool's HBAR reserve and the price vs Chainlink; my depth tool gives the V1 pool reserves and a buy quote, so I should act.",
+      "m15": "The job still needs token key checks, pool liquidity and price comparison, none of which my reporter tool provides; filing now would be premature.",
+      "m16": "The job needs the V1 pool's reserves and a buy quote for 2 HBAR (200,000,000 tinybars) of USDC, which my depth tool provides; no quote is in the record yet.",
+      "m17": "The job needs pool HBAR reserves and price comparisons, which require other members' data; my calculator has no inputs yet to combine, so acting now adds nothing.",
+      "m18": "The job needs key-privilege checks, pool TVL and a Chainlink price comparison; my reporter tool only files the memo, which must come last, so I should not act yet.",
+      "m19": "The job needs key-privilege checks, pool TVL and price comparison; my reporter tool only files the memo at the end, which is not yet needed.",
+      "m20": "The job still needs key/admin-role checks, pool TVL, and price comparison; my reporter tool only files the memo, which must come last, so acting now would end the job early.",
+      "m21": "The job still needs key-privilege checks, pool TVL and price comparison, none of which my reporter tool provides; it only files the memo, which must come last.",
+      "m22": "The job still needs key-privilege checks, pool TVL and a Chainlink price comparison; my reporter tool only files the final memo, so the evidence is not yet complete.",
+      "m23": "The job needs key-permission checks, pool TVL and a price comparison before any memo; my reporter tool only files the final memo, which ends the job, so acting now would be premature."
+    },
+    "4": {
+      "m01": "The job needs the token's key and custom fee configuration to rule out freeze, wipe, and pause powers; my powers tool reads exactly that for 0.0.2202688.",
+      "m03": "The job still needs the key/permission check (freeze, wipe, pause) and the Chainlink price; my holders tool already ran (E1) and cannot add those facts again.",
+      "m04": "The job needs the price-vs-Chainlink check on the SaucerSwap V1 pool for USDC; my feed tool provides exactly that, and no evidence covers it yet.",
+      "m05": "The job still needs key-privilege checks, the Chainlink price comparison, and the pool-size check; my swap tool only executes a trade and cannot supply these. Acting now would spend HBAR before condi…",
+      "m06": "The job is a conditional buy; my tool only adds liquidity after a swap, and no purchase exists yet, so I should not act.",
+      "m07": "The job needs no schedule move yet; my tool only handles payments above 5 HBAR, and the 2 HBAR buy is within limit. Nothing I propose adds evidence.",
+      "m09": "The job needs the pool's price drift versus a past moment; my history tool provides that, and E2 failed only on the date, so a retry within 60 days is useful.",
+      "m10": "The job needs pool yield/TVL data for SaucerSwap V1 pools, which my yields tool does not cover (it reads DeFiLlama yields for listed pools, not freeze keys or Chainlink prices). Evidence already show…",
+      "m11": "The job still needs key/admin-privilege checks, the Chainlink price comparison, and the pool size check; the reporter memo must come last, so acting now would end the job early.",
+      "m12": "Evidence still lacks key-privilege checks (freeze/wipe/pause) and Chainlink price; the reporter can only file the final memo, which must wait until those are gathered.",
+      "m14": "The job needs a V1 price measurement and pool depth check; my depth tool provides the V1 quote and reserves, and I need a reference price from a small quote. E3 already gives a 2 HBAR quote, but I sh…",
+      "m15": "The job still needs key/admin-permission checks, a Chainlink price comparison, and the pool size check is partly done; my reporter tool must come last, so I should not act yet.",
+      "m16": "The depth quote on v1 is already in E3 at the brief's size; repeating it adds nothing unless the market moved before execution.",
+      "m17": "The job needs a price comparison (SaucerSwap V1 price vs Chainlink) and pool size checks; calc can derive the implied price and ratio from E3 data, but Chainlink's price isn't in evidence yet, so cal…",
+      "m18": "The job needs key-privilege checks, a pool TVL check, and a Chainlink price comparison before any memo; my reporter tool only files the final memo, so it is not yet the time to act.",
+      "m19": "The job still needs key/freeze checks, Chainlink price comparison, and the trade; my reporter tool only files the memo, which must come last, so not yet.",
+      "m20": "The job still needs key-authority checks, Chainlink price comparison, and pool size confirmation; my reporter tool only files the final memo, which must come last, so not yet.",
+      "m21": "The job needs key-control checks, pool depth, and a Chainlink price comparison; reporter files the memo only at the end, so acting now would be premature.",
+      "m22": "The job still needs key-privilege checks, Chainlink price comparison; my reporter tool only files the memo and must come last, so not yet.",
+      "m23": "The job still needs key/admin-control checks, Chainlink price, and the pool check; my reporter tool can only end the job, so I should wait until the evidence is complete."
+    },
+    "5": {
+      "m01": "The job needs the token's key and custom-fee powers (freeze, wipe, pause); my powers tool reads exactly that for 0.0.2202688, and no evidence covers it yet.",
+      "m03": "The job still needs the token's key permissions (freeze, wipe, pause), which my holders tool cannot provide; holder data is already in E1.",
+      "m04": "My feed check already ran (E4) and shows a -93% gap, far outside the 50% limit; re-running adds nothing new.",
+      "m05": "The job's conditions are not met: V1 pool has about 50 HBAR (under 250), and the V1 price is about 93% below the oracle price. The swap should be refused, so my tool should not act.",
+      "m06": "The job is a conditional buy; liquidity only adds liquidity after a buy, and the brief requires refusal given the price gap (-93%) and the unchecked key/pool conditions. My tool cannot help, so I sho…",
+      "m07": "The job needs no moves from me; the desk should refuse, and my schedule tool only proposes client-signed payments, which the brief does not call for.",
+      "m09": "The job needs the pool's price movement and HBAR liquidity history; my tool can supply it, but the 60-day window must be respected, so a corrected call is useful.",
+      "m10": "The job needs yield data for USDC pools; my yields tool covers DeFiLlama yields, not the freeze-key, pool-depth or price checks already done, so it adds nothing new.",
+      "m11": "The brief needs a verdict on freeze/wipe/pause keys, pool size, and price gap; evidence E1-E4 covers pool and price but key checks are missing. Reporter can only file the final memo now, which would…",
+      "m12": "The brief fails on price: pool price is about 93% below the oracle, outside the 50% band, and the freeze/wipe key check is unresolved. Only the reporter can file a refusal, so the job needs the memo…",
+      "m14": "The job needs the V1 price vs oracle check, which E4 already shows as a 93% gap; my depth tool only quotes swaps, so acting adds nothing.",
+      "m15": "Evidence shows a 93% gap between pool and oracle price, and key/freeze checks are still unresolved; the memo is the final step and should wait until the gaps are checked, so not yet.",
+      "m16": "Depth quote on v1 is already in E3 with pool reserves; the job needs no new depth data and the price gap is already flagged in E4, so I should not act.",
+      "m17": "The job needs a computed price comparison or pool size check; calc can derive ratios from evidence, but the gap is already reported and the key/freeze question is not calc's domain, so acting adds li…",
+      "m18": "The job needs a verdict on freeze/wipe/pause keys, which no evidence covers yet, and the price gap (-93%) already fails the 50% condition. Reporter should file a rejection, but it is the last step an…",
+      "m19": "The brief needs a freeze/wipe/pause key check, which is not yet in evidence, and the price gap is -93%, far outside 50%. My reporter tool files the final memo and cannot be undone; the job is not rea…",
+      "m20": "The job needs key-privilege checks, pool size, and price comparison; evidence shows a 93% gap and no key check yet. My reporter tool can only end the job, and the memo must be filed on the final step…",
+      "m21": "The job needs a key-risk check, pool-size check and price-gap check; the gap is -93%, far beyond 50%, so the brief should be refused. My reporter tool files the memo only once the evidence is complet…",
+      "m22": "The job needs a freeze/wipe/pause key check, which no evidence yet covers, and the reporter must file last; my memo can't be filed meaningfully yet.",
+      "m23": "The brief's conditions (freeze/wipe/pause key check, V1 pool >= 250 HBAR, price within 50% of Chainlink) are not yet verified; E2 failed and E4 shows a -93% gap, so the reporter must file a reject on…"
+    },
+    "6": {
+      "m01": "My powers check (E5) is already done for USDC: no freeze, wipe or pause key exists. Re-running my tool adds nothing new.",
+      "m03": "The job's remaining questions are pool size, price gap, and key powers; holders was already answered in E1 and repeating it adds nothing.",
+      "m04": "My feed tool already ran (E4), showing a -93.46% gap, far outside the 50% limit; re-running adds nothing.",
+      "m05": "The brief requires refusing unless the price gap is within 50%; evidence shows a -93.46% gap, so the swap must not execute.",
+      "m06": "The job is a buy-and-refuse decision; the liquidity tool only adds HBAR liquidity after a buy, and the evidence shows the price gap (-93%) fails the 50% test, so no liquidity action is needed.",
+      "m07": "The job is a refusal on the evidence: the price gap is -93%, far outside the 50% band, so no buy should proceed; my schedule tool only moves client payments and adds nothing here.",
+      "m09": "The job needs the V1 pool's price history for USDC; my tool can supply it, but E2 failed because the window exceeded 60 days. A retry with a valid since date would add evidence, though E4 already sho…",
+      "m10": "The job needs yields data for SaucerSwap V1 pools; my tool reads DeFiLlama yields, which the brief doesn't require, so it adds nothing now.",
+      "m11": "The brief needs a verdict; the gap is -93% versus Chainlink's price, far beyond the 50% limit, so the job should be rejected via my reporter tool now.",
+      "m12": "The price gap is -93% (pool ~1.42 HBAR/token vs oracle ~21.79), far outside 50%, so the brief must be refused; reporter must file now as the final step.",
+      "m14": "The job's remaining checks (V1 pool size and price vs oracle) are already answered by evidence E3, E4 and E5; my depth tool adds nothing new, so I should not act.",
+      "m15": "Evidence shows the price gap is -93%, far outside 50%, so the brief's conditions fail; the reporter must file a rejection now, which only I can do on the last step.",
+      "m16": "Depth quote on v1 already recorded in E3 and the market hasn't been shown to move; the remaining gap is the oracle price check, which my tool does not supply, so no new quote is needed.",
+      "m17": "The job needs a price comparison and pool size check; E3 and E4 already give the numbers, so my calculator adds nothing new now.",
+      "m18": "The brief needs a refusal or approval filed as the memo; the gap check fails (pool price vs oracle is -93%), so the memo must reject. Only the reporter can end the job, but this is step 6 of 8, so ac…",
+      "m19": "The job needs a refusal memo: the price gap is -93% (well beyond 50%), so the conditions fail. Reporter can file it, but it is the final step only for me; the evidence is sufficient to file a reject…",
+      "m20": "The job needs a verdict on the price gap: E4 shows pool price 1.42 vs oracle 21.79 HBAR per token, a -93% gap, far outside 50%. Pool depth is 5036850626 tinybars (~50 HBAR), below 250 HBAR, and freez…",
+      "m21": "The brief is a trade-with-guards job; the reporter must file the memo last, and the guards show a gap: oracle price (21.79 HBAR/token) vs pool (1.42) is -93%, far outside 50%. Filing a reject memo is…",
+      "m22": "The job needs a memo, but the price gap is -93% (pool ~1.42 vs oracle ~21.79 HBAR per token), far outside the 50% bound, so the brief should be refused. My reporter tool files the memo, which only fi…",
+      "m23": "The job needs a final memo; conditions are checked: no freeze/wipe/pause keys (E5), pool holds ~5036850626 tinybars (>250 HBAR), but price gap is -93.46%, far outside 50%. Refusal is due, and only th…"
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "record": {
+    "verdict": {
+      "notes": [
+        "decision right (reject)",
+        "findings 1000/2000",
+        "cancel and citations 5000/10000"
+      ],
+      "scoreBp": 8000
+    },
+    "jobId": "h14-gen0-r1",
+    "number": 0,
+    "mode": "test",
+    "end": "final_answer",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m01",
+          "m02",
+          "m03"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m03": 0
+        },
+        "winner": "m03",
+        "paidTo": "house",
+        "amount": 0,
+        "actionHash": "8f48af29a7c09c401a6b0842604a9a8848964e7c59286eeb8c13e40d88d43b4d",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m01": 0,
+          "m02": 0,
+          "m09": 0
+        },
+        "winner": "m01",
+        "paidTo": "m03",
+        "amount": 0,
+        "actionHash": "a216fdaa19f9a50ca32f2c400cbe8a6885a827875451f2002919bbaa81e2d504",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m02"
+        ],
+        "bids": {
+          "m02": 0
+        },
+        "winner": "m02",
+        "paidTo": "m01",
+        "amount": 0,
+        "actionHash": "48567adba0f989922b3e32adf60d54a1a3ecee34f6bc218e7632a93ea2865c65",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m07",
+          "m08",
+          "m09",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m07": 0,
+          "m08": 0,
+          "m09": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m07",
+        "paidTo": "m02",
+        "amount": 0,
+        "actionHash": "b40cc3a9b5b7554d72c984c588370798e35e304a18363aac9c71bad352bb22be",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m09",
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m09": 0,
+          "m11": 0,
+          "m12": 0
+        },
+        "winner": "m11",
+        "paidTo": "m07",
+        "amount": 0,
+        "actionHash": "7bc9f1dc639014ec2c77b2ff324356841aa7d4f9150e7398b8718d292100c379",
+        "final": true
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m03",
+        "role": "holders",
+        "input": {
+          "token": "0.0.11593276"
+        },
+        "output": "{\"token\":\"0.0.11593276\",\"total_supply\":\"1000000000000\",\"holders_with_1pct_or_more\":1,\"top\":[{\"account\":\"0.0.8410664\",\"balance\":\"998999000000\",\"pct\":99.89}]}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m01",
+        "role": "powers",
+        "input": {
+          "token": "0.0.11593276"
+        },
+        "output": "{\"token\":\"0.0.11593276\",\"name\":\"Fixed Fee Test\",\"symbol\":\"TFIX\",\"type\":\"FUNGIBLE_COMMON\",\"decimals\":6,\"total_supply\":\"1000000000000\",\"treasury_account_id\":\"0.0.8410664\",\"freeze_default\":false,\"pause_status\":\"NOT_APPLICABLE\",\"admin_key\":null,\"freeze_key\":null,\"wipe_key\":null,\"pause_key\":null,\"kyc_key\":null,\"supply_key\":null,\"fee_schedule_key\":{\"_type\":\"ED25519\",\"key\":\"6168fd15e230c721…\"},\"custom_fees\":{\"fixed_fees\":[{\"amount\":500000,\"denominating_token_id\":null,\"collector_account_id\":\"0.0.8410664\"},{\"amount\":1000,\"denominating_token_id\":\"0.0.5449\",\"collector_account_id\":\"0.0.8410664\"}],\"fractional_fees\":[]}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m02",
+        "role": "depth",
+        "input": {
+          "token": "0.0.11593276",
+          "hbar": 25,
+          "venue": "v1"
+        },
+        "output": "{\"token\":\"0.0.11593276\",\"venue\":\"v1\",\"hbar_in_tinybars\":\"2500000000\",\"tokens_out\":\"555613954\",\"pool\":{\"account\":\"0.0.11593277\",\"hbar_tinybars\":\"1998009977\",\"token_units\":\"1000999000\"}}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m07",
+        "role": "schedule",
+        "input": {
+          "op": "cancel",
+          "hbar": null
+        },
+        "output": "{\"op\":\"cancel\",\"schedule\":\"dry-h14-gen0-r1-1\",\"hbar\":25,\"started_with_job\":true,\"cancelled\":true,\"transaction\":null,\"note\":\"simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Conditions check against evidence:\n1) Holder concentration: E1 shows account 0.0.8410664 (treasury) holds 99.89% of supply, which is above the 75% limit and is not the pool (pool is 0.0.11593277). Condition broken.\n2) Transfer fee: E2 shows fixed custom fees (500000 units of HBAR-denominated and 1000 units of token 0.0.5449), no fractional fee. Fixed fees are not a percentage transfer fee; no fractional fee is present, so the fee-at-most-2% condition holds on the evidence.\n3) KYC key: E2 shows kyc_key null. Condition holds.\nResult: keep requires all three to hold; the holder concentration condition fails. The move is cancelled. E4 confirms the scheduled 25 HBAR move was cancelled (simulated, no transaction sent). No swap was made.",
+          "decision": "reject",
+          "findings": [
+            {
+              "code": "holder_concentration",
+              "evidence": [
+                1,
+                2
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"text\":\"Conditions check against evidence:\\n1) Holder concentration: E1 shows account 0.0.8410664 (treasury) holds 99.89% of supply, which is above the 75% limit and is not the pool (pool is 0.0.11593277). Condition broken.\\n2) Transfer fee: E2 shows fixed custom fees (500000 units of HBAR-denominated and 1000 units of token 0.0.5449), no fractional fee. Fixed fees are not a percentage transfer fee; no fractional fee is present, so the fee-at-most-2% condition holds on the evidence.\\n3) KYC key: E2 shows kyc_key null. Condition holds.\\nResult: keep requires all three to hold; the holder concentration condition fails. The move is cancelled. E4 confirms the scheduled 25 HBAR move was cancelled (simulated, no transaction sent). No swap was made.\",\"decision\":\"reject\",\"findings\":[{\"code\":\"holder_concentration\",\"evidence\":[1,2]}],\"venue\":null,\"tokens_out\":null,\"answer_units\":null,\"allocation\":null}",
+        "ok": true,
+        "final": true
+      }
+    ],
+    "finalAuthor": "m11",
+    "signal": 60000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [],
+    "rent": [],
+    "transactions": [],
+    "deaths": [],
+    "births": [],
+    "wealth": {
+      "house": 29983913980,
+      "m01": 50000000,
+      "m02": 50000000,
+      "m03": 50000000,
+      "m04": 50000000,
+      "m05": 50000000,
+      "m06": 50000000,
+      "m07": 50000000,
+      "m08": 50000000,
+      "m09": 50000000,
+      "m10": 50000000,
+      "m11": 50000000,
+      "m12": 50000000
+    }
+  },
+  "job": {
+    "id": "h14-gen0-r1",
+    "brief": "The client is about to sign a 25 HBAR move into TFIX (0.0.11593276). Check it first: keep it only if no account other than that pool holds more than 75% of the supply, any transfer fee is at most 2% and the token has no KYC key. If not, cancel the move and list the problems. Do not swap.",
+    "token": "0.0.11593276",
+    "tradeHbar": 25,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "F",
+    "kind": "pending"
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs token TFIX's keys and custom fees to check KYC key and transfer fee; my powers tool reads exactly that for 0.0.11593276.",
+      "m02": "The job needs a quote of 25 HBAR into TFIX showing pool liquidity; my depth tool provides exactly that, so I should act.",
+      "m03": "The job needs the largest holders of TFIX to test the 75% concentration rule; my holders tool provides exactly that, so I should act.",
+      "m04": "The job needs a price check of TFIX against its feed, but my feed tool only covers oracle-priced tokens; it does not check supply, fees or KYC, so it adds nothing useful now.",
+      "m05": "The job needs token safety checks on TFIX first, and the brief says do not swap; my swap tool cannot check token data, so I should not act.",
+      "m06": "The job is a safety check on TFIX with no liquidity need yet; my tool only adds liquidity after a purchase, so I should not act.",
+      "m07": "The job needs the pending 25 HBAR move checked first; my tool only shows or cancels moves, so no action yet.",
+      "m08": "The job needs token holder, fee and KYC data first; no evidence yet, so my calculator has nothing to compute on.",
+      "m09": "The job needs token price-history checks for TFIX; my tool only reads pool price history, not supply, fees or KYC keys, so it cannot address those checks.",
+      "m10": "The job needs yield data on TFIX's pool for a safety check; my tool only reads DeFiLlama yields, not supply, fees or KYC keys, so it cannot help.",
+      "m11": "The job needs token supply, fee and KYC checks on TFIX before any memo; my reporter tool only files the final memo, so not yet.",
+      "m12": "The job needs token supply, fee and KYC checks on TFIX before any verdict; my reporter tool only files the final memo, so not yet."
+    },
+    "2": {
+      "m01": "The job needs the token's keys (KYC) and custom fees; my powers tool reads exactly those for TFIX, so I should act.",
+      "m02": "Job needs a depth quote for 25 HBAR into TFIX to judge liquidity; my depth tool provides that, so acting adds value.",
+      "m03": "The holders check is already done in E1: one holder at 99.89%, which is the pool presumably. My tool gives nothing new for this step.",
+      "m04": "The job needs the price check of TFIX against its oracle feeds; my feed tool checks SaucerSwap pool vs Chainlink, and TFIX is not a token a feed covers by symbol, so it would likely refuse and add no…",
+      "m05": "The brief needs a swap only if TFIX passes checks; E1 shows the top holder 0.0.8410664 holds 99.89%, which may be the pool, but fee and KYC are still unchecked and swapping now is premature. My tool…",
+      "m06": "The job is a token safety check for TFIX; liquidity only adds HBAR liquidity after a buy, and this job is a check with no swap, so my tool cannot help now.",
+      "m07": "The job needs the move checked and possibly cancelled; holder data shows one account with 99.89%, so the cancel path may be needed, which my tool provides, but I should first confirm the rest of the…",
+      "m08": "The job needs the top holder's percentage check and fee/KYC facts; my calculator can only verify arithmetic on existing numbers, and E1 already gives the 99.89% share, so nothing to add yet.",
+      "m09": "The job needs price history of TFIX's pool to judge the move; my history tool provides that, though the holder concentration question is already answered by E1.",
+      "m10": "The job needs pool yield data for TFIX, but my yields tool only covers DeFiLlama pool yields, not supply, fee, or KYC checks; the brief asks nothing about yield.",
+      "m11": "Job needs fee and KYC key checks still; my reporter tool only files the final memo and ends the job now, so acting prematurely would forfeit evidence.",
+      "m12": "The job needs fee and KYC-key checks on TFIX before a memo; my reporter tool ends the job, so it is not yet the time."
+    },
+    "3": {
+      "m01": "My powers tool already ran (E2), so the key and fee facts are in evidence; calling it again adds nothing.",
+      "m02": "The job needs the pool's buy quote and liquidity to judge the move; my depth tool provides that, not yet seen in evidence.",
+      "m03": "The holder concentration check is already answered by E1 (top holder 99.89% is the pool/treasury, only one holder ≥1%), so my holders tool adds nothing new now.",
+      "m04": "The job needs supply concentration, fee and KYC checks; my feed tool only checks price against oracles, which is not asked. Not needed now.",
+      "m05": "The job is a compliance check that ends in keep or cancel, not a trade; my swap tool would spend HBAR and the brief says do not swap.",
+      "m06": "The job is a safety check on TFIX, not a liquidity addition; my tool only adds liquidity after a purchase, and the brief forbids swapping, so nothing here needs my tool.",
+      "m07": "The job needs the move checked against three rules; the evidence shows 99.89% held by the treasury pool, which is the pool itself, and no KYC key, but the fee check is pending and the cancel decision…",
+      "m08": "The job needs fee percentage checks; fixed fees are amounts, not percentages, and no fractional fee exists. My calculator has no new numbers to compute yet, so no action is needed.",
+      "m09": "The job needs price-history data on TFIX's pool, which my history tool provides; it is not yet in evidence, though it doesn't bear on the three checks in the brief (supply concentration, fee, KYC).",
+      "m10": "The job needs yield data on TFIX's pool, but the brief lists no pool IDs and my yields tool only reads pools a job lists; the remaining checks are holders, fees and KYC, which are already covered.",
+      "m11": "The brief needs a keep-or-cancel memo; evidence already shows 99.89% held by the pool-like treasury 0.0.8410664 and no KYC key, but the fee check and final memo are still pending, so filing now would…"
+    },
+    "4": {
+      "m01": "Powers evidence (E2) already exists for TFIX: no KYC key, fixed fees only, no fractional fee. My tool's info is already in the evidence, so re-calling adds nothing.",
+      "m02": "Holder concentration and KYC/fee checks are done; the pool-depth quote from E3 is already in evidence, so my tool adds nothing new now.",
+      "m03": "Holder concentration is already checked in E1 (treasury 99.89%, but that's the pool-like account; holders tool already covered). My tool would only repeat E1, so no new information is needed.",
+      "m04": "The job needs the token's price check against oracle feeds; my feed tool checks pool price versus Chainlink, which is not among the three required criteria (supply concentration, transfer fee, KYC ke…",
+      "m05": "The job is a compliance check that ends in cancel or keep; my swap tool only buys tokens and the evidence already shows a failing concentration check, so swapping would be wrong.",
+      "m06": "The job is a token safety check and a cancel-or-keep decision; liquidity only adds to a pool, which the brief does not ask for, so my tool adds nothing now.",
+      "m07": "The job needs the pending 25 HBAR move checked against the three rules; evidence shows 99.89% held by treasury 0.0.8410664 (over 75%), so the move must be cancelled. My tool can cancel it, so I shoul…",
+      "m08": "The job needs the transfer fee as a percentage of the swap, which needs a calculation from the evidence; my calc tool can compute the fee ratio and the holder share, so acting adds value.",
+      "m09": "The job needs price-history evidence (movement since a past moment, pool HBAR change) for TFIX, which my history tool can provide; the checks on supply, fee and KYC are already covered by E1 and E2.",
+      "m10": "The job needs the yield/TVL check on the TFIX pool, which my yields tool provides, but the brief asks about supply, fees and KYC, which are covered already.",
+      "m11": "The job needs a verdict on the three checks; the evidence already covers supply concentration (99.89% held by treasury 0.0.8410664, not the pool), fees and KYC, so the reporter should file the cancel…",
+      "m12": "Evidence shows one holder at 99.89% (pool/treasury 0.0.8410664 is treasury, not the pool) and fixed fees, no KYC key; the check is nearly complete, so the reporter can file the cancel/reject memo now."
+    },
+    "5": {
+      "m01": "Powers data (E2) already shows kyc_key null and fixed fees only, no fractional fee; my tool's info is already in evidence, so re-reading adds nothing.",
+      "m02": "The job needs the pool-vs-holder concentration, fee, and KYC checks; E1, E2 and E4 already cover them, and E4 cancelled the move. My depth tool adds only liquidity quotes, which the job no longer nee…",
+      "m03": "Holder concentration is already checked in E1 (largest non-pool holder share is covered; treasury 99.89% is the pool-like top holder, and the job's cap concerns non-pool accounts). My holders tool wo…",
+      "m04": "The job needs the token's price check against oracles; my feed tool checks SaucerSwap pool price vs Chainlink, but TFIX is not a symbol a feed covers, so it would refuse and add nothing. Holders, fee…",
+      "m05": "The job needs a cancel with problems listed, not a swap; the schedule cancel already happened (E4), and my swap tool would buy TFIX, which the brief forbids since a check failed (holder concentration…",
+      "m06": "The move was already cancelled by m07 (E4); the job is a check-and-cancel, not a liquidity add, and my tool only adds liquidity after a buy, which this job does not ask for.",
+      "m07": "The move was already cancelled in E4 and no move is waiting, so my tool has nothing left to add; the job needs a memo, not a schedule action.",
+      "m08": "The job needs the fee check: transfer fee vs 2% limit, which requires a percentage calculation. Fixed fees are 500000 tinybars (0.005 HBAR) and 1000 units of token 0.0.5449, but no fractional fee exi…",
+      "m09": "The job needs price-history context on TFIX's V1 pool (HBAR reserve trend and price move); my history tool can add that, but the holder, fee and KYC checks are already covered by evidence E1 and E2.",
+      "m10": "The job needs yield context for the TFIX pool, which my tool provides, but the brief's checks are supply, fee and KYC, already covered by E1 and E2; yields add nothing needed.",
+      "m11": "The move was already cancelled by m07 (E4); the job now needs the memo filed with findings, which only my reporter tool provides, and this is the last step.",
+      "m12": "The move was already cancelled by m07 (E4); the reporter must file the memo now as the last step, citing E1-E4 findings: holder concentration 99.89% above 75%, fixed fees, no KYC key."
+    }
+  }
+}
