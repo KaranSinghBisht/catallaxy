@@ -1,11 +1,11 @@
 import type { CameraShot } from "../../timeline/now";
 import { ROOM, type Layout, type Vec3 } from "../layout";
-import { barsRect, basis, fitInRect, middleRect, type FitGroup, type Rect, type Viewport } from "./fit";
+import { basis, fitInRect, inset, type FitGroup, type Rect, type Viewport } from "./fit";
 
 /**
  * Where the camera goes for each shot, pure. A framing is a target plus angles and a distance, the way the
- * orbit controls think. Each shot fits its subject into the part of the frame the HUD leaves free (fit.ts),
- * for the viewport at hand, so it reads the same on a wide monitor and on a 1280×720 recording.
+ * orbit controls think. The viewport is the rectangle the panels leave clear (the camera's frustum is set
+ * to it, see SafeView), so each shot composes for exactly what the viewer can see.
  */
 
 export const FOV = 26;
@@ -37,7 +37,7 @@ export interface ShotPose {
 
 export interface ShotContext {
   readonly layout: Layout;
-  /** The canvas's size in CSS pixels. */
+  /** The clear rectangle's size in CSS pixels: the canvas less what the panels cover. */
   readonly viewport: Viewport;
   /** Where a mind is now (its seat, or its spot on the way), or null when it isn't on the floor. */
   readonly mindAt: (id: string) => Vec3 | null;
@@ -87,28 +87,17 @@ const fitted = (box: readonly [Vec3, Vec3], azimuth: number, polar: number, view
 
 /** The room as the wide shot frames it: floor, plinth and walls. */
 export const ROOM_BOX: readonly [Vec3, Vec3] = [[ROOM.minX, -0.6, ROOM.minZ], [ROOM.maxX, ROOM.wallHeight, ROOM.maxZ]];
-/** The floor and its plinth, which the wide shot keeps between the HUD's bars. */
+/** The floor and its plinth. */
 export const FLOOR_BOX: readonly [Vec3, Vec3] = [[ROOM.minX, -0.6, ROOM.minZ], [ROOM.maxX, 0.2, ROOM.maxZ]];
 /** The hero angle: from the front right, so both walls show their inside faces, like a diorama on a table. */
 export const WIDE = { azimuth: 0.48, polar: 1.07 } as const;
-/** The whole frame, less a hair. */
-const FRAME: Rect = { left: -0.98, right: 0.98, bottom: -0.98, top: 0.98 };
+/** How much of the frame the whole diorama may fill: nine tenths across, a little air above and below. */
+export const WIDE_RECT: Rect = inset(0.05, 0.05, 0.06);
 
-/**
- * The whole diorama about nine tenths of the frame wide: the floor between the HUD's bars, the walls'
- * tops allowed to rise behind the top bar but never out of the frame.
- */
+/** The whole diorama, as large as the clear rectangle allows. */
 export function wideFraming(viewport: Viewport, angles: { readonly azimuth: number; readonly polar: number } = WIDE): Framing {
-  return fittedGroups(
-    [
-      { points: corners(FLOOR_BOX[0], FLOOR_BOX[1]), rect: barsRect(viewport, 0.9) },
-      { points: corners(ROOM_BOX[0], ROOM_BOX[1]), rect: FRAME },
-    ],
-    centre(FLOOR_BOX),
-    angles.azimuth,
-    angles.polar,
-    viewport,
-  );
+  const groups: FitGroup[] = [{ points: corners(ROOM_BOX[0], ROOM_BOX[1]), rect: WIDE_RECT }];
+  return fittedGroups(groups, centre(FLOOR_BOX), angles.azimuth, angles.polar, viewport);
 }
 
 /** From the CFO's balcony, over its curved rail, which runs level along the bottom of the frame. */
@@ -117,25 +106,25 @@ const BALCONY: ShotPose = { position: [-12.15, 5.45, 7.26], target: [1, 0.6, -2.
 function boardFraming(layout: Layout, viewport: Viewport): Framing {
   const { center, width, height } = layout.anchors.board;
   const box: [Vec3, Vec3] = [[center[0] - width / 2, center[1] - height / 2 - 0.35, center[2]], [center[0] + width / 2, center[1] + height / 2, center[2] + 0.2]];
-  return fitted(box, 0.12, 1.3, viewport, middleRect(viewport, 0.62));
+  return fitted(box, 0.12, 1.3, viewport, inset(0.07));
 }
 
 function mindFraming(at: Vec3, viewport: Viewport): Framing {
-  const box: [Vec3, Vec3] = [[at[0] - 1.0, 0.1, at[2] - 0.7], [at[0] + 1.0, 2.75, at[2] + 1.1]];
-  return fitted(box, 0.38, 1.08, viewport, middleRect(viewport, 0.5));
+  const box: [Vec3, Vec3] = [[at[0] - 1.1, 0.1, at[2] - 0.7], [at[0] + 1.1, 3.0, at[2] + 1.1]];
+  return fitted(box, 0.38, 1.08, viewport, inset(0.12));
 }
 
 function doorFraming(layout: Layout, viewport: Viewport): Framing {
   const { front, door } = layout.anchors.lift;
   const box: [Vec3, Vec3] = [[door[0] - 2.4, 0, door[2] - 0.4], [door[0] + 3.2, 3.4, front[2] + 2.2]];
-  return fitted(box, 0.34, 1.1, viewport, middleRect(viewport, 0.55));
+  return fitted(box, 0.34, 1.1, viewport, inset(0.08));
 }
 
 /** The client's glass office, centred, with room above the client for the score's stamp. */
 function clientFraming(layout: Layout, viewport: Viewport): Framing {
   const { min, max } = layout.anchors.client;
   const box: [Vec3, Vec3] = [[min[0] + 0.2, 0, min[1] + 0.6], [max[0] - 0.1, 3.5, max[1] + 0.3]];
-  return fitted(box, 0.18, 1.02, viewport, middleRect(viewport, 0.55));
+  return fitted(box, 0.18, 1.02, viewport, inset(0.08));
 }
 
 /** The framing for a shot. A mind that isn't on the floor falls back to the wide view. */

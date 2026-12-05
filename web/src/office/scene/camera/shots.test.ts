@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { buildLayout, DEFAULT_DESKS, type Vec3 } from "../layout";
-import { barsRect, middleRect, projectPoint, type Rect, type Viewport } from "./fit";
-import { corners, FLOOR_BOX, FOV, framingFor, framingFrom, LIMITS, OPENING_VIEW, poseOf, ROOM_BOX, shotKey, type Framing, type Shot } from "./shots";
+import { inset, projectPoint, type Rect, type Viewport } from "./fit";
+import { corners, FOV, framingFor, framingFrom, LIMITS, OPENING_VIEW, poseOf, ROOM_BOX, shotKey, WIDE_RECT, type Framing, type Shot } from "./shots";
 
 const layout = buildLayout({ research: 13, execution: 13, math: 3, memo: 19 });
 const seat = layout.byPit.research[3]?.seat ?? [0, 0, 0];
+/** Clear rectangles: a full window with no panels, a 1280×720 recording, and a window with the panels open. */
 const WINDOW: Viewport = { width: 1909, height: 1053 };
 const RECORDING: Viewport = { width: 1280, height: 720 };
+const PANELS: Viewport = { width: 921, height: 660 };
 const VIEWPORTS: readonly Viewport[] = [WINDOW, RECORDING, { width: 1024, height: 768 }, { width: 720, height: 1280 }, { width: 2560, height: 1080 }];
 const context = (viewport: Viewport) => ({ layout, viewport, mindAt: (id: string): Vec3 | null => (id === "m04" ? seat : null) });
 const SHOTS: readonly Shot[] = [{ kind: "balcony" }, { kind: "wide" }, { kind: "board" }, { kind: "mind", mind: "m04" }, { kind: "door" }, { kind: "client" }];
@@ -38,14 +40,15 @@ describe("the camera's shots", () => {
     for (const viewport of VIEWPORTS) for (const shot of SHOTS) within(framingFor(shot, context(viewport)));
   });
 
-  it("frames the whole diorama about nine tenths of the frame wide, its floor between the HUD's bars", () => {
-    for (const viewport of [WINDOW, RECORDING]) {
+  it("frames the whole diorama as large as the clear rectangle allows", () => {
+    for (const viewport of [WINDOW, RECORDING, PANELS]) {
       const wide = framingFor({ kind: "wide" }, context(viewport));
       const room = corners(ROOM_BOX[0], ROOM_BOX[1]);
-      expectInside(corners(FLOOR_BOX[0], FLOOR_BOX[1]), wide, viewport, barsRect(viewport, 0.9));
-      expectInside(room, wide, viewport, { left: -1, right: 1, bottom: -1, top: 1 });
+      expectInside(room, wide, viewport, WIDE_RECT);
       const xs = room.map((point) => project(point, wide, viewport)[0]);
-      expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(1.74);
+      const ys = room.map((point) => project(point, wide, viewport)[1]);
+      const tight = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+      expect(tight).toBeGreaterThan(1.8);
       // Both walls show their inside faces: the camera stands to the right of the left wall.
       expect(wide.azimuth).toBeGreaterThan(0.2);
     }
@@ -58,15 +61,15 @@ describe("the camera's shots", () => {
     OPENING_VIEW.position.forEach((value, axis) => expect(wide.position[axis]).toBeCloseTo(value));
   });
 
-  it("keeps the board, the client's office and a mind clear of the side panels", () => {
-    for (const viewport of [WINDOW, RECORDING]) {
+  it("keeps the board, the client's office and a mind inside the clear rectangle", () => {
+    for (const viewport of [WINDOW, RECORDING, PANELS]) {
       const { center, width, height } = layout.anchors.board;
       const board = framingFor({ kind: "board" }, context(viewport));
-      expectInside(corners([center[0] - width / 2, center[1] - height / 2, center[2]], [center[0] + width / 2, center[1] + height / 2, center[2]]), board, viewport, middleRect(viewport, 0.62));
+      expectInside(corners([center[0] - width / 2, center[1] - height / 2, center[2]], [center[0] + width / 2, center[1] + height / 2, center[2]]), board, viewport, inset(0.07));
       const { min, max } = layout.anchors.client;
       const client = framingFor({ kind: "client" }, context(viewport));
       const office = corners([min[0] + 0.2, 0, min[1] + 0.6], [max[0] - 0.1, 2.6, max[1] + 0.3]);
-      expectInside(office, client, viewport, middleRect(viewport, 0.55));
+      expectInside(office, client, viewport, inset(0.08));
       const [officeX] = project([(min[0] + max[0]) / 2, 1.2, (min[1] + max[1]) / 2], client, viewport);
       expect(Math.abs(officeX)).toBeLessThan(0.15);
       const mind = framingFor({ kind: "mind", mind: "m04" }, context(viewport));

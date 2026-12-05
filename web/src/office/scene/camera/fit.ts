@@ -1,11 +1,11 @@
 import type { Vec3 } from "../layout";
 
 /**
- * Fitting a subject into part of the frame. The HUD covers a bar at the top and bottom and a panel at each
- * side, so a shot fits its subject into the rectangle left free, given in normalised device coordinates
- * (−1..1 across and up the frame), moving the orbit's target sideways as well as the camera back so the
- * subject sits in that rectangle's middle. Pure: angles follow camera-controls (azimuth about the vertical
- * from +z towards +x, polar down from overhead).
+ * Fitting a subject into the frame. The camera's frustum covers only the part of the canvas the panels
+ * leave clear (safeArea.ts), so the frame here is that clear rectangle, in normalised device coordinates
+ * (−1..1 across and up). A fit moves the orbit's target sideways as well as the camera back, so the subject
+ * sits in the middle of the rectangle asked for. Pure: angles follow camera-controls (azimuth about the
+ * vertical from +z towards +x, polar down from overhead).
  */
 
 export interface Rect {
@@ -20,23 +20,9 @@ export interface Viewport {
   readonly height: number;
 }
 
-/** The HUD's bars and panels, in CSS pixels. */
-export const HUD = { top: 56, bottom: 72, side: 320 } as const;
-/** A little air between the HUD and the subject, in CSS pixels. */
-const AIR = 12;
-
-/** The frame between the HUD's top and bottom bars, `width` (0..1) of the frame wide: for the whole room. */
-export function barsRect(viewport: Viewport, width = 0.9): Rect {
-  const h = Math.max(viewport.height, 200);
-  return { left: -width, right: width, bottom: -1 + (2 * (HUD.bottom + AIR)) / h, top: 1 - (2 * (HUD.top + AIR)) / h };
-}
-
-/** The frame left free by all of the HUD, for close shots; never narrower than `least` (0..1) of the frame. */
-export function middleRect(viewport: Viewport, least = 0.4): Rect {
-  const bars = barsRect(viewport);
-  const w = Math.max(viewport.width, 200);
-  const half = Math.max(least, 1 - (2 * (HUD.side + AIR)) / w);
-  return { ...bars, left: -half, right: half };
+/** The frame less a margin (0..1) on every side; `across` and `up` override the horizontal and vertical margins. */
+export function inset(margin: number, across = margin, up = margin): Rect {
+  return { left: -1 + across, right: 1 - across, bottom: -1 + up, top: 1 - up };
 }
 
 export interface Basis {

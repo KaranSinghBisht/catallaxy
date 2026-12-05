@@ -5,6 +5,7 @@ import { useOffice } from "../store";
 import { BusContext, createBus, requestShot } from "./bus";
 import { FOV, OPENING_VIEW } from "./camera/shots";
 import { Director } from "./camera/Director";
+import { SafeView } from "./camera/SafeView";
 import { Floor } from "./Floor";
 import { FloorDriver } from "./FloorDriver";
 import { buildLayout } from "./layout";
@@ -51,6 +52,7 @@ export function OfficeScene() {
         <BusContext.Provider value={bus}>
           <PerformanceMonitor onDecline={decline} onIncline={incline} onFallback={fallback} flipflops={4} />
           <FloorDriver />
+          <SafeView />
           <Stage quality={quality} />
           <Suspense fallback={null}>
             <Floor key={`${source.name}:${layout.slots.length}`} layout={layout} />

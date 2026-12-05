@@ -8,11 +8,9 @@ import { useBus } from "./bus";
  */
 export function FloorDriver() {
   const bus = useBus();
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     const dt = Math.min(Math.max(delta, 0), 0.1);
     bus.clock += dt;
-    bus.viewport.width = state.size.width;
-    bus.viewport.height = state.size.height;
     let t: number;
     if (bus.source.ownClock) {
       bus.fixtureT = bus.source.duration > 0 ? (bus.fixtureT + dt) % bus.source.duration : 0;

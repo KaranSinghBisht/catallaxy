@@ -1,5 +1,5 @@
 import { CameraControls } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import type CameraControlsImpl from "camera-controls";
 import { useEffect, useRef } from "react";
 import { Box3, Vector3 } from "three";
@@ -16,8 +16,12 @@ import { framingFor, LIMITS, poseOf, shotKey, type Shot } from "./shots";
 
 /** Seconds without a touch before the director takes the camera back: in replay, and in director mode. */
 const IDLE = { replay: 6, director: 2.5 } as const;
-/** The least time a shot is held, in real seconds, so the camera never twitches between quick phases. */
-const HOLD = 2.4;
+/**
+ * The least time a wide or board shot is held, in real seconds, so the camera never twitches between quick
+ * phases. The shots of what matters most (the acting mind, the client's score, the door) cut in at once.
+ */
+const HOLD = 1.8;
+const URGENT: ReadonlySet<Shot["kind"]> = new Set(["mind", "client", "door"]);
 /** From this speed on, the director stays wide: close shots would flash by. */
 const WIDE_FROM_SPEED = 4;
 /** The paused drift: this far each way (radians), over this many seconds, after this long untouched. */
@@ -111,7 +115,6 @@ export function Director() {
   const bus = useBus();
   const controls = useRef<CameraControlsImpl>(null);
   const state = useRef<DirectorState>({ lastInput: 0, lastMove: 0, shotKey: "", selected: null, request: 0, drift: null, shot: { kind: "wide" }, framedFor: "" }).current;
-  const size = useThree((three) => three.size);
 
   useEffect(() => {
     const camera = controls.current;
@@ -119,8 +122,6 @@ export function Director() {
     camera.setBoundary(BOUNDARY);
     camera.smoothTime = 0.85;
     camera.draggingSmoothTime = 0.12;
-    bus.viewport.width = size.width;
-    bus.viewport.height = size.height;
     send(camera, bus, state, { kind: "wide" }, false);
     state.shotKey = `wide@${sizeKey(bus)}`;
     // Only on opening: later resizes are handled by the director's shot key.
@@ -138,7 +139,7 @@ export function Director() {
     const office = useOffice.getState();
     const shot: Shot = office.speed >= WIDE_FROM_SPEED ? { kind: "wide" } : bus.floor.shot;
     const key = `${shotKey(shot)}@${sizeKey(bus)}`;
-    if (key === state.shotKey || now() - state.lastMove < HOLD) return;
+    if (key === state.shotKey || (!URGENT.has(shot.kind) && now() - state.lastMove < HOLD)) return;
     state.shotKey = key;
     send(camera, bus, state, shot);
   });
