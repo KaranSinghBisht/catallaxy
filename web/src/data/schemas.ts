@@ -157,6 +157,8 @@ export const jobFileSchema = z.object({
     tradeHbar: z.number().optional(),
   }),
   record: jobRecordSchema,
+  /** One short thought per mind asked at each step, keyed by step number then mind, for runs that record them. */
+  thoughts: z.record(z.string(), z.record(z.string(), z.string())).optional(),
 });
 export type JobFile = z.infer<typeof jobFileSchema>;
 
