@@ -5,19 +5,13 @@ import { useEffect, useRef } from "react";
 import { Box3, Vector3 } from "three";
 import { useOffice } from "../../store";
 import { mindPosition, useBus, type FloorBus } from "../bus";
-import {
-  CFO_VIEW,
-  framingFor,
-  LIMITS,
-  poseOf,
-  shotKey,
-  type Shot,
-} from "./shots";
+import { framingFor, LIMITS, poseOf, shotKey, type Shot } from "./shots";
 
 /**
- * The camera. It opens on the CFO's balcony; while the replay plays it eases between the shots the timeline
- * calls (or always, in director mode), holding each long enough to read; the viewer can orbit and zoom at
- * any time, and the director waits until they have let go for a while. Selecting a mind flies to it.
+ * The camera. It opens on the wide shot of the whole diorama and drifts a few degrees to and fro while the
+ * replay is paused; while it plays it eases between the shots the timeline calls (or always, in director
+ * mode), holding each long enough to read. The viewer can orbit and zoom at any time, and the director
+ * waits until they have let go for a while. Selecting a mind flies to it; clicking the CFO, to the balcony.
  */
 
 /** Seconds without a touch before the director takes the camera back: in replay, and in director mode. */
@@ -26,106 +20,132 @@ const IDLE = { replay: 6, director: 2.5 } as const;
 const HOLD = 2.4;
 /** From this speed on, the director stays wide: close shots would flash by. */
 const WIDE_FROM_SPEED = 4;
+/** The paused drift: this far each way (radians), over this many seconds, after this long untouched. */
+const DRIFT = { amplitude: 0.055, period: 34, after: 2.5 } as const;
 
-const BOUNDARY = new Box3(
-  new Vector3(-13.5, 0, -9.5),
-  new Vector3(13.5, 5.5, 9.5),
-);
+const BOUNDARY = new Box3(new Vector3(-13.5, 0, -9.5), new Vector3(13.5, 5.5, 9.5));
 
 interface DirectorState {
   lastInput: number;
   lastMove: number;
   shotKey: string;
   selected: string | null;
+  request: number;
+  /** The drift's phase in seconds, or null while not drifting. */
+  drift: number | null;
+  /** The last shot the camera was sent to, and the canvas size it was framed for. */
+  shot: Shot;
+  framedFor: string;
 }
 
 const now = (): number => performance.now() / 1000;
 
-function goTo(controls: CameraControlsImpl, bus: FloorBus, shot: Shot): void {
-  const framing = framingFor(shot, {
-    layout: bus.layout,
-    aspect: bus.aspect,
-    mindAt: (id) => mindPosition(bus, id),
-  });
+const sizeKey = (bus: FloorBus): string => `${bus.viewport.width}x${bus.viewport.height}`;
+
+function goTo(controls: CameraControlsImpl, bus: FloorBus, shot: Shot, smooth = true): void {
+  const framing = framingFor(shot, { layout: bus.layout, viewport: bus.viewport, mindAt: (id) => mindPosition(bus, id) });
   const { position, target } = poseOf(framing);
-  void controls.setLookAt(
-    position[0],
-    position[1],
-    position[2],
-    target[0],
-    target[1],
-    target[2],
-    true,
-  );
+  void controls.setLookAt(position[0], position[1], position[2], target[0], target[1], target[2], smooth);
 }
 
-/** The shot the director wants now, or null to leave the camera where it is. */
-function wantedShot(bus: FloorBus, state: DirectorState): Shot | null {
+/** Sends the camera to a shot and remembers it, so a resize can frame it again. */
+function send(camera: CameraControlsImpl, bus: FloorBus, state: DirectorState, shot: Shot, smooth = true): void {
+  goTo(camera, bus, shot, smooth);
+  state.shot = shot;
+  state.framedFor = sizeKey(bus);
+  state.lastMove = now();
+}
+
+/** Frames the last shot again when the canvas changes size, unless the viewer has moved the camera since. */
+function reframe(camera: CameraControlsImpl, bus: FloorBus, state: DirectorState): void {
+  if (state.framedFor === sizeKey(bus) || state.lastInput > state.lastMove) return;
+  send(camera, bus, state, state.shot, false);
+  state.drift = null;
+}
+
+/** Whether the director is steering now: in director mode, or while the replay plays, once let go. */
+function directing(bus: FloorBus, state: DirectorState): boolean {
   const office = useOffice.getState();
   const idle = now() - state.lastInput;
-  const playing = bus.source.ownClock || office.playing;
-  const directing =
-    office.mode === "director"
-      ? idle > IDLE.director
-      : playing && idle > IDLE.replay && office.selected === null;
-  if (!directing) return null;
-  return office.speed >= WIDE_FROM_SPEED ? { kind: "wide" } : bus.floor.shot;
+  if (office.mode === "director") return idle > IDLE.director;
+  return (bus.source.ownClock || office.playing) && idle > IDLE.replay && office.selected === null;
+}
+
+/** Flies to a newly selected mind, or to a shot the viewer asked for; returns whether it moved. */
+function followViewer(camera: CameraControlsImpl, bus: FloorBus, state: DirectorState): boolean {
+  const selected = useOffice.getState().selected;
+  let shot: Shot | null = null;
+  if (selected !== state.selected) {
+    state.selected = selected;
+    if (selected !== null && bus.byId.has(selected)) shot = { kind: "mind", mind: selected };
+  }
+  if (bus.request !== null && bus.request.id !== state.request) {
+    state.request = bus.request.id;
+    shot = bus.request.shot;
+  }
+  if (shot === null) return false;
+  send(camera, bus, state, shot);
+  state.lastInput = now();
+  state.lastMove = now();
+  state.shotKey = "";
+  state.drift = null;
+  return true;
+}
+
+/** The paused drift: a slow swing of a few degrees about the target, from wherever the camera rests. */
+function drift(camera: CameraControlsImpl, state: DirectorState, delta: number): void {
+  const office = useOffice.getState();
+  const resting = !office.playing && office.selected === null && now() - state.lastInput > DRIFT.after && now() - state.lastMove > DRIFT.after;
+  if (!resting) {
+    state.drift = null;
+    return;
+  }
+  const phase = state.drift ?? 0;
+  const next = phase + Math.min(delta, 0.1);
+  const omega = (2 * Math.PI) / DRIFT.period;
+  void camera.rotate(DRIFT.amplitude * (Math.sin(next * omega) - Math.sin(phase * omega)), 0, false);
+  state.drift = next;
 }
 
 export function Director() {
   const bus = useBus();
   const controls = useRef<CameraControlsImpl>(null);
-  const state = useRef<DirectorState>({
-    lastInput: now(),
-    lastMove: 0,
-    shotKey: "",
-    selected: null,
-  }).current;
-
+  const state = useRef<DirectorState>({ lastInput: 0, lastMove: 0, shotKey: "", selected: null, request: 0, drift: null, shot: { kind: "wide" }, framedFor: "" }).current;
   const size = useThree((three) => three.size);
+
   useEffect(() => {
     const camera = controls.current;
     if (camera === null) return;
     camera.setBoundary(BOUNDARY);
     camera.smoothTime = 0.85;
     camera.draggingSmoothTime = 0.12;
-    const aspect = size.width / Math.max(1, size.height);
-    const { position, target } = poseOf(
-      framingFor(
-        { kind: "cfo" },
-        { layout: bus.layout, aspect, mindAt: () => null },
-      ),
-    );
-    void camera.setLookAt(...position, ...target, false);
-    // Only on opening: later resizes leave the camera where the viewer or the director put it.
+    bus.viewport.width = size.width;
+    bus.viewport.height = size.height;
+    send(camera, bus, state, { kind: "wide" }, false);
+    state.shotKey = `wide@${sizeKey(bus)}`;
+    // Only on opening: later resizes are handled by the director's shot key.
   }, []);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     const camera = controls.current;
-    if (camera === null) return;
-    const office = useOffice.getState();
-    if (office.selected !== state.selected) {
-      state.selected = office.selected;
-      if (office.selected !== null && bus.byId.has(office.selected)) {
-        goTo(camera, bus, { kind: "mind", mind: office.selected });
-        state.lastInput = now();
-        state.shotKey = "";
-      }
-    }
-    const shot = wantedShot(bus, state);
-    if (shot === null) {
-      state.shotKey = "";
+    if (camera === null || followViewer(camera, bus, state)) return;
+    reframe(camera, bus, state);
+    if (!directing(bus, state)) {
+      drift(camera, state, delta);
       return;
     }
-    const key = `${shotKey(shot)}@${bus.aspect.toFixed(2)}`;
+    state.drift = null;
+    const office = useOffice.getState();
+    const shot: Shot = office.speed >= WIDE_FROM_SPEED ? { kind: "wide" } : bus.floor.shot;
+    const key = `${shotKey(shot)}@${sizeKey(bus)}`;
     if (key === state.shotKey || now() - state.lastMove < HOLD) return;
     state.shotKey = key;
-    state.lastMove = now();
-    goTo(camera, bus, shot);
+    send(camera, bus, state, shot);
   });
 
   const touched = () => {
     state.lastInput = now();
+    state.drift = null;
   };
   return (
     <CameraControls

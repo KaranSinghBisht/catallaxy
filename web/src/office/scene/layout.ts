@@ -104,7 +104,7 @@ export interface Layout {
 const facing = (from: Vec3, to: readonly [number, number]): number =>
   Math.atan2(to[0] - from[0], to[1] - from[2]);
 
-const CFO: Vec3 = [-11.1, 2.9, 6.7];
+const CFO: Vec3 = [-12.25, 2.9, 8.05];
 
 export const ANCHORS: Anchors = {
   board: { center: [0, 3.05, -8.78], width: 8.4, height: 2.9 },

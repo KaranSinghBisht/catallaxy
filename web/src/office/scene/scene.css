@@ -168,6 +168,47 @@
   color: #ffffff;
 }
 
+/* The checker's score, stamped over the client's office. */
+.score-stamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.35rem 1rem 0.45rem;
+  border: 0.22rem solid currentColor;
+  border-radius: 0.6rem;
+  background: rgb(255 253 248 / 92%);
+  box-shadow: 0 10px 24px -12px rgb(27 34 48 / 55%);
+  white-space: nowrap;
+}
+
+.score-stamp[hidden] {
+  display: none;
+}
+
+.score-stamp--good {
+  color: #0b7a53;
+}
+
+.score-stamp--poor,
+.score-stamp--void {
+  color: #b4432a;
+}
+
+.score-stamp__label {
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.24em;
+}
+
+.score-stamp__value {
+  font: 700 2.6rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
 .floor-error {
   position: absolute;
   left: 50%;

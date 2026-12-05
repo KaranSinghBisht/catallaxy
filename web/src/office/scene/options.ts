@@ -7,6 +7,7 @@
  * - `at=<seconds>`: open at this moment of the replay.
  * - `play`: start playing at once.
  * - `director`: let the camera direct itself even while the replay is paused.
+ * - `view=balcony`: open on the view from the CFO's balcony.
  */
 export interface FloorOptions {
   readonly fixture: boolean;
@@ -14,6 +15,7 @@ export interface FloorOptions {
   readonly at: number | null;
   readonly play: boolean;
   readonly director: boolean;
+  readonly view: "balcony" | null;
 }
 
 function number(params: URLSearchParams, key: string): number | null {
@@ -33,5 +35,6 @@ export function floorOptions(hash: string, search: string): FloorOptions {
     at: number(params, "at"),
     play: params.has("play"),
     director: params.has("director"),
+    view: params.get("view") === "balcony" ? "balcony" : null,
   };
 }

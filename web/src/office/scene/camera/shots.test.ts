@@ -1,32 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { buildLayout, DEFAULT_DESKS, ROOM, type Vec3 } from "../layout";
-import {
-  CFO_VIEW,
-  fitDistance,
-  framingFor,
-  framingFrom,
-  LIMITS,
-  poseOf,
-  shotKey,
-  type Framing,
-  type Shot,
-} from "./shots";
+import { buildLayout, DEFAULT_DESKS, type Vec3 } from "../layout";
+import { barsRect, middleRect, projectPoint, type Rect, type Viewport } from "./fit";
+import { corners, FLOOR_BOX, FOV, framingFor, framingFrom, LIMITS, OPENING_VIEW, poseOf, ROOM_BOX, shotKey, type Framing, type Shot } from "./shots";
 
-const layout = buildLayout(DEFAULT_DESKS);
+const layout = buildLayout({ research: 13, execution: 13, math: 3, memo: 19 });
 const seat = layout.byPit.research[3]?.seat ?? [0, 0, 0];
-const context = (aspect: number) => ({
-  layout,
-  aspect,
-  mindAt: (id: string): Vec3 | null => (id === "m04" ? seat : null),
-});
-const SHOTS: readonly Shot[] = [
-  { kind: "cfo" },
-  { kind: "wide" },
-  { kind: "board" },
-  { kind: "mind", mind: "m04" },
-  { kind: "door" },
-  { kind: "client" },
-];
+const WINDOW: Viewport = { width: 1909, height: 1053 };
+const RECORDING: Viewport = { width: 1280, height: 720 };
+const VIEWPORTS: readonly Viewport[] = [WINDOW, RECORDING, { width: 1024, height: 768 }, { width: 720, height: 1280 }, { width: 2560, height: 1080 }];
+const context = (viewport: Viewport) => ({ layout, viewport, mindAt: (id: string): Vec3 | null => (id === "m04" ? seat : null) });
+const SHOTS: readonly Shot[] = [{ kind: "balcony" }, { kind: "wide" }, { kind: "board" }, { kind: "mind", mind: "m04" }, { kind: "door" }, { kind: "client" }];
 
 function within(framing: Framing): void {
   expect(framing.distance).toBeGreaterThanOrEqual(LIMITS.minDistance);
@@ -37,74 +20,85 @@ function within(framing: Framing): void {
   expect(framing.azimuth).toBeLessThanOrEqual(LIMITS.maxAzimuth);
 }
 
+const aspect = (viewport: Viewport): number => viewport.width / viewport.height;
+const project = (point: Vec3, framing: Framing, viewport: Viewport) => projectPoint(point, framing, framing.azimuth, framing.polar, aspect(viewport), FOV);
+
+function expectInside(points: readonly Vec3[], framing: Framing, viewport: Viewport, rect: Rect): void {
+  for (const point of points) {
+    const [x, y] = project(point, framing, viewport);
+    expect(x).toBeGreaterThanOrEqual(rect.left - 1e-3);
+    expect(x).toBeLessThanOrEqual(rect.right + 1e-3);
+    expect(y).toBeGreaterThanOrEqual(rect.bottom - 1e-3);
+    expect(y).toBeLessThanOrEqual(rect.top + 1e-3);
+  }
+}
+
 describe("the camera's shots", () => {
-  it("keeps every shot inside the orbit's limits, on wide and tall screens", () => {
-    for (const aspect of [16 / 9, 4 / 3, 9 / 16, 21 / 9])
-      for (const shot of SHOTS) within(framingFor(shot, context(aspect)));
+  it("keeps every shot inside the orbit's limits, on wide, small and tall screens", () => {
+    for (const viewport of VIEWPORTS) for (const shot of SHOTS) within(framingFor(shot, context(viewport)));
   });
 
-  it("opens on the whole floor from the front, the CFO's balcony in the near corner", () => {
-    const framing = framingFor({ kind: "cfo" }, context(16 / 9));
-    const pose = poseOf(framing);
-    CFO_VIEW.position.forEach((value, axis) =>
-      expect(pose.position[axis]).toBeCloseTo(value),
-    );
-    expect(pose.position[2]).toBeGreaterThan(ROOM.maxZ);
-    expect(pose.position[1]).toBeGreaterThan(layout.anchors.balcony.floorY);
-    // Both walls show their inside faces: the camera stands right of the left wall's line of sight.
-    expect(framing.azimuth).toBeGreaterThan(0);
-    const room: Vec3[] = [
-      [ROOM.minX, 0, ROOM.minZ],
-      [ROOM.maxX, 0, ROOM.maxZ],
-      [ROOM.minX, ROOM.wallHeight, ROOM.minZ],
-      [ROOM.maxX, 0, ROOM.minZ],
-      [ROOM.minX, 0, ROOM.maxZ],
-    ];
-    expect(framing.distance).toBeGreaterThanOrEqual(
-      fitDistance(
-        room,
-        framing.target,
-        framing.azimuth,
-        framing.polar,
-        16 / 9,
-        0,
-      ) - 1e-6,
-    );
+  it("frames the whole diorama about nine tenths of the frame wide, its floor between the HUD's bars", () => {
+    for (const viewport of [WINDOW, RECORDING]) {
+      const wide = framingFor({ kind: "wide" }, context(viewport));
+      const room = corners(ROOM_BOX[0], ROOM_BOX[1]);
+      expectInside(corners(FLOOR_BOX[0], FLOOR_BOX[1]), wide, viewport, barsRect(viewport, 0.9));
+      expectInside(room, wide, viewport, { left: -1, right: 1, bottom: -1, top: 1 });
+      const xs = room.map((point) => project(point, wide, viewport)[0]);
+      expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(1.74);
+      // Both walls show their inside faces: the camera stands to the right of the left wall.
+      expect(wide.azimuth).toBeGreaterThan(0.2);
+    }
+    const tall = framingFor({ kind: "wide" }, context({ width: 720, height: 1280 }));
+    expect(tall.distance).toBeGreaterThan(framingFor({ kind: "wide" }, context(WINDOW)).distance);
   });
 
-  it("fits the whole room in the wide shot, standing further back on a tall screen", () => {
-    const wide = framingFor({ kind: "wide" }, context(16 / 9));
-    const tall = framingFor({ kind: "wide" }, context(9 / 16));
-    expect(tall.distance).toBeGreaterThan(wide.distance);
-    const room: Vec3[] = [
-      [ROOM.minX, 0, ROOM.minZ],
-      [ROOM.maxX, 0, ROOM.maxZ],
-      [ROOM.minX, ROOM.wallHeight, ROOM.minZ],
-      [ROOM.maxX, 0, ROOM.minZ],
-      [ROOM.minX, 0, ROOM.maxZ],
-    ];
-    expect(
-      fitDistance(room, wide.target, wide.azimuth, wide.polar, 16 / 9, 0),
-    ).toBeLessThanOrEqual(wide.distance + 1e-6);
+  it("opens on the wide shot", () => {
+    const wide = poseOf(framingFor({ kind: "wide" }, context({ width: 1920, height: 1080 })));
+    OPENING_VIEW.position.forEach((value, axis) => expect(wide.position[axis]).toBeCloseTo(value));
   });
 
-  it("goes close on a mind at its desk, and wide when the mind isn't on the floor", () => {
-    const mind = framingFor({ kind: "mind", mind: "m04" }, context(16 / 9));
-    expect(mind.distance).toBeLessThan(12);
-    expect(
-      Math.hypot(mind.target[0] - seat[0], mind.target[2] - seat[2]),
-    ).toBeLessThan(0.5);
-    expect(
-      framingFor({ kind: "mind", mind: "nobody" }, context(16 / 9)),
-    ).toEqual(framingFor({ kind: "wide" }, context(16 / 9)));
+  it("keeps the board, the client's office and a mind clear of the side panels", () => {
+    for (const viewport of [WINDOW, RECORDING]) {
+      const { center, width, height } = layout.anchors.board;
+      const board = framingFor({ kind: "board" }, context(viewport));
+      expectInside(corners([center[0] - width / 2, center[1] - height / 2, center[2]], [center[0] + width / 2, center[1] + height / 2, center[2]]), board, viewport, middleRect(viewport, 0.62));
+      const { min, max } = layout.anchors.client;
+      const client = framingFor({ kind: "client" }, context(viewport));
+      const office = corners([min[0] + 0.2, 0, min[1] + 0.6], [max[0] - 0.1, 2.6, max[1] + 0.3]);
+      expectInside(office, client, viewport, middleRect(viewport, 0.55));
+      const [officeX] = project([(min[0] + max[0]) / 2, 1.2, (min[1] + max[1]) / 2], client, viewport);
+      expect(Math.abs(officeX)).toBeLessThan(0.15);
+      const mind = framingFor({ kind: "mind", mind: "m04" }, context(viewport));
+      expect(mind.distance).toBeLessThan(16);
+      expect(Math.abs(project([seat[0], 1.2, seat[2]], mind, viewport)[0])).toBeLessThan(0.15);
+    }
+  });
+
+  it("goes wide when the mind isn't on the floor", () => {
+    expect(framingFor({ kind: "mind", mind: "nobody" }, context(WINDOW))).toEqual(framingFor({ kind: "wide" }, context(WINDOW)));
+  });
+
+  it("stands on the CFO's balcony for the balcony view", () => {
+    const { position } = poseOf(framingFor({ kind: "balcony" }, context(WINDOW)));
+    const { min, max, floorY } = layout.anchors.balcony;
+    expect(position[0]).toBeGreaterThan(min[0]);
+    expect(position[0]).toBeLessThan(max[0]);
+    expect(position[2]).toBeGreaterThan(min[1]);
+    expect(position[2]).toBeLessThan(max[1]);
+    expect(position[1]).toBeGreaterThan(floorY + 1.5);
   });
 
   it("round-trips a camera position through a framing", () => {
     const framing = framingFrom([4, 6, 9], [1, 0.5, -1]);
-    poseOf(framing).position.forEach((value, axis) =>
-      expect(value).toBeCloseTo([4, 6, 9][axis] ?? 0),
-    );
+    poseOf(framing).position.forEach((value, axis) => expect(value).toBeCloseTo([4, 6, 9][axis] ?? 0));
     expect(shotKey({ kind: "mind", mind: "m04" })).toBe("mind:m04");
     expect(shotKey({ kind: "board" })).toBe("board");
+  });
+});
+
+describe("the default desks", () => {
+  it("still frame the wide shot", () => {
+    within(framingFor({ kind: "wide" }, { layout: buildLayout(DEFAULT_DESKS), viewport: RECORDING, mindAt: () => null }));
   });
 });

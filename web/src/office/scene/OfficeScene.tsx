@@ -1,9 +1,9 @@
 import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useOffice } from "../store";
-import { BusContext, createBus } from "./bus";
-import { CFO_VIEW, FOV } from "./camera/shots";
+import { BusContext, createBus, requestShot } from "./bus";
+import { FOV, OPENING_VIEW } from "./camera/shots";
 import { Director } from "./camera/Director";
 import { Floor } from "./Floor";
 import { FloorDriver } from "./FloorDriver";
@@ -31,9 +31,12 @@ function useQuality() {
 }
 
 export function OfficeScene() {
-  const { source, error } = useFloorSource();
+  const { source, options, error } = useFloorSource();
   const layout = useMemo(() => buildLayout(source.desks), [source.desks]);
   const bus = useMemo(() => createBus(source, layout), [source, layout]);
+  useEffect(() => {
+    if (options.view === "balcony") requestShot(bus, { kind: "balcony" });
+  }, [bus, options]);
   const { quality, dpr, decline, incline, fallback } = useQuality();
   return (
     <>
@@ -41,7 +44,7 @@ export function OfficeScene() {
         className="office-canvas"
         shadows="percentage"
         dpr={dpr}
-        camera={{ fov: FOV, near: 0.5, far: 220, position: [...CFO_VIEW.position] }}
+        camera={{ fov: FOV, near: 0.5, far: 220, position: [...OPENING_VIEW.position] }}
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }}
         onPointerMissed={() => useOffice.getState().select(null)}
       >

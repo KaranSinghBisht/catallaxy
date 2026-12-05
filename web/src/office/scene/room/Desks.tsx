@@ -1,74 +1,21 @@
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
-import { BoxGeometry, Color, CylinderGeometry, InstancedMesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, type BufferGeometry } from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { useLayoutEffect, useMemo, useRef, type RefObject } from "react";
+import { Color, InstancedMesh, Matrix4, Object3D } from "three";
 import { useBus } from "../bus";
-import { merge, paint, place } from "../geometry";
-import { DESK, type Layout } from "../layout";
+import type { DeskSlot, Layout } from "../layout";
 import { mix, PALETTE, PIT_TINT } from "../theme";
+import { DESK_PIVOT_Z, useDeskAssets } from "./deskKit";
+import { newSpring, occupiedSlots, stepSpring, type DeskSpring } from "./deskPop";
 
 /**
- * Every desk on the floor, instanced: desks (wood top, white panels, name plate and keyboard in one
- * vertex-coloured mesh), chairs tinted by pit, monitors, and screens that light in the role colour of the
- * mind using its tool. Four draw calls however many desks the run needs.
+ * Every desk on the floor, instanced: desks, chairs tinted by pit, monitors, and screens that light in the
+ * role colour of the mind using its tool. A desk stands only while a mind sits at it (it pops up when the
+ * mind is born and sinks after it leaves); an empty place shows only its outline on the floor.
  */
-
-const [MX, , MZ] = DESK.monitor;
-const SCREEN_Y = 1.03;
-
-function deskGeometry(): BufferGeometry {
-  const z = DESK.offsetZ;
-  const top = DESK.height;
-  return merge([
-    paint(place(new RoundedBoxGeometry(DESK.width, 0.05, DESK.depth, 2, 0.018), [0, top - 0.025, z]), PALETTE.wood),
-    paint(place(new BoxGeometry(0.04, top - 0.05, DESK.depth - 0.06), [-DESK.width / 2 + 0.06, (top - 0.05) / 2, z]), PALETTE.metal),
-    paint(place(new BoxGeometry(0.04, top - 0.05, DESK.depth - 0.06), [DESK.width / 2 - 0.06, (top - 0.05) / 2, z]), PALETTE.metal),
-    paint(place(new BoxGeometry(DESK.width - 0.16, 0.34, 0.02), [0, top - 0.24, z + DESK.depth / 2 - 0.05]), PALETTE.metal),
-    paint(place(new RoundedBoxGeometry(0.6, 0.11, 0.03, 2, 0.01), [...DESK.plaque]), PALETTE.woodDark),
-    paint(place(new BoxGeometry(0.38, 0.018, 0.13), [...DESK.keyboard]), "#d9dde2"),
-    paint(place(new CylinderGeometry(0.045, 0.04, 0.09, 12), [0.5, top + 0.045, 0.32]), "#f4f1ea"),
-  ]);
-}
-
-function chairGeometry(): BufferGeometry {
-  return merge([
-    paint(place(new RoundedBoxGeometry(0.5, 0.09, 0.48, 2, 0.035), [0, 0.42, -0.02]), "#ffffff"),
-    paint(place(new RoundedBoxGeometry(0.48, 0.5, 0.08, 2, 0.035), [0, 0.74, -0.29], [-0.1, 0, 0]), "#ffffff"),
-    paint(place(new CylinderGeometry(0.03, 0.03, 0.32, 8), [0, 0.22, -0.02]), "#6f747c"),
-    paint(place(new CylinderGeometry(0.24, 0.26, 0.035, 20), [0, 0.04, -0.02]), "#6f747c"),
-  ]);
-}
-
-function monitorGeometry(): BufferGeometry {
-  return merge([
-    place(new BoxGeometry(0.16, 0.014, 0.14), [MX, DESK.height + 0.007, MZ]),
-    place(new BoxGeometry(0.03, 0.18, 0.03), [MX - 0.03, DESK.height + 0.1, MZ]),
-    place(new RoundedBoxGeometry(0.03, 0.31, 0.5, 2, 0.01), [MX - 0.02, SCREEN_Y, MZ]),
-  ]);
-}
-
-const screenGeometry = (): BufferGeometry => place(new PlaneGeometry(0.46, 0.28), [MX - 0.003, SCREEN_Y, MZ], [0, Math.PI / 2, 0]);
-
-function useAssets() {
-  const assets = useMemo(
-    () => ({
-      desk: deskGeometry(),
-      chair: chairGeometry(),
-      monitor: monitorGeometry(),
-      screen: screenGeometry(),
-      deskMaterial: new MeshStandardMaterial({ vertexColors: true, roughness: 0.62 }),
-      chairMaterial: new MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }),
-      monitorMaterial: new MeshStandardMaterial({ color: "#2c333b", roughness: 0.45, metalness: 0.2 }),
-      screenMaterial: new MeshBasicMaterial({ toneMapped: false }),
-    }),
-    [],
-  );
-  useEffect(() => () => Object.values(assets).forEach((asset) => asset.dispose()), [assets]);
-  return assets;
-}
 
 const OFF = new Color(PALETTE.screenOff);
 const scratch = new Color();
+const HIDDEN = new Matrix4().makeScale(0, 0, 0);
 
 /** Lights each occupied desk's screen: dim in the role's colour, bright (into the bloom) while acting. */
 function useScreens(screens: RefObject<InstancedMesh | null>, count: number) {
@@ -87,38 +34,76 @@ function useScreens(screens: RefObject<InstancedMesh | null>, count: number) {
   }, -1);
 }
 
+function placeDesk(dummy: Object3D, slot: DeskSlot, scale: number): Matrix4 {
+  if (scale <= 0.001) return HIDDEN;
+  const [x, , z] = slot.seat;
+  dummy.position.set(x, 0, z + DESK_PIVOT_Z * (1 - scale));
+  dummy.scale.set(scale, scale, scale);
+  dummy.updateMatrix();
+  return dummy.matrix;
+}
+
+/** Grows and sinks the desks with their minds, rewriting only the desks whose spring moved. */
+function usePopping(layout: Layout, meshes: readonly RefObject<InstancedMesh | null>[]) {
+  const bus = useBus();
+  const springs = useMemo<DeskSpring[]>(() => layout.slots.map(() => newSpring()), [layout]);
+  const started = useRef(false);
+  const dummy = useMemo(() => new Object3D(), []);
+  useFrame((_, delta) => {
+    const occupied = occupiedSlots(bus.byId.keys(), (id) => bus.seats.get(id)?.slot.index);
+    let moved = false;
+    for (const slot of layout.slots) {
+      const spring = springs[slot.index];
+      if (spring === undefined) continue;
+      const standing = occupied.has(slot.index);
+      if (!started.current) Object.assign(spring, newSpring(standing ? 1 : 0));
+      if (!stepSpring(spring, standing, delta) && started.current) continue;
+      moved = true;
+      const matrix = placeDesk(dummy, slot, spring.value);
+      for (const ref of meshes) ref.current?.setMatrixAt(slot.index, matrix);
+    }
+    started.current = true;
+    if (!moved) return;
+    for (const ref of meshes) if (ref.current !== null) ref.current.instanceMatrix.needsUpdate = true;
+  }, -1);
+}
+
 export function Desks({ layout }: { readonly layout: Layout }) {
-  const assets = useAssets();
+  const assets = useDeskAssets();
   const count = layout.slots.length;
   const desks = useRef<InstancedMesh>(null);
   const chairs = useRef<InstancedMesh>(null);
   const monitors = useRef<InstancedMesh>(null);
   const screens = useRef<InstancedMesh>(null);
+  const outlines = useRef<InstancedMesh>(null);
+  const standing = useMemo(() => [desks, chairs, monitors, screens], []);
   useLayoutEffect(() => {
     const dummy = new Object3D();
     const tint = new Color();
     for (const slot of layout.slots) {
       dummy.position.set(...slot.seat);
       dummy.updateMatrix();
-      for (const mesh of [desks.current, chairs.current, monitors.current, screens.current]) mesh?.setMatrixAt(slot.index, dummy.matrix);
+      outlines.current?.setMatrixAt(slot.index, dummy.matrix);
+      for (const ref of standing) ref.current?.setMatrixAt(slot.index, HIDDEN);
       chairs.current?.setColorAt(slot.index, tint.set(mix(PIT_TINT[slot.pit].chair, "#ffffff", 0.1)));
       screens.current?.setColorAt(slot.index, OFF);
     }
-    for (const mesh of [desks.current, chairs.current, monitors.current, screens.current]) {
+    for (const mesh of [...standing.map((ref) => ref.current), outlines.current]) {
       if (mesh === null) continue;
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor !== null) mesh.instanceColor.needsUpdate = true;
-      mesh.computeBoundingSphere();
     }
-  }, [layout]);
+  }, [layout, standing]);
+  usePopping(layout, standing);
   useScreens(screens, count);
   if (count === 0) return null;
   return (
     <group>
-      <instancedMesh key={`d${count}`} ref={desks} args={[assets.desk, assets.deskMaterial, count]} castShadow receiveShadow />
-      <instancedMesh key={`c${count}`} ref={chairs} args={[assets.chair, assets.chairMaterial, count]} castShadow receiveShadow />
-      <instancedMesh key={`m${count}`} ref={monitors} args={[assets.monitor, assets.monitorMaterial, count]} castShadow />
-      <instancedMesh key={`s${count}`} ref={screens} args={[assets.screen, assets.screenMaterial, count]} />
+      <instancedMesh key={`o${count}`} ref={outlines} args={[assets.outline, assets.outlineMaterial, count]} renderOrder={1} />
+      <instancedMesh key={`d${count}`} ref={desks} args={[assets.desk, assets.deskMaterial, count]} castShadow receiveShadow frustumCulled={false} />
+      <instancedMesh key={`c${count}`} ref={chairs} args={[assets.chair, assets.chairMaterial, count]} castShadow receiveShadow frustumCulled={false} />
+      <instancedMesh key={`m${count}`} ref={monitors} args={[assets.monitor, assets.monitorMaterial, count]} castShadow frustumCulled={false} />
+      <instancedMesh key={`s${count}`} ref={screens} args={[assets.screen, assets.screenMaterial, count]} frustumCulled={false} />
     </group>
   );
 }

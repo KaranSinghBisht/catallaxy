@@ -14,6 +14,7 @@ import { Podium } from "./room/Podium";
 import { Props } from "./room/Props";
 import { Room } from "./room/Room";
 import { Rugs } from "./room/Rugs";
+import { ScoreStamp } from "./room/ScoreStamp";
 import { Vault } from "./room/Vault";
 
 /** Everything on the floor: the room and its fittings, then the minds, their effects and their coins. */
@@ -28,6 +29,7 @@ export function Floor({ layout }: { readonly layout: Layout }) {
       <Lift />
       <Vault layout={layout} />
       <ClientOffice layout={layout} />
+      <ScoreStamp layout={layout} />
       <Balcony layout={layout} />
       <Props />
       <Minds />

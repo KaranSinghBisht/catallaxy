@@ -1,10 +1,10 @@
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { Color, CylinderGeometry, InstancedMesh, MeshStandardMaterial, Object3D } from "three";
+import { Color, CylinderGeometry, InstancedMesh, Object3D } from "three";
 import type { CoinFlight } from "../../timeline/now";
 import { useBus } from "../bus";
 import { smooth } from "../minds/motion";
-import { PALETTE } from "../theme";
+import { goldMaterial } from "./gold";
 import { arcPoint, streamLength, trailProgress } from "./arcs";
 import { hashscanUrl, partyPoint } from "./parties";
 
@@ -15,8 +15,8 @@ import { hashscanUrl, partyPoint } from "./parties";
  */
 
 const CAPACITY = 160;
-const GOLD = new Color(PALETTE.gold).multiplyScalar(1.05);
-const UNDO = new Color(PALETTE.brick);
+const GOLD = new Color("#ffffff");
+const UNDO = new Color("#e0664c");
 
 export function CoinFlights() {
   const bus = useBus();
@@ -24,8 +24,8 @@ export function CoinFlights() {
   const flights = useRef<(CoinFlight | null)[]>([]);
   const assets = useMemo(
     () => ({
-      coin: new CylinderGeometry(0.11, 0.11, 0.032, 22),
-      material: new MeshStandardMaterial({ color: "#ffffff", metalness: 0.8, roughness: 0.28, emissive: PALETTE.goldDeep, emissiveIntensity: 0.25 }),
+      coin: new CylinderGeometry(0.13, 0.13, 0.036, 28),
+      material: goldMaterial({ glow: 0.9 }),
     }),
     [],
   );

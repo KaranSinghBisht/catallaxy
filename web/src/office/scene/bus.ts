@@ -4,6 +4,7 @@ import type { FloorState, MindNow } from "../timeline/now";
 import type { MindId } from "../timeline/types";
 import { slotFor, type DeskSlot, type Layout, type Vec3 } from "./layout";
 import { routeTo, type Route } from "./minds/paths";
+import type { Shot } from "./camera/shots";
 import type { FloorSource } from "./source";
 
 /**
@@ -26,8 +27,10 @@ export interface FloorBus {
   clock: number;
   /** The fixture's own replay clock. */
   fixtureT: number;
-  /** Width over height of the canvas. */
-  aspect: number;
+  /** The canvas's size in CSS pixels, updated in place each frame. */
+  readonly viewport: { width: number; height: number };
+  /** A shot the viewer asked for (the balcony, by clicking the CFO), for the director to fly to. */
+  request: { readonly shot: Shot; readonly id: number } | null;
   /**
    * The thinking minds whose thought is written out: the selected or spotlit mind and the few nearest the
    * camera. Every other thinking mind shows only its "…".
@@ -83,7 +86,8 @@ export function createBus(source: FloorSource, layout: Layout): FloorBus {
     figures: new Map(),
     clock: 0,
     fixtureT: 0,
-    aspect: 16 / 9,
+    viewport: { width: 1920, height: 1080 },
+    request: null,
     thoughts: new Set(),
   };
 }
@@ -94,6 +98,14 @@ export function mindPosition(bus: FloorBus, id: MindId): Vec3 | null {
   if (figure !== undefined)
     return [figure.position.x, figure.position.y, figure.position.z];
   return bus.seats.get(id)?.slot.seat ?? null;
+}
+
+let requests = 0;
+
+/** Asks the director to fly to a shot the viewer chose, such as the balcony. */
+export function requestShot(bus: FloorBus, shot: Shot): void {
+  requests += 1;
+  bus.request = { shot, id: requests };
 }
 
 export const BusContext = createContext<FloorBus | null>(null);

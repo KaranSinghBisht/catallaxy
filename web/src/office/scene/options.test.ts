@@ -9,6 +9,7 @@ describe("floorOptions", () => {
       at: 30.5,
       play: true,
       director: true,
+      view: null,
     });
   });
 
@@ -22,6 +23,8 @@ describe("floorOptions", () => {
   });
 
   it("has every option off for a plain address", () => {
-    expect(floorOptions("#/run-3/office", "")).toEqual({ fixture: false, job: null, at: null, play: false, director: false });
+    expect(floorOptions("#/run-3/office", "")).toEqual({ fixture: false, job: null, at: null, play: false, director: false, view: null });
+    expect(floorOptions("#/run-3/office?view=balcony", "").view).toBe("balcony");
+    expect(floorOptions("#/run-3/office?view=roof", "").view).toBeNull();
   });
 });

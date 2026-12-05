@@ -11,7 +11,8 @@ export function FloorDriver() {
   useFrame((state, delta) => {
     const dt = Math.min(Math.max(delta, 0), 0.1);
     bus.clock += dt;
-    bus.aspect = state.size.width / Math.max(1, state.size.height);
+    bus.viewport.width = state.size.width;
+    bus.viewport.height = state.size.height;
     let t: number;
     if (bus.source.ownClock) {
       bus.fixtureT = bus.source.duration > 0 ? (bus.fixtureT + dt) % bus.source.duration : 0;
