@@ -1,0 +1,182 @@
+/*
+ * The floor's DOM overlays: the bubbles over the minds. The 3D floor is a bright diorama in light and dark
+ * mode alike, so these keep their own light colours rather than the page's tokens.
+ */
+
+.mind-tag {
+  pointer-events: none;
+  user-select: none;
+}
+
+.mind-bubble {
+  --role: #0b7a53;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 15rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.3em 0.6em 0.32em;
+  border-radius: 0.7em;
+  background: #fffdf8;
+  color: #1b2230;
+  font: 500 0.74rem/1.3 var(--font-sans);
+  box-shadow:
+    0 1px 0 rgb(27 34 48 / 8%),
+    0 6px 14px -6px rgb(27 34 48 / 35%);
+  border: 1px solid rgb(27 34 48 / 8%);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.mind-bubble[hidden] {
+  display: none;
+}
+
+/* A small tail under every bubble, pointing at its mind. */
+.mind-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.3em;
+  width: 0.6em;
+  height: 0.6em;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 0 0 0.15em 0;
+}
+
+.mind-bubble__tag {
+  flex: none;
+  font: 600 0.6rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  padding: 0.22em 0.4em;
+  border-radius: 0.3em;
+  background: rgb(27 34 48 / 8%);
+  color: #3a4552;
+}
+
+.mind-bubble__tag[hidden] {
+  display: none;
+}
+
+.mind-bubble__text {
+  overflow-wrap: anywhere;
+}
+
+/* Thoughts: a cloud with two little puffs instead of a tail, its words on at most two lines. */
+.mind-bubble--thought {
+  max-width: 21rem;
+  border-radius: 1.1em;
+  font-style: italic;
+  color: #2c3442;
+  background: #ffffff;
+}
+
+.mind-bubble--thought::after {
+  left: 38%;
+  bottom: -0.55em;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  transform: none;
+  box-shadow: -0.55em 0.55em 0 -0.08em #ffffff;
+  border: none;
+}
+
+.mind-bubble--thought .mind-bubble__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Bids: a paddle's number. The winner's turns gold. */
+.mind-bubble--bid {
+  font: 600 0.78rem/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mind-bubble--bid.mind-bubble--win {
+  background: #f6c85a;
+  color: #3b2a00;
+  border-color: #d9a12a;
+}
+
+.mind-bubble--bid.mind-bubble--win .mind-bubble__tag {
+  background: #3b2a00;
+  color: #f6c85a;
+}
+
+/* A tool's one-line summary, edged in the mind's role colour. */
+.mind-bubble--action {
+  border-left: 0.3em solid var(--role);
+  font: 500 0.7rem/1.3 var(--font-mono);
+}
+
+.mind-bubble--action.mind-bubble--loss .mind-bubble__tag {
+  background: #b4432a;
+  color: #ffffff;
+}
+
+/* The memo: a sheet of paper with its decision stamped on it. */
+.mind-bubble--memo {
+  max-width: 18rem;
+  background: #fbf6e9;
+  border-radius: 0.25em;
+  font: 500 0.7rem/1.35 var(--font-sans);
+  box-shadow:
+    0 1px 0 rgb(27 34 48 / 10%),
+    0 8px 16px -8px rgb(27 34 48 / 40%);
+}
+
+.mind-bubble--memo .mind-bubble__tag {
+  background: #0b7a53;
+  color: #ffffff;
+}
+
+/* Money: green when it comes in, brick when it goes out. */
+.mind-bubble--paid {
+  font: 600 0.8rem/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mind-bubble--paid.mind-bubble--gain {
+  color: #0b7a53;
+}
+
+.mind-bubble--paid.mind-bubble--loss {
+  color: #b4432a;
+}
+
+.mind-bubble--bankrupt {
+  background: #b4432a;
+  color: #ffffff;
+  border-color: #8f321e;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mind-bubble--born .mind-bubble__tag {
+  background: #0b7a53;
+  color: #ffffff;
+}
+
+.floor-error {
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius);
+  background: var(--loss-soft);
+  color: var(--loss);
+  font: 500 0.85rem/1.3 var(--font-sans);
+}

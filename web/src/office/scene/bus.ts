@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { Color, Vector3 } from "three";
 import type { FloorState, MindNow } from "../timeline/now";
 import type { MindId } from "../timeline/types";
 import { slotFor, type DeskSlot, type Layout, type Vec3 } from "./layout";
@@ -7,8 +8,9 @@ import type { FloorSource } from "./source";
 
 /**
  * The floor's per-frame state, shared by every object in the scene without React: the driver writes the
- * FloorState for the current instant at the start of each frame, and each object reads what it needs in its
- * own useFrame. Mutated in place, so nothing re-renders per frame.
+ * FloorState for the current instant at the start of each frame, each mind publishes its figure, and the
+ * shared effects (screens, rings, dots, coins, camera) read them in their own useFrame. Mutated in place,
+ * so nothing re-renders per frame.
  */
 export interface FloorBus {
   source: FloorSource;
@@ -18,14 +20,19 @@ export interface FloorBus {
   byId: Map<MindId, MindNow>;
   /** Each known mind's desk, and its way there from the lift. */
   seats: Map<MindId, Seat>;
-  /** Where each present mind's body is right now, written by the mind and read by coins and the camera. */
-  positions: Map<MindId, [number, number, number]>;
+  /** What each mind on the floor looks like this frame, written by the mind itself. */
+  figures: Map<MindId, Figure>;
   /** Seconds since the scene opened, for breathing and fidgets, which don't follow the replay clock. */
   clock: number;
   /** The fixture's own replay clock. */
   fixtureT: number;
   /** Width over height of the canvas. */
   aspect: number;
+  /**
+   * The thinking minds whose thought is written out: the selected or spotlit mind and the few nearest the
+   * camera. Every other thinking mind shows only its "…".
+   */
+  thoughts: ReadonlySet<MindId>;
 }
 
 export interface Seat {
@@ -33,12 +40,34 @@ export interface Seat {
   readonly route: Route;
 }
 
+/** A mind's look this frame, for the effects drawn for every mind at once. */
+export interface Figure {
+  readonly id: MindId;
+  /** Its desk's index across the floor. */
+  readonly slot: number;
+  readonly color: Color;
+  /** The base of its body, in world space. */
+  readonly position: Vector3;
+  /** The top of its head, in world space. */
+  headY: number;
+  dots: number;
+  glow: number;
+  screen: number;
+  opacity: number;
+  /** In its chair, rather than on its way. */
+  seated: boolean;
+}
+
 /** Every mind's desk in this layout. */
-export function seatsFor(source: FloorSource, layout: Layout): Map<MindId, Seat> {
+export function seatsFor(
+  source: FloorSource,
+  layout: Layout,
+): Map<MindId, Seat> {
   const seats = new Map<MindId, Seat>();
   for (const mind of source.minds.values()) {
     const slot = slotFor(layout, mind.pit, mind.desk);
-    if (slot !== null) seats.set(mind.id, { slot, route: routeTo(layout, slot) });
+    if (slot !== null)
+      seats.set(mind.id, { slot, route: routeTo(layout, slot) });
   }
   return seats;
 }
@@ -51,17 +80,19 @@ export function createBus(source: FloorSource, layout: Layout): FloorBus {
     floor,
     byId: new Map(floor.minds.map((mind) => [mind.id, mind])),
     seats: seatsFor(source, layout),
-    positions: new Map(),
+    figures: new Map(),
     clock: 0,
     fixtureT: 0,
     aspect: 16 / 9,
+    thoughts: new Set(),
   };
 }
 
 /** Where a mind is now: its body if it is on the floor, else its desk, else null. */
 export function mindPosition(bus: FloorBus, id: MindId): Vec3 | null {
-  const live = bus.positions.get(id);
-  if (live !== undefined) return live;
+  const figure = bus.figures.get(id);
+  if (figure !== undefined)
+    return [figure.position.x, figure.position.y, figure.position.z];
   return bus.seats.get(id)?.slot.seat ?? null;
 }
 
