@@ -15,7 +15,10 @@ function RunCard({ entry }: { readonly entry: IndexEntry }) {
         <h2>
           <Link to={`/${entry.name}/office`}>{entry.name}</Link>
         </h2>
-        <span className="tag">{entry.network}</span>
+        <span className="run-card__tags">
+          {entry.ens === undefined ? null : <span className="tag tag--good">named on ENS</span>}
+          <span className="tag">{entry.network}</span>
+        </span>
       </div>
       {entry.model === "scripted" ? <Notice kind="scripted">{SCRIPTED_LABEL}</Notice> : null}
       <dl className="facts">
@@ -48,7 +51,7 @@ function RunCard({ entry }: { readonly entry: IndexEntry }) {
 }
 
 /** The way in for a first visit: the latest run the model played, opened in the office. */
-function Featured({ entry }: { readonly entry: IndexEntry }) {
+function Featured({ entry, named }: { readonly entry: IndexEntry; readonly named: IndexEntry | undefined }) {
   return (
     <section className="card hero rise" aria-labelledby="hero-title">
       <div className="hero__text">
@@ -69,16 +72,26 @@ function Featured({ entry }: { readonly entry: IndexEntry }) {
           Read the records
         </Link>
       </p>
+      {named === undefined ? null : (
+        <p className="hero__ens">
+          {named === entry ? "Every mind in this run" : `Every mind in ${named.name}`} has its own ENS name under <span className="mono">{named.ens}</span>, read live from Sepolia:{" "}
+          <Link to={`/${named.name}/office`}>{named === entry ? "open a mind in the office" : `open ${named.name}'s office`}</Link> or{" "}
+          <Link to={`/${named.name}/resolve`}>resolve a name</Link>.
+        </p>
+      )}
     </section>
   );
 }
 
 /** The hero for the latest run the model played (none for scripted pipeline tests), then every run's card. */
 export function Runs({ entries }: { readonly entries: readonly IndexEntry[] }) {
-  const featured = entries.find((entry) => entry.model !== "scripted" && entry.jobsRun > 0);
+  const played = entries.filter((entry) => entry.model !== "scripted" && entry.jobsRun > 0);
+  const featured = played[0];
+  // The featured run if its minds are named on ENS, else the latest run whose minds are.
+  const named = featured?.ens !== undefined ? featured : played.find((entry) => entry.ens !== undefined);
   return (
     <>
-      {featured === undefined ? null : <Featured entry={featured} />}
+      {featured === undefined ? null : <Featured entry={featured} named={named} />}
       <ul className="run-list" aria-label="Published runs">
         {entries.map((entry) => (
           <RunCard key={entry.name} entry={entry} />
