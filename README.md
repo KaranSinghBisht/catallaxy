@@ -19,6 +19,21 @@ added by giving it an account. It earns or goes bankrupt, and nothing is rewired
 
 Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" track. "Catallaxy" is a working name.
 
+## What it looks like
+
+| The office as a trading terminal | The office as a floor |
+| --- | --- |
+| ![The terminal view during job t37 of run-3: the blotter of minds, the job with its steps and memo, the auction book, the wire of answers, the tape of payments and the run's chart](docs/img/office-terminal.jpg) | ![The floor view of the same job: the minds at their desks, the board with the brief and the bids, and the panels with the job ticket, the bids and the feed](docs/img/office-floor.jpg) |
+
+| Every run on one board | A job's records |
+| --- | --- |
+| ![The home page: a table of runs with their training jobs, minds alive and bankrupt, and the three held-out scores](docs/img/home.jpg) | ![The records page of run-3: the list of jobs with scores, a job's brief and each step's bids](docs/img/records.jpg) |
+
+The office replays a finished run job by job from its published records, at the speed you choose. Both views run
+on the same clock, and key `V` switches between them. The other pages are the run's records: every job with its
+bids, evidence, score and transfers, every mind with its strategy and its wealth after each job, the family tree,
+the results, an ENS resolver and the replay instructions.
+
 ## Where to look
 
 | What | Where |
