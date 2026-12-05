@@ -27,7 +27,14 @@ export function bidCounts(step: StepTimeline | null, moment: Moment): string | n
   return `${step.asked.length} asked${wanting}`;
 }
 
-function Ladder({ bids, winner, minds, selected, onSelect, stepKey }: Pick<BidLadderProps, "bids" | "winner" | "minds" | "selected" | "onSelect"> & { readonly stepKey: string }) {
+function Ladder({
+  bids,
+  winner,
+  minds,
+  selected,
+  onSelect,
+  stepKey,
+}: Pick<BidLadderProps, "bids" | "winner" | "minds" | "selected" | "onSelect"> & { readonly stepKey: string }) {
   const top = Math.max(1, ...bids.map((bid) => bid.amount));
   return (
     <ol className={`hud-ladder${winner === null ? "" : " has-winner"}`}>
@@ -59,14 +66,20 @@ function Ladder({ bids, winner, minds, selected, onSelect, stepKey }: Pick<BidLa
 function Chain({ job, minds, onSelect }: Pick<BidLadderProps, "job" | "minds" | "onSelect">) {
   return (
     <>
-      <p className="hud-ladder__note">Each winner paid its bid to the one before it. Settlement pays the client back along this chain.</p>
+      <p className="hud-ladder__note">
+        Each winner paid its bid to the mind before it; the first paid the house. The client then pays everyone on the path by the score.
+      </p>
       <ol className="hud-chain">
         {job.steps.map((step) => (
           <li key={step.step} className="hud-chain__row" style={roleStyle(minds.get(step.winner)?.role ?? "unknown")}>
             <span className="hud-chain__n">{step.step}</span>
             <MindChip id={step.winner} role={minds.get(step.winner)?.role ?? "unknown"} onSelect={onSelect} bare />
             <span className="hud-chain__verb">paid</span>
-            {step.paidTo === "house" ? <PartyChip label="house" /> : <MindChip id={step.paidTo} role={minds.get(step.paidTo)?.role ?? "unknown"} onSelect={onSelect} bare />}
+            {step.paidTo === "house" ? (
+              <PartyChip label="house" />
+            ) : (
+              <MindChip id={step.paidTo} role={minds.get(step.paidTo)?.role ?? "unknown"} onSelect={onSelect} bare />
+            )}
             <span className="hud-chain__amount">{hbar(step.amount)}</span>
           </li>
         ))}
@@ -96,7 +109,14 @@ export function BidLadder({ job, moment, bids, winner, minds, selected, collapse
   const showLadder = bids.length > 0 && (moment.phase === "bid" || moment.phase === "act");
   const title = pastSteps(moment) ? "Who paid whom" : step === null ? "Bids" : `Bids · step ${step.step}`;
   return (
-    <Panel id="hud-bids" title={title} meta={counts === null ? undefined : <span className="hud-meta">{counts}</span>} collapsed={collapsed} onToggle={onToggle} className="hud-bids-panel">
+    <Panel
+      id="hud-bids"
+      title={title}
+      meta={counts === null ? undefined : <span className="hud-meta">{counts}</span>}
+      collapsed={collapsed}
+      onToggle={onToggle}
+      className="hud-bids-panel"
+    >
       {showLadder ? (
         <Ladder bids={bids} winner={winner} minds={minds} selected={selected} onSelect={onSelect} stepKey={`${job.id}-${step?.step ?? 0}`} />
       ) : pastSteps(moment) ? (

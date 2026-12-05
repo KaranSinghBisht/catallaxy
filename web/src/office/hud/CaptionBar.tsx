@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 import { useOffice } from "../store";
-import { captionAt, type Caption } from "../timeline/narrate";
+import type { Caption } from "../timeline/narrate";
 import type { MindId, Timeline } from "../timeline/types";
-import { EMPTY_TRACK, nextTrack, settled, splitMinds, type ShownCaption } from "./captions";
+import { captionNear, EMPTY_TRACK, nextTrack, settled, splitMinds, type CaptionNow, type ShownCaption } from "./captions";
 import { momentKey, type Moment } from "./moment";
 import { useReducedMotion } from "./useHud";
 
@@ -12,10 +12,10 @@ import { useReducedMotion } from "./useHud";
  */
 
 /** The sentence for the current moment, worked out only when the moment changes, never every frame. */
-export function useCaption(timeline: Timeline, moment: Moment): Caption | null {
+export function useCaption(timeline: Timeline, moment: Moment): CaptionNow {
   const key = momentKey(moment);
   // The caption is the same everywhere inside one moment (tested), so the key is all it depends on.
-  return useMemo(() => captionAt(timeline, useOffice.getState().t), [timeline, key]);
+  return useMemo(() => captionNear(timeline, useOffice.getState().t), [timeline, key]);
 }
 
 function Sentence({ shown, onSelect }: { readonly shown: ShownCaption; readonly onSelect: (id: MindId) => void }) {
@@ -37,12 +37,14 @@ function Sentence({ shown, onSelect }: { readonly shown: ShownCaption; readonly 
 
 export interface CaptionBarProps {
   readonly caption: Caption | null;
+  /** Between jobs: the sentence is the last one played, drawn faded. */
+  readonly resting: boolean;
   /** Screen readers hear each sentence only when the replay is slow enough to follow. */
   readonly announce: boolean;
   readonly onSelect: (id: MindId) => void;
 }
 
-export function CaptionBar({ caption, announce, onSelect }: CaptionBarProps) {
+export function CaptionBar({ caption, resting, announce, onSelect }: CaptionBarProps) {
   const instant = useReducedMotion();
   const [track, setTrack] = useState(EMPTY_TRACK);
   const next = nextTrack(track, caption);
@@ -50,7 +52,6 @@ export function CaptionBar({ caption, announce, onSelect }: CaptionBarProps) {
   const onFaded = useCallback(() => setTrack(settled), []);
   const { current, leaving } = next;
   if (current === null) return null;
-  const resting = caption === null;
   return (
     <div className={`hud-caption hud-caption--${current.caption.tone}${resting ? " is-resting" : ""}`} role="status" aria-live={announce ? "polite" : "off"}>
       {leaving !== null && !instant ? (
@@ -67,7 +68,7 @@ export function CaptionBar({ caption, announce, onSelect }: CaptionBarProps) {
 
 /** The bar wired to the office's clock. */
 export function Captions({ timeline, moment, onSelect }: { readonly timeline: Timeline; readonly moment: Moment; readonly onSelect: (id: MindId) => void }) {
-  const caption = useCaption(timeline, moment);
+  const { caption, resting } = useCaption(timeline, moment);
   const announce = useOffice((state) => state.speed <= 2);
-  return <CaptionBar caption={caption} announce={announce} onSelect={onSelect} />;
+  return <CaptionBar caption={caption} resting={resting} announce={announce} onSelect={onSelect} />;
 }

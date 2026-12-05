@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { SoundToggle } from "../sound/SoundToggle";
 import { useOffice } from "../store";
 import { pickHighlights } from "../timeline/highlights";
@@ -25,6 +25,7 @@ import { CaptionsToggle, TourCard } from "./TourCard";
 import { useEnsName } from "./useEns";
 import { useBoard, useHudKeys, useMoment, useReducedMotion, useTypedLength } from "./useHud";
 import { useOverlays, type Overlays } from "./useOverlays";
+import { useReportInsets } from "./useReportInsets";
 
 /** The panels laid out over the floor: the top bar, the ticket and race on the left, bids and feed on the right. */
 
@@ -222,12 +223,20 @@ export function HudLayout({ timeline }: { readonly timeline: Timeline }) {
   const controls = useMemo(() => controlsFor(timeline), [timeline]);
   const overlays = useOverlays(timeline, moment, controls);
   const [folded, fold] = useFolds();
+  const dossier = useOffice((state) => state.selected !== null);
+  const root = useRef<HTMLDivElement>(null);
   useHudKeys(overlays.onKey);
+  useReportInsets(root, {
+    landing: overlays.landing,
+    hidden: overlays.hidden,
+    leftOpen: !(folded.ticket && folded.race),
+    rightOpen: dossier || !(folded.bids && folded.feed),
+  });
   const job = timeline.jobs[moment.jobIndex] ?? timeline.jobs[0];
   if (job === undefined) return null;
   const columns: ColumnProps = { timeline, job, moment, board, controls, overlays, folded, fold };
   return (
-    <div className={`office-hud hud${overlays.hidden ? " is-hidden" : ""}`} aria-label="Office panels">
+    <div ref={root} className={`office-hud hud${overlays.hidden ? " is-hidden" : ""}`} aria-label="Office panels">
       <div className="hud__chrome" inert={overlays.modal}>
         <TopBar
           run={<RunPicker current={timeline.run} />}

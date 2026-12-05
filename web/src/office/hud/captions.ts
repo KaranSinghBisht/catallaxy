@@ -1,5 +1,5 @@
-import type { Caption } from "../timeline/narrate";
-import type { MindId } from "../timeline/types";
+import { captionAt, type Caption } from "../timeline/narrate";
+import type { MindId, Seconds, Timeline } from "../timeline/types";
 
 /**
  * The subtitle bar's memory: the sentence on screen and the one fading out under it. Between jobs there is
@@ -18,6 +18,30 @@ export interface CaptionTrack {
 }
 
 export const EMPTY_TRACK: CaptionTrack = { current: null, leaving: null };
+
+export interface CaptionNow {
+  readonly caption: Caption | null;
+  /** No sentence belongs to this instant (between jobs, a job without rent or births): `caption` is the last one. */
+  readonly resting: boolean;
+}
+
+const LOOK_BACK: Seconds = 0.2;
+/** Longer than the longest stretch without a sentence: a gap, an empty lifecycle and an empty rent day. */
+const LOOK_BACK_MOST: Seconds = 8;
+
+/**
+ * The sentence for an instant or, when it has none, the last one before it, so a pause between jobs keeps
+ * the sentence the floor just played, even after a seek.
+ */
+export function captionNear(timeline: Timeline, t: Seconds): CaptionNow {
+  const now = captionAt(timeline, t);
+  if (now !== null) return { caption: now, resting: false };
+  for (let back = LOOK_BACK; back <= LOOK_BACK_MOST && t - back >= 0; back += LOOK_BACK) {
+    const earlier = captionAt(timeline, t - back);
+    if (earlier !== null) return { caption: earlier, resting: true };
+  }
+  return { caption: null, resting: true };
+}
 
 const same = (a: Caption, b: Caption): boolean => a.text === b.text && a.tone === b.tone;
 

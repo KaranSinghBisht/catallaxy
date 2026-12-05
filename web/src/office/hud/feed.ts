@@ -1,3 +1,4 @@
+import { rewards } from "../timeline/flows";
 import type { JobTimeline, MindId, StepTimeline } from "../timeline/types";
 import { formatScore } from "../../lib/format";
 import { birthReason, familyName, hbar, passed } from "./format";
@@ -125,16 +126,29 @@ function scoreEntry(job: JobTimeline): Ranked {
   return { rank: phaseRank(null, "score"), entry: entry(`${job.id}-score`, "score", null, text, passed(job.scoreBp) ? "good" : "bad") };
 }
 
+/**
+ * A mind's line at settlement. The floor shows its reward; the Hedera transfer carries the net, which also
+ * settles the bids it paid or received during the job. When the two differ the line gives both.
+ */
+export function settleText(net: number, reward: number): string {
+  const moved = net < 0 ? `pays ${hbar(-net)} HBAR` : net === reward ? `is paid ${hbar(net)} HBAR` : `nets ${hbar(net, { sign: true })} HBAR`;
+  return net === reward ? moved : `${moved} (reward ${hbar(reward)}, bids ${hbar(net - reward, { sign: true })})`;
+}
+
 function settleEntries(job: JobTimeline): Ranked[] {
   const rank = phaseRank(null, "settle");
   if (job.void) return [{ rank, entry: entry(`${job.id}-void`, "void", null, "Void: a bankruptcy undoes the job's bids", "bad") }];
-  return [...job.payouts]
-    .filter((payout) => payout.amount !== 0)
-    .sort((a, b) => b.amount - a.amount || a.mind.localeCompare(b.mind))
-    .map((payout): Ranked => {
-      const text = payout.amount > 0 ? `is paid ${hbar(payout.amount)} HBAR` : `loses ${hbar(-payout.amount)} HBAR`;
-      const transaction = job.txOf?.settle[payout.mind] ?? null;
-      return { rank, entry: entry(`${job.id}-paid-${payout.mind}`, "paid", payout.mind, text, payout.amount > 0 ? "gold" : "bad", { transaction }) };
+  const reward = rewards(job);
+  const net = new Map(job.payouts.map((payout) => [payout.mind, payout.amount]));
+  const minds = [...new Set([...net.keys(), ...reward.keys()])].filter((mind) => (net.get(mind) ?? 0) !== 0 || (reward.get(mind) ?? 0) !== 0);
+  const of = (mind: MindId) => ({ net: net.get(mind) ?? 0, reward: reward.get(mind) ?? 0 });
+  return minds
+    .sort((a, b) => of(b).net - of(a).net || of(b).reward - of(a).reward || a.localeCompare(b))
+    .map((mind): Ranked => {
+      const amounts = of(mind);
+      const transaction = job.txOf?.settle[mind] ?? null;
+      const tone = amounts.net > 0 ? "gold" : amounts.net < 0 ? "bad" : "neutral";
+      return { rank, entry: entry(`${job.id}-paid-${mind}`, "paid", mind, settleText(amounts.net, amounts.reward), tone, { transaction }) };
     });
 }
 

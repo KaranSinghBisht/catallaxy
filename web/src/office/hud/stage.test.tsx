@@ -6,7 +6,7 @@ import { loadPublished } from "../timeline/testing";
 import { tourOf } from "../timeline/tour";
 import type { Timeline } from "../timeline/types";
 import { CaptionBar } from "./CaptionBar";
-import { EMPTY_TRACK, nextTrack, settled, splitMinds } from "./captions";
+import { captionNear, EMPTY_TRACK, nextTrack, settled, splitMinds } from "./captions";
 import { halfMinutes } from "./format";
 import { momentAt, momentKey } from "./moment";
 import { TourCard } from "./TourCard";
@@ -28,10 +28,19 @@ describe("captions", () => {
     const seen = new Map<string, string>();
     for (let t = 0; t < run3.jobs[11]!.phases.end; t += 0.1) {
       const key = momentKey(momentAt(run3, t));
-      const text = captionAt(run3, t)?.text ?? "";
+      const near = captionNear(run3, t);
+      const text = `${near.resting ? "resting: " : ""}${near.caption?.text ?? ""}`;
       if (!seen.has(key)) seen.set(key, text);
       expect(text, `caption changed inside ${key} at ${t.toFixed(1)} s`).toBe(seen.get(key));
     }
+  });
+
+  it("keep the sentence just played between jobs, even when the clock is moved there", () => {
+    const job = run3.jobs[56]!;
+    const last = captionAt(run3, job.phases.lifecycle + 0.5);
+    expect(last?.text).toMatch(/are born\.$/);
+    expect(captionAt(run3, job.phases.end - 0.05)).toBeNull();
+    expect(captionNear(run3, job.phases.end - 0.05)).toEqual({ caption: last, resting: true });
   });
 
   it("keep the last sentence through a pause and fade the old one out under a new one", () => {
@@ -60,13 +69,13 @@ describe("captions", () => {
     const job = run3.jobs[36]!;
     const caption = captionAt(run3, job.steps[0]!.phases.act - 0.05)!;
     expect(caption.minds.length).toBeGreaterThan(0);
-    const html = renderToStaticMarkup(<CaptionBar caption={caption} announce onSelect={ignore} />);
+    const html = renderToStaticMarkup(<CaptionBar caption={caption} resting={false} announce onSelect={ignore} />);
     expect(html).toContain(`class="hud-caption hud-caption--${caption.tone}"`);
     expect(html).toContain(`<button type="button" class="hud-caption__mind" aria-label="Show ${caption.minds[0]}">${caption.minds[0]}</button>`);
     expect(html).toContain('aria-live="polite"');
-    expect(renderToStaticMarkup(<CaptionBar caption={null} announce={false} onSelect={ignore} />)).toBe("");
-    const bad = renderToStaticMarkup(<CaptionBar caption={say("m10 ran out of money.", "bad", ["m10"])} announce={false} onSelect={ignore} />);
-    expect(bad).toContain("hud-caption--bad");
+    expect(renderToStaticMarkup(<CaptionBar caption={null} resting announce={false} onSelect={ignore} />)).toBe("");
+    const bad = renderToStaticMarkup(<CaptionBar caption={say("m10 ran out of money.", "bad", ["m10"])} resting announce={false} onSelect={ignore} />);
+    expect(bad).toContain("hud-caption hud-caption--bad is-resting");
     expect(bad).toContain('aria-live="off"');
   });
 });
@@ -114,7 +123,15 @@ describe("the tour", () => {
 
   it("covers pilot-4 in two stops", () => {
     const stops = tourOf(pilot);
-    expect(play(watching(stops.map((stop) => stop.job), true)!, pilot.jobs.length - 1).visited).toHaveLength(2);
+    expect(
+      play(
+        watching(
+          stops.map((stop) => stop.job),
+          true,
+        )!,
+        pilot.jobs.length - 1,
+      ).visited,
+    ).toHaveLength(2);
   });
 
   it("shows the stop, why it is worth watching, and Skip (End tour on the last)", () => {
