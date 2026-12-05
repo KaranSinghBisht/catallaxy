@@ -110,3 +110,15 @@ describe("stateAt on run-2", () => {
     expect(performance.now() - started).toBeLessThan(2_000);
   });
 });
+
+describe("stateAt on pilot-4, which recorded the minds' thoughts", () => {
+  it("shows each asked mind's thought while it decides whether to wake", async () => {
+    const pilot = compileTimeline(await loadPublished("pilot-4"));
+    const step = pilot.jobs[1]!.steps[0]!;
+    const state = stateAt(pilot, (step.phases.wake + step.phases.bid) / 2);
+    const thinking = state.minds.filter((mind) => mind.pose === "thinking");
+    expect(thinking.length).toBe(step.asked.length);
+    for (const mind of thinking) expect(mind.bubble).toEqual({ kind: "thought", text: step.thoughts[mind.id] });
+    expect(Object.values(step.thoughts).every((text) => text.length > 0 && text.length <= 200)).toBe(true);
+  });
+});

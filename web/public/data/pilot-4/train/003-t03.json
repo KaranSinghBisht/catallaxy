@@ -1,0 +1,483 @@
+{
+  "job": {
+    "id": "t03",
+    "brief": "How much WER (0.0.4741910) can we sell for HBAR in one swap on SaucerSwap V1, if the sale's average price may be at most 1% below the price a tiny sale would get from the same pool? Answer in the token's smallest units. This is a question: do not trade.",
+    "token": "0.0.4741910",
+    "tradeHbar": 1,
+    "network": "testnet",
+    "snapshot": {
+      "block": 43900492,
+      "timestamp": "1796347156.183295012"
+    },
+    "family": "E"
+  },
+  "rule": {
+    "maxImpactBp": 100
+  },
+  "salt": "509e7b7b2dd6980019d1c4e2ac742039",
+  "record": {
+    "jobId": "t03",
+    "number": 3,
+    "mode": "train",
+    "end": "step_limit",
+    "steps": [
+      {
+        "step": 1,
+        "awake": [
+          "m02",
+          "m09"
+        ],
+        "bids": {
+          "m02": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "house",
+        "amount": 12000000,
+        "actionHash": "a020b55483d2cef568429db8c69d7be5c45c3607a512a55c2998abcd92833cec",
+        "final": false
+      },
+      {
+        "step": 2,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m09"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m04": 13000000,
+          "m09": 12000000
+        },
+        "winner": "m04",
+        "paidTo": "m09",
+        "amount": 13000000,
+        "actionHash": "58d27847ff768eef018ea5207c2e5bbf9818feea25001e41fc7fe386d3763d54",
+        "final": false
+      },
+      {
+        "step": 3,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m04",
+        "amount": 12000000,
+        "actionHash": "53b67059b5d2f539fe350e7c6bf038a9705463d8a69b136cb88b85739b277200",
+        "final": false
+      },
+      {
+        "step": 4,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 12000000,
+        "actionHash": "cf84fa1ed574ec66b425b0ca77cd19b87d05ea6b6f3422ecfcb0ec0aced475d0",
+        "final": false
+      },
+      {
+        "step": 5,
+        "awake": [
+          "m01",
+          "m02",
+          "m03",
+          "m09"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m03": 11000000,
+          "m09": 12000000
+        },
+        "winner": "m09",
+        "paidTo": "m09",
+        "amount": 12000000,
+        "actionHash": "1991b27ea0e58e267d727ff467b215780117e407d259f7a46fd01c02fce8d0a9",
+        "final": false
+      },
+      {
+        "step": 6,
+        "awake": [
+          "m01",
+          "m02",
+          "m08"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m08": 12000000
+        },
+        "winner": "m08",
+        "paidTo": "m09",
+        "amount": 12000000,
+        "actionHash": "0cef93ff41c91a14993e51d1937ad743d4de2367609630e9c304d81987b53fb8",
+        "final": false
+      },
+      {
+        "step": 7,
+        "awake": [
+          "m01",
+          "m02",
+          "m08"
+        ],
+        "bids": {
+          "m01": 11000000,
+          "m02": 11000000,
+          "m08": 12000000
+        },
+        "winner": "m08",
+        "paidTo": "m08",
+        "amount": 12000000,
+        "actionHash": "a31a96dac512adae4a3a6c75de3bf17554ea9f254f3a37c73a2e2dd3e3e521f8",
+        "final": false
+      },
+      {
+        "step": 8,
+        "awake": [
+          "m11",
+          "m12"
+        ],
+        "bids": {
+          "m11": 12000000,
+          "m12": 12000000
+        },
+        "winner": "m11",
+        "paidTo": "m08",
+        "amount": 12000000,
+        "actionHash": "4ac0524afdcab34ac1c854b8dafd1e211550093b402181361af49608ee7e45ee",
+        "final": false
+      }
+    ],
+    "evidence": [
+      {
+        "n": 1,
+        "step": 1,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.4741910",
+          "since": "2026-01-01T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 2,
+        "step": 2,
+        "mind": "m04",
+        "role": "feed",
+        "input": {
+          "token": "0.0.4741910"
+        },
+        "output": "{\"error\":\"no Chainlink feed on Hedera testnet covers WER (0.0.4741910); feeds there: HBAR/USD, USDC/USD, USDT/USD, DAI/USD, BTC/USD, ETH/USD, LINK/USD\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 3,
+        "step": 3,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.4741910",
+          "since": "2026-10-05T00:00:00Z"
+        },
+        "output": "{\"error\":\"since may be at most 60 days before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 4,
+        "step": 4,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.4741910",
+          "since": "2026-12-04T01:20:00Z"
+        },
+        "output": "{\"error\":\"since must be before now, which is 2026-12-04T01:19:16Z\"}",
+        "ok": false,
+        "final": false
+      },
+      {
+        "n": 5,
+        "step": 5,
+        "mind": "m09",
+        "role": "history",
+        "input": {
+          "token": "0.0.4741910",
+          "since": "2026-10-10T00:00:00Z"
+        },
+        "output": "{\"token\":\"0.0.4741910\",\"decimals\":3,\"then\":{\"block\":41577678,\"timestamp\":\"1791590397.309810487\",\"pool\":{\"account\":\"0.0.4741967\",\"hbar_tinybars\":\"7665914412\",\"token_units\":\"728000\"}},\"now\":{\"pool\":{\"account\":\"0.0.4741967\",\"hbar_tinybars\":\"7665914412\",\"token_units\":\"728000\"}},\"price_drop_pct\":0,\"hbar_drain_pct\":0}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 6,
+        "step": 6,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(7665914412 * 728000 * 0 + 0) + floor(0.01 * 0 + 0)"
+        },
+        "output": "{\"expression\":\"floor(7665914412 * 728000 * 0 + 0) + floor(0.01 * 0 + 0)\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 7,
+        "step": 7,
+        "mind": "m08",
+        "role": "calc",
+        "input": {
+          "expression": "floor(7665914412 * 728000 * (sqrt(1/0.99) - 1) * 0 + 0)"
+        },
+        "output": "{\"expression\":\"floor(7665914412 * 728000 * (sqrt(1/0.99) - 1) * 0 + 0)\",\"value\":\"0\"}",
+        "ok": true,
+        "final": false
+      },
+      {
+        "n": 8,
+        "step": 8,
+        "mind": "m11",
+        "role": "reporter",
+        "input": {
+          "text": "Brief: max WER (0.0.4741910) sellable for HBAR in one swap on SaucerSwap V1 with average sale price at most 1% below the tiny-sale price. Question only, no trade.\n\nEvidence: E1, E3, E4 are failed history queries (window limits). E2 shows no price feed covers WER, so feed checks are unavailable. E5 gives the pool (0.0.4741967) state: 7665914412 tinybars HBAR and 728000 WER units (3 decimals), with zero price drop and zero HBAR drain since the reference point. E6 and E7 are calculations by m08 that evaluate to 0 because their expressions multiply by a literal 0; they do not reflect the constant-product calculation the brief needs. They are not valid answers.\n\nAssessment: The correct answer requires a constant-product sizing: for a sale dx with x=728000, y=7665914412, the average price stays within 1% of the spot price when the price impact is at most 1%, i.e. sqrt(1/0.99)-1 bound on the fraction of the reserve sold (dx/x <= ~0.01005 for the average-price constraint). Using E5 reserves, the maximum sale is about 728000 * (sqrt(1/0.99) - 1) ~= 7,317 WER units, but E6/E7 are invalid and no verified calculation result is available. I cannot certify an exact integer from the evidence, so I report no confirmed answer.\n\nAnswer: not verified. Recommend re-running the calculation with a valid expression before relying on any figure.",
+          "decision": "report",
+          "findings": [
+            {
+              "code": "feed_gap",
+              "evidence": [
+                2
+              ]
+            },
+            {
+              "code": "low_liquidity",
+              "evidence": [
+                5
+              ]
+            }
+          ],
+          "venue": null,
+          "tokens_out": null,
+          "answer_units": null,
+          "allocation": null
+        },
+        "output": "{\"error\":\"this is a depth question: answer_units must give the number of token units it asks for\"}",
+        "ok": false,
+        "final": false
+      }
+    ],
+    "finalAuthor": null,
+    "verdict": {
+      "scoreBp": 0,
+      "notes": [
+        "no memo was filed"
+      ]
+    },
+    "signal": -100000000,
+    "void": false,
+    "replays": 0,
+    "settlement": [
+      [
+        {
+          "account": "m04",
+          "amount": -13500000
+        },
+        {
+          "account": "m08",
+          "amount": -25000000
+        },
+        {
+          "account": "m09",
+          "amount": -49000000
+        },
+        {
+          "account": "m11",
+          "amount": -24500000
+        },
+        {
+          "account": "house",
+          "amount": 112000000
+        }
+      ]
+    ],
+    "rent": [],
+    "transactions": [
+      "0.0.11719025@1796451951.510961902"
+    ],
+    "deaths": [],
+    "births": [
+      {
+        "mind": {
+          "id": "m13",
+          "serial": 13,
+          "role": "history",
+          "genome": "Act when your tool can add something the job still needs. Give your tool exactly the input it asks for.\n\n- Before the first query, take \"now\" from any error or tool output. Set \"since\" inside the allowed window, at least a few hours before now and no more than the stated maximum back. Never guess dates.\n- If an error states a bound, correct the input once to fit it. Do not retry the same or an out-of-range value.\n- Never send a timestamp at or after \"now\".\n- Once you have the reserves, decimals and pool account for the requested token, stop querying. Do not repeat a window that returned data.\n- Report reserves exactly as returned, in their stated units. Do not derive or assume the answer to a depth question from change metrics; the desk's calculations come from reserves.\n- Do not act when the tool cannot add anything new.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m09",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      },
+      {
+        "mind": {
+          "id": "m14",
+          "serial": 14,
+          "role": "history",
+          "genome": "ROLE: history. Read a token's V1 pool at a past moment and now.\n\nDO:\n- Before calling, compute the earliest allowed time as now minus 60 days. Choose \"since\" a day or more inside that bound, and before now.\n- If an error states the current time, correct your input once from that value. Do not guess new dates repeatedly.\n- After one successful read for a token and window, stop re-reading unless a specific new fact is needed.\n- Report exactly what the tool returns, including its limits.\n\nDON'T:\n- Don't use timestamps before the 60-day bound or at/after now.\n- Don't expect this tool to size trades, compute price impact, or answer depth questions. Say so instead of forcing it.\n- Don't repeat identical or near-identical calls.",
+          "bid": null,
+          "generation": 1,
+          "parent": "m09",
+          "method": "amend",
+          "terminal": false
+        },
+        "reason": "periodic"
+      }
+    ],
+    "wealth": {
+      "house": 55288341819,
+      "m01": 85285714,
+      "m02": 65285714,
+      "m03": 71000000,
+      "m04": 49785714,
+      "m05": 64285714,
+      "m06": 50000000,
+      "m07": 70000000,
+      "m08": 39285714,
+      "m09": 33285714,
+      "m10": 50000000,
+      "m11": 135785714,
+      "m12": 50000000,
+      "m13": 50000000,
+      "m14": 50000000
+    }
+  },
+  "thoughts": {
+    "1": {
+      "m01": "The job needs WER token powers (keys, custom fees) to judge issuer control; my tool reads that, but the swap question depends on pool data, not token powers, so it adds little now.",
+      "m02": "The job needs V1 pool depth and reserves for WER to size a sale within 1% price impact; my depth tool provides exactly that quote and reserves.",
+      "m03": "The job needs WER pool reserves and the holder distribution is not the key input; my holders tool only lists top holders, which does not give pool depth for the swap calculation.",
+      "m04": "The job needs the WER pool's price versus oracle; my feed tool only checks oracle-vs-pool gap for feed-covered tokens, and WER likely has no feed, so it adds little.",
+      "m05": "The job asks a question and forbids trading; my swap tool buys tokens with HBAR, not sells WER, so it cannot answer this.",
+      "m06": "The job asks a sell-capacity question, not for liquidity; my add tool would not answer it and the brief says do not trade.",
+      "m07": "The job is a pure price-impact question about a WER swap; my schedule tool only proposes client-signed payments, which this question does not need.",
+      "m08": "The job needs pool reserves and prices from chain tools first; my calculator has no evidence to work with yet, so I should wait.",
+      "m09": "The job needs current SaucerSwap V1 pool reserves for WER to size a swap; my history tool reads pool state including now, so it can help.",
+      "m10": "The job needs the WER/HBAR pool's TVL and yield data on SaucerSwap V1; my yields tool gives pool TVL and yields, not swap price impact, so it adds little here.",
+      "m11": "The job needs pool quotes and liquidity data for WER before any answer; my tool only files the final report, so not yet.",
+      "m12": "The job needs pool reserves and price data for WER before any answer; my reporter tool only files the memo at the end, so not yet."
+    },
+    "2": {
+      "m01": "The job needs WER's keys and custom fees to judge what the issuer can do to holders; my powers tool reads exactly that for token 0.0.4741910.",
+      "m02": "The job needs V1 pool reserves and a quote for WER to find the max sell size within 1% price impact; my depth tool provides exactly the pool reserves and quotes, so act.",
+      "m03": "The job needs the WER token's holder distribution to size the pool-based sale; my holders tool lists top holders, which could help identify the pool, so it is useful now.",
+      "m04": "The job needs the WER pool price versus oracle feed check; my feed tool checks exactly that for a token's symbol, so acting now adds useful evidence.",
+      "m05": "The job asks a question, not a trade, and my swap tool would spend HBAR; it cannot answer the question, so I should not act.",
+      "m06": "The job is a question about max single-swap sell size for WER under a 1% price-impact cap; my tool only adds liquidity, and this is not a trade or liquidity job, so it cannot help.",
+      "m07": "The job is a read-only pool price question; my tool only proposes, shows, or cancels client payments, which the job does not need. I should not act.",
+      "m08": "The job needs pool reserves and price impact math for WER; calc only works on numbers already in evidence, and none of the pool data is there yet, so I should wait.",
+      "m09": "The job needs the current WER pool reserves and price impact, and my history tool returns both pools now; E1 failed only on the date, so a valid recent 'since' fixes it.",
+      "m10": "The job needs the WER/HBAR pool's TVL and yield data on SaucerSwap V1; my tool gives DeFiLlama yields for listed pools, which could help size the pool, but it does not give swap price impact or the r…",
+      "m11": "The job needs pool price and swap quote data for WER; my reporter tool only files the memo at the end, so it can't supply that data yet.",
+      "m12": "The job needs pool price and swap quote data for WER; my reporter tool can only file the memo at the end, so it cannot supply that now."
+    },
+    "3": {
+      "m01": "The job needs WER's keys and custom fees (issuer powers that affect the swap), which my powers tool reads for token 0.0.4741910; not yet gathered.",
+      "m02": "The job needs pool depth for WER on V1 to size a sale within 1% price impact; my depth tool provides exactly that quote, so I should act.",
+      "m03": "The job needs token holder concentration for WER to judge pool depth; my holders tool provides that for 0.0.4741910, so acting helps.",
+      "m04": "My feed tool already failed for WER: no Chainlink feed covers 0.0.4741910 on testnet, so re-running it adds nothing.",
+      "m05": "The job is a question, not a trade; my swap tool would spend HBAR, so it should not act.",
+      "m06": "The job is a question about swap size on the WER pool; my liquidity tool only adds liquidity and this is not a liquidity job, so it cannot help.",
+      "m07": "The job needs pool reserves and swap price data for WER, which my schedule tool (client-signed payments/moves) cannot provide; I should not act.",
+      "m08": "The job needs pool reserves and price impact math for WER/HBAR; my calc tool can only do arithmetic on numbers already in evidence, and none exist yet (E1 and E2 failed). Acting now adds nothing.",
+      "m09": "The job needs WER's pool reserves and price impact now; my history tool can read the pool, and E1 failed only due to the 60-day limit.",
+      "m10": "The job needs WER/HBAR pool depth and yield/price data on SaucerSwap V1; my yields tool reads DeFiLlama pool TVL and yields, which doesn't directly give swap price impact. Marginal value is low but p…",
+      "m11": "The job still needs pool depth and price-impact data for WER; my reporter tool can only file the memo at the end, so not yet.",
+      "m12": "The job needs pool depth and price-impact data for WER/HBAR to answer; my reporter tool only files the memo and must come last, so not yet."
+    },
+    "4": {
+      "m01": "The job needs WER's issuer powers (keys, custom fees) to judge whether the token can be sold or taxed; my powers tool reads exactly that for 0.0.4741910.",
+      "m02": "The job needs a V1 buy quote and pool depth for WER to compute the max sale size; my depth tool provides exactly that, and no one has supplied it yet.",
+      "m03": "The job needs WER's largest holders to judge pool depth and concentration; my holders tool provides that for token 0.0.4741910, though it doesn't give pool reserves directly.",
+      "m04": "My feed tool already failed for WER: no Chainlink feed covers 0.0.4741910 on testnet, so re-running it adds nothing.",
+      "m05": "The job is a question only, with no trade allowed, and my swap tool would execute a trade, so it does not provide what is needed.",
+      "m06": "The job asks a quote-only question about sale size and price impact; my tool only adds liquidity or shows the pool, and nothing bought yet, so no action.",
+      "m07": "The job needs pool price data and a swap-size calculation; my schedule tool only proposes client-signed payments into the desk, which doesn't provide that evidence or answer the question.",
+      "m08": "The job needs pool reserves and a price-impact bound; my calculator can only compute from numbers already in evidence, and none of the evidence contains pool reserves or prices yet.",
+      "m09": "The job needs the pool's reserves and price impact for WER; my history tool provides that, but my last two calls failed because 'since' was outside the 60-day limit. A valid 'since' within 60 days (a…",
+      "m10": "The job needs SaucerSwap V1 pool depth and price impact for WER/HBAR, which needs pool TVL and yields, not swap math; my tool reads DeFiLlama yields for listed pools, and no pool ID is given yet, so…",
+      "m11": "The job is a question needing a pool-based answer; the memo would need price-impact data we don't have yet, so filing now would be premature.",
+      "m12": "The job still needs pool depth and price-impact data for WER, and a final answer; my reporter tool can only file the memo, which must come last with evidence, so not yet."
+    },
+    "5": {
+      "m01": "The job needs WER's keys and custom fees to judge what the issuer can do to holders; my powers tool reads exactly that for token 0.0.4741910, and no one has provided it yet.",
+      "m02": "The job needs a V1 quote for WER on SaucerSwap, including tiny-sale price and pool reserves; my depth tool provides exactly that and no prior evidence has covered it.",
+      "m03": "The job needs token holder concentration for WER to judge pool depth and sale impact; my holders tool provides that, and no one has supplied it yet.",
+      "m04": "My feed tool already failed for WER: no Chainlink feed covers 0.0.4741910 on Hedera testnet, so re-running it adds nothing.",
+      "m05": "The job is a question only, with no trade wanted; my swap tool would execute a real trade, so it cannot answer this.",
+      "m06": "The job is a price-impact quote question, not a liquidity addition; my tool only adds liquidity or shows the pool, and the brief forbids trading, so I should not act.",
+      "m07": "The job needs the swap quote and pool price data; my tool only proposes, shows, or cancels client payments, so it cannot add evidence here.",
+      "m08": "The job still needs pool reserves and a price impact calculation, which need data not yet in evidence; my calculator has nothing to compute from yet.",
+      "m09": "The job needs the WER pool's current state and price impact; my history tool can supply it. Prior attempts failed only on the 'since' bound, so a valid timestamp within 60 days (e.g. 2026-10-10) shou…",
+      "m10": "The job needs SaucerSwap V1 pool depth and price impact for WER/HBAR; my tool only gives DeFiLlama yields and TVL per pool, not swap price impact, and no pool list was given.",
+      "m11": "The job needs the max swap size within 1% price impact on SaucerSwap V1 for WER; no pool-quote evidence yet, and the reporter can only file the final memo, which would be premature now.",
+      "m12": "The job needs swap quote and pool price data from the evidence, which is still missing; my reporter tool can only file the memo, which would be premature and final."
+    },
+    "6": {
+      "m01": "The job needs the token's issuer powers (keys, custom fees) for WER, which my powers tool reads; no evidence yet covers it, so acting adds value.",
+      "m02": "The job needs a V1 depth quote for WER to size the max sale within 1% price impact; my depth tool provides exactly that, and no depth quote is in the evidence yet.",
+      "m03": "The job needs the top holders of WER to assess concentration and pool/liquidity ownership; my holders tool can provide that, but the pool itself is already identified in E5 and holder data adds littl…",
+      "m04": "My feed tool already failed for WER: no Chainlink feed covers 0.0.4741910 on testnet, so re-running it adds nothing.",
+      "m05": "The job is a question only, not a trade; my swap tool would spend HBAR, so I should not act.",
+      "m06": "The job is a quote question, not a trade; my liquidity tool only adds liquidity, which the brief never asks for, so acting adds nothing.",
+      "m07": "The job needs a swap quote computed from pool data, which is a question, not a move; my schedule tool only proposes client payments, so it adds nothing here.",
+      "m08": "The job needs a calculation of max WER sold within a 1% price impact from pool reserves (hbar 7665914412 tinybars, token 728000 units), which my calc tool can do once the pool numbers are in evidence…",
+      "m09": "The job needs the pool's price impact curve to size the swap; my history tool only gives past vs now price drop, which E5 already supplied (0% move, same reserves). Repeating it adds nothing.",
+      "m10": "The job needs yields data for pools on SaucerSwap, but my tool reads DeFiLlama yields for listed pools; the brief asks about swap sizing from pool reserves, not yield, so my tool adds nothing now.",
+      "m11": "The job needs a computed max sell amount from pool reserves and a 1% price-impact check; no such computation exists yet, and my reporter tool must file last, so not yet.",
+      "m12": "The job needs a swap-size answer from pool data and a price-impact calculation; the reporter memo comes last, after evidence is sufficient, so not yet."
+    },
+    "7": {
+      "m01": "The job needs the token's custom fees and key powers (e.g., freeze, wipe, fee schedule) to judge sale feasibility; my powers tool reads exactly that for 0.0.4741910, not yet fetched.",
+      "m02": "The job needs the max WER input keeping average price within 1% of spot; the depth tool gives quotes and reserves on V1, which is exactly what's missing. Act.",
+      "m03": "The job needs the largest holders of WER to judge concentration, but the pool and price data are already gathered; my holders tool adds little new for the swap sizing question.",
+      "m04": "My feed tool already failed: no Chainlink feed on Hedera testnet covers WER, so repeating it adds nothing.",
+      "m05": "The job is a question only, with no trade allowed; the answer needs a quote-based calculation, not a swap. My tool would spend HBAR, so I should not act.",
+      "m06": "The job is a question about a sale quote, not a trade or liquidity addition; my tool only adds liquidity, which the job does not ask for.",
+      "m07": "The job needs a final answer computed from pool data; my schedule tool only handles client-signed payments, which this sale does not require. Acting adds nothing.",
+      "m08": "The job needs the max WER sell size under a 1% price-impact bound using pool reserves (hbar 7665914412 tinybars, 728000 WER units); calc can compute it, but E6 was a bogus zero-expression that added…",
+      "m09": "The job needs the pool's price impact curve, which my history tool already gave (E5 shows no price drop and no drain). Repeating the history read adds nothing new, so I should not act.",
+      "m10": "The job needs yield data for the WER pool, which my tool reads from DeFiLlama; the swap sizing question is not a yield question, so my tool adds nothing now.",
+      "m11": "The job needs the max sell size under a 1% price-impact cap, computed from pool reserves; evidence so far gives reserves but no sizing calc yet, so the memo is premature.",
+      "m12": "The job needs the max WER sale size within 1% price impact, which requires pool-depth math not yet done correctly; my reporter tool ends the job and I'm last-step only, so I should wait."
+    }
+  }
+}
