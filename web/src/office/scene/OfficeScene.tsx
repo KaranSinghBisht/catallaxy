@@ -1,6 +1,6 @@
 import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useReducer } from "react";
 import { useOffice } from "../store";
 import { BusContext, createBus, requestShot } from "./bus";
 import { FOV, OPENING_VIEW } from "./camera/shots";
@@ -9,6 +9,7 @@ import { SafeView } from "./camera/SafeView";
 import { Floor } from "./Floor";
 import { FloorDriver } from "./FloorDriver";
 import { buildLayout } from "./layout";
+import { START, stepQuality } from "./quality";
 import "./scene.css";
 import { Effects } from "./stage/Effects";
 import { Stage, type Quality } from "./stage/Stage";
@@ -20,15 +21,12 @@ import { useFloorSource } from "./useFloorSource";
  * only when minds arrive or leave. Quality steps down (and back up) with the frame rate.
  */
 
-const LADDER: readonly Quality[] = ["low", "medium", "high"];
 const MAX_DPR: Readonly<Record<Quality, number>> = { high: 2, medium: 1.5, low: 1 };
 
 function useQuality() {
-  const [quality, setQuality] = useState<Quality>("high");
-  const step = (by: number) =>
-    setQuality((current) => LADDER[Math.min(LADDER.length - 1, Math.max(0, LADDER.indexOf(current) + by))] ?? current);
+  const [{ quality }, step] = useReducer(stepQuality, START);
   const dpr = Math.min(MAX_DPR[quality], typeof window === "undefined" ? 1 : window.devicePixelRatio || 1);
-  return { quality, dpr, decline: () => step(-1), incline: () => step(1), fallback: () => setQuality("low") };
+  return { quality, dpr, decline: () => step(-1), incline: () => step(1) };
 }
 
 export function OfficeScene() {
@@ -38,7 +36,7 @@ export function OfficeScene() {
   useEffect(() => {
     if (options.view === "balcony") requestShot(bus, { kind: "balcony" });
   }, [bus, options]);
-  const { quality, dpr, decline, incline, fallback } = useQuality();
+  const { quality, dpr, decline, incline } = useQuality();
   return (
     <>
       <Canvas
@@ -50,7 +48,7 @@ export function OfficeScene() {
         onPointerMissed={() => useOffice.getState().select(null)}
       >
         <BusContext.Provider value={bus}>
-          <PerformanceMonitor onDecline={decline} onIncline={incline} onFallback={fallback} flipflops={4} />
+          <PerformanceMonitor onDecline={decline} onIncline={incline} />
           <FloorDriver />
           <SafeView />
           <Stage quality={quality} />
