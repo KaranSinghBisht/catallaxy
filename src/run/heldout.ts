@@ -9,6 +9,7 @@ import { DEFAULT_MODEL_SETTINGS } from "../model/anthropic";
 import { requireProvider } from "../model/client";
 import { formatUsd } from "../model/spend";
 import { assembleRun, openEconomy } from "./assemble";
+import { ensureFloat } from "./float";
 import { openMessage, ruleSalt } from "./commit";
 import { ensEnvSchema, hederaEnvSchema, loadEnv, modelEnvSchema } from "./env";
 import { RunFiles } from "./files";
@@ -55,6 +56,9 @@ export async function heldout(args: string[]): Promise<void> {
   const config = engineConfig();
   const run = await assembleRun({ env, modelEnv, ens, runName: values.run, files, jobs, model: values.model, liveTrades: false, settings: { think: values.think } });
   try {
+    // A run's first held-out pass founds its economy, which the house pays for: fill the house first, as
+    // training does. Run-1 and run-2 founded on what the house had left; run-3 would have started on 10 HBAR.
+    if (env.HEDERA_NETWORK === "testnet") for (const line of await ensureFloat(env, run, [], false)) say(line);
     const { state } = await openEconomy(run, files, config, env.HEDERA_NETWORK);
     say(`Held-out pass "${values.label}" for run ${values.run}: ${jobs.length} jobs × ${values.repeat}, after ${state.jobsRun} training jobs, ${state.minds.length} minds.`);
     const passes: Pass[] = [];

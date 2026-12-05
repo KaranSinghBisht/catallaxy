@@ -13,6 +13,7 @@ import { FakeEnsClient } from "../registry/ens/fake-client";
 import { ensureEnsSetup } from "../registry/ens/setup";
 import { mindRecordSchema } from "../registry/mind-record";
 import { parseEnv } from "./env";
+import { ensureFloat } from "./float";
 import { heldout } from "./heldout";
 import { loadJobs } from "./jobs";
 import { silentLogger } from "./log";
@@ -33,7 +34,7 @@ vi.mock("../chain/setup", () => ({
   connectDesk: async () => ({ id: "0.0.2", client: { close: closer } }),
 }));
 vi.mock("../chain/mirror", () => ({ mirrorBalance: async () => hbar(200) }));
-vi.mock("./float", () => ({ ensureFloat: async () => [] }));
+vi.mock("./float", () => ({ ensureFloat: vi.fn(async () => []) }));
 vi.mock("./report", async (original) => ({
   ...await original<typeof import("./report")>(), say: vi.fn(), checkBalances: async () => ({ equal: true, rows: [] }),
 }));
@@ -72,6 +73,8 @@ describe.each([
   it("uses just the dashboard file when the flag is absent, even with invalid ENS settings", async () => {
     Object.assign(source, { ...ensEnv, ENS_WRITER_KEY: "invalid" });
     await run(args);
+    // Either command may found the economy, so each makes sure the house can pay for it first.
+    expect(ensureFloat).toHaveBeenCalledWith(expect.anything(), expect.anything(), [], false);
     expect(registry().length).toBeGreaterThan(0);
     expect(ensureEnsSetup).not.toHaveBeenCalled();
     expect(client.transactions).toBe(0);
