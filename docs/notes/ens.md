@@ -122,8 +122,9 @@ On mainnet the coin type is `2147483943` (chain 295), selected by `hederaNetwork
 - SLIP-44 coin 3030 was rejected: it means Hedera mainnet, and a testnet account number there would point at
   someone else's mainnet account.
 
-**Draft agent ENSIPs not written, on purpose.**
-- ENSIP-25 needs an ERC-8004 registry entry, which we don't have.
+**Draft agent ENSIPs.**
+- ENSIP-25 is written by `npm run identity -- --ens` once a mind has an ERC-8004 entry on Hedera testnet: the
+  text record `agent-registration[<registry, ERC-7930>][<agent id>]` set to `1` (`src/identity/ensip25.ts`).
 - ENSIP-28 needs a signature by each account, and signing proofs is not built.
 - ENSIP-31 is for payment preferences, but the minds take no payments from outside.
 
@@ -256,11 +257,14 @@ If a start fails in setup, the error gives the reason in one line with any URL r
 
 ## Untested (say so in the demo if it matters)
 
-- A whole run with `--ens` on Sepolia ❓. Every kind of write was made once in spike 06 ✅ (deploying the
-  resolver and registries, `register`, the record `multicall`s, `setSubregistry`, `setParent`, the queue), and
-  a name three levels down resolves through the Universal Resolver ✅.
-- `ens:check --repair --send` against a real chain ❓ (it uses the same `syncMind` as the queue).
-- Whether the ENS app and explorer list names under a UserRegistry, and how far their index lags ❓.
+- ~~A whole run with `--ens` on Sepolia~~ ✅ run-1 (Sat Dec 5, 2:08–4:54 AM IST): 109 names under
+  `run-1.catallaxy.eth`; the 61 writes still queued at the end were written by `ens:check --repair --send`, and
+  both comparisons (with the run's file and with the `lineage` topic) then passed. Every kind of write was first
+  made in spike 06 ✅, and a name three levels down resolves through the Universal Resolver ✅.
+- ~~`ens:check --repair --send` against a real chain~~ ✅ (above).
+- ~~Whether the ENS app lists names under a UserRegistry~~ ✅ checked Sat ~5:22 AM: sepolia.app.ens.domains shows
+  `catallaxy.eth` (owner, registered Dec 5, 2026, expires Dec 5, 2027) and `m01.run-1.catallaxy.eth` with its
+  description, `agent-context` and `eth.catallaxy.*` records. How far its index lags is not measured ❓.
 - A transaction stuck with too little gas.
   - The queue waits 180 s for a receipt, then retries.
   - The retry checks the chain first, so nothing is registered twice.
@@ -270,7 +274,9 @@ If a start fails in setup, the error gives the reason in one line with any URL r
 
 ## Open question to carry forward
 
-**Which ENSv2 deployment do the judges read?**
+**Which ENSv2 deployment do the judges read?** Answered in practice (Sat ~5:22 AM): the Sepolia ENS app reads
+this deployment and shows the minds' names and records (above), so a judge using the app sees them. The two
+questions below were never put to ENS staff.
 - Herit (ETHOnline 2026, Best ENSv2) used a "frozen ENSv2 hackathon set", and its names did not show in the
   ENS app ⚠️ (`../docs/PLATFORM.md`).
 - The docs say the Sepolia ENS app and the Universal Resolver use the deployment in `SEPOLIA_ENS` ✅, which is
