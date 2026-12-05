@@ -115,7 +115,9 @@ export async function identity(args: string[]): Promise<number> {
   say(`${options.run}: ${living} of ${records.length} minds alive; ${Object.keys(state.agents).length} have an ERC-8004 entry so far.`);
   for (const record of todo) say(`  ${record.id}\t${record.role}\t${record.account}\t${stepsLeft(state.agents[record.id], options.ens).join(", ")}`);
   const balance = await mirrorBalance("testnet", env.HEDERA_OPERATOR_ID);
-  say(`About ${(todo.length * HBAR_PER_MIND).toFixed(1)} test HBAR from ${env.HEDERA_OPERATOR_ID} (it holds ${balance === null ? "?" : (balance / 1e8).toFixed(1)})${options.ens ? ", and one Sepolia transaction a mind" : ""}.`);
+  // Only the steps on Hedera cost test HBAR: a mind with nothing left but its ENSIP-25 record costs none.
+  const onHedera = todo.filter((record) => stepsLeft(state.agents[record.id], false).length > 0).length;
+  say(`About ${(onHedera * HBAR_PER_MIND).toFixed(1)} test HBAR from ${env.HEDERA_OPERATOR_ID} (it holds ${balance === null ? "?" : (balance / 1e8).toFixed(1)})${options.ens ? ", and one Sepolia transaction a mind" : ""}.`);
   if (todo.length === 0 || !options.send) {
     say(todo.length === 0 ? "Nothing to do." : "Add --send to do it.");
     return 0;
