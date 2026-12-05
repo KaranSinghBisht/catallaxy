@@ -19,6 +19,8 @@ export const indexEntrySchema = z.object({
   minds: z.number().int().min(0),
   dead: z.number().int().min(0),
   heldout: z.array(z.string()),
+  /** The ENS name the run's minds are named under, for a run that has names. */
+  ens: z.string().optional(),
 });
 export const indexSchema = z.object({ format: z.literal(1), runs: z.array(indexEntrySchema) });
 export type IndexEntry = z.infer<typeof indexEntrySchema>;

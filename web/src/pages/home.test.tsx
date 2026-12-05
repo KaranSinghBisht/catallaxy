@@ -25,6 +25,21 @@ describe("the home page's runs", () => {
     expect(html).toContain("baseline · final · gen0");
   });
 
+  it("points to the run whose minds are named on ENS, when the featured run's are not", () => {
+    const html = render([entry("run-3"), entry("run-2", { ens: "run-2.catallaxy.eth" }), entry("run-1", { ens: "run-1.catallaxy.eth" })]);
+    const hero = html.slice(html.indexOf('class="card hero'), html.indexOf("<ul"));
+    expect(hero.replace(/<[^>]+>/g, "")).toContain("Every mind in run-2 has its own ENS name under run-2.catallaxy.eth, read live from Sepolia");
+    expect(hero).toContain('href="/run-2/office"');
+    expect(hero).toContain('href="/run-2/resolve"');
+    expect(html.match(/named on ENS/g)).toHaveLength(2);
+  });
+
+  it("says so when the featured run's own minds are named", () => {
+    const hero = render([entry("run-3", { ens: "run-3.catallaxy.eth" }), entry("run-2", { ens: "run-2.catallaxy.eth" })]);
+    expect(hero.replace(/<[^>]+>/g, "")).toContain("Every mind in this run has its own ENS name under run-3.catallaxy.eth");
+    expect(hero).toContain('href="/run-3/resolve"');
+  });
+
   it("has no hero when only scripted pipeline tests are published", () => {
     expect(render([entry("sample-3", { model: "scripted" })])).not.toContain("Enter the office");
     expect(render([entry("run-9", { jobsRun: 0 })])).not.toContain("Enter the office");

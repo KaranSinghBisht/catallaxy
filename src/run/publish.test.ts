@@ -57,6 +57,15 @@ describe("publishing a run", () => {
     expect(readIndex(join(options.out, "index.json"))).toEqual([{ name: "r1", network: "testnet", model: "scripted", jobsRun: 4, minds: 2, dead: 1, heldout: ["gen0"] }]);
   });
 
+  it("says in the index where a run's minds are named on ENS", () => {
+    const ens = { chain: "sepolia", parent: "r1.catallaxy.eth", registry: `0x${"1".repeat(40)}`, resolver: `0x${"2".repeat(40)}` };
+    const options = setup({ ...files, "runs/r1/ens.json": ens });
+    publishRun(options);
+    expect(readIndex(join(options.out, "index.json"))[0]).toMatchObject({ name: "r1", ens: "r1.catallaxy.eth" });
+    const deployment = JSON.parse(readFileSync(join(options.out, "r1", "deployment.json"), "utf8")) as { ens?: { parent: string } };
+    expect(deployment.ens?.parent).toBe("r1.catallaxy.eth");
+  });
+
   it("names the job folders a run was played on, when it was not played on the defaults", () => {
     const options = setup(files);
     publishRun({ ...options, jobs: ["jobs/sample-3/train", "jobs/sample-3/heldout"] });
