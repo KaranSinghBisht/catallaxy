@@ -237,6 +237,9 @@ ENS is the public list of who exists; the topics are what happened, and the mirr
 - Writes go through a queue, so a job never waits for a Sepolia block. The engine can rebuild its population from
   the names alone, and checks them against the `lineage` topic: where they differ, the topic wins and ENS is
   repaired (`npm run ens:check`).
+- A run played without `--ens` can be named afterwards: `npm run ens:check -- --run <name> --repair --send` sets up
+  the run's subname and registry, then writes every mind's name from the `lineage` topic (without `--send` it lists
+  them).
 - With `npm run identity -- --ens`, each mind's name also gets the ENSIP-25 record that confirms its ERC-8004 entry.
 
 Code: `src/registry/ens/`. Details and every check made: [`docs/notes/ens.md`](docs/notes/ens.md).

@@ -32,7 +32,7 @@ interface RunEnsOptions {
   readonly mirror?: MirrorGet;
 }
 
-interface EnsClients {
+export interface EnsClients {
   setup(parent: string): Promise<EnsDeployment>;
   client(deployment: EnsDeployment): EnsClient;
 }
@@ -60,16 +60,15 @@ export function runLayout(parent: string, deployment: Deployment) {
   return layoutFor({ parent, hederaNetwork: deployment.network, lineageTopic });
 }
 
-export async function openRunEns(options: RunEnsOptions, clientsFor = writerClients, deploymentPath?: string) {
-  const { env, dir, file, log } = options;
-  const parent = `${options.runName}.${env.ENS_PARENT_NAME}`;
-  const controller = new AbortController();
-  const clients = clientsFor(env, controller.signal);
-  const layout = runLayout(parent, readDeployment(options.network));
+/**
+ * The run's saved ENS deployment, or, when there is none, a new one set up from the writer key
+ * (Sepolia transactions) and saved. Either way the run's folder gets its note for the dashboard.
+ */
+export async function ensureRunEns(parent: string, dir: string, setup: EnsClients["setup"], deploymentPath?: string): Promise<EnsDeployment> {
   let deployment = readEnsDeployment(parent, deploymentPath);
   if (deployment === null) {
     try {
-      deployment = await clients.setup(parent);
+      deployment = await setup(parent);
     } catch (error) {
       // The reason is cut to one line with any URL removed: an RPC URL can hold an API key.
       throw new Error(`ENS setup for ${parent} failed: ${describeError(error)}`);
@@ -77,6 +76,16 @@ export async function openRunEns(options: RunEnsOptions, clientsFor = writerClie
     writeEnsDeployment(deployment, deploymentPath);
   }
   writeRunEns(dir, deployment);
+  return deployment;
+}
+
+export async function openRunEns(options: RunEnsOptions, clientsFor = writerClients, deploymentPath?: string) {
+  const { env, dir, file, log } = options;
+  const parent = `${options.runName}.${env.ENS_PARENT_NAME}`;
+  const controller = new AbortController();
+  const clients = clientsFor(env, controller.signal);
+  const layout = runLayout(parent, readDeployment(options.network));
+  const deployment = await ensureRunEns(parent, dir, (name) => clients.setup(name), deploymentPath);
   const client = clients.client(deployment);
   const ens = new EnsRegistry({ client, layout, log, queuePath: join(dir, "ens-queue.json") });
   if (options.resumed === true) {

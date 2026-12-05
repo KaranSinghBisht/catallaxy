@@ -39,6 +39,7 @@ export const ensReadEnvSchema = ensEnvSchema.omit({ ENS_WRITER_KEY: true });
 export type HederaEnv = z.infer<typeof hederaEnvSchema>;
 export type ModelEnv = z.infer<typeof modelEnvSchema>;
 export type EnsEnv = z.infer<typeof ensEnvSchema>;
+export type EnsReadEnv = z.infer<typeof ensReadEnvSchema>;
 
 export class EnvError extends Error {
   override readonly name = "EnvError";

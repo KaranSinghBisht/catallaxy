@@ -180,6 +180,14 @@ do not fit (a second birth, a death without a birth). It exits with code 1 if an
 `--repair` lists the names it would write from the topic; `--repair --send` writes them from the writer
 key (Sepolia transactions; the bid comes from the run's file, or else stays as ENS has it).
 
+**A run played without `--ens`.** It has no deployment, so the read-only check reports that the run has no
+names yet and lists every mind as missing. `--repair --send` first runs the same setup as a run's first ENS
+start (the run's subname and registry, saved in `deployments/ens-sepolia.json`, and the note
+`runs/<run>/ens.json` for the dashboard and `npm run identity -- --ens`), then writes every name from the
+topic. It reads the run's file before setting anything up. This is how run-2, started without `--ens`, got
+its names after its training ended: held-out jobs are frozen and never change a mind's record, so the
+population is final once training is over.
+
 **At a restart.** A run started with `--ens` that has played before (its `state.json` exists) does the
 same check before the first job and queues the topic's version of every differing name. If Sepolia or the
 mirror node cannot be read, the run goes on with a warning. The run's own file is never changed by

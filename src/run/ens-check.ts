@@ -6,12 +6,14 @@ import { sepolia } from "viem/chains";
 import { z } from "zod";
 import { readDeployment } from "../chain/deployment";
 import type { MindRecord } from "../engine/ports";
-import { readEnsDeployment } from "../registry/ens/deployment";
+import type { EnsClient } from "../registry/ens/client";
+import { readEnsDeployment, type EnsDeployment } from "../registry/ens/deployment";
+import type { RecordLayout } from "../registry/ens/records";
 import { readPopulation, type Population } from "../registry/ens/restore";
 import { ViemEnsClient } from "../registry/ens/viem-client";
 import { readRegistryFile } from "../registry/mind-record";
-import { runLayout } from "./ens";
-import { ensReadEnvSchema, loadEnv } from "./env";
+import { ensureRunEns, runLayout, writerClients } from "./ens";
+import { ensEnvSchema, ensReadEnvSchema, loadEnv, type EnsReadEnv } from "./env";
 import { repairEns, topicCheck } from "./ens-topic";
 import { say } from "./report";
 import { describeError } from "../registry/errors";
@@ -46,7 +48,41 @@ export function comparePopulation(file: readonly MindRecord[], population: Popul
   return { agrees, lines };
 }
 
-export async function ensCheck(args: string[]): Promise<number> {
+/** What `--repair --send` writes with: Sepolia transactions from ENS_WRITER_KEY. Tests pass a stand-in. */
+export interface EnsWriter {
+  setup(parent: string): Promise<EnsDeployment>;
+  client(deployment: EnsDeployment): Promise<EnsClient>;
+}
+
+const writerFromEnv = () => writerClients(loadEnv(ensEnvSchema), new AbortController().signal);
+const sepoliaWriter: EnsWriter = {
+  setup: (parent) => writerFromEnv().setup(parent),
+  client: async (deployment) => writerFromEnv().client(deployment),
+};
+
+/** A run played without ENS has no names yet: its population is empty until `--repair --send`. */
+const NO_NAMES: Population = { records: [], skipped: [] };
+
+async function readNames(env: EnsReadEnv, deployment: EnsDeployment | null, layout: RecordLayout): Promise<Population> {
+  if (deployment === null) {
+    say(`No ENS names for ${layout.parent} yet. --repair --send sets up its registry and writes every mind's name from the lineage topic (Sepolia transactions from ENS_WRITER_KEY).`);
+    return NO_NAMES;
+  }
+  try {
+    const publicClient = createPublicClient({ chain: sepolia, transport: sepoliaTransport(env.SEPOLIA_RPC_URL) });
+    return await readPopulation(new ViemEnsClient({ publicClient, ...deployment }), layout);
+  } catch (error) {
+    throw new Error(`Cannot read the ENS population of ${layout.parent}: ${describeError(error)}`);
+  }
+}
+
+/**
+ * `npm run ens:check -- --run <name> [--repair [--send]]`: compares the run's names on ENS with its
+ * file and with the lineage topic, read-only. `--repair` lists the names the topic would rewrite;
+ * `--repair --send` writes them, first setting up the run's registry if the run was played without
+ * ENS, so a finished run can be given its names afterwards.
+ */
+export async function ensCheck(args: string[], writer: EnsWriter = sepoliaWriter): Promise<number> {
   const { values } = parseArgs({
     args,
     options: { run: { type: "string" }, repair: { type: "boolean", default: false }, send: { type: "boolean", default: false } },
@@ -56,24 +92,20 @@ export async function ensCheck(args: string[]): Promise<number> {
   if (!run.success) throw new Error("--run is required: lowercase letters, digits and hyphens");
   const env = loadEnv(ensReadEnvSchema);
   const parent = `${run.data}.${env.ENS_PARENT_NAME}`;
-  const deployment = readEnsDeployment(parent);
-  if (deployment === null) throw new Error(`No saved ENS deployment for ${parent}`);
-  const file = readRegistryFile(`runs/${run.data}/registry.json`);
+  const dir = `runs/${run.data}`;
+  const file = readRegistryFile(`${dir}/registry.json`);
   // Both commands that create these populations run on Hedera testnet.
   const layout = runLayout(parent, readDeployment("testnet"));
-  let population: Population;
-  try {
-    const publicClient = createPublicClient({ chain: sepolia, transport: sepoliaTransport(env.SEPOLIA_RPC_URL) });
-    population = await readPopulation(new ViemEnsClient({ publicClient, ...deployment }), layout);
-  } catch (error) {
-    throw new Error(`Cannot read the ENS population of ${parent}: ${describeError(error)}`);
-  }
+  // Only --repair --send sets up a run's registry, and only after the run's own file has been read.
+  const sending = values.repair && values.send;
+  const deployment = sending ? await ensureRunEns(parent, dir, (name) => writer.setup(name)) : readEnsDeployment(parent);
+  const population = await readNames(env, deployment, layout);
   const { agrees, lines } = comparePopulation(file, population);
   for (const line of lines) say(line);
   const bids = new Map(file.map((mind) => [mind.id, mind.bid]));
   const topic = await topicCheck(run.data, (id) => bids.get(id), population);
   for (const line of topic.lines) say(line);
-  if (values.repair) await repairEns(topic.repairs, values.send ? { deployment, layout } : null);
+  if (values.repair) await repairEns(topic.repairs, sending && deployment !== null ? { deployment, layout } : null, (saved) => writer.client(saved));
   return agrees && topic.agrees ? 0 : 1;
 }
 

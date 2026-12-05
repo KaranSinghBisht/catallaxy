@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
@@ -6,6 +6,7 @@ import type { MindRecord } from "../engine/ports";
 import { writeEnsDeployment } from "../registry/ens/deployment";
 import { FakeEnsClient } from "../registry/ens/fake-client";
 import { encodeMind, layoutFor } from "../registry/ens/records";
+import { readRunEns } from "../registry/ens/run-note";
 import { comparePopulation, ensCheck } from "./ens-check";
 import { ensReadEnvSchema, parseEnv } from "./env";
 import { say } from "./report";
@@ -17,6 +18,8 @@ const mind: MindRecord = {
 };
 const parent = "pilot.base.eth";
 const fake = new FakeEnsClient(parent);
+/** The names the read-only client sees: `fake`, or a test's own registry. */
+let reader = fake;
 const net = { SEPOLIA_RPC_URL: "https://rpc.invalid/sensitive", ENS_PARENT_NAME: "base.eth" };
 vi.mock("./env", async (original) => ({
   ...await original<typeof import("./env")>(), loadEnv: () => parseEnv(ensReadEnvSchema, net),
@@ -25,7 +28,7 @@ vi.mock("../registry/ens/viem-client", () => ({
   ViemEnsClient: class {
     constructor(options: object) {
       expect(options).not.toHaveProperty("walletClient");
-      return fake;
+      return reader;
     }
   },
 }));
@@ -43,7 +46,7 @@ const bornOnTopic = (record: MindRecord): object => ({
   v: 1, t: "birth", run: "pilot", id: record.id, a: record.account, n: record.serial, r: record.role, g: record.generation,
   by: record.parent, how: record.method, why: "seed", j: null, h: record.genomeHash,
 });
-afterEach(() => { process.chdir(root); vi.restoreAllMocks(); vi.clearAllMocks(); });
+afterEach(() => { process.chdir(root); reader = fake; vi.restoreAllMocks(); vi.clearAllMocks(); });
 
 it("compares every displayed field and flags names absent on either side", () => {
   const compare = (file: MindRecord[], records: MindRecord[]) => comparePopulation(file, { records, skipped: [] });
@@ -75,7 +78,6 @@ it("runs the read-only check without a writer and returns a failing exit code fo
   process.chdir(mkdtempSync(join(tmpdir(), "ens-check-")));
   const args = ["--run", "pilot"];
   await expect(ensCheck(["--run", "../bad"])).rejects.toThrow("--run");
-  await expect(ensCheck(args)).rejects.toThrow("No saved ENS deployment");
   const address = "0x0000000000000000000000000000000000000001";
   writeEnsDeployment({ parent, resolver: address, registry: address, fromBlock: 1n });
   mkdirSync("deployments", { recursive: true });
@@ -121,4 +123,42 @@ it("checks ENS against the lineage topic, lists the repairs, and writes them onl
   expect(fake.transactions).toBe(before);
   await expect(ensCheck(["--run", "pilot", "--send"])).rejects.toThrow("--send goes with --repair");
   expect(dead.status).toBe("bankrupt");
+});
+
+it("gives a run played without ENS its names: it lists them, and --repair --send sets up the registry and writes them", async () => {
+  process.chdir(mkdtempSync(join(tmpdir(), "ens-check-")));
+  mkdirSync("deployments", { recursive: true });
+  writeFileSync("deployments/testnet.json", JSON.stringify({ network: "testnet", topics: { lineage: "0.0.123" } }));
+  mkdirSync("runs/late", { recursive: true });
+  writeFileSync("runs/late/registry.json", JSON.stringify([mind]));
+  births.splice(0, births.length, { ...bornOnTopic(mind), run: "late" });
+  const names = new FakeEnsClient("late.base.eth");
+  reader = names;
+  const address = "0x0000000000000000000000000000000000000002" as const;
+  const setup = vi.fn(async (name: string) => ({ parent: name, resolver: address, registry: address, fromBlock: 5n }));
+  const writer = { setup, client: async () => names };
+
+  expect(await ensCheck(["--run", "late", "--repair"], writer)).toBe(1);
+  expect(say).toHaveBeenCalledWith(expect.stringMatching(/^No ENS names for late\.base\.eth yet\. --repair --send sets up/));
+  expect(say).toHaveBeenCalledWith(expect.stringMatching(/^m01\tENS has no name for it/));
+  expect(say).toHaveBeenLastCalledWith(expect.stringContaining("1 names would be written from the topic. Add --send"));
+  expect(setup).not.toHaveBeenCalled();
+  expect(existsSync("runs/late/ens.json")).toBe(false);
+
+  // The first command's exit code describes ENS before its repairs, as for a run played with ENS.
+  expect(await ensCheck(["--run", "late", "--repair", "--send"], writer)).toBe(1);
+  expect(setup).toHaveBeenCalledWith("late.base.eth");
+  expect(readRunEns("runs/late")).toEqual({ chain: "sepolia", parent: "late.base.eth", registry: address, resolver: address });
+  expect(names.labels).toEqual(["m01"]);
+  expect(await ensCheck(["--run", "late"], writer)).toBe(0);
+  expect(setup).toHaveBeenCalledTimes(1);
+});
+
+it("reads the run's file before setting anything up", async () => {
+  process.chdir(mkdtempSync(join(tmpdir(), "ens-check-")));
+  mkdirSync("runs/late", { recursive: true });
+  writeFileSync("runs/late/registry.json", '[{"invalid":"private"}]');
+  const setup = vi.fn();
+  await expect(ensCheck(["--run", "late", "--repair", "--send"], { setup, client: vi.fn() })).rejects.toThrow("Cannot read a valid population");
+  expect(setup).not.toHaveBeenCalled();
 });
