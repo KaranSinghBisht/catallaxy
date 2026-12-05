@@ -22,6 +22,8 @@ export interface TopBarProps {
   readonly isVoid: boolean;
   readonly mode: OfficeMode;
   readonly panelsHidden: boolean;
+  /** The switch between the office's looks (../ViewSwitch.tsx), when there is more than one to offer. */
+  readonly view?: ReactNode;
   readonly onIntro: () => void;
   readonly onHide: () => void;
 }
@@ -41,7 +43,7 @@ function Score({ scoreBp, isVoid }: { readonly scoreBp: number | null; readonly 
 }
 
 export function TopBar(props: TopBarProps) {
-  const { run, network, jobIndex, jobCount, jobId, family, phase, step, scoreBp, isVoid, mode, panelsHidden, onIntro, onHide } = props;
+  const { run, network, jobIndex, jobCount, jobId, family, phase, step, scoreBp, isVoid, mode, panelsHidden, view, onIntro, onHide } = props;
   const stage = step === null ? phaseLabel(phase) : `Step ${step} · ${phaseLabel(phase)}`;
   return (
     <header className="hud-top" aria-label="Replay status">
@@ -67,7 +69,7 @@ export function TopBar(props: TopBarProps) {
           {stage}
         </span>
       </div>
-      <TopRight scoreBp={scoreBp} isVoid={isVoid} mode={mode} panelsHidden={panelsHidden} onIntro={onIntro} onHide={onHide} />
+      <TopRight scoreBp={scoreBp} isVoid={isVoid} mode={mode} panelsHidden={panelsHidden} view={view} onIntro={onIntro} onHide={onHide} />
     </header>
   );
 }
@@ -77,9 +79,10 @@ function TopRight({
   isVoid,
   mode,
   panelsHidden,
+  view,
   onIntro,
   onHide,
-}: Pick<TopBarProps, "scoreBp" | "isVoid" | "mode" | "panelsHidden" | "onIntro" | "onHide">) {
+}: Pick<TopBarProps, "scoreBp" | "isVoid" | "mode" | "panelsHidden" | "onIntro" | "onHide"> & { readonly view: ReactNode }) {
   return (
     <div className="hud-top__right">
       <Score scoreBp={scoreBp} isVoid={isVoid} />
@@ -87,6 +90,7 @@ function TopRight({
         {mode === "live" ? <span className="hud-mode__pulse" aria-hidden="true" /> : null}
         {MODE_LABEL[mode]}
       </span>
+      {view}
       <button type="button" className="hud-iconbtn" onClick={onIntro} aria-label="Show the introduction" title="Introduction">
         <Icon name="info" />
       </button>

@@ -1,0 +1,556 @@
+/*
+ * The terminal: a trading desk's screen. Near-black ground, amber text, green and red only for gains and
+ * losses, one cool colour for ids and links, white for the few things that must stand out. One monospace
+ * face, tabular figures, 18px rows, hairline rules, square corners; no shadows, no glass.
+ *
+ * This file: the palette, the grid, the status row, the command line, the ticker and the atoms every pane
+ * uses. panes.css holds the panes; chart.css the chart strip, the transport and the help.
+ */
+
+.term {
+  --term-bg: #070706;
+  --term-pane: #0a0a08;
+  --term-rule: #2c2208;
+  --term-amber: #ffb000;
+  --term-dim: #b07d1c;
+  --term-faint: #6a5015;
+  --term-up: #30d158;
+  --term-down: #ff453a;
+  --term-cool: #5ac8fa;
+  --term-white: #fff;
+  --term-row: 18px;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--term-rule);
+  color: var(--term-amber);
+  font: 400 12px / var(--term-row) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color-scheme: dark;
+  scrollbar-color: var(--term-faint) var(--term-pane);
+  scrollbar-width: thin;
+}
+
+/* ---------- The site's element styles do not apply on the desk ---------- */
+
+.term h2,
+.term h3,
+.term p,
+.term ol,
+.term ul,
+.term dl,
+.term dd,
+.term dt,
+.term pre {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.term ol,
+.term ul {
+  list-style: none;
+}
+
+.term button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.term :focus-visible {
+  outline: 1px solid var(--term-white);
+  outline-offset: 0;
+  border-radius: 0;
+}
+
+.term table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.term th,
+.term td {
+  height: var(--term-row);
+  padding: 0 8px 0 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.term thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--term-rule);
+  background: var(--term-pane);
+  color: var(--term-dim);
+}
+
+/* ---------- Atoms ---------- */
+
+.term-up {
+  color: var(--term-up);
+}
+
+.term-down {
+  color: var(--term-down);
+}
+
+.term-flat,
+.term-dim {
+  color: var(--term-dim);
+}
+
+.term-cool {
+  color: var(--term-cool);
+}
+
+.term-white {
+  color: var(--term-white);
+}
+
+.term .term-num {
+  text-align: right;
+}
+
+.term-label {
+  color: var(--term-dim);
+  letter-spacing: 0.04em;
+}
+
+.term-quiet,
+.term-note {
+  padding: 0 6px;
+  color: var(--term-dim);
+}
+
+.term-note {
+  border-bottom: 1px solid var(--term-rule);
+}
+
+.term .term-id,
+.term .term-link,
+.term a.term-link {
+  color: var(--term-cool);
+  text-decoration: none;
+}
+
+.term .term-id:hover,
+.term .term-link:hover {
+  background: var(--term-cool);
+  color: #000;
+}
+
+.term .term-id[aria-pressed="true"] {
+  background: var(--term-white);
+  color: #000;
+}
+
+.term-party {
+  color: var(--term-amber);
+}
+
+.term .term-btn,
+.term .term-tab {
+  padding: 0 6px;
+  border: 1px solid var(--term-rule);
+  color: var(--term-amber);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.term .term-btn:hover,
+.term .term-tab:hover {
+  border-color: var(--term-amber);
+}
+
+.term .term-btn[aria-pressed="true"],
+.term .term-tab[aria-pressed="true"] {
+  border-color: var(--term-amber);
+  background: var(--term-amber);
+  color: #000;
+}
+
+.term-tabs {
+  display: inline-flex;
+}
+
+.term .term-tab + .term-tab {
+  border-left: 0;
+}
+
+/* The sound switch is the floor's own control, dressed for the desk. */
+.term .office-sound-toggle {
+  position: static;
+  padding: 0 6px;
+  border: 1px solid var(--term-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--term-amber);
+  font: inherit;
+  line-height: 16px;
+  text-transform: uppercase;
+  backdrop-filter: none;
+}
+
+.term .office-sound-toggle[aria-pressed="true"] {
+  border-color: var(--term-amber);
+  background: var(--term-amber);
+  color: #000;
+}
+
+/* ---------- Panes ---------- */
+
+.term-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--term-pane);
+}
+
+.term-pane__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: var(--term-row);
+  border-bottom: 1px solid var(--term-rule);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Inverse video, as a desk terminal labels its panels: "1 BLOTTER". */
+.term .term-pane__tag {
+  flex: none;
+  padding: 0 8px 0 0;
+  background: var(--term-amber);
+  color: #000;
+  font-weight: 500;
+  line-height: var(--term-row);
+}
+
+.term-pane__n {
+  display: inline-block;
+  min-width: 18px;
+  margin-right: 2px;
+  background: #000;
+  color: var(--term-amber);
+  text-align: center;
+}
+
+.term-pane__meta {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  padding-right: 6px;
+  overflow: hidden;
+  color: var(--term-dim);
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.term-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Status row ---------- */
+
+.term-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px 0 0;
+  overflow: hidden;
+  background: var(--term-pane);
+  white-space: nowrap;
+}
+
+/* One line of fields; those that do not fit wrap to a second line, which is cut off, so none is cut in half. */
+.term-status__fields {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  min-width: 0;
+  height: 24px;
+  overflow: hidden;
+  line-height: 24px;
+}
+
+.term-brand {
+  flex: none;
+  align-self: stretch;
+  padding: 0 8px;
+  background: var(--term-amber);
+  color: #000;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.06em;
+}
+
+.term-field {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+}
+
+.term-field__label {
+  color: var(--term-dim);
+}
+
+.term-field--strong .term-field__value {
+  color: var(--term-white);
+}
+
+.term-field--phase {
+  min-width: 132px;
+}
+
+.term-state {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--term-rule);
+  color: var(--term-dim);
+  line-height: 16px;
+}
+
+.term-state.is-on {
+  border-color: var(--term-up);
+  color: var(--term-up);
+}
+
+.term-runpick select {
+  max-width: 25ch;
+  height: 18px;
+  padding: 0 2px;
+  border: 1px solid var(--term-rule);
+  border-radius: 0;
+  background: var(--term-pane);
+  color: var(--term-white);
+  font: inherit;
+}
+
+/* ---------- Command line ---------- */
+
+.term-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 6px;
+  background: var(--term-pane);
+}
+
+.term-cmd__prompt {
+  flex: none;
+  color: var(--term-white);
+  font-weight: 500;
+}
+
+.term-cmd__input {
+  flex: 0 1 40ch;
+  min-width: 18ch;
+  height: 20px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--term-faint);
+  border-radius: 0;
+  background: none;
+  color: var(--term-white);
+  font: inherit;
+  caret-color: var(--term-amber);
+}
+
+.term-cmd__input::placeholder {
+  color: var(--term-faint);
+  opacity: 1;
+}
+
+.term .term-cmd__input:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--term-amber);
+  background: #141006;
+}
+
+.term-cmd__answer {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.term-cmd__mark {
+  padding: 0 4px;
+  background: var(--term-up);
+  color: #000;
+}
+
+.term-cmd__answer.is-refused {
+  color: var(--term-white);
+}
+
+.term-cmd__answer.is-refused .term-cmd__mark {
+  background: var(--term-down);
+}
+
+/* ---------- Ticker ---------- */
+
+.term-ticker {
+  height: 20px;
+  overflow: hidden;
+  background: var(--term-pane);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.term-ticker__track {
+  display: inline-flex;
+  animation: term-ticker 48s linear infinite;
+}
+
+.term-ticker.is-held .term-ticker__track {
+  animation-play-state: paused;
+}
+
+.term-ticker__run {
+  display: inline-flex;
+  flex: none;
+}
+
+.term-tick {
+  flex: none;
+  padding: 0 14px;
+  border-right: 1px solid var(--term-rule);
+}
+
+.term-tick__flag {
+  padding: 0 5px;
+  background: var(--term-cool);
+  color: #000;
+}
+
+.term-tick--bankrupt .term-tick__flag {
+  background: var(--term-down);
+}
+
+@keyframes term-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Main grid ---------- */
+
+.term-main {
+  display: grid;
+  grid-template-columns: 416px minmax(0, 1fr) 336px;
+  gap: 1px;
+  min-height: 0;
+}
+
+.term-centre {
+  display: grid;
+  grid-template-rows: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.term-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1px;
+  min-height: 0;
+}
+
+.term--waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--term-bg);
+}
+
+/* ---------- Narrow windows: the panes stack and the desk scrolls, nothing overlaps ---------- */
+
+@media (width < 1180px) {
+  .term {
+    display: block;
+    overflow: auto;
+    background: var(--term-bg);
+  }
+
+  .term > * {
+    border-bottom: 1px solid var(--term-rule);
+  }
+
+  .term-status {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    height: auto;
+    min-height: 24px;
+    white-space: normal;
+  }
+
+  .term-status__fields {
+    flex-basis: 60%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .term-main,
+  .term-centre,
+  .term-lower {
+    display: block;
+  }
+
+  .term-pane {
+    border-bottom: 1px solid var(--term-rule);
+  }
+
+  .term-pane > .term-scroll,
+  .term-job__main {
+    max-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-ticker__track {
+    animation: none;
+  }
+
+  .term-ticker__run[aria-hidden="true"] {
+    display: none;
+  }
+}

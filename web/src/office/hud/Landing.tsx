@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { halfMinutes, hbar } from "./format";
 import { Icon } from "./icons";
 import type { HeadlineStats } from "./stats";
@@ -17,6 +17,8 @@ export interface LandingProps {
   /** Jobs worth a look besides the showcase: one a bankruptcy voided, one where a mind was born. */
   readonly bankruptcy: number | null;
   readonly birth: number | null;
+  /** The choice between the office's looks (../ViewSwitch.tsx), so a first visit sees there is more than one. */
+  readonly views?: ReactNode;
   readonly onTour: () => void;
   readonly onWatchJob: (job?: number) => void;
   readonly onWatchRun: () => void;
@@ -64,7 +66,7 @@ function Figures({ stats }: { readonly stats: HeadlineStats }) {
   );
 }
 
-export function Landing({ run, network, stats, tourSeconds, bankruptcy, birth, onTour, onWatchJob, onWatchRun, onExplore }: LandingProps) {
+export function Landing({ run, network, stats, tourSeconds, bankruptcy, birth, views, onTour, onWatchJob, onWatchRun, onExplore }: LandingProps) {
   const primary = useRef<HTMLButtonElement>(null);
   useFocusWhileOpen(primary);
   return (
@@ -98,6 +100,12 @@ export function Landing({ run, network, stats, tourSeconds, bankruptcy, birth, o
           </button>
         </div>
         <Highlights bankruptcy={bankruptcy} birth={birth} onWatchJob={onWatchJob} />
+        {views === undefined ? null : (
+          <div className="hud-landing__views">
+            <p className="hud-landing__views-label">Two ways to watch</p>
+            {views}
+          </div>
+        )}
         <p className="hud-landing__foot">Replayed from the run&rsquo;s published records, which anyone can check against Hedera {network}.</p>
       </div>
     </div>

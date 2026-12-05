@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { SoundToggle } from "../sound/SoundToggle";
+import { ViewSwitch } from "../ViewSwitch";
 import { useOffice } from "../store";
 import { pickHighlights } from "../timeline/highlights";
 import type { BoardNow } from "../timeline/now";
@@ -211,6 +212,7 @@ function OverlayLayer({ timeline, moment, controls, overlays }: BarProps) {
           tourSeconds={length}
           bankruptcy={highlights.bankruptcy}
           birth={highlights.birth}
+          views={<ViewSwitch tone="glass" detailed />}
           onTour={overlays.takeTour}
           onWatchJob={overlays.watchJob}
           onWatchRun={overlays.watchRun}
@@ -256,6 +258,7 @@ export function HudLayout({ timeline }: { readonly timeline: Timeline }) {
           isVoid={board.void}
           mode={mode}
           panelsHidden={overlays.hidden}
+          view={<ViewSwitch tone="glass" />}
           onIntro={overlays.openLanding}
           onHide={overlays.toggleHidden}
         />

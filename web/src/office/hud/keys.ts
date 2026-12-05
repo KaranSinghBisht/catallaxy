@@ -2,8 +2,8 @@ import { SPEEDS, type Speed } from "../store";
 
 /**
  * The office's keyboard: Space plays or pauses, ← and → go to the previous or next job, 1 to 6 set the
- * speed, H switches the clean view, C the captions, N skips to the tour's next stop, Escape closes what is
- * open. Pure, so the mapping can be tested.
+ * speed, H switches the clean view, C the captions, N skips to the tour's next stop, V switches the office's
+ * look (../view.ts), Escape closes what is open. Pure, so the mapping can be tested.
  */
 
 export type KeyAction =
@@ -14,9 +14,10 @@ export type KeyAction =
   | { readonly kind: "hide" }
   | { readonly kind: "captions" }
   | { readonly kind: "skip" }
+  | { readonly kind: "view" }
   | { readonly kind: "close" };
 
-const LETTERS: Readonly<Record<string, KeyAction>> = { h: { kind: "hide" }, c: { kind: "captions" }, n: { kind: "skip" } };
+const LETTERS: Readonly<Record<string, KeyAction>> = { h: { kind: "hide" }, c: { kind: "captions" }, n: { kind: "skip" }, v: { kind: "view" } };
 
 export interface KeyPress {
   readonly key: string;

@@ -1,0 +1,520 @@
+/* The terminal's panes: blotter, job, auction, wire, tape and a mind's page. See terminal.css for the palette. */
+
+/* ---------- 1 Blotter ---------- */
+
+.term-table th:first-child,
+.term-table td:first-child {
+  padding-left: 6px;
+}
+
+.term-table--blotter {
+  table-layout: fixed;
+}
+
+.term-table--blotter td,
+.term-table--blotter th {
+  overflow: hidden;
+}
+
+.term-col--mind {
+  width: 44px;
+}
+
+.term-col--role {
+  width: 72px;
+}
+
+.term-col--wealth {
+  width: 62px;
+}
+
+.term-col--change {
+  width: 74px;
+}
+
+.term-col--bid {
+  width: 56px;
+}
+
+.term-col--spark {
+  width: 44px;
+}
+
+.term-row {
+  cursor: pointer;
+}
+
+.term-row:hover {
+  background: #15110a;
+}
+
+.term-row.is-selected {
+  background: #1d1708;
+}
+
+.term-row td.term-cell--wealth {
+  color: var(--term-white);
+}
+
+.term-cell--role,
+.term-cell--state {
+  color: var(--term-dim);
+}
+
+.term-row--won .term-cell--state,
+.term-row--acting .term-cell--state {
+  color: var(--term-white);
+}
+
+.term-row--paid .term-cell--state {
+  color: var(--term-up);
+}
+
+.term-row--pays .term-cell--state,
+.term-row--bankrupt .term-cell--state {
+  color: var(--term-down);
+}
+
+.term-row--born .term-cell--state,
+.term-new {
+  color: var(--term-cool);
+}
+
+.term-row--bankrupt td.term-cell--wealth {
+  color: var(--term-down);
+}
+
+.term .term-cell--spark {
+  padding-right: 4px;
+  vertical-align: middle;
+}
+
+.term-spark {
+  display: block;
+  overflow: visible;
+}
+
+.term-spark polyline {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.term-spark--wide {
+  width: 100%;
+  height: 36px;
+  margin: 2px 0;
+  color: var(--term-amber);
+}
+
+/* A payment landed on the row: it flashes once, green for a gain and red for a loss. */
+.term-row.is-flash-up {
+  animation: term-flash-up 0.9s ease-out 1;
+}
+
+.term-row.is-flash-down {
+  animation: term-flash-down 0.9s ease-out 1;
+}
+
+@keyframes term-flash-up {
+  from {
+    background: rgb(48 209 88 / 55%);
+  }
+}
+
+@keyframes term-flash-down {
+  from {
+    background: rgb(255 69 58 / 55%);
+  }
+}
+
+/* ---------- 2 Job ---------- */
+
+.term-job__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 148px;
+  flex: 1;
+  min-height: 0;
+}
+
+.term-job__main {
+  padding: 2px 6px 4px;
+}
+
+.term-brief {
+  color: var(--term-white);
+  white-space: normal;
+}
+
+.term-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 3px 0 !important;
+}
+
+.term-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--term-rule);
+  border-right: 0;
+  white-space: nowrap;
+}
+
+.term-stage:last-child {
+  border-right: 1px solid var(--term-rule);
+}
+
+/* The arrow from one step to the next. */
+.term-stage + .term-stage::before {
+  content: "▸";
+  position: absolute;
+  left: -5px;
+  top: 0;
+  color: var(--term-amber);
+  background: var(--term-pane);
+  line-height: var(--term-row);
+}
+
+.term-stage__name {
+  color: var(--term-dim);
+}
+
+.term-stage--won .term-stage__name,
+.term-stage--acting .term-stage__name {
+  color: var(--term-white);
+}
+
+.term-stage--asking,
+.term-stage--bidding {
+  border-style: dashed;
+}
+
+.term-stage__open {
+  color: var(--term-faint);
+}
+
+.term-log li {
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.term-log li.is-failed .term-log__text {
+  color: var(--term-down);
+}
+
+.term-log__role {
+  color: var(--term-dim);
+}
+
+.term-memo {
+  margin-top: 3px;
+  border-top: 1px solid var(--term-rule);
+}
+
+.term-memo__decision {
+  color: var(--term-white);
+  font-weight: 500;
+}
+
+.term-memo__text {
+  color: var(--term-amber);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-notes,
+.term-settle {
+  margin-top: 3px;
+  border-top: 1px solid var(--term-rule);
+}
+
+.term-notes li {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.term-settle__rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  column-gap: 12px;
+}
+
+.term-settle__rows li {
+  white-space: nowrap;
+}
+
+/* The checker's score: the largest figure on the screen. */
+.term-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 2px 8px 4px;
+  border-left: 1px solid var(--term-rule);
+  text-align: right;
+  white-space: normal;
+}
+
+.term-score__figure {
+  color: var(--term-faint);
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 58px;
+  letter-spacing: -0.03em;
+}
+
+.term-score--void .term-score__figure {
+  font-size: 40px;
+}
+
+.term-score__verdict {
+  padding: 0 6px;
+  background: var(--term-faint);
+  color: #000;
+  font-weight: 500;
+}
+
+.term-score--pass .term-score__figure {
+  color: var(--term-up);
+}
+
+.term-score--pass .term-score__verdict {
+  background: var(--term-up);
+}
+
+.term-score--fail .term-score__figure,
+.term-score--void .term-score__figure {
+  color: var(--term-down);
+}
+
+.term-score--fail .term-score__verdict,
+.term-score--void .term-score__verdict {
+  background: var(--term-down);
+}
+
+/* ---------- 3 Auction ---------- */
+
+.term-auction__tabs {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+  padding: 1px 6px;
+}
+
+.term-auction__tabs:empty {
+  display: none;
+}
+
+.term-auction__counts {
+  color: var(--term-dim);
+}
+
+.term .term-book__rank {
+  width: 3ch;
+  color: var(--term-dim);
+}
+
+/* The depth bar takes what the other columns leave; the winner's carries its mark at the far end. */
+.term .term-book__depth {
+  position: relative;
+  width: 99%;
+  min-width: 56px;
+  padding-right: 6px;
+  vertical-align: middle;
+}
+
+.term-bar {
+  display: block;
+  height: 8px;
+  background: var(--term-faint);
+}
+
+.term .term-book tr.is-won {
+  color: var(--term-white);
+}
+
+.term-book tr.is-won .term-bar {
+  background: var(--term-amber);
+}
+
+.term-book__won {
+  position: absolute;
+  top: 1px;
+  right: 6px;
+  padding: 0 4px;
+  background: var(--term-white);
+  color: #000;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+/* ---------- 4 Wire ---------- */
+
+.term-wire__line {
+  padding: 0 6px 0 calc(6px + 2ch);
+  text-indent: -2ch;
+  border-bottom: 1px solid #15110a;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.term-wire__role {
+  color: var(--term-dim);
+}
+
+.term-wire__line--no .term-wire__thought {
+  color: var(--term-dim);
+}
+
+.term-wire__passed {
+  padding: 0 6px;
+  color: var(--term-faint);
+  white-space: normal;
+}
+
+/* ---------- 5 Tape ---------- */
+
+.term-tape__row {
+  display: grid;
+  grid-template-columns: 5ch 7ch minmax(0, 1fr) 8ch 4ch;
+  column-gap: 6px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.term-tape__kind {
+  color: var(--term-dim);
+}
+
+.term-tape__row--reward .term-tape__kind {
+  color: var(--term-up);
+}
+
+.term-tape__row--penalty .term-tape__kind,
+.term-tape__row--rent .term-tape__kind {
+  color: var(--term-down);
+}
+
+.term-tape__parties {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* A bankruptcy or a birth: an inverse-video line across the tape. */
+.term-tape__event {
+  padding: 0 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.term-tape__flag {
+  padding: 0 4px;
+  background: var(--term-cool);
+  color: #000;
+  font-weight: 500;
+}
+
+.term-tape__event--bankrupt .term-tape__flag {
+  background: var(--term-down);
+}
+
+.term-tape__event--bankrupt {
+  color: var(--term-down);
+}
+
+.term-tape__event--born {
+  color: var(--term-cool);
+}
+
+/* ---------- 6 Mind ---------- */
+
+.term-mind .term-pane__head {
+  justify-content: space-between;
+}
+
+.term-mind__body {
+  padding: 2px 6px 6px;
+}
+
+.term-flag {
+  padding: 0 5px;
+  color: #000;
+  font-weight: 500;
+}
+
+.term-flag--up {
+  background: var(--term-up);
+}
+
+.term-flag--down {
+  background: var(--term-down);
+}
+
+.term-facts__row {
+  display: grid;
+  grid-template-columns: 13ch minmax(0, 1fr);
+  column-gap: 6px;
+}
+
+.term-facts dt {
+  color: var(--term-dim);
+}
+
+.term-facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.term-facts--figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.term-facts--figures .term-facts__row {
+  grid-template-columns: 11ch minmax(0, 1fr);
+}
+
+.term-section {
+  margin-top: 4px;
+  border-top: 1px solid var(--term-rule);
+}
+
+.term-mind .term-tape__row,
+.term-mind .term-tape__event {
+  padding: 0;
+}
+
+.term .term-jump {
+  color: var(--term-dim);
+}
+
+.term .term-jump:hover {
+  color: var(--term-white);
+}
+
+.term-genome {
+  max-height: 180px;
+  overflow: auto;
+  color: var(--term-dim);
+  font-size: 11px !important;
+  line-height: 15px !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
