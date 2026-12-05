@@ -23,11 +23,11 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 
 | What | Where |
 |---|---|
-| The dashboard | **Not deployed yet.** Locally: `npm install && npm run web:dev`. It shows run-1 and the rehearsal `sample-3`: each job's auctions and evidence, every mind, the family tree, the results, and a page that resolves a mind's ENS name live |
+| The dashboard | **Not deployed yet.** Locally: `npm install && npm run web:dev`. It shows run-1, run-2 and the rehearsal `sample-3`: each job's auctions and evidence, every mind, the family tree, the results, and a page that resolves a mind's ENS name live |
 | What happened, on Hedera testnet | Three consensus topics: [jobs](https://hashscan.io/testnet/topic/0.0.11719129) (briefs, rule commitments, scores, settlements), [steps](https://hashscan.io/testnet/topic/0.0.11719130) (one message per auction) and [lineage](https://hashscan.io/testnet/topic/0.0.11719131) (births and deaths). The [house](https://hashscan.io/testnet/account/0.0.11719025) is the economy's treasury; the [desk](https://hashscan.io/testnet/account/0.0.11719087) holds the client's money and makes the trades |
-| Who exists, on ENS (ENSv2, Sepolia) | [`catallaxy.eth`](https://sepolia.app.ens.domains/catallaxy.eth). Run-1's 109 minds are `m01`…`m109` under `run-1.catallaxy.eth`, for example [`m01.run-1.catallaxy.eth`](https://sepolia.app.ens.domains/m01.run-1.catallaxy.eth): Hedera account, role, status, bid, generation, parent, birth method and prompt hash |
-| Identity (ERC-8004) | The Identity Registry on Hedera testnet ([`0x8004A818…94BD9e`](https://hashscan.io/testnet/contract/0.0.7919997)). Spike 09's agent 283 is owned by the account it describes, which changed it with its own key. The minds of the run shown in the submission get theirs with `npm run identity` |
-| Check it yourself | `npm run replay -- --run run-1` recomputes run-1 from the topics and the mirror node alone, with the engine's own code |
+| Who exists, on ENS (ENSv2, Sepolia) | [`catallaxy.eth`](https://sepolia.app.ens.domains/catallaxy.eth). Run-1's 109 minds are `m01`…`m109` under `run-1.catallaxy.eth`, for example [`m01.run-1.catallaxy.eth`](https://sepolia.app.ens.domains/m01.run-1.catallaxy.eth): Hedera account, role, status, bid, generation, parent, birth method and prompt hash. Run-2's 149 are under `run-2.catallaxy.eth`, each registered to its mind's own address, for example [`m100.run-2.catallaxy.eth`](https://sepolia.app.ens.domains/m100.run-2.catallaxy.eth), which also carries the ENSIP-25 record of its ERC-8004 entry |
+| Identity (ERC-8004) | The Identity Registry on Hedera testnet ([`0x8004A818…94BD9e`](https://hashscan.io/testnet/contract/0.0.7919997)). Spike 09's agent 283 is owned by the account it describes, which changed it with its own key. Run-2's 19 surviving minds are agents 291–309, each owned by its mind's address (`npm run identity`) |
+| Check it yourself | `npm run replay -- --run run-2` recomputes run-2 from the topics and the mirror node alone, with the engine's own code (the same for `run-1`) |
 
 ## Results so far
 
@@ -49,8 +49,28 @@ the population, so nothing removed it. The mechanism itself ran in full: 109 min
 job's payments were settled on Hedera, and the replay of all 210 jobs matched. Write-up:
 [`docs/notes/run-1.md`](docs/notes/run-1.md).
 
-**Run-2**, with all seven job families and the changes run-1 called for, started Sat Dec 5 at 5:03 AM IST. Its
-results go here when it ends.
+**Run-2** (Sat Dec 5, 5:03–9:21 AM IST): all seven families (adding placing cash, a guarded move and liquidity), 63
+training jobs and 28 held-out jobs, and a memo contract the reporter's tool enforces.
+
+| Evaluation | Mean of 3 passes | Range |
+|---|---:|---|
+| Generation 0 (the founders) | 0.395 | 0.302–0.482 |
+| Final population (after 63 training jobs) | 0.371 | 0.289–0.413 |
+| One agent with every tool | 0.497 | 0.492–0.499 |
+
+Training made no difference the test can see (final − generation 0: −0.024, 95% interval −0.133 to +0.084), and the
+single agent stayed ahead. The records show three causes: again one untested reporter was left to file every
+held-out memo; the memo's schema asked for the decision before the reasoning, so 41 memos rejected what they should
+have approved, some contradicting their own text; and 43 birth prompts were cut off by the token cap, so most copies
+of the richest minds never happened. The replay of all 231 jobs matched. Write-up:
+[`docs/notes/run-2.md`](docs/notes/run-2.md).
+
+**Run-3**, started Sat Dec 5 at 8:43 AM IST, plays run-2's jobs again with only the fixes changed: the memo's text
+first, larger token caps, and a note on simulated trades. The fixes alone moved the founders from 0.395 to **0.514**
+on the same held-out jobs, and one agent with the same tools from 0.497 to 0.667. One family got worse: on placing
+cash the founders' reporters chose to act once in 78 askings, most likely waiting for a check of the pools' freeze
+keys that no founder makes, and the family scored 0. Training and the final population's test are running; the
+results go here when they end (about 11:15 AM IST).
 
 ## How the desk decides
 
@@ -367,12 +387,12 @@ ending a job when nobody wakes.
 | The desk (`src/desk/`): eleven tools, guardrails in code, and a checker in code for families A to G | Built, with unit tests, and run on testnet with a scripted expert: real swaps on SaucerSwap V1 and V2 (spike 05), schedules proposed, cancelled and approved (spike 07), liquidity added and removed (spikes 08 and 08b). Each family's drafted jobs scored 1.00 when the scripted baseline played them through the real tools. Vetting rules may ask that the V1 pool price the token within a limit of Chainlink's price: at mainnet block 103100009, USDC's pool sat 0.15% from it and HBARX's 0.34%, while bridged LINK, WETH and WBTC sat 94–97% below it, in pools nobody arbitrages |
 | Model-backed minds (`src/model/`, `prompts/`): Claude Haiku 5.5, one strict tool call per decision, spend caps | Built. Calls go to the Anthropic API, or through OpenRouter (Anthropic as the only provider) when only an OpenRouter key is set, as in every run so far: two 10-job pilots ([`docs/notes/pilots.md`](docs/notes/pilots.md)), run-1 and run-2 |
 | Job briefs (`jobs/`) | Drafted by `npm run jobs:draft` from scouted tokens, their pool histories, Chainlink's view of them and DeFiLlama's Hedera pools, and checked by `npm run jobs:check`, which works out each answer. Run-1's (`jobs/train`, `jobs/heldout`: families A, B, D, E) were approved by the builder as drafted; run-2's (`jobs/run-2`: 63 training and 28 held-out jobs, all seven families) were drafted the same way. Earlier files are kept in `jobs/sample-3/` and `jobs/pilot/` so those runs still replay |
-| Training and held-out runs, results | **Run-1** (Sat Dec 5): held-out mean 0.390 → 0.207, one agent 0.496 ([`docs/notes/run-1.md`](docs/notes/run-1.md)). **Run-2** is running |
-| ENS registry (`src/registry/ens/`, [`docs/notes/ens.md`](docs/notes/ens.md)) | Built against ENSv2 on Sepolia and used by run-1 (`--ens`): 109 names under `run-1.catallaxy.eth`, checked against the run and the `lineage` topic by `npm run ens:check`. The 61 writes still queued when the run ended were written by `ens:check --repair --send`; `scripts/run-all.sh` now does that itself |
-| ERC-8004 identities (`src/identity/`, `npm run identity`) | Built and tried on Hedera testnet (spike 09). Each step is saved before the next, and a command stopped part-way never registers a mind twice. Not yet run on a run's minds |
-| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay, and a Resolve page that reads a mind's ENS name live from Sepolia. It shows run-1 and the rehearsal `sample-3`, which is labelled as a pipeline test on every page. **Not deployed** |
-| Single-agent baseline (`npm run baseline`) | Run with the model in run-1: 0.496 over three passes of the 25 held-out jobs, for $0.24 |
-| Replay from public data (`npm run replay -- --run <name>`) | Run-1 matched in full: 210 jobs (60 training, 150 held-out), every settlement and balance, and every rule commitment once the held-out rules were revealed. Deaths and void jobs are tested against the fake chain as well |
+| Training and held-out runs, results | **Run-1** (Sat Dec 5): held-out mean 0.390 → 0.207, one agent 0.496 ([`docs/notes/run-1.md`](docs/notes/run-1.md)). **Run-2**: 0.395 → 0.371, one agent 0.497 ([`docs/notes/run-2.md`](docs/notes/run-2.md)). **Run-3** is running |
+| ENS registry (`src/registry/ens/`, [`docs/notes/ens.md`](docs/notes/ens.md)) | Built against ENSv2 on Sepolia and used by run-1 (`--ens`): 109 names under `run-1.catallaxy.eth`, checked against the run and the `lineage` topic by `npm run ens:check`. The 61 writes still queued when the run ended were written by `ens:check --repair --send`; `scripts/run-all.sh` now does that itself. Run-2 was played without `--ens`, and after its training `ens:check --repair --send` wrote all 149 of its names from the lineage topic, each registered to its mind's own address; the read-only check passed |
+| ERC-8004 identities (`src/identity/`, `npm run identity`) | Built and tried on Hedera testnet (spike 09). Each step is saved before the next, and a command stopped part-way never registers a mind twice. Run on run-2's 19 survivors: agents 291–309, owned by the minds' addresses, with the ENSIP-25 record on each name |
+| Dashboard (`web/`, `npm run web:dev`) | Built: floor (with live mode from the topics), minds, a mind's page, family tree, results, replay, and a Resolve page that reads a mind's ENS name live from Sepolia. It shows run-1, run-2 and the rehearsal `sample-3`, which is labelled as a pipeline test on every page. **Not deployed** |
+| Single-agent baseline (`npm run baseline`) | Run with the model in run-1 (0.496 over three passes of 25 held-out jobs, $0.24) and run-2 (0.497 over three passes of 28, $0.46) |
+| Replay from public data (`npm run replay -- --run <name>`) | Run-1 matched in full: 210 jobs (60 training, 150 held-out), every settlement and balance, and every rule commitment once the held-out rules were revealed. Run-2 too: 231 jobs (63 training, 168 held-out). Deaths and void jobs are tested against the fake chain as well |
 
 ## Decisions, AI use and documents
 
