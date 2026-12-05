@@ -8,6 +8,7 @@ import { ResolvePage } from "./pages/resolve/ResolvePage";
 import { RunLayout } from "./pages/RunLayout";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { FloorPage } from "./pages/floor/FloorPage";
+import { OfficePage } from "./office/OfficePage";
 import { MindPage } from "./pages/minds/MindPage";
 import { MindsPage } from "./pages/minds/MindsPage";
 import { ResultsPage } from "./pages/results/ResultsPage";
@@ -29,6 +30,7 @@ export function App() {
             <Route index element={<FloorPage />} />
             <Route path="floor" element={<FloorPage />} />
             <Route path="floor/:jobId" element={<FloorPage />} />
+            <Route path="office" element={<OfficePage />} />
             <Route path="minds" element={<MindsPage />} />
             <Route path="minds/:mindId" element={<MindPage />} />
             <Route path="tree" element={<TreePage />} />
