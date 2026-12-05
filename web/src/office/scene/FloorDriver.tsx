@@ -1,15 +1,19 @@
 import { useFrame } from "@react-three/fiber";
+import { useEffect } from "react";
+import { claimCanvas, frameSeconds } from "../clock";
 import { useOffice } from "../store";
 import { useBus } from "./bus";
 
 /**
  * The first thing every frame: moves the replay clock on (the store's, or the fixture's own), works out the
- * FloorState for the new instant and puts it on the bus for everything else drawn this frame.
+ * FloorState for the new instant and puts it on the bus for everything else drawn this frame. While it is
+ * mounted the canvas is the clock's one driver (../clock.ts), so nothing else may move it.
  */
 export function FloorDriver() {
   const bus = useBus();
+  useEffect(() => claimCanvas(), []);
   useFrame((_, delta) => {
-    const dt = Math.min(Math.max(delta, 0), 0.1);
+    const dt = frameSeconds(delta);
     bus.clock += dt;
     let t: number;
     if (bus.source.ownClock) {
