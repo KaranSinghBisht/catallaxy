@@ -30,6 +30,7 @@ const DRIFT = { amplitude: 0.055, period: 34, after: 2.5 } as const;
 const BOUNDARY = new Box3(new Vector3(-13.5, 0, -9.5), new Vector3(13.5, 5.5, 9.5));
 
 interface DirectorState {
+  /** When the viewer last touched the camera (never, at first: the director steers from the first frame). */
   lastInput: number;
   lastMove: number;
   shotKey: string;
@@ -114,7 +115,7 @@ function drift(camera: CameraControlsImpl, state: DirectorState, delta: number):
 export function Director() {
   const bus = useBus();
   const controls = useRef<CameraControlsImpl>(null);
-  const state = useRef<DirectorState>({ lastInput: 0, lastMove: 0, shotKey: "", selected: null, request: 0, drift: null, shot: { kind: "wide" }, framedFor: "" }).current;
+  const state = useRef<DirectorState>({ lastInput: -Infinity, lastMove: 0, shotKey: "", selected: null, request: 0, drift: null, shot: { kind: "wide" }, framedFor: "" }).current;
 
   useEffect(() => {
     const camera = controls.current;

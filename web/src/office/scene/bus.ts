@@ -27,8 +27,10 @@ export interface FloorBus {
   clock: number;
   /** The fixture's own replay clock. */
   fixtureT: number;
-  /** The canvas's size in CSS pixels, updated in place each frame. */
+  /** The clear rectangle's size in CSS pixels (the canvas less what the panels cover), updated each frame. */
   readonly viewport: { width: number; height: number };
+  /** The same rectangle in the canvas's normalised device coordinates, where a projected point lands. */
+  readonly clear: { left: number; right: number; bottom: number; top: number };
   /** A shot the viewer asked for (the balcony, by clicking the CFO), for the director to fly to. */
   request: { readonly shot: Shot; readonly id: number } | null;
   /**
@@ -87,6 +89,7 @@ export function createBus(source: FloorSource, layout: Layout): FloorBus {
     clock: 0,
     fixtureT: 0,
     viewport: { width: 1920, height: 1080 },
+    clear: { left: -1, right: 1, bottom: -1, top: 1 },
     request: null,
     thoughts: new Set(),
   };
