@@ -13,7 +13,7 @@ function RunCard({ entry }: { readonly entry: IndexEntry }) {
     <li className="card rise">
       <div className="card__head">
         <h2>
-          <Link to={`/${entry.name}/floor`}>{entry.name}</Link>
+          <Link to={`/${entry.name}/office`}>{entry.name}</Link>
         </h2>
         <span className="tag">{entry.network}</span>
       </div>
@@ -34,11 +34,57 @@ function RunCard({ entry }: { readonly entry: IndexEntry }) {
           <dd className="mono">{entry.model ?? "not recorded yet"}</dd>
         </div>
         <div>
-          <dt>Held-out passes</dt>
-          <dd className="mono">{entry.heldout.length === 0 ? "none yet" : plural(entry.heldout.length, "label")}</dd>
+          <dt>Held-out tests</dt>
+          <dd className="mono">{entry.heldout.length === 0 ? "none yet" : entry.heldout.join(" · ")}</dd>
         </div>
       </dl>
+      <p className="run-card__ways">
+        <Link to={`/${entry.name}/office`}>Office</Link>
+        <Link to={`/${entry.name}/floor`}>Records</Link>
+        <Link to={`/${entry.name}/results`}>Results</Link>
+      </p>
     </li>
+  );
+}
+
+/** The way in for a first visit: the latest run the model played, opened in the office. */
+function Featured({ entry }: { readonly entry: IndexEntry }) {
+  return (
+    <section className="card hero rise" aria-labelledby="hero-title">
+      <div className="hero__text">
+        <p className="hero__eyebrow">
+          {entry.name} &middot; Hedera {entry.network}
+        </p>
+        <h2 id="hero-title">Watch the desk at work</h2>
+        <p>
+          Step onto the floor as the desk&rsquo;s CFO. {plural(entry.minds + entry.dead, "mind")} lived through {plural(entry.jobsRun, "client job")}; {entry.dead} went
+          bankrupt. Watch every mind decide, bid and act; each job&rsquo;s payments are a Hedera transfer you can open on HashScan.
+        </p>
+      </div>
+      <p className="hero__ways">
+        <Link className="button button--primary" to={`/${entry.name}/office`}>
+          Enter the office
+        </Link>
+        <Link className="button" to={`/${entry.name}/floor`}>
+          Read the records
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+/** The hero for the latest run the model played (none for scripted pipeline tests), then every run's card. */
+export function Runs({ entries }: { readonly entries: readonly IndexEntry[] }) {
+  const featured = entries.find((entry) => entry.model !== "scripted" && entry.jobsRun > 0);
+  return (
+    <>
+      {featured === undefined ? null : <Featured entry={featured} />}
+      <ul className="run-list" aria-label="Published runs">
+        {entries.map((entry) => (
+          <RunCard key={entry.name} entry={entry} />
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -63,13 +109,7 @@ export function HomePage() {
         </Notice>
       ) : null}
       {index.status === "ready" && index.value.length === 0 ? <EmptyState>No run has been published yet.</EmptyState> : null}
-      {index.status === "ready" && index.value.length > 0 ? (
-        <ul className="run-list" aria-label="Published runs">
-          {displayOrder(index.value).map((entry) => (
-            <RunCard key={entry.name} entry={entry} />
-          ))}
-        </ul>
-      ) : null}
+      {index.status === "ready" && index.value.length > 0 ? <Runs entries={displayOrder(index.value)} /> : null}
     </Shell>
   );
 }
