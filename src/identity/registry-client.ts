@@ -24,8 +24,26 @@ export interface Sent {
   readonly feeTinybars: number;
 }
 
+const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Runs a mirror-node call again after a revert, up to `attempts` times in all. The node that answers
+ * can be a few seconds behind one that already showed a new agent: for run-2's first identity,
+ * `waitForOwner` passed and the gas estimate right after it reverted. Other failures are not retried.
+ */
+export async function retryReverts<T>(call: () => Promise<T>, attempts = 4, pause: (attempt: number) => Promise<void> = (attempt) => sleep(2_000 * attempt)): Promise<T> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await call();
+    } catch (error) {
+      if (!(error instanceof ContractRevert) || attempt >= attempts) throw error;
+      await pause(attempt);
+    }
+  }
+}
+
 async function gasFor(from: Hex, data: Hex): Promise<number> {
-  return Math.ceil((await estimateGas("testnet", { to: IDENTITY_REGISTRY.address, from, data })) * 1.2);
+  return Math.ceil((await retryReverts(() => estimateGas("testnet", { to: IDENTITY_REGISTRY.address, from, data }))) * 1.2);
 }
 
 const uint = (value: bigint): Long => Long.fromString(value.toString(), true);
@@ -56,7 +74,6 @@ async function send(
   return { transactionId: response.transactionId.toString(), feeTinybars: record.transactionFee.toTinybars().toNumber(), result: record.contractFunctionResult };
 }
 
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** The agent's owner as the mirror node shows it, or null if the agent does not exist there. */
 export async function ownerOf(agentId: bigint): Promise<Hex | null> {
