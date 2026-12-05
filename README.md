@@ -68,8 +68,8 @@ of the richest minds never happened. The replay of all 231 jobs matched. Write-u
 **Run-3**, started Sat Dec 5 at 8:43 AM IST, plays run-2's jobs again with only the fixes changed: the memo's text
 first, larger token caps, and a note on simulated trades. The fixes alone moved the founders from 0.395 to **0.514**
 on the same held-out jobs, and one agent with the same tools from 0.497 to 0.667. One family got worse: on placing
-cash the founders' reporters chose to act once in 78 askings, most likely waiting for a check of the pools' freeze
-keys that no founder makes, and the family scored 0. Training and the final population's test are running; the
+cash the founders' reporters chose to act once in 78 askings, even on the jobs where the yields analyst had already
+shown everything the brief asks about, and the family scored 0. Training and the final population's test are running; the
 results go here when they end (about 11:15 AM IST).
 
 ## How the desk decides

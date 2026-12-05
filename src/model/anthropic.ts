@@ -37,8 +37,8 @@ export const DEFAULT_MODEL_SETTINGS: ModelSettings = {
   // A memo writes its text (up to 1,500 characters, many of them digits) before its other fields: at 800,
   // 2 of 21 memos in a test on run-2's decisions were cut off. The cap only bounds what is paid for.
   actMaxTokens: 1_600,
-  // The writer thinks before it writes, and the cap counts the thinking: at 2,000, 23 of run-2's 52
-  // mutations were cut off before the new strategy (their median reply was 1,608 tokens).
+  // The writer thinks before it writes, and the cap counts the thinking: at 2,000, 42 of run-2's 71
+  // mutation prompts were cut off before the new strategy (the median reply of the others was 1,608 tokens).
   birthMaxTokens: 8_000,
   maxStrategyChars: 1_500,
   concurrency: 8,
