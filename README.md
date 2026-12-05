@@ -300,9 +300,10 @@ Then `npm run model:check` (three calls, under a cent), and a run as below. The 
 `npm run web:dev`.
 
 **Deploying the dashboard.** It is a static site with no server: `npm --prefix web ci && npm --prefix web run build`
-writes `web/dist`, which works from any static host and under any path (hash routing, relative links). On GitHub,
-[`.github/workflows/dashboard.yml`](.github/workflows/dashboard.yml) tests, builds and publishes it to GitHub Pages on
-every push to `main` that changes `web/`, once Pages is set to "GitHub Actions" in the repository's settings.
+writes `web/dist`, which works from any static host and under any path (hash routing, relative links). The live copy
+is on Vercel, deployed from `web/` with the settings in [`web/vercel.json`](web/vercel.json): `cd web && vercel deploy
+--prod`. On GitHub, [`.github/workflows/checks.yml`](.github/workflows/checks.yml) runs every check, the root's and the
+dashboard's, on each push to `main`.
 
 ## Running it
 
