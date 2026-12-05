@@ -126,7 +126,8 @@ describe("births", () => {
     const turn = JSON.stringify(request?.messages);
     expect(turn).toContain(STRATEGY);
     expect(turn).not.toContain(job.brief);
-    expect(request).toMatchObject({ thinking: { type: "adaptive" }, tool_choice: { type: "auto" }, output_config: { effort: "medium" } });
+    // The cap counts the writer's thinking, so it leaves room for the strategy after it.
+    expect(request).toMatchObject({ max_tokens: 8_000, thinking: { type: "adaptive" }, tool_choice: { type: "auto" }, output_config: { effort: "medium" } });
     expect(traces[0]).toMatchObject({ kind: "mutate", mind: "m02", job: null });
   });
 

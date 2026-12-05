@@ -35,7 +35,9 @@ export const DEFAULT_MODEL_SETTINGS: ModelSettings = {
   birthThink: true,
   wakeMaxTokens: 256,
   actMaxTokens: 800,
-  birthMaxTokens: 2_000,
+  // The writer thinks before it writes, and the cap counts the thinking: at 2,000, 23 of run-2's 52
+  // mutations were cut off before the new strategy (their median reply was 1,608 tokens).
+  birthMaxTokens: 8_000,
   maxStrategyChars: 1_500,
   concurrency: 8,
 };
