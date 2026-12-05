@@ -76,7 +76,7 @@ describe("a full job", () => {
     expect(requests).toHaveLength(5);
     expect(requests[0]).toMatchObject({
       model: "claude-haiku-5-5",
-      max_tokens: 800,
+      max_tokens: 1_600,
       thinking: { type: "disabled" },
       output_config: { effort: "low" },
       tool_choice: { type: "any", disable_parallel_tool_use: true },

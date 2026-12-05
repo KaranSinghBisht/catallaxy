@@ -92,7 +92,8 @@ describe("an action", () => {
     expect(await model.act(mind("depth"), view)).toEqual(input);
 
     const [request] = requests;
-    expect(request).toMatchObject({ thinking: { type: "disabled" }, tool_choice: { type: "tool", name: "depth" } });
+    // Room for a memo's text, written before its decision.
+    expect(request).toMatchObject({ max_tokens: 1_600, thinking: { type: "disabled" }, tool_choice: { type: "tool", name: "depth" } });
     expect(request?.tools).toHaveLength(1);
     expect(request?.tools?.[0]).toMatchObject({ name: "depth", strict: true, input_schema: { type: "object", additionalProperties: false, required: ["token", "hbar", "venue"] } });
     expect(JSON.stringify(request?.tools)).not.toContain("pattern");
