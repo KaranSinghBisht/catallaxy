@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { EmptyState, TableScroll } from "../../components/common";
 import { useRun } from "../../context/RunContext";
 import { heldoutRows, trainingScores } from "../../data/results";
-import { formatMean, formatScore, PASS_BP, plural } from "../../lib/format";
+import { formatMeanOfJobs, formatScore, PASS_BP, plural } from "../../lib/format";
 import { HeldoutTable } from "./HeldoutTable";
 import { TrainingChart } from "./TrainingChart";
 
@@ -33,7 +33,7 @@ export function ResultsPage() {
               </div>
               <div>
                 <dt>Mean score</dt>
-                <dd className="mono">{mean === null ? "n/a" : formatMean(mean)}</dd>
+                <dd className="mono">{mean === null ? "n/a" : formatMeanOfJobs(mean)}</dd>
               </div>
               <div>
                 <dt>Passed (0.60 or more)</dt>

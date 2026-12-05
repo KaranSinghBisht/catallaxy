@@ -30,6 +30,15 @@ export function formatMean(value: number): string {
   return scoreFormat.format(value);
 }
 
+/**
+ * A mean over many jobs, to three decimals, as the run's strip, the board of runs and the write-ups print it.
+ * A single job's score keeps two decimals rounded down (so 0.5999 never reads as a pass); a mean has no pass mark,
+ * and at two decimals rounded down 0.447 and 0.487 would read as 0.44 and 0.48.
+ */
+export function formatMeanOfJobs(value: number): string {
+  return value.toFixed(3);
+}
+
 export const PASS_BP = 6_000;
 
 const ACCOUNT = /^\d+\.\d+\.\d+$/;

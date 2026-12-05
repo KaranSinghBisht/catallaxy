@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountUrl, formatHbar, formatMean, formatScore, plural, prettyText, shortTransaction, transactionUrl } from "./format";
+import { accountUrl, formatHbar, formatMean, formatMeanOfJobs, formatScore, plural, prettyText, shortTransaction, transactionUrl } from "./format";
 
 describe("formatHbar", () => {
   it("shows tinybars as HBAR with at least two decimals and no trailing noise", () => {
@@ -55,4 +55,10 @@ describe("text", () => {
     expect(plural(1, "mind")).toBe("1 mind");
     expect(plural(2, "mind")).toBe("2 minds");
   });
+});
+
+it("prints a mean over many jobs to three decimals", () => {
+  expect(formatMeanOfJobs(0.4471)).toBe("0.447");
+  expect(formatMeanOfJobs(0.56)).toBe("0.560");
+  expect(formatMeanOfJobs(1)).toBe("1.000");
 });

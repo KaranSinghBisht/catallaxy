@@ -15,3 +15,12 @@ it.each([["scripted", "single"], ["scripted", "economy"], ["claude", "single"], 
     expect(html.includes("scripted: a pipeline test, not a result")).toBe(model === "scripted");
   },
 );
+
+it("prints a mean and its range to three decimals, as the run's strip does", () => {
+  const summary = heldoutSummarySchema.parse({
+    model: "claude", agent: "economy", run: "r", label: "final", afterTrainingJobs: 63, jobs: 28, completePasses: 3, meanOfPasses: 0.4869, lowestPass: 0.4321, highestPass: 0.5661,
+  });
+  const html = renderToStaticMarkup(createElement(HeldoutTable, { rows: heldoutRows([summary]) }));
+  expect(html).toContain(">0.487<");
+  expect(html).toContain("0.432 to 0.566");
+});
