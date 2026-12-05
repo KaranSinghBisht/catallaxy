@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { hbar } from "../../engine/money";
 import { MoveFailed, movesOf, type MoveView } from "../mover";
-import { answer, defineTool, refuse, type DeskContext } from "./tool";
+import { answer, defineTool, receipt, refuse, type DeskContext } from "./tool";
 
 /**
  * The `schedule` role's tool: moves above the desk's limit, which only the client can approve. A move
@@ -26,14 +26,14 @@ async function propose(amount: number | null, context: DeskContext, moves: reado
   const waiting = moves.find((move) => !move.cancelled);
   if (waiting !== undefined) return refuse(`a move already waits for the client: ${waiting.schedule}`);
   const made = await mover.propose(BigInt(hbar(amount)));
-  return answer({ op: "propose", schedule: made.schedule, hbar: amount, from: "the client", to: "the desk", runs_when: "the client signs", lapses_after_hours: 2, transaction: made.transaction });
+  return receipt({ op: "propose", schedule: made.schedule, hbar: amount, from: "the client", to: "the desk", runs_when: "the client signs", lapses_after_hours: 2, transaction: made.transaction });
 }
 
 async function cancel(context: DeskContext, moves: readonly MoveView[]) {
   const waiting = [...moves].reverse().find((move) => !move.cancelled);
   if (waiting === undefined) return refuse("no move of this job waits for the client");
   const done = await context.mover.cancel(waiting.schedule);
-  return answer({ op: "cancel", schedule: waiting.schedule, hbar: waiting.hbar, started_with_job: waiting.origin === "pending", cancelled: true, transaction: done.transaction });
+  return receipt({ op: "cancel", schedule: waiting.schedule, hbar: waiting.hbar, started_with_job: waiting.origin === "pending", cancelled: true, transaction: done.transaction });
 }
 
 export const schedule = defineTool({

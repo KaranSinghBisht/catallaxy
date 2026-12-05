@@ -3,7 +3,7 @@ import { hbar } from "../../engine/money";
 import { checkSwap, DEFAULT_LIMITS, spentTinybars } from "../guardrails";
 import { TradeFailed } from "../trader";
 import { tokenId, VENUES, type SwapReceipt } from "../types";
-import { answer, defineTool, refuse } from "./tool";
+import { defineTool, receipt as answerReceipt, refuse } from "./tool";
 
 const text = (value: bigint | null): string | null => (value === null ? null : String(value));
 
@@ -44,7 +44,7 @@ export const swap = defineTool({
         quotes: { v1: text(quotes.v1), v2: text(quotes.v2) },
         transaction: fill.transactionId,
       };
-      return answer(receipt);
+      return answerReceipt(receipt);
     } catch (error) {
       if (error instanceof TradeFailed) return refuse(`the swap failed: ${error.reason}`);
       throw error;

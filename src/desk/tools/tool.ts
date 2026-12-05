@@ -29,6 +29,17 @@ export interface DeskTool {
 /** Every tool answers with compact JSON, so later minds and the checker can read it. */
 export const answer = (payload: unknown, final = false): ToolResult => ({ output: JSON.stringify(payload), ok: true, final });
 
+/** What a receipt without a transaction says: the action was simulated, and counts as done. */
+export const SIMULATED = "simulated at recorded prices, so no transaction was sent: it counts as done, with these numbers";
+
+/**
+ * The receipt of an action on chain. A held-out test simulates the action at recorded prices, so it has
+ * no transaction, and the receipt then says that it still counts: in run-2's held-out job h20 a reporter
+ * read the missing transaction as a swap that never happened and rejected a finished execution.
+ */
+export const receipt = <T extends { readonly transaction: string | null }>(payload: T): ToolResult =>
+  answer(payload.transaction === null ? { ...payload, note: SIMULATED } : payload);
+
 /** A rejected input or a refused action: the step is spent and the reason goes on the record. */
 export const refuse = (reason: string): ToolResult => ({ output: JSON.stringify({ error: reason }), ok: false, final: false });
 

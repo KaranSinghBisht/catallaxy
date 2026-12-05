@@ -16,6 +16,7 @@ import { DryProvider, planAddition, ProvideFailed } from "./provider";
 import { evidenceItem, fakeWorlds, sauceToken, SAUCE, SAUCE_POOL, TEST_LIMITS, vetJob, type FakeToken } from "./testing";
 import { DeskTools } from "./tools/index";
 import { liquidity } from "./tools/liquidity";
+import { SIMULATED } from "./tools/tool";
 import { DryTrader } from "./trader";
 import type { DeskJob, Memo, ProvisionReceipt } from "./types";
 import { toEngineJob } from "./worlds";
@@ -78,7 +79,7 @@ describe("the liquidity tool", () => {
     expect(JSON.parse(shown.output)).toMatchObject({ op: "show", pool_hbar_tinybars: "7546041666882", bought_this_job: "113370078", token_units_matching_hbar: "113715719" });
     const added = await liquidity.run({ op: "add", hbar: 2 }, context(provideJob(), [bought]));
     expect(added.ok).toBe(true);
-    expect(JSON.parse(added.output)).toEqual({ op: "add", token: SAUCE, hbar_in_tinybars: "199392095", tokens_in: "113370078", tokens_kept: "0", lp_units: null, transaction: null });
+    expect(JSON.parse(added.output)).toEqual({ op: "add", token: SAUCE, hbar_in_tinybars: "199392095", tokens_in: "113370078", tokens_kept: "0", lp_units: null, transaction: null, note: SIMULATED });
     const more = evidenceItem(1, "swap", { token: SAUCE, venue: "v2", hbar_in_tinybars: "200000000", min_tokens_out: "1", tokens_out: "120000000", quotes: { v1: "113370078", v2: "120000000" }, transaction: null });
     const kept = await liquidity.run({ op: "add", hbar: 2 }, context(provideJob(), [more]));
     expect(JSON.parse(kept.output)).toMatchObject({ hbar_in_tinybars: "200000000", tokens_in: "113715719", tokens_kept: "6284281" });

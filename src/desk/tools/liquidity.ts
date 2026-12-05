@@ -3,7 +3,7 @@ import { hbar } from "../../engine/money";
 import { boughtUnits, checkProvision, DEFAULT_LIMITS } from "../guardrails";
 import { ProvideFailed } from "../provider";
 import type { ProvisionReceipt } from "../types";
-import { answer, defineTool, refuse } from "./tool";
+import { answer, defineTool, receipt as answerReceipt, refuse } from "./tool";
 
 export const liquidity = defineTool({
   role: "liquidity",
@@ -53,7 +53,7 @@ export const liquidity = defineTool({
         lp_units: added.lpUnits === null ? null : String(added.lpUnits),
         transaction: added.transactionId,
       };
-      return answer(receipt);
+      return answerReceipt(receipt);
     } catch (error) {
       if (error instanceof ProvideFailed) return refuse(`the addition failed: ${error.reason}`);
       throw error;

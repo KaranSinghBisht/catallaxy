@@ -5,6 +5,7 @@ import { evidenceItem, executionJob, fakeWorlds, roleMind, SAUCE, SAUCE_POOL, sa
 import { memoSchema, type DeskJob } from "../types";
 import { strictSchema } from "../../model/schema";
 import { DeskTools } from "./index";
+import { SIMULATED } from "./tool";
 
 const OTHER = "0.0.777";
 
@@ -87,6 +88,8 @@ describe("swap", () => {
       tokens_out: "113370078",
       quotes: { v1: "113370078", v2: "96436038" },
       transaction: null,
+      // A simulated swap says that it counts, so the reporter does not read the missing transaction as a failure.
+      note: SIMULATED,
     });
   });
 
