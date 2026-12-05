@@ -40,6 +40,8 @@ export type HederaEnv = z.infer<typeof hederaEnvSchema>;
 export type ModelEnv = z.infer<typeof modelEnvSchema>;
 export type EnsEnv = z.infer<typeof ensEnvSchema>;
 export type EnsReadEnv = z.infer<typeof ensReadEnvSchema>;
+/** The seed alone, for commands that derive the minds' addresses without touching Hedera. */
+export const mindSeedEnvSchema = hederaEnvSchema.pick({ MIND_SEED: true });
 
 export class EnvError extends Error {
   override readonly name = "EnvError";

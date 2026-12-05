@@ -8,12 +8,15 @@ import { readDeployment } from "../chain/deployment";
 import type { MindRecord } from "../engine/ports";
 import type { EnsClient } from "../registry/ens/client";
 import { readEnsDeployment, type EnsDeployment } from "../registry/ens/deployment";
+import type { OwnerOf } from "../registry/ens/registry";
+import type { Repair } from "../registry/lineage";
 import type { RecordLayout } from "../registry/ens/records";
 import { readPopulation, type Population } from "../registry/ens/restore";
 import { ViemEnsClient } from "../registry/ens/viem-client";
 import { readRegistryFile } from "../registry/mind-record";
 import { ensureRunEns, runLayout, writerClients } from "./ens";
-import { ensEnvSchema, ensReadEnvSchema, loadEnv, type EnsReadEnv } from "./env";
+import { ensEnvSchema, ensReadEnvSchema, loadEnv, mindSeedEnvSchema, type EnsReadEnv } from "./env";
+import { mindOwners } from "./ens-owners";
 import { repairEns, topicCheck } from "./ens-topic";
 import { say } from "./report";
 import { describeError } from "../registry/errors";
@@ -52,12 +55,15 @@ export function comparePopulation(file: readonly MindRecord[], population: Popul
 export interface EnsWriter {
   setup(parent: string): Promise<EnsDeployment>;
   client(deployment: EnsDeployment): Promise<EnsClient>;
+  /** Who each name is registered to: the mind's own address, checked against its account first. */
+  owners(run: string, records: readonly MindRecord[]): Promise<OwnerOf>;
 }
 
 const writerFromEnv = () => writerClients(loadEnv(ensEnvSchema), new AbortController().signal);
 const sepoliaWriter: EnsWriter = {
   setup: (parent) => writerFromEnv().setup(parent),
   client: async (deployment) => writerFromEnv().client(deployment),
+  owners: (run, records) => mindOwners(run, loadEnv(mindSeedEnvSchema).MIND_SEED, records),
 };
 
 /** A run played without ENS has no names yet: its population is empty until `--repair --send`. */
@@ -74,6 +80,12 @@ async function readNames(env: EnsReadEnv, deployment: EnsDeployment | null, layo
   } catch (error) {
     throw new Error(`Cannot read the ENS population of ${layout.parent}: ${describeError(error)}`);
   }
+}
+
+/** Where `--repair --send` writes: the run's deployment, with each name to be registered to its mind. */
+async function repairTarget(sending: boolean, deployment: EnsDeployment | null, layout: RecordLayout, run: string, repairs: readonly Repair[], writer: EnsWriter) {
+  if (!sending || deployment === null || repairs.length === 0) return null;
+  return { deployment, layout, ownerOf: await writer.owners(run, repairs.map((repair) => repair.record)) };
 }
 
 /**
@@ -105,7 +117,7 @@ export async function ensCheck(args: string[], writer: EnsWriter = sepoliaWriter
   const bids = new Map(file.map((mind) => [mind.id, mind.bid]));
   const topic = await topicCheck(run.data, (id) => bids.get(id), population);
   for (const line of topic.lines) say(line);
-  if (values.repair) await repairEns(topic.repairs, sending && deployment !== null ? { deployment, layout } : null, (saved) => writer.client(saved));
+  if (values.repair) await repairEns(topic.repairs, await repairTarget(sending, deployment, layout, run.data, topic.repairs, writer), (saved) => writer.client(saved));
   return agrees && topic.agrees ? 0 : 1;
 }
 

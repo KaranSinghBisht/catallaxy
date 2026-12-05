@@ -14,6 +14,8 @@ interface StoredName {
 export class FakeEnsClient implements EnsClient {
   readonly labels: string[] = [];
   readonly names = new Map<string, StoredName>();
+  /** Each label's owner: an address, or "writer" when it was registered without one. */
+  readonly owners = new Map<string, string>();
   transactions = 0;
   private failures = 0;
 
@@ -23,10 +25,11 @@ export class FakeEnsClient implements EnsClient {
     this.failures = count;
   }
 
-  async ensureSubname(label: string): Promise<Hex | null> {
+  async ensureSubname(label: string, owner: Hex | null = null): Promise<Hex | null> {
     if (this.labels.includes(label)) return null;
     this.send("register");
     this.labels.push(label);
+    this.owners.set(label, owner ?? "writer");
     return this.hash();
   }
 

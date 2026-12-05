@@ -5,7 +5,7 @@ import type { EngineLog, MindRecord, RegistryPort } from "../engine/ports";
 import type { EnsClient } from "../registry/ens/client";
 import type { EnsDeployment } from "../registry/ens/deployment";
 import type { RecordLayout } from "../registry/ens/records";
-import { syncMind } from "../registry/ens/registry";
+import { syncMind, type OwnerOf } from "../registry/ens/registry";
 import { readPopulation, type Population } from "../registry/ens/restore";
 import { sepoliaTx } from "../registry/ens/setup";
 import { describeError } from "../registry/errors";
@@ -87,6 +87,8 @@ export async function repairOnRestart(check: RestartCheck): Promise<number> {
 export interface RepairTarget {
   readonly deployment: EnsDeployment;
   readonly layout: RecordLayout;
+  /** Who a name that has to be registered is registered to; the writer when absent. */
+  readonly ownerOf?: OwnerOf;
 }
 
 async function writerClient(deployment: EnsDeployment): Promise<EnsClient> {
@@ -103,7 +105,7 @@ export async function repairEns(repairs: readonly Repair[], target: RepairTarget
   }
   const client = await clientFor(target.deployment);
   for (const repair of repairs) {
-    const result = await syncMind(client, target.layout, repair.record);
+    const result = await syncMind(client, target.layout, repair.record, target.ownerOf);
     const tx = result.recordsTx === null ? "" : ` (${sepoliaTx(result.recordsTx)})`;
     say(`Repaired ${result.name}: ${result.changed.join(", ") || "nothing left to change"}${tx}`);
   }

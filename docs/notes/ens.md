@@ -112,6 +112,21 @@ reversed, as ENSIP-5 asks for service keys (`eth.catallaxy`).
 
 On mainnet the coin type is `2147483943` (chain 295), selected by `hederaNetwork`.
 
+**Who owns a name.** From run-2 on, `register` names the mind's own address as the owner: the alias of its
+Hedera account, derived from the run's seed as the engine derives the mind's key, so the ENS app's owner, the
+account's EVM address and the ERC-8004 entry's owner are one address. The name gets no roles of its own
+(`roleBitmap` 0); the writer keeps the registry's and the resolver's root roles and goes on writing the records.
+`ens:check --repair --send` first checks each derived address against the address the account acts as on the
+mirror node (which keeps it after a deletion), so a wrong seed registers nothing. Registering to another owner
+was simulated with `eth_call` on run-1's registry before run-2 used it ✅ (Sat ~5:54 AM). Run-1's names were
+registered to the writer and stay so. What ENSv2 at `contracts-v2@07e55a05` allows, read in its source and
+checked with read-only calls on Sepolia (Sat ~5:50 AM):
+- A name registered with no roles cannot be moved: a transfer needs the owner to hold the transfer-admin role on
+  that name, which cannot be granted after registration. Hence owners are set at registration.
+- The resolver delegates record editing per text key or coin type, for every name it serves, never for one name.
+  Letting each mind edit only its own records would need a resolver per mind, so the minds do not edit records.
+- The ENS app reads a name's owner from its registry token (`findExactOwner`), so it shows the mind's address.
+
 **Why this form for the Hedera account.**
 - ENSIP-11 is the standard way to give an address on an EVM chain, and Hedera testnet is chain 296 ✅.
 - The long-zero address is derived from the account ID alone, so the record needs nothing the engine doesn't have.

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { FakeChain } from "../chain/fake";
+import { evmAddressOf, mindKey } from "../chain/keys";
 import { connectChain } from "../chain/setup";
 import { vetJob } from "../desk/testing";
 import { hbar } from "../engine/money";
@@ -101,6 +102,8 @@ describe.each([
     const minds = registry();
     expect(minds.length).toBeGreaterThan(0);
     expect(client.labels).toEqual(minds.map((m) => m.id));
+    // Every name is registered to the mind's own address: the alias of the account its key controls.
+    expect(minds.map((m) => client.owners.get(m.id))).toEqual(minds.map((m) => evmAddressOf(mindKey("02".repeat(32), m.serial, "pilot"))));
     expect(vi.mocked(say).mock.calls.filter(([line]) => line.startsWith("ENS:"))).toEqual([
       [`ENS: ${minds.length} records written, 0 queued for the next start, 0 failed.`],
     ]);

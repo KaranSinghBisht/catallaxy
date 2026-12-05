@@ -10,7 +10,7 @@ import type { EnsClient } from "../registry/ens/client";
 import { readEnsDeployment, writeEnsDeployment, type EnsDeployment } from "../registry/ens/deployment";
 import { layoutFor } from "../registry/ens/records";
 import { describeError } from "../registry/errors";
-import { EnsRegistry } from "../registry/ens/registry";
+import { EnsRegistry, type OwnerOf } from "../registry/ens/registry";
 import { writeRunEns } from "../registry/ens/run-note";
 import { ensureEnsSetup } from "../registry/ens/setup";
 import { sepoliaTransport } from "../registry/ens/transport";
@@ -30,6 +30,8 @@ interface RunEnsOptions {
   readonly resumed?: boolean;
   /** How the restart check reads the mirror node; tests pass a stand-in. */
   readonly mirror?: MirrorGet;
+  /** Who each new name is registered to: the mind's own address. The writer when absent. */
+  readonly ownerOf?: OwnerOf;
 }
 
 export interface EnsClients {
@@ -87,7 +89,8 @@ export async function openRunEns(options: RunEnsOptions, clientsFor = writerClie
   const layout = runLayout(parent, readDeployment(options.network));
   const deployment = await ensureRunEns(parent, dir, (name) => clients.setup(name), deploymentPath);
   const client = clients.client(deployment);
-  const ens = new EnsRegistry({ client, layout, log, queuePath: join(dir, "ens-queue.json") });
+  const owners = options.ownerOf === undefined ? {} : { ownerOf: options.ownerOf };
+  const ens = new EnsRegistry({ client, layout, log, queuePath: join(dir, "ens-queue.json"), ...owners });
   if (options.resumed === true) {
     const { repairOnRestart } = await import("./ens-topic");
     const bidOf = (id: string) => file.get(id)?.bid;

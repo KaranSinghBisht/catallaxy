@@ -136,13 +136,16 @@ it("gives a run played without ENS its names: it lists them, and --repair --send
   reader = names;
   const address = "0x0000000000000000000000000000000000000002" as const;
   const setup = vi.fn(async (name: string) => ({ parent: name, resolver: address, registry: address, fromBlock: 5n }));
-  const writer = { setup, client: async () => names };
+  const own = "0x00000000000000000000000000000000000000aa" as const;
+  const owners = vi.fn(async () => () => own);
+  const writer = { setup, client: async () => names, owners };
 
   expect(await ensCheck(["--run", "late", "--repair"], writer)).toBe(1);
   expect(say).toHaveBeenCalledWith(expect.stringMatching(/^No ENS names for late\.base\.eth yet\. --repair --send sets up/));
   expect(say).toHaveBeenCalledWith(expect.stringMatching(/^m01\tENS has no name for it/));
   expect(say).toHaveBeenLastCalledWith(expect.stringContaining("1 names would be written from the topic. Add --send"));
   expect(setup).not.toHaveBeenCalled();
+  expect(owners).not.toHaveBeenCalled();
   expect(existsSync("runs/late/ens.json")).toBe(false);
 
   // The first command's exit code describes ENS before its repairs, as for a run played with ENS.
@@ -150,6 +153,9 @@ it("gives a run played without ENS its names: it lists them, and --repair --send
   expect(setup).toHaveBeenCalledWith("late.base.eth");
   expect(readRunEns("runs/late")).toEqual({ chain: "sepolia", parent: "late.base.eth", registry: address, resolver: address });
   expect(names.labels).toEqual(["m01"]);
+  // The name is registered to the mind's own address, checked for the minds being written.
+  expect(owners).toHaveBeenCalledWith("late", [expect.objectContaining({ id: "m01" })]);
+  expect(names.owners.get("m01")).toBe(own);
   expect(await ensCheck(["--run", "late"], writer)).toBe(0);
   expect(setup).toHaveBeenCalledTimes(1);
 });
@@ -159,6 +165,6 @@ it("reads the run's file before setting anything up", async () => {
   mkdirSync("runs/late", { recursive: true });
   writeFileSync("runs/late/registry.json", '[{"invalid":"private"}]');
   const setup = vi.fn();
-  await expect(ensCheck(["--run", "late", "--repair", "--send"], { setup, client: vi.fn() })).rejects.toThrow("Cannot read a valid population");
+  await expect(ensCheck(["--run", "late", "--repair", "--send"], { setup, client: vi.fn(), owners: vi.fn() })).rejects.toThrow("Cannot read a valid population");
   expect(setup).not.toHaveBeenCalled();
 });

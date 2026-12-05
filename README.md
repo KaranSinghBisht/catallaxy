@@ -230,6 +230,9 @@ ENS is the public list of who exists; the topics are what happened, and the mirr
 
 - `catallaxy.eth` is registered on ENSv2 on Sepolia. Each run is a subname with its own registry
   (`run-1.catallaxy.eth`), and each mind a subname of that (`m07.run-1.catallaxy.eth`).
+- From run-2 on, a mind's name is registered to the mind's own address: the EVM alias of its Hedera account, whose
+  key signs its payments and owns its ERC-8004 entry. The writer key keeps the registry's root roles, so the
+  engine still updates the records and marks a bankruptcy. Run-1's names are registered to the writer.
 - A mind's records: its Hedera account (CAIP-10, and the address under Hedera's EVM coin type while the account
   exists), serial, role, status, bid, generation, parent's name, birth method, prompt hash, a description, and
   `agent-context` (ENSIP-26).

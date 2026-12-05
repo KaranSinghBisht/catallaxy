@@ -49,7 +49,7 @@ export class ViemEnsClient implements EnsClient {
     this.parent = parentName(options.parent);
   }
 
-  async ensureSubname(label: string): Promise<Hex | null> {
+  async ensureSubname(label: string, owner: Hex | null = null): Promise<Hex | null> {
     const { publicClient, registry, resolver } = this.options;
     const status = await publicClient.readContract({ address: registry, abi: registryAbi, functionName: "getStatus", args: [BigInt(labelhash(label))] });
     if (status === STATUS.registered) return null;
@@ -59,7 +59,9 @@ export class ViemEnsClient implements EnsClient {
       address: registry,
       abi: registryAbi,
       functionName: "register",
-      args: [label, wallet.account.address, zeroAddress, resolver, 0n, NEVER_EXPIRES],
+      // No roles on the name itself: the writer's root roles keep the records up to date, and the name
+      // stays where it is (ENSv2 lets a name move only if its owner holds the transfer role on it).
+      args: [label, owner ?? wallet.account.address, zeroAddress, resolver, 0n, NEVER_EXPIRES],
       chain: wallet.chain,
       account: wallet.account,
     });

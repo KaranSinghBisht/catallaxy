@@ -1,3 +1,4 @@
+import type { Hex } from "viem";
 import type { EngineLog, MindRecord, RegistryPort } from "../../engine/ports";
 import { mindRecordSchema } from "../mind-record";
 import { DurableQueue, type QueueOptions } from "../queue";
@@ -24,11 +25,17 @@ export interface SyncResult {
   readonly recordsTx: string | null;
 }
 
+/**
+ * The address a mind's name is registered to: the mind's own, the alias of its Hedera account, which
+ * the same key controls. Without one, names are registered to the writer, as run-1's were.
+ */
+export type OwnerOf = (record: MindRecord) => Hex;
+
 /** Brings one mind's name on chain up to `record`. Throws if any transaction fails. */
-export async function syncMind(client: EnsClient, layout: RecordLayout, record: MindRecord): Promise<SyncResult> {
+export async function syncMind(client: EnsClient, layout: RecordLayout, record: MindRecord, ownerOf?: OwnerOf): Promise<SyncResult> {
   const label = labelFor(record.id);
   const name = fullName(label, layout.parent);
-  const registered = await client.ensureSubname(label);
+  const registered = await client.ensureSubname(label, ownerOf === undefined ? null : ownerOf(record));
   const desired = encodeMind(record, layout);
   const current = await client.readRecords(name, keysOf(layout));
   const changes = changedValues(current, desired);
@@ -44,6 +51,8 @@ export interface EnsRegistryOptions {
   readonly queuePath: string;
   readonly log: EngineLog;
   readonly queue?: Partial<Pick<QueueOptions<MindRecord>, "maxAttempts" | "backoffMs" | "sleep" | "autostart">>;
+  /** Who each new name is registered to; the writer when absent. */
+  readonly ownerOf?: OwnerOf;
 }
 
 export class EnsRegistry implements RegistryPort {
@@ -66,7 +75,7 @@ export class EnsRegistry implements RegistryPort {
       describe: (record) => ({ mind: record.id, status: record.status }),
       send: async (record) => {
         // A failure reaches the queue, which keeps only `describeError`'s safe one-line reason.
-        const result = await syncMind(client, layout, record);
+        const result = await syncMind(client, layout, record, options.ownerOf);
         if (result.recordsTx !== null) this.recordsWritten += 1;
         log.info("ens: name up to date", { mind: record.id, ...result });
       },

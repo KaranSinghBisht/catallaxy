@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
+import type { Hex } from "viem";
 import { join } from "node:path";
 import { readDeployment } from "../chain/deployment";
-import { deskKey } from "../chain/keys";
+import { deskKey, evmAddressOf, mindKey } from "../chain/keys";
 import { connectChain, connectDesk, type Desk, type House } from "../chain/setup";
 import type { HederaChain } from "../chain/hedera";
 import { mirrorBalance } from "../chain/mirror";
@@ -21,7 +22,7 @@ import type { EngineConfig } from "../engine/config";
 import { foundEconomy, refillRoles, type EconomyState, type SeedMind } from "../engine/economy";
 import { foundingMessage } from "../engine/messages";
 import { hbar } from "../engine/money";
-import type { EngineLog, ModelPort, Ports, RegistryPort } from "../engine/ports";
+import type { EngineLog, MindRecord, ModelPort, Ports, RegistryPort } from "../engine/ports";
 import { seededRng } from "../engine/rng";
 import { AnthropicModel, type ModelSettings } from "../model/anthropic";
 import { modelClient } from "../model/client";
@@ -134,7 +135,10 @@ async function registryFor(setup: RunSetup, log: EngineLog): Promise<{ registry:
   const { openRunEns } = await import("./ens");
   // A run that has played before is a restart: ENS is then checked against the lineage topic.
   const resumed = existsSync(join(dir, "state.json"));
-  return openRunEns({ env: setup.ens, runName: setup.runName, dir, network: setup.env.HEDERA_NETWORK, file, log, resumed });
+  // Each new name is registered to the mind's own address, the alias of the account its key controls.
+  const { MIND_SEED: seed, HEDERA_NETWORK: network } = setup.env;
+  const ownerOf = (record: MindRecord) => evmAddressOf(mindKey(seed, record.serial, setup.runName)) as Hex;
+  return openRunEns({ env: setup.ens, runName: setup.runName, dir, network, file, log, resumed, ownerOf });
 }
 
 export async function assembleRun(setup: RunSetup): Promise<Run> {

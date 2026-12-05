@@ -7,7 +7,7 @@ import { sha256Hex } from "../../engine/rng";
 import { silentLogger } from "../../run/log";
 import { FakeEnsClient } from "./fake-client";
 import { encodeMind, layoutFor } from "./records";
-import { EnsRegistry } from "./registry";
+import { EnsRegistry, syncMind } from "./registry";
 import { readPopulation } from "./restore";
 
 const PARENT = "train.catallaxy.eth";
@@ -129,5 +129,25 @@ describe("the ENS registry", () => {
 
   it("refuses a client and layout for different parents", () => {
     expect(() => setup(new FakeEnsClient("other.eth"))).toThrow("the client is for other.eth");
+  });
+});
+
+describe("who a name is registered to", () => {
+  it("registers a new name to the mind's own address, and leaves an existing name's owner alone", async () => {
+    const client = new FakeEnsClient(PARENT);
+    await syncMind(client, layout, mind(1));
+    const own = (record: MindRecord) => `0x${record.serial.toString(16).padStart(40, "0")}` as const;
+    await syncMind(client, layout, mind(2), own);
+    await syncMind(client, layout, mind(1, { status: "bankrupt" }), own);
+    expect(Object.fromEntries(client.owners)).toEqual({ m01: "writer", m02: "0x0000000000000000000000000000000000000002" });
+    expect(text(client, `m01.${PARENT}`, "eth.catallaxy.status")).toBe("bankrupt");
+  });
+
+  it("passes the owner from the registry's queue", async () => {
+    const client = new FakeEnsClient(PARENT);
+    const registry = new EnsRegistry({ client, layout, queuePath: queuePath(), log: silentLogger, queue: { sleep: noPause }, ownerOf: () => "0x00000000000000000000000000000000000000aa" });
+    await registry.put(mind(3));
+    await registry.queue.idle();
+    expect(client.owners.get("m03")).toBe("0x00000000000000000000000000000000000000aa");
   });
 });
