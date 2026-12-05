@@ -1,8 +1,30 @@
-/* The office fills the space under the dashboard's header; the panels float over the canvas. */
+/*
+ * When the office is the page, the page is the whole window under the dashboard's header: no width cap, no
+ * padding, no footer, and nothing scrolls. A notice above the office keeps its place. The panels float over
+ * the canvas.
+ */
+#root:has(.office) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+#root:has(.office) > .page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  gap: 0;
+}
+#root:has(.office) > .site-footer {
+  display: none;
+}
+
 .office {
   position: relative;
-  height: calc(100dvh - 4rem);
-  min-height: 32rem;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
 
