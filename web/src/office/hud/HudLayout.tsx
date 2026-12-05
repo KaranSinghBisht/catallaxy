@@ -92,35 +92,40 @@ function LeftColumn({ timeline, job, moment, board, controls, overlays, folded, 
   );
 }
 
+/** A selected mind's dossier in place of the bids and the feed. */
+function DossierColumn({
+  timeline,
+  moment,
+  controls,
+  overlays,
+  info,
+}: Pick<ColumnProps, "timeline" | "moment" | "controls" | "overlays"> & { readonly info: MindInfo }) {
+  const { state: ens, retry } = useEnsName(info.ensName);
+  const reveal = revealedTo(moment.jobIndex, moment.phase === "gap");
+  const onJump = (t: number): void => overlays.manual(() => controls.seek(t))();
+  return (
+    <div className="hud__right">
+      <Dossier
+        timeline={timeline}
+        mind={info}
+        reveal={reveal}
+        jobIndex={moment.jobIndex}
+        ens={ens}
+        onRetry={retry}
+        onSelect={controls.select}
+        onClose={() => controls.select(null)}
+        onJump={onJump}
+      />
+    </div>
+  );
+}
+
 function RightColumn({ timeline, job, moment, board, controls, overlays, folded, fold }: ColumnProps) {
   const minds = mindsById(timeline);
   const selected = useOffice((state) => state.selected);
   const info = selected === null ? undefined : minds.get(selected);
-  const { state: ens, retry } = useEnsName(info?.ensName ?? null);
   const feed = useMemo(() => buildFeed(timeline.jobs, moment), [timeline, moment]);
-  if (info !== undefined) {
-    const reveal = revealedTo(moment.jobIndex, moment.phase === "gap");
-    const jump = overlays.manual(() => undefined);
-    const onJump = (t: number): void => {
-      jump();
-      controls.seek(t);
-    };
-    return (
-      <div className="hud__right">
-        <Dossier
-          timeline={timeline}
-          mind={info}
-          reveal={reveal}
-          jobIndex={moment.jobIndex}
-          ens={ens}
-          onRetry={retry}
-          onSelect={controls.select}
-          onClose={() => controls.select(null)}
-          onJump={onJump}
-        />
-      </div>
-    );
-  }
+  if (info !== undefined) return <DossierColumn timeline={timeline} moment={moment} controls={controls} overlays={overlays} info={info} />;
   return (
     <div className="hud__right">
       <BidLadder
@@ -256,9 +261,9 @@ export function HudLayout({ timeline }: { readonly timeline: Timeline }) {
         />
         <div className="hud__body">
           <LeftColumn {...columns} />
-          <Stage timeline={timeline} moment={moment} controls={controls} overlays={overlays} />
           <RightColumn {...columns} />
         </div>
+        <Stage timeline={timeline} moment={moment} controls={controls} overlays={overlays} />
         <ControlBar timeline={timeline} moment={moment} controls={controls} overlays={overlays} />
       </div>
       <OverlayLayer timeline={timeline} moment={moment} controls={controls} overlays={overlays} />

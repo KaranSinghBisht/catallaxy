@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ROLE_COLOR } from "../pits";
 import type { MindId, Timeline } from "../timeline/types";
 import { hbar } from "./format";
@@ -6,6 +6,7 @@ import { Icon } from "./icons";
 import { MindChip, Panel, roleStyle } from "./Panel";
 import { raceOf, wealthAt, type Race } from "./race";
 import { RaceLines, type RaceBox } from "./RaceLines";
+import { useFocusWhileOpen } from "./useHud";
 
 /** The wealth race: a compact chart in the corner, and the same lines full screen with the leaders named. */
 
@@ -51,7 +52,14 @@ export function RaceChart({ timeline, reveal, selected, collapsed, onToggle, onE
   return (
     <Panel id="hud-race" title="Wealth race" meta={expand} collapsed={collapsed} onToggle={onToggle} className="hud-race-panel">
       <button type="button" className="hud-race__open" onClick={onExpand} aria-label="Open the wealth race full screen">
-        <RaceLines race={race} box={COMPACT} reveal={reveal} selected={selected} detailed={false} label={`Wealth of ${race.series.length} minds over ${race.maxX} jobs`} />
+        <RaceLines
+          race={race}
+          box={COMPACT}
+          reveal={reveal}
+          selected={selected}
+          detailed={false}
+          label={`Wealth of ${race.series.length} minds over ${race.maxX} jobs`}
+        />
       </button>
       <p className="hud-race__caption">
         <span>
@@ -81,13 +89,7 @@ export function RaceExpanded({ timeline, reveal, selected, onSelect, onClose }: 
   const close = useRef<HTMLButtonElement>(null);
   const [hovered, setHovered] = useState<MindId | null>(null);
   const { alive, bankrupt } = standings(timeline, race, reveal);
-  useEffect(() => {
-    const previous = document.activeElement;
-    close.current?.focus();
-    return () => {
-      if (previous instanceof HTMLElement) previous.focus();
-    };
-  }, []);
+  useFocusWhileOpen(close);
   const pick = (id: MindId): void => {
     onSelect(id);
     onClose();
@@ -100,8 +102,8 @@ export function RaceExpanded({ timeline, reveal, selected, onSelect, onClose }: 
           <div>
             <h2 id="hud-race-title">The wealth race</h2>
             <p>
-              Each line is one mind&rsquo;s wealth after each job. Children branch off their parent&rsquo;s line; a line that falls to zero ended in bankruptcy. {bankrupt} of{" "}
-              {race.series.length} minds have gone bankrupt so far.
+              Each line is one mind&rsquo;s wealth after each job. Children branch off their parent&rsquo;s line; a line that falls to zero ended in bankruptcy.{" "}
+              {bankrupt} of {race.series.length} minds have gone bankrupt so far.
             </p>
           </div>
           <button ref={close} type="button" className="hud-iconbtn hud-iconbtn--large" onClick={onClose} aria-label="Close the wealth race">
@@ -110,33 +112,59 @@ export function RaceExpanded({ timeline, reveal, selected, onSelect, onClose }: 
         </header>
         <div className="hud-race-full__body">
           <div className="hud-race-full__chart">
-            <RaceLines race={race} box={FULL} reveal={reveal} selected={hovered ?? selected} detailed label="Every mind's wealth across the run" onSelect={pick} onHover={setHovered} />
+            <RaceLines
+              race={race}
+              box={FULL}
+              reveal={reveal}
+              selected={hovered ?? selected}
+              detailed
+              label="Every mind's wealth across the run"
+              onSelect={pick}
+              onHover={setHovered}
+            />
             <p className="hud-race-full__hover" aria-live="polite">
               {hovered === null ? "Point at a line to name its mind; click to open its dossier." : `${hovered}: click to open its dossier`}
             </p>
           </div>
-          <aside className="hud-race-full__side" aria-label="The richest minds now">
-            <h3 className="hud-label">Richest now</h3>
-            <ol className="hud-leaders">
-              {alive.slice(0, 8).map((standing) => (
-                <li key={standing.mind} style={roleStyle(standing.role)}>
-                  <MindChip id={standing.mind} role={standing.role} onSelect={pick} selected={standing.mind === selected} />
-                  <span className="hud-leaders__wealth">{hbar(standing.wealth)}</span>
-                </li>
-              ))}
-            </ol>
-            <h3 className="hud-label">Roles</h3>
-            <ul className="hud-legend">
-              {roles.map((role) => (
-                <li key={role} style={roleStyle(role)}>
-                  <span className="hud-legend__swatch" aria-hidden="true" />
-                  {role}
-                </li>
-              ))}
-            </ul>
-          </aside>
+          <RaceSide alive={alive} roles={roles} selected={selected} onPick={pick} />
         </div>
       </div>
     </div>
+  );
+}
+
+/** Beside the full-screen race: the richest minds now and the roles' colours. */
+function RaceSide({
+  alive,
+  roles,
+  selected,
+  onPick,
+}: {
+  readonly alive: ReturnType<typeof standings>["alive"];
+  readonly roles: readonly string[];
+  readonly selected: MindId | null;
+  readonly onPick: (id: MindId) => void;
+}) {
+  return (
+    <aside className="hud-race-full__side" aria-label="The richest minds now">
+      <h3 className="hud-label">Richest now</h3>
+      <ol className="hud-leaders">
+        {alive.slice(0, 8).map((standing) => (
+          <li key={standing.mind} style={roleStyle(standing.role)}>
+            <MindChip id={standing.mind} role={standing.role} onSelect={onPick} selected={standing.mind === selected} />
+            <span className="hud-leaders__wealth">{hbar(standing.wealth)}</span>
+          </li>
+        ))}
+      </ol>
+      <h3 className="hud-label">Roles</h3>
+      <ul className="hud-legend">
+        {roles.map((role) => (
+          <li key={role} style={roleStyle(role)}>
+            <span className="hud-legend__swatch" aria-hidden="true" />
+            {role}
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }

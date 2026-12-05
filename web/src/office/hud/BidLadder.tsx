@@ -74,11 +74,18 @@ function Chain({ job, minds, onSelect }: Pick<BidLadderProps, "job" | "minds" | 
           <li key={step.step} className="hud-chain__row" style={roleStyle(minds.get(step.winner)?.role ?? "unknown")}>
             <span className="hud-chain__n">{step.step}</span>
             <MindChip id={step.winner} role={minds.get(step.winner)?.role ?? "unknown"} onSelect={onSelect} bare />
-            <span className="hud-chain__verb">paid</span>
-            {step.paidTo === "house" ? (
-              <PartyChip label="house" />
+            {step.paidTo === step.winner ? (
+              // It won the step after its own, so the bid stayed with it.
+              <span className="hud-chain__verb">kept its bid</span>
             ) : (
-              <MindChip id={step.paidTo} role={minds.get(step.paidTo)?.role ?? "unknown"} onSelect={onSelect} bare />
+              <>
+                <span className="hud-chain__verb">paid</span>
+                {step.paidTo === "house" ? (
+                  <PartyChip label="house" />
+                ) : (
+                  <MindChip id={step.paidTo} role={minds.get(step.paidTo)?.role ?? "unknown"} onSelect={onSelect} bare />
+                )}
+              </>
             )}
             <span className="hud-chain__amount">{hbar(step.amount)}</span>
           </li>

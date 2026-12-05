@@ -43,12 +43,33 @@
 /* ---------- Layout ---------- */
 
 .hud__chrome {
+  /* The columns' widths, shared by the body's grid and the stage that lies over its middle. */
+  --hud-left: 280px;
+  --hud-right: 310px;
+
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: var(--hud-gap);
   padding: 12px;
+}
+
+/* Placed by cell, so the stage (stage.css) can lie over the body's middle without moving anything. */
+.hud__chrome > * {
+  grid-column: 1;
+}
+
+.hud__chrome > .hud-top {
+  grid-row: 1;
+}
+
+.hud__chrome > .hud__body {
+  grid-row: 2;
+}
+
+.hud__chrome > .hud-scrub {
+  grid-row: 3;
 }
 
 .hud__chrome :is(.hud-top, .hud__left, .hud__right, .hud-scrub) {
@@ -72,8 +93,8 @@
  */
 .hud__body {
   display: grid;
-  grid-template-columns: minmax(0, 280px) minmax(0, 1fr) minmax(0, 310px);
-  grid-template-areas: "left stage right";
+  grid-template-columns: minmax(0, var(--hud-left)) minmax(0, 1fr) minmax(0, var(--hud-right));
+  grid-template-areas: "left . right";
   gap: var(--hud-gap);
   min-height: 0;
 }
@@ -96,23 +117,24 @@
 
 @container hud (min-width: 1400px) {
   .hud__chrome {
-    padding: 14px 16px;
-  }
+    --hud-left: 310px;
+    --hud-right: 330px;
 
-  .hud__body {
-    grid-template-columns: minmax(0, 310px) minmax(0, 1fr) minmax(0, 330px);
+    padding: 14px 16px;
   }
 }
 
 @container hud (min-width: 1800px) {
-  .hud__body {
-    grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 340px);
+  .hud__chrome {
+    --hud-left: 320px;
+    --hud-right: 340px;
   }
 }
 
 @container hud (max-width: 1100px) {
-  .hud__body {
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 290px);
+  .hud__chrome {
+    --hud-left: 260px;
+    --hud-right: 290px;
   }
 }
 

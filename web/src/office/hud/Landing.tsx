@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { halfMinutes, hbar } from "./format";
 import { Icon } from "./icons";
 import type { HeadlineStats } from "./stats";
+import { useFocusWhileOpen } from "./useHud";
 
 /** The card a first visit opens on: what this is, the run in four figures, and the ways in. */
 
@@ -65,13 +66,7 @@ function Figures({ stats }: { readonly stats: HeadlineStats }) {
 
 export function Landing({ run, network, stats, tourSeconds, bankruptcy, birth, onTour, onWatchJob, onWatchRun, onExplore }: LandingProps) {
   const primary = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const previous = document.activeElement;
-    primary.current?.focus({ preventScroll: true });
-    return () => {
-      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
-    };
-  }, []);
+  useFocusWhileOpen(primary);
   return (
     <div className="hud-overlay hud-landing" role="dialog" aria-modal="true" aria-labelledby="hud-landing-title" aria-describedby="hud-landing-pitch">
       <div className="hud-overlay__card hud-landing__card">

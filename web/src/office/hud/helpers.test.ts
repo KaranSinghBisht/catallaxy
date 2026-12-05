@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { IndexEntry } from "../../data/schemas";
 import { clock, decisionTone, familyName, hashscanTxUrl, hbar, middle } from "./format";
 import { keyAction, speedKey, type KeyPress } from "./keys";
-import { runChoices } from "./RunPicker";
+import { latestNamed, runChoices } from "./RunPicker";
 
 describe("hud formatting", () => {
   it("shows tinybars as HBAR with two to four decimals", () => {
@@ -58,23 +58,25 @@ describe("the office's keys", () => {
 });
 
 describe("the run picker", () => {
-  const entry = (name: string, model: string, jobsRun: number): IndexEntry =>
-    ({ name, network: "testnet", model, jobsRun, minds: 12, dead: 0, heldout: [] }) as IndexEntry;
+  const entry = (name: string, model: string, jobsRun: number, ens?: string): IndexEntry =>
+    ({ name, network: "testnet", model, jobsRun, minds: 12, dead: 0, heldout: [], ...(ens === undefined ? {} : { ens }) }) as IndexEntry;
   const index = [
     entry("pilot-4", "claude", 3),
-    entry("run-1", "claude", 60),
-    entry("run-2", "claude", 63),
+    entry("run-1", "claude", 60, "run-1.catallaxy.eth"),
+    entry("run-2", "claude", 63, "run-2.catallaxy.eth"),
     entry("run-3", "claude", 63),
     entry("sample-3", "scripted", 9),
   ];
 
-  it("offers the full runs latest first, then the pilot, and leaves the scripted test out", () => {
+  it("offers the full runs latest first, marks the named ones, then the pilot, and leaves the scripted test out", () => {
     expect(runChoices(index, "run-3")).toEqual([
       { name: "run-3", label: "run-3 · latest" },
-      { name: "run-2", label: "run-2" },
-      { name: "run-1", label: "run-1" },
+      { name: "run-2", label: "run-2 · named on ENS" },
+      { name: "run-1", label: "run-1 · named on ENS" },
       { name: "pilot-4", label: "pilot-4 · 3-job pilot with thoughts" },
     ]);
+    expect(latestNamed(index)).toBe("run-2");
+    expect(latestNamed(index.filter((run) => run.ens === undefined))).toBeNull();
   });
 
   it("keeps an open scripted run at the top", () => {

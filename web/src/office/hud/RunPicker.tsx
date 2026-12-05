@@ -24,7 +24,13 @@ function labelOf(entry: IndexEntry, latest: boolean): string {
   if (entry.model === "scripted") return `${entry.name} · scripted test`;
   const note = NOTES[entry.name];
   if (isPilot(entry)) return `${entry.name} · ${entry.jobsRun}-job pilot${note === undefined ? "" : ` ${note}`}`;
-  return [entry.name, latest ? "latest" : null, note ?? null].filter((part) => part !== null).join(" · ");
+  const named = entry.ens === undefined ? null : "named on ENS";
+  return [entry.name, latest ? "latest" : null, named, note ?? null].filter((part) => part !== null).join(" · ");
+}
+
+/** The latest run the model played whose minds are named on ENS, if any. */
+export function latestNamed(entries: readonly IndexEntry[]): string | null {
+  return displayOrder(entries).find((entry) => entry.model !== "scripted" && entry.ens !== undefined)?.name ?? null;
 }
 
 export function runChoices(entries: readonly IndexEntry[], current: string): RunChoice[] {

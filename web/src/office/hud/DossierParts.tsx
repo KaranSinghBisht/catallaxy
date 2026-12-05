@@ -1,4 +1,7 @@
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { ensAppUrl } from "../../names/ens";
+import type { ResolvedName } from "../../names/resolveName";
 import { accountUrl, formatHbar } from "../../lib/format";
 import type { MindId, Seconds } from "../timeline/types";
 import { hashscanTxUrl, hbar, middle } from "./format";
@@ -32,50 +35,84 @@ function Records({ state, onRetry }: { readonly state: EnsState; readonly onRetr
   }
   if (result.status === "not-found") return <p className="hud-ens__status">No records under this name yet.</p>;
   if (result.status === "not-a-mind") return <p className="hud-ens__status">Its records do not describe a mind: {result.reason}.</p>;
-  const record = result.record;
   return (
     <>
-      <dl className="hud-ens__records">
-        <div>
-          <dt>status</dt>
-          <dd className={record.status === "alive" ? "hud-tone--good" : "hud-tone--bad"}>{record.status}</dd>
-        </div>
-        <div>
-          <dt>account</dt>
-          <dd>
-            <OutLink href={accountUrl(record.network, record.account)}>{record.account}</OutLink>
-          </dd>
-        </div>
-        <div>
-          <dt>generation</dt>
-          <dd>{record.generation ?? "–"}</dd>
-        </div>
-        <div>
-          <dt>last bid</dt>
-          <dd>{record.bid === null ? "none" : `${formatHbar(record.bid)} HBAR`}</dd>
-        </div>
-        <div>
-          <dt>parent</dt>
-          <dd>{record.parent ?? "none"}</dd>
-        </div>
-        <div>
-          <dt>strategy hash</dt>
-          <dd title={record.genomeHash ?? undefined}>{record.genomeHash === null ? "–" : middle(record.genomeHash, 8, 6)}</dd>
-        </div>
-        {record.evmAddress === null ? null : (
-          <div>
-            <dt>address</dt>
-            <dd title={record.evmAddress}>{middle(record.evmAddress)}</dd>
-          </div>
-        )}
-      </dl>
+      <RecordList record={result.record} />
       <p className="hud-ens__when">Read live through the Universal Resolver at {at.toLocaleTimeString()}.</p>
     </>
   );
 }
 
-export function EnsBlock({ name, state, onRetry }: { readonly name: string | null; readonly state: EnsState; readonly onRetry: () => void }) {
-  if (name === null) return <p className="hud-empty-line">Not named on ENS: this run was played without names.</p>;
+function Row({
+  term,
+  title,
+  className,
+  children,
+}: {
+  readonly term: string;
+  readonly title?: string;
+  readonly className?: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <div>
+      <dt>{term}</dt>
+      <dd title={title} className={className}>
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+function RecordList({ record }: { readonly record: ResolvedName }) {
+  return (
+    <dl className="hud-ens__records">
+      <Row term="status" className={record.status === "alive" ? "hud-tone--good" : "hud-tone--bad"}>
+        {record.status}
+      </Row>
+      <Row term="account">
+        <OutLink href={accountUrl(record.network, record.account)}>{record.account}</OutLink>
+      </Row>
+      <Row term="generation">{record.generation ?? "–"}</Row>
+      <Row term="last bid">{record.bid === null ? "none" : `${formatHbar(record.bid)} HBAR`}</Row>
+      <Row term="parent">{record.parent ?? "none"}</Row>
+      <Row term="strategy hash" {...(record.genomeHash === null ? {} : { title: record.genomeHash })}>
+        {record.genomeHash === null ? "–" : middle(record.genomeHash, 8, 6)}
+      </Row>
+      {record.evmAddress === null ? null : (
+        <Row term="address" title={record.evmAddress}>
+          {middle(record.evmAddress)}
+        </Row>
+      )}
+    </dl>
+  );
+}
+
+/** For a run without names: says so, and points to the latest run whose minds are named. */
+function Unnamed({ namedRun }: { readonly namedRun: string | null }) {
+  return (
+    <p className="hud-empty-line">
+      Not named on ENS: this run was played without names.
+      {namedRun === null ? null : (
+        <>
+          {" "}
+          <Link to={`/${encodeURIComponent(namedRun)}/office`}>{namedRun}&rsquo;s minds are.</Link>
+        </>
+      )}
+    </p>
+  );
+}
+
+export interface EnsBlockProps {
+  readonly name: string | null;
+  readonly state: EnsState;
+  readonly onRetry: () => void;
+  /** The latest other run whose minds are named, for a mind without a name. */
+  readonly namedRun: string | null;
+}
+
+export function EnsBlock({ name, state, onRetry, namedRun }: EnsBlockProps) {
+  if (name === null) return <Unnamed namedRun={namedRun} />;
   return (
     <div className="hud-ens">
       <p className="hud-ens__name">
@@ -103,7 +140,13 @@ export function Sparkline({ points, now, role }: { readonly points: readonly Rac
   const area = `${line} L${x(last).toFixed(1)},${SPARK.height} L${x(first).toFixed(1)},${SPARK.height} Z`;
   const marker = Math.min(Math.max(now, first), last);
   return (
-    <svg className="hud-spark" viewBox={`0 0 ${SPARK.width} ${SPARK.height}`} role="img" aria-label={`Wealth from ${hbar(points[0]?.y ?? 0)} to ${hbar(points.at(-1)?.y ?? 0)} HBAR`} data-role={role}>
+    <svg
+      className="hud-spark"
+      viewBox={`0 0 ${SPARK.width} ${SPARK.height}`}
+      role="img"
+      aria-label={`Wealth from ${hbar(points[0]?.y ?? 0)} to ${hbar(points.at(-1)?.y ?? 0)} HBAR`}
+      data-role={role}
+    >
       <path d={area} className="hud-spark__area" />
       <path d={line} className="hud-spark__line" vectorEffect="non-scaling-stroke" />
       <line x1={x(marker)} x2={x(marker)} y1={0} y2={SPARK.height} className="hud-spark__now" />

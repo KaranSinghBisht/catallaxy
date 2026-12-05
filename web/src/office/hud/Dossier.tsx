@@ -1,5 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { dataBase, loadIndex } from "../../data/loadRun";
+import { useAsync } from "../../hooks/useAsync";
 import { accountUrl } from "../../lib/format";
 import { ROLE_TOOL } from "../pits";
 import type { MindId, MindInfo, Seconds, Timeline } from "../timeline/types";
@@ -8,6 +10,7 @@ import { birthReason, hbar, methodText } from "./format";
 import { Icon } from "./icons";
 import { MindChip, OutLink, roleStyle } from "./Panel";
 import { raceOf, wealthAt } from "./race";
+import { latestNamed } from "./RunPicker";
 import { birthOf, childrenOf, mindActions } from "./stats";
 import type { EnsState } from "./useEns";
 
@@ -64,7 +67,9 @@ function Family({ timeline, mind, onSelect }: Pick<DossierProps, "timeline" | "m
           </>
         )}
       </Fact>
-      <Fact term="Parent">{mind.parent === null ? <span className="hud-muted">none</span> : <MindChip id={mind.parent} role={roleOf(mind.parent)} onSelect={onSelect} />}</Fact>
+      <Fact term="Parent">
+        {mind.parent === null ? <span className="hud-muted">none</span> : <MindChip id={mind.parent} role={roleOf(mind.parent)} onSelect={onSelect} />}
+      </Fact>
       <Fact term={`Children (${kids.length})`}>
         {kids.length === 0 ? (
           <span className="hud-muted">none</span>
@@ -80,41 +85,75 @@ function Family({ timeline, mind, onSelect }: Pick<DossierProps, "timeline" | "m
   );
 }
 
-export function Dossier({ timeline, mind, reveal, jobIndex, ens, onRetry, onSelect, onClose, onJump }: DossierProps) {
+function DossierHead({ timeline, mind, jobIndex, onClose }: Pick<DossierProps, "timeline" | "mind" | "jobIndex" | "onClose">) {
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => close.current?.focus({ preventScroll: true }), [mind.id]);
+  const life = lifeLines(timeline, mind, jobIndex);
+  return (
+    <header className="hud-dossier__head">
+      <span className="hud-avatar" aria-hidden="true">
+        {avatarLabel(mind.id)}
+      </span>
+      <div className="hud-dossier__who">
+        <h2 id="hud-dossier-title" className="hud-dossier__title">
+          {mind.id} <span>{mind.role}</span>
+        </h2>
+        <p className="hud-dossier__life">
+          <span className={life.lived ? "hud-tag hud-tag--good" : "hud-tag hud-tag--bad"}>{life.fate}</span>
+          <span className="hud-muted">{life.now}</span>
+        </p>
+      </div>
+      <button ref={close} type="button" className="hud-iconbtn" onClick={onClose} aria-label={`Close ${mind.id}'s dossier`} aria-keyshortcuts="Escape">
+        <Icon name="close" />
+      </button>
+    </header>
+  );
+}
+
+/** The mind's name on ENS, read live; for a run without names, a pointer to the latest run that has them. */
+function EnsSection({ timeline, mind, ens, onRetry }: Pick<DossierProps, "timeline" | "mind" | "ens" | "onRetry">) {
+  const index = useAsync("index", () => loadIndex({ base: dataBase() }));
+  const namedRun = index.status === "ready" ? latestNamed(index.value) : null;
+  return (
+    <section className="hud-section" aria-label="ENS name">
+      <h3 className="hud-label">ENS name</h3>
+      <EnsBlock name={mind.ensName} state={ens} onRetry={onRetry} namedRun={namedRun === timeline.run ? null : namedRun} />
+    </section>
+  );
+}
+
+function Strategy({ genome }: { readonly genome: string }) {
+  return (
+    <section className="hud-section" aria-label="Strategy">
+      <h3 className="hud-label">Strategy</h3>
+      <pre className="hud-genome" tabIndex={0}>
+        {genome}
+      </pre>
+    </section>
+  );
+}
+
+export function Dossier({ timeline, mind, reveal, jobIndex, ens, onRetry, onSelect, onClose, onJump }: DossierProps) {
   const line = raceOf(timeline).series.find((series) => series.mind === mind.id);
   const own = (line?.points ?? []).filter((point) => line?.branchFrom === null || point.x > (mind.bornAfterJob ?? -1));
   const wealth = wealthAt(timeline, mind.id, reveal);
   const actions = mindActions(timeline, mind.id);
-  const life = lifeLines(timeline, mind, jobIndex);
   return (
     <section className="hud-panel hud-dossier" aria-labelledby="hud-dossier-title" style={roleStyle(mind.role)}>
-      <header className="hud-dossier__head">
-        <span className="hud-avatar" aria-hidden="true">
-          {avatarLabel(mind.id)}
-        </span>
-        <div className="hud-dossier__who">
-          <h2 id="hud-dossier-title" className="hud-dossier__title">
-            {mind.id} <span>{mind.role}</span>
-          </h2>
-          <p className="hud-dossier__life">
-            <span className={life.lived ? "hud-tag hud-tag--good" : "hud-tag hud-tag--bad"}>{life.fate}</span>
-            <span className="hud-muted">{life.now}</span>
-          </p>
-        </div>
-        <button ref={close} type="button" className="hud-iconbtn" onClick={onClose} aria-label={`Close ${mind.id}'s dossier`} aria-keyshortcuts="Escape">
-          <Icon name="close" />
-        </button>
-      </header>
+      <DossierHead timeline={timeline} mind={mind} jobIndex={jobIndex} onClose={onClose} />
       <div className="hud-dossier__body">
-        <section className="hud-section" aria-label="ENS name">
-          <h3 className="hud-label">ENS name</h3>
-          <EnsBlock name={mind.ensName} state={ens} onRetry={onRetry} />
-        </section>
+        <EnsSection timeline={timeline} mind={mind} ens={ens} onRetry={onRetry} />
         <dl className="hud-facts">
-          <Fact term="Hedera account">{mind.account === null ? <span className="hud-muted">not in the run&rsquo;s registry</span> : <OutLink href={accountUrl(timeline.network, mind.account)}>{mind.account}</OutLink>}</Fact>
-          <Fact term="ERC-8004">{mind.agentId === null ? <span className="hud-muted">none: only survivors get one</span> : <span className="hud-mono">agent {mind.agentId}</span>}</Fact>
+          <Fact term="Hedera account">
+            {mind.account === null ? (
+              <span className="hud-muted">not in the run&rsquo;s registry</span>
+            ) : (
+              <OutLink href={accountUrl(timeline.network, mind.account)}>{mind.account}</OutLink>
+            )}
+          </Fact>
+          <Fact term="ERC-8004">
+            {mind.agentId === null ? <span className="hud-muted">none: only survivors get one</span> : <span className="hud-mono">agent {mind.agentId}</span>}
+          </Fact>
           <Fact term="Role">
             {mind.role} <span className="hud-muted">· {ROLE_TOOL[mind.role] ?? "uses its tool"}</span>
           </Fact>
@@ -126,12 +165,7 @@ export function Dossier({ timeline, mind, reveal, jobIndex, ens, onRetry, onSele
           </h3>
           <Sparkline points={own} now={reveal} role={mind.role} />
         </section>
-        <section className="hud-section" aria-label="Strategy">
-          <h3 className="hud-label">Strategy</h3>
-          <pre className="hud-genome" tabIndex={0}>
-            {mind.genome}
-          </pre>
-        </section>
+        <Strategy genome={mind.genome} />
         <section className="hud-section" aria-label="Actions in this run">
           <h3 className="hud-label">
             Actions in this run <span className="hud-label__count">{actions.length}</span>

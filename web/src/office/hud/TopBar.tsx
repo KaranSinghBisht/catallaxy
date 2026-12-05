@@ -67,27 +67,40 @@ export function TopBar(props: TopBarProps) {
           {stage}
         </span>
       </div>
-      <div className="hud-top__right">
-        <Score scoreBp={scoreBp} isVoid={isVoid} />
-        <span className={`hud-mode hud-mode--${mode}`}>
-          {mode === "live" ? <span className="hud-mode__pulse" aria-hidden="true" /> : null}
-          {MODE_LABEL[mode]}
-        </span>
-        <button type="button" className="hud-iconbtn" onClick={onIntro} aria-label="Show the introduction" title="Introduction">
-          <Icon name="info" />
-        </button>
-        <button
-          type="button"
-          className="hud-iconbtn"
-          onClick={onHide}
-          aria-pressed={panelsHidden}
-          aria-keyshortcuts="H"
-          title="Clean view: hide the panels (H)"
-          aria-label="Clean view: hide the panels"
-        >
-          <Icon name={panelsHidden ? "eye" : "eyeOff"} />
-        </button>
-      </div>
+      <TopRight scoreBp={scoreBp} isVoid={isVoid} mode={mode} panelsHidden={panelsHidden} onIntro={onIntro} onHide={onHide} />
     </header>
+  );
+}
+
+function TopRight({
+  scoreBp,
+  isVoid,
+  mode,
+  panelsHidden,
+  onIntro,
+  onHide,
+}: Pick<TopBarProps, "scoreBp" | "isVoid" | "mode" | "panelsHidden" | "onIntro" | "onHide">) {
+  return (
+    <div className="hud-top__right">
+      <Score scoreBp={scoreBp} isVoid={isVoid} />
+      <span className={`hud-mode hud-mode--${mode}`}>
+        {mode === "live" ? <span className="hud-mode__pulse" aria-hidden="true" /> : null}
+        {MODE_LABEL[mode]}
+      </span>
+      <button type="button" className="hud-iconbtn" onClick={onIntro} aria-label="Show the introduction" title="Introduction">
+        <Icon name="info" />
+      </button>
+      <button
+        type="button"
+        className="hud-iconbtn"
+        onClick={onHide}
+        aria-pressed={panelsHidden}
+        aria-keyshortcuts="H"
+        title="Clean view: hide the panels (H)"
+        aria-label="Clean view: hide the panels"
+      >
+        <Icon name={panelsHidden ? "eye" : "eyeOff"} />
+      </button>
+    </div>
   );
 }

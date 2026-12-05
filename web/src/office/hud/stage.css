@@ -1,20 +1,23 @@
 /* The middle of the floor: the tour's card under the top bar and the captions above the controls. */
 
+/* Over the body's middle column: the same row, inset by the columns and the gaps beside them. */
 .hud__stage {
-  grid-area: stage;
   display: flex;
   flex-direction: column;
+  grid-row: 2;
+  grid-column: 1;
   align-items: center;
   gap: var(--hud-gap);
   min-width: 0;
   min-height: 0;
+  margin: 0 calc(var(--hud-right) + var(--hud-gap)) 0 calc(var(--hud-left) + var(--hud-gap));
   pointer-events: none;
 }
 
 /* In the clean view the stage spans the window, and the captions sit just above the slim scrubber. */
 .hud.is-hidden .hud__stage {
-  position: absolute;
-  inset: 14px 16px 40px;
+  grid-row: 1 / -1;
+  margin: 0 0 30px;
 }
 
 /* ---------- Captions ---------- */
@@ -232,10 +235,8 @@
 /* ---------- Phone: the stage floats under the top bar ---------- */
 
 @container hud (max-width: 760px) {
-  .hud__stage,
-  .hud.is-hidden .hud__stage {
-    position: absolute;
-    inset: 70px 8px auto;
+  .hud__stage {
+    margin: 0;
   }
 
   .hud-caption {

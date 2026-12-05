@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore, type RefObject } from "react";
 import { useRun } from "../../context/RunContext";
 import type { RunData } from "../../data/loadRun";
 import { useOffice } from "../store";
@@ -74,6 +74,17 @@ export function useReducedMotion(): boolean {
     () => hasMatchMedia() && window.matchMedia(MOTION_QUERY).matches,
     () => false,
   );
+}
+
+/** Focuses an overlay's element while it is open, then gives focus back to where it was. */
+export function useFocusWhileOpen(target: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const previous = document.activeElement;
+    target.current?.focus({ preventScroll: true });
+    return () => {
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
+  }, [target]);
 }
 
 function isEditable(element: Element | null): boolean {

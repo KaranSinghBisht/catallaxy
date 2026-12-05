@@ -61,13 +61,30 @@ function Thought({ entry, minds, selected, onSelect }: EntryProps) {
   );
 }
 
+/** For a run named on ENS: a birth line ends with the new name, a bankruptcy with what its record now says. */
+function EnsNote({ entry, ensName, onSelect }: { readonly entry: FeedEntry; readonly ensName: string | null; readonly onSelect: (id: MindId) => void }) {
+  if (ensName === null || entry.mind === null) return null;
+  if (entry.kind === "bankrupt") return <> · its ENS record now reads bankrupt</>;
+  if (entry.kind !== "born") return null;
+  const mind = entry.mind;
+  return (
+    <>
+      {" · named "}
+      <button type="button" className="hud-feed__ens" onClick={() => onSelect(mind)}>
+        {ensName}
+      </button>
+    </>
+  );
+}
+
 function Entry(props: EntryProps) {
   const { entry, minds, network, selected, onSelect } = props;
   if (entry.kind === "job") return <li className="hud-feed__divider">{entry.text}</li>;
   if (entry.kind === "step") return <li className="hud-feed__step">{entry.text}</li>;
   if (entry.kind === "thought") return <Thought {...props} />;
   const href = entry.transaction === null ? null : hashscanTxUrl(network, entry.transaction);
-  const role = entry.mind === null ? null : (minds.get(entry.mind)?.role ?? "unknown");
+  const info = entry.mind === null ? undefined : minds.get(entry.mind);
+  const role = entry.mind === null ? null : (info?.role ?? "unknown");
   return (
     <li className={`hud-feed__item hud-feed__item--${entry.kind} hud-tone--${entry.tone}`} style={wave(entry)}>
       <span className="hud-feed__icon">
@@ -78,7 +95,10 @@ function Entry(props: EntryProps) {
       ) : (
         <MindChip id={entry.mind} role={role} onSelect={onSelect} selected={selected === entry.mind} bare />
       )}
-      <span className="hud-feed__text">{entry.text}</span>
+      <span className="hud-feed__text">
+        {entry.text}
+        <EnsNote entry={entry} ensName={info?.ensName ?? null} onSelect={onSelect} />
+      </span>
       {href === null ? null : <OutLink href={href}>tx</OutLink>}
     </li>
   );

@@ -100,7 +100,8 @@ function bidEntries(job: JobTimeline, step: StepTimeline, index: number): Ranked
       rank: phaseRank(index, "bid"),
       entry: entry(`${base}-bid-${mind}`, "bid", mind, `bids ${hbar(amount)} HBAR`, "quiet", { wave }),
     }));
-  const winText = `wins step ${step.step} · pays ${payee(step.paidTo)} ${hbar(step.amount)} HBAR`;
+  const paying = step.paidTo === step.winner ? `keeps its bid, ${hbar(step.amount)} HBAR` : `pays ${payee(step.paidTo)} ${hbar(step.amount)} HBAR`;
+  const winText = `wins step ${step.step} · ${paying}`;
   return [...bids, { rank: phaseRank(index, "bid", 1), entry: entry(`${base}-win`, "win", step.winner, winText, "gold") }];
 }
 
