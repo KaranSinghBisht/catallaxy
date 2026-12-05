@@ -26,7 +26,8 @@ grows.
   by commit.
 - Code that handles money is read by a second Claude agent that did not write it. Its findings and the fixes are
   in `docs/notes/reviews.md`.
-- Independent parts (the dashboard, the baseline, replay, the ENS registry) were each written by a separate Claude
+- Independent parts (the dashboard, the baseline, replay, the ENS registry, the office's floor and its panels) were
+  each written by a separate Claude
   agent on its own branch from a written brief, then read, tried and merged by the main session. The commit
   trailers name the model that wrote each commit.
 - This is a spec-driven workflow. The spec (`docs/specs/`), the plan (`docs/plans/`) and the prompts (`prompts/`)
@@ -54,6 +55,8 @@ made before the start. The spec in this repo was written after the start, from t
 - Playing run-3 on the same jobs with the fixes from run-2.
 - Hosting the dashboard on Vercel.
 - The office: watching the desk at work in 3D, with what each mind thinks and does.
+- Naming run-3's minds on ENS, and playing run-4 with every mind's thought recorded.
+- A second view of the office, a trading terminal, that the viewer can switch to.
 
 ## Files
 
@@ -78,6 +81,9 @@ made before the start. The spec in this repo was written after the start, from t
 | `src/run/commit.ts`, `src/run/scout.ts` | Claude | Rule commitments for the `jobs` topic; a read-only token profiler |
 | `web/` (the dashboard) and `src/run/publish.ts` | Claude (a Sonnet 5.5 agent; fixes by the main session) | A static site that reads published trace files and the Hedera mirror node. `web/public/data/` holds published runs; `sample-3` is a scripted pipeline test |
 | `web/src/office/timeline/` | Claude (the main session) | The office's data: a published run compiled into timed jobs, steps, payments and lifecycle events (`compile.ts`, `schedule.ts`, `minds.ts`, `flows.ts`), what the floor shows at any instant (`stateAt.ts`, `poses.ts`), one-line summaries of each tool's output (`summarize.ts`), a caption for every moment (`narrate.ts`), and the jobs worth watching first (`highlights.ts`, `tour.ts`). Tested against every published run: the coins reproduce each job's recorded wealth |
+| `web/src/office/scene/` | Claude (a separate agent; `stage/Finite.tsx` by the main session) | The 3D floor, drawn with three.js through react-three-fiber from the timeline's state at the clock: the minds at their desks, the board with the brief and the bids, the client's office, the house's vault, coins for every payment, and a director that picks a shot for each moment and composes it for the area the panels leave clear. `stage/Finite.tsx` stops one broken pixel from blacking out the frame |
+| `web/src/office/hud/` | Claude (a separate agent) | The panels over the floor: the job ticket with each step's evidence and the memo, the bid ladder, the feed of thoughts, bids and payments with HashScan links, the wealth race, a mind's dossier (its ENS records read live from Sepolia, its ERC-8004 entry), the caption bar, the tour, the landing card, the scrubber and the run picker |
+| `web/src/office/safeArea.ts` | Claude (the main session) | The contract between the two: the panels report what they cover and the camera composes for the rest |
 | `web/src/office/sound/` | Claude (the main session) | The office's sounds, synthesised in the browser with WebAudio (no audio files), timed to the same events as the picture; off until the viewer turns it on |
 | `web/src/office/store.ts`, `web/src/office/pits.ts`, `web/src/office/OfficePage.tsx`, `web/src/office/office.css` | Claude (the main session) | The replay clock, where each role sits, and the page that holds the floor and the panels |
 | `src/run/float.ts` | Claude | Tops up the house and the desk with test HBAR before a testnet run |
