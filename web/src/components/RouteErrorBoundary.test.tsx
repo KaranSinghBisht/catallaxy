@@ -23,3 +23,12 @@ it("clears the error when the visitor goes to another page, and only then", () =
   boundary.componentDidUpdate({ resetKey: "/a", children: null });
   expect(cleared).toEqual([{ message: null }]);
 });
+
+it("says the site was updated, not the missing file, when a part of the page could not be fetched", () => {
+  const boundary = new RouteErrorBoundary({ resetKey: "/a", children: <p>Floor</p> });
+  boundary.state = RouteErrorBoundary.getDerivedStateFromError(new Error("Failed to fetch dynamically imported module: https://example.org/assets/Terminal-Ctaj_Qpx.js"));
+  const html = renderToStaticMarkup(boundary.render());
+  expect(html).toContain("This site was updated while the page was open");
+  expect(html).toContain("Load the new version");
+  expect(html).not.toContain("Terminal-Ctaj_Qpx.js");
+});
