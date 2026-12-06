@@ -113,4 +113,4 @@ None of these is made. Each departs from the paper's mechanism and would be name
   then 24).
 - **Spend:** $5.25 of model calls in all: $1.28 generation 0, $1.85 training ($0.14 of it births), $1.65 final
   population, $0.47 baseline.
-- **Not done:** ENS names and ERC-8004 identities for run-3's minds wait for the student's go-ahead.
+- **ENS:** the 151 minds were named under `run-3.catallaxy.eth` after the run. They have no ERC-8004 identities.

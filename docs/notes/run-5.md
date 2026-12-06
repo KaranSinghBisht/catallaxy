@@ -160,4 +160,4 @@ passes with one:
 - **Wake-ups:** 15 wake-ups were cut off at the 256-token cap and counted as no (1 in generation 0, 6 in training,
   8 in the final population's passes).
 - **Published:** `publish:traces` attached the thoughts to all 231 job files in `web/public/data/run-5/`.
-- **Not done:** ENS names and ERC-8004 identities for run-5's minds wait for the student's go-ahead.
+- **Not done:** ENS names and ERC-8004 identities for run-5's minds.

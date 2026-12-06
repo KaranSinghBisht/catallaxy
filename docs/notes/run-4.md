@@ -201,4 +201,4 @@ within a run stays fair.
 - **Data source:** three yields lookups in the final population's third pass of h23 failed when DeFiLlama answered 429;
   the pass still filed a memo that scored 0.99.
 - **Published:** `publish:traces` attached the thoughts to all 231 job files in `web/public/data/run-4/`.
-- **Not done:** ENS names and ERC-8004 identities for run-4's minds wait for the student's go-ahead.
+- **Not done:** ENS names and ERC-8004 identities for run-4's minds.
