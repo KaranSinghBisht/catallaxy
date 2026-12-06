@@ -58,17 +58,26 @@
 }
 
 /* Sections are tabs on the header's own rule: the current one carries the mark, nothing is a pill. */
+/*
+ * The row sits one pixel over the header's rule, so the current tab's mark covers it. The row itself takes
+ * that pixel: when each tab took it, the tabs were a pixel taller than their row and the browser drew scroll
+ * bars on it. On a narrow screen the row scrolls sideways, without a bar.
+ */
 .nav {
   display: flex;
   margin-left: auto;
-  overflow-x: auto;
+  margin-bottom: -1px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar {
+  display: none;
 }
 .nav a {
   display: inline-flex;
   align-items: center;
   padding: 0 0.8rem;
   border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
   color: var(--muted);
   text-decoration: none;
   font: 500 0.8125rem/1 var(--font-sans);
@@ -95,10 +104,15 @@
 }
 
 /* The session strip: the run's figures in one ruled line, under the header on every page of a run. */
+/* On a narrow screen the line scrolls sideways (by touch, or with the arrow keys once focused), without a bar. */
 .strip {
   border-bottom: 1px solid var(--line);
   background: var(--surface);
-  overflow-x: auto;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
 }
 .strip__inner {
   display: flex;
