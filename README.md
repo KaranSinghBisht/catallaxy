@@ -25,9 +25,13 @@ Built for ETHGlobal Agentic Markets (Dec 3–6, 2026), "Building from Scratch" t
 | --- | --- |
 | ![The terminal view during job t37 of run-3: the blotter of minds, the job with its steps and memo, the auction book, the wire of answers, the tape of payments and the run's chart](docs/img/office-terminal.jpg) | ![The floor view of the same job: the minds at their desks, the board with the brief and the bids, and the panels with the job ticket, the bids and the feed](docs/img/office-floor.jpg) |
 
-| Every run on one board | A job's records |
+| The front page | A job's records |
 | --- | --- |
-| ![The home page: a table of runs with their training jobs, minds alive and bankrupt, the three held-out scores and the bid rule each run was played by](docs/img/home.jpg) | ![The records page of run-3: the list of jobs with scores, a job's brief and each step's bids](docs/img/records.jpg) |
+| ![The front page: the headline "No manager. Just prices." over archive film of a stock exchange floor, with the way into the office and the economy's figures](docs/img/home.jpg) | ![The records page of run-3: the list of jobs with scores, a job's brief and each step's bids](docs/img/records.jpg) |
+
+The front page tells the project through one real job, read from its published record, and lists every run with
+its held-out scores. The film behind its headline and its display typeface are other people's work
+([credits](web/src/landing/CREDITS.md)).
 
 The office replays a finished run job by job from its published records, at the speed you choose. Both views run
 on the same clock, and key `V` switches between them. The other pages are the run's records: every job with its
