@@ -52,21 +52,17 @@ made before the start. The spec in this repo was written after the start, from t
 - Accepting Claude's recommended defaults for the six open choices in the spec's §16 (keys, model, network, name,
   research notes, order of optional parts) and the implementation plan.
 - Running the minds on the builder's own OpenRouter key, with Anthropic as the only provider.
-- Registering `catallaxy.eth` on Sepolia.
-- Approving run-1's job briefs as drafted, and running run-1 with every mind named on ENS.
-- Naming run-2's minds on ENS after the run and giving its survivors ERC-8004 identities.
-- Playing run-3 on the same jobs with the fixes from run-2.
-- Hosting the dashboard on Vercel.
-- The office: watching the desk at work in 3D, with what each mind thinks and does.
-- Naming run-3's minds on ENS, and playing run-4 with every mind's thought recorded.
-- A second view of the office, a trading terminal, that the viewer can switch to.
-- The look of the dashboard's record pages.
-- Playing run-5 on the same jobs under the bid rule of the paper's released code.
+- Registering `catallaxy.eth` on Sepolia, which runs' minds are named on ENS, and ERC-8004 identities for run-2's
+  survivors.
+- Approving the job briefs, and what each run after the first was for: run-3 with the fixes from run-2, run-4 with
+  every mind's thought recorded, run-5 under the bid rule of the paper's released code.
 - Having the code and the runs' records audited by a second tool (Codex) before submitting.
 - Having the gap between the desk and a single agent broken down by how each held-out pass ended (README, "Where
   one agent is ahead").
-- The site's mark and address.
-- The dashboard's front page.
+- The office: watching the desk at work in 3D, with what each mind thinks and does, and a second view, a trading
+  terminal, that the viewer can switch to.
+- The look of the dashboard's record pages and of its front page, the site's mark and address, and hosting on
+  Vercel.
 
 ## The demo video
 
