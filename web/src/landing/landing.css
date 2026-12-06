@@ -1,0 +1,566 @@
+/*
+ * The front page. Direction: the film's opening, continued. A real exchange floor behind the headline, the
+ * film's serif for every statement, paper for the page about the paper, and the record room's dark ground,
+ * hairlines and Plex figures for everything that is data. Colour keeps its meanings: mint for the way in and
+ * for a living mind, gold for money paid.
+ */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/InstrumentSerif-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/InstrumentSerif-Italic.ttf") format("truetype");
+}
+
+.landing {
+  --display: "Instrument Serif", "Times New Roman", serif;
+  --paper: #efe9dc;
+  --paper-2: #e2dac8;
+  --paper-ink: #17120c;
+  --paper-muted: #5d5547;
+  --band: clamp(4.5rem, 10vw, 8.5rem);
+}
+.landing main:focus,
+.landing section:focus {
+  outline: none;
+}
+
+/* Statements are set in the film's serif; everything else keeps the site's Plex. */
+.landing-hero h1,
+.landing-claim {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.landing-claim {
+  font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+  line-height: 1.02;
+  max-width: 16ch;
+}
+
+/* Hero: the floor of an exchange, the headline at its foot, the economy's figures under a rule. */
+.landing-hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: max(100svh, 40rem);
+  isolation: isolate;
+  overflow: hidden;
+  background: #050606;
+}
+.landing-hero__film {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.landing-hero__film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.08) brightness(0.72);
+}
+.landing-hero__film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgb(9 10 11 / 86%) 24%, rgb(9 10 11 / 30%) 58%, rgb(9 10 11 / 62%) 100%),
+    linear-gradient(to right, rgb(9 10 11 / 72%) 0%, rgb(9 10 11 / 10%) 68%);
+}
+
+/* Every block sits on the site's own column: the page width, less a gutter each side. */
+.landing-nav,
+.landing-hero__body,
+.landing-figures,
+.landing-band__inner {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+}
+.landing-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.landing-nav__mark {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.landing-nav__links {
+  display: none;
+  align-items: center;
+  gap: 1.6rem;
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+@media (min-width: 62rem) {
+  .landing-nav__links {
+    display: flex;
+  }
+}
+.landing-nav__links button,
+.landing-nav__links a {
+  padding: 0.3rem 0;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.landing-nav__links button:hover,
+.landing-nav__links a:hover {
+  color: var(--ink);
+}
+.landing-nav__enter {
+  margin-left: auto;
+}
+@media (min-width: 62rem) {
+  .landing-nav__enter {
+    margin-left: 0;
+  }
+}
+
+.landing-hero__body {
+  align-self: end;
+  padding-block: 2rem clamp(1.75rem, 4vw, 3rem);
+}
+.landing-hero h1 {
+  /* Sized by the window's height as well as its width, so the figures below stay on the first screen. */
+  font-size: clamp(3.4rem, min(17vw, 19svh), 12.5rem);
+  line-height: 0.86;
+  color: #f4f1e8;
+}
+.landing-hero h1 em {
+  /* The italic J swings left of the line; pull it back so its tail hangs just outside the margin. */
+  padding-left: 0.07em;
+  font-style: italic;
+}
+.landing-hero__say {
+  max-width: 60ch;
+  margin-top: clamp(1.2rem, 2.6vw, 2rem);
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+}
+.landing-hero__ways,
+.landing-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  max-width: none;
+}
+.landing .landing-hero__ways .button,
+.landing .landing-ways .button {
+  padding: 0.7rem 1.15rem;
+  font-size: 0.9375rem;
+}
+.landing-hero__ways .button:not(.button--primary) {
+  background: rgb(9 10 11 / 55%);
+  border-color: rgb(233 235 237 / 38%);
+}
+
+.landing-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 5.6rem;
+  margin-block: 0;
+}
+@media (min-width: 56rem) {
+  .landing-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.landing-figures > div {
+  padding: 1.1rem 1.25rem 1.3rem 0;
+  border-top: 1px solid rgb(233 235 237 / 22%);
+}
+.landing-figures dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.landing-figures dt {
+  margin-top: 0.3rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+/* Bands: one statement each, full width, separated by hairlines. */
+.landing-band {
+  border-top: 1px solid var(--line);
+  padding: var(--band) 0;
+}
+.landing-band__say {
+  max-width: 62ch;
+  margin-top: 1.4rem;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin-top: 1.6rem;
+  max-width: none;
+}
+
+/* The paper: the film's page, with the mechanism counted down its right side. */
+.landing-band--paper {
+  background: var(--paper);
+  border-top-color: var(--paper);
+  color: var(--paper-ink);
+}
+.landing-band--paper + .landing-band {
+  border-top-color: transparent;
+}
+.landing-idea {
+  display: grid;
+  gap: 3rem clamp(2.5rem, 7vw, 7rem);
+}
+@media (min-width: 62rem) {
+  .landing-idea {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+.landing-band--paper .landing-claim {
+  color: var(--paper-ink);
+}
+.landing-idea__lead p {
+  max-width: 46ch;
+  margin-top: 1.3rem;
+  color: #3a3327;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.landing-band--paper a {
+  color: var(--paper-ink);
+  text-decoration-color: rgb(23 18 12 / 45%);
+}
+.landing-band--paper a:hover {
+  text-decoration-color: var(--paper-ink);
+}
+.landing-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.landing-steps li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  padding: 1.25rem 0 1.35rem;
+  border-top: 1px solid rgb(23 18 12 / 22%);
+  counter-increment: step;
+}
+.landing-steps li:last-child {
+  border-bottom: 1px solid rgb(23 18 12 / 22%);
+}
+.landing-steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  color: var(--paper-muted);
+  font-family: var(--display);
+  font-size: 2.1rem;
+  line-height: 1;
+}
+.landing-steps h3 {
+  color: var(--paper-ink);
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.landing-steps p {
+  grid-column: 2;
+  max-width: 56ch;
+  margin-top: 0.4rem;
+  color: var(--paper-muted);
+}
+
+/* One real job: the brief as the client wrote it, then the ledger of who won each step and what it paid. */
+.landing-job {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.2rem, 5vw, 3.5rem);
+}
+@media (min-width: 68rem) {
+  .landing-job {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  }
+  .landing-job__end {
+    grid-column: 2;
+  }
+}
+.landing-job__brief {
+  align-self: start;
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--win);
+}
+.landing-job__brief p {
+  max-width: 22ch;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.14;
+}
+.landing-job__brief footer {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.landing-job__ledger {
+  overflow-x: auto;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+.landing-job__ledger table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.landing-job__ledger th,
+.landing-job__ledger td {
+  padding: 0.85rem 0.9rem 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.landing-job__ledger tbody tr:last-child th,
+.landing-job__ledger tbody tr:last-child td {
+  border-bottom: 0;
+}
+.landing-job__ledger thead th {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.landing-job__ledger tbody td {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.landing-job__ledger tbody th .mono {
+  color: var(--ink);
+  font-weight: 500;
+}
+.landing-job__does {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.landing-job__ledger th:last-child,
+.landing-job__ledger td:last-child {
+  padding-right: 0;
+}
+.landing-job__money {
+  color: var(--win);
+}
+.landing-job__end {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin: 0;
+}
+@media (min-width: 44rem) {
+  .landing-job__end {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+.landing-job__end dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.landing-job__end dd {
+  margin: 0.35rem 0 0;
+  color: var(--ink-2);
+}
+.landing-job__end .landing-job__score {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.landing-job__leg {
+  display: inline-block;
+  margin-right: 1.1rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* What the desk does: statements in two ruled columns. */
+.landing-facts {
+  display: grid;
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  margin: clamp(2.2rem, 5vw, 3.5rem) 0 0;
+}
+@media (min-width: 52rem) {
+  .landing-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.landing-facts > div {
+  padding: 1.4rem 0 1.6rem;
+  border-top: 1px solid var(--line-strong);
+}
+.landing-facts dt {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  line-height: 1.15;
+}
+.landing-facts dd {
+  max-width: 54ch;
+  margin: 0.55rem 0 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* Names: the claim on the left, one mind's records on the right, read while the page is open. */
+.landing-names {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+@media (min-width: 62rem) {
+  .landing-names {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+.landing-name {
+  padding: 1.5rem 1.6rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--accent);
+}
+.landing-name__name {
+  color: var(--ink);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.landing-name dl {
+  margin: 1.1rem 0 0;
+}
+.landing-name dl > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.landing-name dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.landing-name dd {
+  margin: 0;
+  color: var(--ink);
+}
+.landing-name__status--alive {
+  color: var(--accent);
+}
+.landing-name__status--bankrupt {
+  color: var(--loss);
+}
+.landing-name__note {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Two views: the pictures are the links. */
+.landing-views {
+  display: grid;
+  gap: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2.2rem, 5vw, 3.5rem);
+}
+@media (min-width: 52rem) {
+  .landing-views {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.landing-views figure {
+  margin: 0;
+}
+.landing-views a {
+  display: block;
+  border: 1px solid var(--line-strong);
+}
+.landing-views a:hover {
+  border-color: var(--accent);
+}
+.landing-views img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing-views figcaption {
+  max-width: 52ch;
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+}
+.landing-views figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The runs: the existing board, under its statement. */
+.landing-runs {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* The close: the claim and the command that checks it. */
+.landing-band--close {
+  background: var(--surface);
+}
+.landing-replay {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+@media (min-width: 62rem) {
+  .landing-replay {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+.landing-replay__command {
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
